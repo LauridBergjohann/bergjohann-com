@@ -1,5 +1,5 @@
-import type { ContentPage } from '$lib/api/content';
-import type { Locale } from '$lib/i18n/locale';
+import type { ContentPage } from '#lib/api/content.js';
+import type { Locale } from '#lib/i18n/locale.js';
 
 /** Text may be shared or translated; structural enum values stay untranslated. */
 type Translatable<T> = T extends string

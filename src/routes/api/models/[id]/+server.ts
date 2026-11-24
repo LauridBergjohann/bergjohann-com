@@ -1,11 +1,11 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { models } from '$lib/server/data/models';
-import { getPages } from '$lib/server/content';
-import { mainNav } from '$lib/server/data/navigation';
-import { apiLocale, contentHeaders } from '$lib/server/api-locale';
-import { pathFor } from '$lib/i18n/locale';
-import type { NavigationItem } from '$lib/server/navigation';
+import { models } from '#lib/server/data/models.js';
+import { getPages } from '#lib/server/content.js';
+import { mainNav } from '#lib/server/data/navigation.js';
+import { apiLocale, contentHeaders } from '#lib/server/api-locale.js';
+import { pathFor } from '#lib/i18n/locale.js';
+import type { NavigationItem } from '#lib/server/navigation.js';
 
 function modelParents(
 	items: NavigationItem[],

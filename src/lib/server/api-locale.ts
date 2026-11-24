@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { isLocale } from '$lib/i18n/locale';
+import { isLocale } from '#lib/i18n/locale.js';
 export function apiLocale(url: URL) {
 	const locale = url.searchParams.get('lang') ?? 'en';
 	if (!isLocale(locale)) error(400, 'Unsupported language');

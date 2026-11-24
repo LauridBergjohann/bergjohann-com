@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ContentPage as Page, HeroSection, Sections } from '@page-sections/svelte';
-	import type { ContentPage } from '$lib/api/content';
+	import type { ContentPage } from '#lib/api/content.js';
 	let { page }: { page: ContentPage } = $props();
 </script>
 

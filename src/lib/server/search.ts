@@ -1,6 +1,6 @@
 import { getPages } from './content';
-import { pathFor, type Locale } from '$lib/i18n/locale';
-import type { SearchResponse } from '$lib/api/search';
+import { pathFor, type Locale } from '#lib/i18n/locale.js';
+import type { SearchResponse } from '#lib/api/search.js';
 function normalize(text: string) {
 	return text
 		.toLowerCase()

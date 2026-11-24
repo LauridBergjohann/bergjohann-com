@@ -2,9 +2,10 @@
 	import type { PathnameWithSearchOrHash } from '$app/types';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import type { Locale } from '$lib/i18n/locale';
-	import type { Messages } from '$lib/i18n/messages';
-	import { tick } from 'svelte';
+	import type { Locale } from '#lib/i18n/locale.js';
+	import type { Messages } from '#lib/i18n/messages.js';
+	import { tick, onDestroy } from 'svelte';
+	import { Popup, IconButton, Chip } from '@page-sections/svelte';
 	import Icon from '../ui/Icon.svelte';
 
 	import { shortcutLabel as getShortcutLabel } from '../helper/platform';
@@ -15,12 +16,12 @@
 		closeTick = 0,
 		locale,
 		messages
-	} = $props<{
+	}: {
 		locale: Locale;
 		messages: Messages;
 		variant?: 'desktop' | 'mobile';
 		closeTick?: number;
-	}>();
+	} = $props();
 
 	const LIMIT = 5;
 
@@ -30,6 +31,7 @@
 
 	// ctrl bewusst NICHT reaktiv
 	let ctrl: AbortController | null = null;
+	onDestroy(() => ctrl?.abort());
 
 	let activeIndex = $state(-1);
 	let flat = $state<FlatItem[]>([]);
@@ -37,7 +39,6 @@
 	let inputEl = $state<HTMLInputElement | null>(null);
 	let rootEl = $state<HTMLElement | null>(null);
 
-	// ✅ weiterhin derived (damit navigator nur im Browser gelesen wird)
 	const shortcutLabel = $derived.by(() => getShortcutLabel());
 
 	async function navigateToSearchPage() {
@@ -65,7 +66,6 @@
 		activeIndex = -1;
 	}
 
-	// ✅ Navigation/closeTick: Popup schließen + Query leeren (altes Verhalten)
 	$effect(() => {
 		void closeTick;
 
@@ -75,7 +75,7 @@
 		ctrl?.abort();
 		ctrl = null;
 
-		q = ''; // ✅ wieder wie vorher
+		q = '';
 	});
 
 	// Blur -> next tick -> close if focus left the whole component
@@ -119,6 +119,7 @@
 
 	async function onInput() {
 		const term = q.trim();
+		ctrl?.abort();
 		open = true;
 		activeIndex = -1;
 
@@ -255,19 +256,24 @@
 			</span>
 		</div>
 
-		<button
+		<IconButton
 			type="submit"
-			class="absolute top-1/2 right-px inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[11px] text-foreground-soft transition-colors hover:bg-background-alt hover:text-foreground focus-visible:ring-2 focus-visible:ring-link focus-visible:outline-none"
-			aria-label={messages.search.submit}
+			style="position: absolute; top: 50%; right: 1px; transform: translateY(-50%)"
+			borderless
+			label={messages.search.submit}
 		>
 			<span aria-hidden="true"><Icon id="search" size={18} /></span>
-		</button>
+		</IconButton>
 	</form>
 
 	{#if open}
-		<div
+		<Popup
 			id={'search-results-' + variant}
-			class="absolute top-full right-0 left-0 z-50 mt-2 max-h-80 overflow-auto rounded-xl border border-border-strong bg-surface-raised text-foreground shadow-lg"
+			bind:open
+			anchor={inputEl ?? undefined}
+			inline={variant === 'mobile'}
+			onclose={closePopup}
+			style="width: 100%; max-height: 20rem; padding: 0"
 			role="listbox"
 		>
 			{#if q.trim().length < 2}
@@ -280,17 +286,13 @@
 						<span class="font-medium">{messages.search.didYouMean}</span>
 						<div class="mt-2 flex flex-wrap gap-2">
 							{#each didYouMean as s (s)}
-								<button
-									type="button"
-									class="rounded-full border border-border bg-surface px-3 py-1 text-sm
-                           text-foreground-soft hover:bg-surface-hover focus:ring-2 focus:ring-link focus:outline-none"
+								<Chip
+									label={s}
 									onpointerdown={(e) => {
 										e.preventDefault();
 										void navigateToSuggestion(s);
 									}}
-								>
-									{s}
-								</button>
+								/>
 							{/each}
 						</div>
 					</div>
@@ -418,6 +420,6 @@
 					</ul>
 				{/if}
 			{/if}
-		</div>
+		</Popup>
 	{/if}
 </div>

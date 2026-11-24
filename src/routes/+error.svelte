@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Container from '$lib/components/ui/Container.svelte';
-	import Link from '$lib/components/helper/Link.svelte';
+	import Container from '#lib/components/ui/Container.svelte';
+	import Link from '#lib/components/helper/Link.svelte';
 </script>
 
 <svelte:head>
@@ -15,9 +15,9 @@
 			{page.status === 404 ? page.data.messages?.error.notFound : page.data.messages?.error.failed}
 		</h1>
 		<p class="mt-8">
-			<Link href={page.data.messages?.links.home ?? '/en'} class="text-link hover:underline"
-				>{page.data.messages?.error.backHome}</Link
-			>
+			<Link href={page.data.messages?.links.home ?? '/en'} class="text-link hover:underline">
+				{page.data.messages?.error.backHome}
+			</Link>
 		</p>
 	</Container>
 </main>

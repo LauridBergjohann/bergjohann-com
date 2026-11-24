@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
-import type { ContentPage } from '$lib/api/content';
-import type { SearchResponse } from '$lib/api/search';
-import { pathFor } from '$lib/i18n/locale';
+import type { ContentPage } from '#lib/api/content.js';
+import type { SearchResponse } from '#lib/api/search.js';
+import { pathFor } from '#lib/i18n/locale.js';
 export const load: PageLoad = async ({ params, url, fetch, parent }) => {
 	const { locale, messages } = await parent();
 	const slug = params.slug ?? '';

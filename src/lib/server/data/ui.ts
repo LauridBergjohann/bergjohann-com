@@ -1,12 +1,13 @@
-import { site } from '$lib/site';
-import { pathFor, type Locale } from '$lib/i18n/locale';
-import type { Messages } from '$lib/i18n/messages';
+import { site } from '#lib/site.js';
+import { pathFor, type Locale } from '#lib/i18n/locale.js';
+import type { Messages } from '#lib/i18n/messages.js';
 
 type TextMessages = Omit<Messages, 'links' | 'brand' | 'settings'> & {
 	settings: Omit<Messages['settings'], 'names'>;
 };
 const translations: Record<Locale, TextMessages> = {
 	en: {
+		components: { date: 'Date', closePopup: 'Close popup' },
 		error: {
 			notFound: 'Page not found',
 			failed: 'Something went wrong',
@@ -65,6 +66,7 @@ const translations: Record<Locale, TextMessages> = {
 		}
 	},
 	de: {
+		components: { date: 'Datum', closePopup: 'Popup schließen' },
 		error: {
 			notFound: 'Seite nicht gefunden',
 			failed: 'Etwas ist schiefgelaufen',

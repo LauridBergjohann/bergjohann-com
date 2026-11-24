@@ -1,5 +1,6 @@
 /** Localized interface text returned by the site API. */
 export interface Messages {
+	components: { date: string; closePopup: string };
 	brand: { name: string; logoLight: string; logoDark: string };
 	error: { notFound: string; failed: string; backHome: string };
 	navigation: {

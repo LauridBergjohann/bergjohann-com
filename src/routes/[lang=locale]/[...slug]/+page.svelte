@@ -1,8 +1,9 @@
 <script lang="ts">
-	import ContentPage from '$lib/components/content/ContentPage.svelte';
-	import Container from '$lib/components/ui/Container.svelte';
-	import Link from '$lib/components/helper/Link.svelte';
-	import { pathFor } from '$lib/i18n/locale';
+	import { PrimaryButton } from '@page-sections/svelte';
+	import ContentPage from '#lib/components/content/ContentPage.svelte';
+	import Container from '#lib/components/ui/Container.svelte';
+	import Link from '#lib/components/helper/Link.svelte';
+	import { pathFor } from '#lib/i18n/locale.js';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
 	const origin = 'https://bergjohann.com';
@@ -36,11 +37,7 @@
 					value={data.search.query}
 					class="min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-4 py-3"
 				/>
-				<button
-					type="submit"
-					class="rounded-lg bg-primary px-5 py-3 text-on-primary hover:bg-primary-hover"
-					>{data.messages.search.submit}</button
-				>
+				<PrimaryButton type="submit">{data.messages.search.submit}</PrimaryButton>
 			</form>
 			{#if !data.search.query}
 				<p class="mt-8 text-muted">{data.messages.search.emptyQuery}</p>
@@ -50,9 +47,9 @@
 					<ul class="mt-6 divide-y divide-border">
 						{#each data.search.pages as hit (hit.id)}
 							<li class="py-5">
-								<Link href={hit.href} class="text-xl text-link underline-offset-4 hover:underline"
-									>{hit.label}</Link
-								>
+								<Link href={hit.href} class="text-xl text-link underline-offset-4 hover:underline">
+									{hit.label}
+								</Link>
 							</li>
 						{/each}
 					</ul>
@@ -65,8 +62,10 @@
 								<li>
 									<Link
 										href={data.messages.links.search + '?q=' + encodeURIComponent(suggestion)}
-										class="text-link hover:underline">{suggestion}</Link
+										class="text-link hover:underline"
 									>
+										{suggestion}
+									</Link>
 								</li>
 							{/each}
 						</ul>

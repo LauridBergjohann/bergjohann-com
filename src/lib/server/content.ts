@@ -1,7 +1,7 @@
-import type { ContentPage } from '$lib/api/content';
+import type { ContentPage } from '#lib/api/content.js';
 import type { PageDocument } from './content-model';
 import { pageDocuments as sources } from './page-store';
-import { pathFor, type Locale } from '$lib/i18n/locale';
+import { pathFor, type Locale } from '#lib/i18n/locale.js';
 
 function localized(value: unknown, locale: Locale, key?: string): unknown {
 	if (Array.isArray(value)) return value.map((item) => localized(item, locale));

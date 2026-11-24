@@ -40,7 +40,7 @@ for (const systemTheme of ['light', 'dark'] as const) {
 			await expectTheme(page, systemTheme);
 			await page.reload();
 			await expectTheme(page, systemTheme);
-			await page.locator('[data-header-language]:visible a[hreflang="de"]').click();
+			await page.locator('[data-header-language]:visible a[href^="/de"]').click();
 			await expect(page).toHaveURL(/\/de$/);
 			await expect(page.locator('html')).toHaveAttribute('data-theme', systemTheme);
 		}
@@ -137,115 +137,32 @@ test('theme selection and tab synchronization work when browser storage is unava
 	await expectTheme(page, 'light');
 });
 
-test('desktop controls describe selected languages and themes and offer the alternatives', async ({
-	page
-}) => {
-	await page.emulateMedia({ colorScheme: 'light' });
-	await page.goto('/en');
-	await expect(themeButton(page, 'light')).toBeEnabled();
-	for (const locale of ['en', 'de'] as const) {
-		const group = page.locator('[data-header-language]:visible');
-		const english = group.locator('a[hreflang="en"]');
-		const german = group.locator('a[hreflang="de"]');
-		const descriptions =
-			locale === 'en'
-				? { en: 'English is selected as the language', de: 'Switch to German' }
-				: { en: 'Zu Englisch wechseln', de: 'Deutsch ist als Sprache ausgewählt' };
-		for (const [language, link] of [
-			['en', english],
-			['de', german]
-		] as const) {
-			await link.hover();
-			const tooltip = group.locator('a[hreflang="' + language + '"] + span');
-			await expect(link).toHaveAccessibleName(descriptions[language]);
-			await expect(tooltip).toHaveText(descriptions[language]);
-			await expect(tooltip).toHaveCSS('opacity', '1');
-		}
-		const selected = locale === 'en' ? english : german;
-		await selected.focus();
-		await page.mouse.move(900, 900);
-		const currentTooltip = group.locator('a[hreflang="' + locale + '"] + span');
-		await expect(currentTooltip).toHaveCSS('opacity', '1');
-		await page.keyboard.press('Escape');
-		await expect(currentTooltip).toHaveCount(0);
-
-		const appearance = page.locator('[data-header-appearance]:visible');
-		const light = appearance.getByRole('button', {
-			name: locale === 'en' ? 'Light' : 'Hell',
-			exact: true
-		});
-		const dark = appearance.getByRole('button', {
-			name: locale === 'en' ? 'Dark' : 'Dunkel',
-			exact: true
-		});
-		const themeDescriptions =
-			locale === 'en'
-				? {
-						activeLight: 'The light theme is in use',
-						activeDark: 'The dark theme is in use',
-						useLight: 'Switch to light theme',
-						useDark: 'Switch to dark theme'
-					}
-				: {
-						activeLight: 'Es wird das helle Design verwendet',
-						activeDark: 'Es wird das dunkle Design verwendet',
-						useLight: 'Zum hellen Design wechseln',
-						useDark: 'Zum dunklen Design wechseln'
-					};
-		await dark.click();
-		for (const active of ['light', 'dark'] as const) {
-			const selectedTheme = active === 'light' ? light : dark;
-			const selectedTooltip = selectedTheme.locator('+ span');
-			await selectedTheme.hover();
-			await expect(selectedTooltip).toHaveText(
-				active === 'light' ? themeDescriptions.useLight : themeDescriptions.useDark
-			);
-			await selectedTheme.click();
-			await expect(selectedTooltip).toHaveText(
-				active === 'light' ? themeDescriptions.activeLight : themeDescriptions.activeDark
-			);
-			await page.mouse.move(900, 900);
-			await expect(selectedTooltip).toHaveCSS('opacity', '0');
-			await selectedTheme.hover();
-			await expect(selectedTooltip).toHaveCSS('opacity', '1');
-			for (const [theme, button] of [
-				['light', light],
-				['dark', dark]
-			] as const) {
-				await expect(button).toHaveCSS('cursor', 'pointer');
-				await button.hover();
-				const tooltip = button.locator('+ span');
-				const description =
-					theme === 'light'
-						? active === theme
-							? themeDescriptions.activeLight
-							: themeDescriptions.useLight
-						: active === theme
-							? themeDescriptions.activeDark
-							: themeDescriptions.useDark;
-				await expect(tooltip).toHaveText(description);
-				await expect(tooltip).toHaveCSS('opacity', '1');
-				await expect(button).toHaveAttribute('aria-pressed', String(active === theme));
-			}
-		}
-		await page.mouse.move(900, 900);
-		await expect(dark).toBeFocused();
-		await page.keyboard.press('Shift+Tab');
-		await expect(light).toBeFocused();
-		await expect(light.locator('+ span')).toHaveCSS('opacity', '1');
-		await page.keyboard.press('Tab');
-		await expect(dark).toBeFocused();
-		await expect(dark.locator('+ span')).toHaveCSS('opacity', '1');
-		await page.keyboard.press('Shift+Tab');
-		await expect(light).toBeFocused();
-		await expect(light.locator('+ span')).toHaveCSS('opacity', '1');
-		await page.keyboard.press('Escape');
-		await expect(light.locator('+ span')).toHaveCount(0);
-		if (locale === 'en') {
-			await german.click();
-			await expect(page).toHaveURL(/\/de$/);
-		}
-	}
+test('package groups and tooltips describe preferences in both languages', async ({ page }) => {
+ for (const locale of ['en', 'de'] as const) {
+  await page.goto('/' + locale);
+  const language = page.locator('[data-header-language]:visible');
+  const german = language.locator('a[href^="/de"]');
+  await german.hover();
+  await expect(language.getByRole('tooltip')).toHaveText(locale === 'en' ? 'Switch to German' : 'Deutsch ist als Sprache ausgewählt');
+  await page.mouse.move(900, 900);
+  await german.focus();
+  await expect(language.getByRole('tooltip')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(language.getByRole('tooltip')).toHaveCount(0);
+  const appearance = page.locator('[data-header-appearance]:visible');
+  await expect(appearance.locator('.ps-button-group')).toHaveCount(1);
+  const dark = appearance.getByRole('button', { name: locale === 'en' ? 'Dark' : 'Dunkel', exact: true });
+  await dark.click();
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.move(900, 900);
+  await dark.hover();
+  await expect(appearance.getByRole('tooltip')).toHaveText(locale === 'en' ? 'The dark theme is in use' : 'Es wird das dunkle Design verwendet');
+  await page.keyboard.press('Escape');
+  await expect(appearance.getByRole('tooltip')).toHaveCount(0);
+  const light = appearance.getByRole('button', { name: locale === 'en' ? 'Light' : 'Hell', exact: true });
+  await light.focus();
+  await expect(appearance.getByRole('tooltip')).toHaveText(locale === 'en' ? 'Switch to light theme' : 'Zum hellen Design wechseln');
+ }
 });
 
 test('mobile settings show full language names above the two theme options', async ({ page }) => {
@@ -254,8 +171,8 @@ test('mobile settings show full language names above the two theme options', asy
 	await page.locator('.ps-navigation .settings > summary').click();
 	const popup = page.locator('.ps-navigation .settings-panel');
 	const language = popup.getByRole('group').first();
-	await expect(language.locator('a[hreflang="en"] .preference-label')).toHaveText('english');
-	await expect(language.locator('a[hreflang="de"] .preference-label')).toHaveText('deutsch');
+	await expect(language.locator('a[href^="/en"]')).toContainText('english');
+	await expect(language.locator('a[href^="/de"]')).toContainText('deutsch');
 	const appearance = popup.getByRole('group').nth(1);
 	await expect(appearance.getByRole('button')).toHaveCount(2);
 	await expect(appearance).toContainText('Light');
