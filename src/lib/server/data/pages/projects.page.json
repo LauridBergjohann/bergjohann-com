@@ -62,12 +62,6 @@
 			"cardTone": "muted",
 			"mediaAspect": "3/2",
 			"mediaFit": "contain",
-			"itemSpan": {
-				"xs": 4,
-				"s": 6,
-				"m": 6,
-				"l": 6
-			},
 			"list": [
 				{
 					"id": "page-sections",
