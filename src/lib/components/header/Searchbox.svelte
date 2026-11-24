@@ -246,7 +246,7 @@
 		/>
 
 		<div
-			class="pointer-events-none absolute inset-y-0 right-10 hidden items-center peer-focus:hidden lg:flex"
+			class="pointer-events-none absolute inset-y-0 right-12 hidden items-center peer-focus:hidden lg:flex"
 			aria-hidden="true"
 		>
 			<span
@@ -258,7 +258,7 @@
 
 		<IconButton
 			type="submit"
-			style="position: absolute; top: 50%; right: 1px; transform: translateY(-50%)"
+			style="position: absolute; top: 50%; right: 5px; width: 32px; height: 32px; min-height: 32px; transform: translateY(-50%)"
 			borderless
 			label={messages.search.submit}
 		>
