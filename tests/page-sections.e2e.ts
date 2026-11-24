@@ -10,8 +10,30 @@ function allSections(sections: SectionData[]): SectionData[] {
 	]);
 }
 const slugs = {
-	en: ['', 'blog', 'projects', 'workbench', 'about', 'privacy', 'imprint', 'sections'],
-	de: ['', 'blog', 'projekte', 'werkbank', 'ueber-mich', 'datenschutz', 'impressum', 'sektionen']
+	en: [
+		'',
+		'blog',
+		'projects',
+		'projects/page-sections',
+		'projects/spatial-elements',
+		'workbench',
+		'about',
+		'privacy',
+		'imprint',
+		'sections'
+	],
+	de: [
+		'',
+		'blog',
+		'projekte',
+		'projekte/page-sections',
+		'projekte/spatial-elements',
+		'werkbank',
+		'ueber-mich',
+		'datenschutz',
+		'impressum',
+		'sektionen'
+	]
 };
 
 for (const width of [390, 1920]) {
@@ -54,7 +76,7 @@ for (const width of [390, 1920]) {
 			}
 			await expect(page.locator('.satellite.left a').first()).toHaveCSS(
 				'color',
-				mode === 'light' ? 'rgb(20, 20, 20)' : 'rgb(229, 229, 230)'
+				mode === 'light' ? 'rgb(0, 123, 94)' : 'rgb(43, 192, 147)'
 			);
 			const hero = page.locator('.ps-hero-section');
 			await expect(hero.locator('.eyebrow')).toHaveCSS(
@@ -68,7 +90,7 @@ for (const width of [390, 1920]) {
 				'color',
 				mode === 'light' ? 'rgb(255, 255, 255)' : 'rgb(28, 30, 34)'
 			);
-			for (const id of ['themen', 'projekte']) {
+			for (const id of ['projects', 'references']) {
 				const surfaces = page.locator(`#${id} [data-ps-card-part="surface"]`);
 				for (const surface of await surfaces.all()) {
 					await expect(surface).toHaveCSS(
@@ -100,8 +122,8 @@ for (const width of [390, 1920]) {
 		const artwork = (await page.locator('.ps-hero-section img').boundingBox())!;
 		expect(artwork.width).toBeGreaterThan(100);
 		expect(artwork.height).toBeGreaterThan(100);
-		await expect(page.locator('#about-website h3')).toHaveText('Bleib neugierig. Erschaffe Neues.');
-		for (const id of ['themen', 'projekte']) {
+		await expect(page.locator('#projects h2')).toHaveText('Werkzeuge, die ich entwickle.');
+		for (const id of ['projects', 'references']) {
 			const cards = page.locator(`#${id} .ps-card`);
 			const heights = await cards.evaluateAll((elements) =>
 				elements.map((el) => el.getBoundingClientRect().height)
@@ -276,6 +298,8 @@ for (const javaScriptEnabled of [true, false]) {
 			test('brand, menu and preferences fit at ' + width + 'px', async ({ page }) => {
 				await page.setViewportSize({ width, height: 1000 });
 				await page.goto('/en/projects');
+				if (javaScriptEnabled)
+					await expect(page.locator('[data-header-appearance] button').first()).toBeEnabled();
 				const nav = page.locator('.ps-navigation');
 				await expect(nav).toBeVisible();
 				await expect(nav.getByRole('link', { name: /bergjohann.com.*Home/ })).toBeVisible();
@@ -295,7 +319,7 @@ for (const javaScriptEnabled of [true, false]) {
 					await settings.click();
 					const panel = nav.locator('.settings-panel');
 					await expect(panel).toBeVisible();
-					await expect(panel.locator('a[hreflang="de"]')).toBeVisible();
+					await expect(panel.locator('a[href*="/de"]')).toBeVisible();
 					await expect(panel.getByRole('button', { name: 'Dark', exact: true })).toBeVisible();
 					const box = (await panel.boundingBox())!;
 					expect(box.x).toBeGreaterThanOrEqual(0);
@@ -337,6 +361,7 @@ test('compact settings support keyboard dismissal, theme changes and resizing', 
 	await page.goto('/en');
 	const settings = page.locator('.ps-navigation .settings > summary');
 	const panel = page.locator('.ps-navigation .settings-panel');
+	await expect(page.locator('[data-header-appearance] button').first()).toBeEnabled();
 	await settings.focus();
 	await page.keyboard.press('Enter');
 	await expect(panel).toBeVisible();
@@ -347,6 +372,10 @@ test('compact settings support keyboard dismissal, theme changes and resizing', 
 			page.locator('.ps-hero-section img').evaluate((el: HTMLImageElement) => el.currentSrc)
 		)
 		.toContain('/images/heroes/home.png');
+	await expect(panel).toBeHidden();
+	await expect(settings).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(panel).toBeVisible();
 	await page.keyboard.press('Escape');
 	await expect(panel).toBeHidden();
 	await expect(settings).toBeFocused();

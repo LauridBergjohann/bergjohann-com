@@ -40,7 +40,7 @@ for (const systemTheme of ['light', 'dark'] as const) {
 			await expectTheme(page, systemTheme);
 			await page.reload();
 			await expectTheme(page, systemTheme);
-			await page.locator('[data-header-language]:visible a[href^="/de"]').click();
+			await page.locator('[data-header-language]:visible a[href*="/de"]').click();
 			await expect(page).toHaveURL(/\/de$/);
 			await expect(page.locator('html')).toHaveAttribute('data-theme', systemTheme);
 		}
@@ -138,31 +138,43 @@ test('theme selection and tab synchronization work when browser storage is unava
 });
 
 test('package groups and tooltips describe preferences in both languages', async ({ page }) => {
- for (const locale of ['en', 'de'] as const) {
-  await page.goto('/' + locale);
-  const language = page.locator('[data-header-language]:visible');
-  const german = language.locator('a[href^="/de"]');
-  await german.hover();
-  await expect(language.getByRole('tooltip')).toHaveText(locale === 'en' ? 'Switch to German' : 'Deutsch ist als Sprache ausgewählt');
-  await page.mouse.move(900, 900);
-  await german.focus();
-  await expect(language.getByRole('tooltip')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(language.getByRole('tooltip')).toHaveCount(0);
-  const appearance = page.locator('[data-header-appearance]:visible');
-  await expect(appearance.locator('.ps-button-group')).toHaveCount(1);
-  const dark = appearance.getByRole('button', { name: locale === 'en' ? 'Dark' : 'Dunkel', exact: true });
-  await dark.click();
-  await expect(dark).toHaveAttribute('aria-pressed', 'true');
-  await page.mouse.move(900, 900);
-  await dark.hover();
-  await expect(appearance.getByRole('tooltip')).toHaveText(locale === 'en' ? 'The dark theme is in use' : 'Es wird das dunkle Design verwendet');
-  await page.keyboard.press('Escape');
-  await expect(appearance.getByRole('tooltip')).toHaveCount(0);
-  const light = appearance.getByRole('button', { name: locale === 'en' ? 'Light' : 'Hell', exact: true });
-  await light.focus();
-  await expect(appearance.getByRole('tooltip')).toHaveText(locale === 'en' ? 'Switch to light theme' : 'Zum hellen Design wechseln');
- }
+	for (const locale of ['en', 'de'] as const) {
+		await page.goto('/' + locale);
+		const language = page.locator('[data-header-language]:visible');
+		const german = language.locator('a[href*="/de"]');
+		await german.hover();
+		await expect(language.getByRole('tooltip')).toHaveText(
+			locale === 'en' ? 'Switch to German' : 'Deutsch ist als Sprache ausgewählt'
+		);
+		await page.mouse.move(900, 900);
+		await german.focus();
+		await expect(language.getByRole('tooltip')).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(language.getByRole('tooltip')).toHaveCount(0);
+		const appearance = page.locator('[data-header-appearance]:visible');
+		await expect(appearance.locator('.ps-button-group')).toHaveCount(1);
+		const dark = appearance.getByRole('button', {
+			name: locale === 'en' ? 'Dark' : 'Dunkel',
+			exact: true
+		});
+		await dark.click();
+		await expect(dark).toHaveAttribute('aria-pressed', 'true');
+		await page.mouse.move(900, 900);
+		await dark.hover();
+		await expect(appearance.getByRole('tooltip')).toHaveText(
+			locale === 'en' ? 'The dark theme is in use' : 'Es wird das dunkle Design verwendet'
+		);
+		await page.keyboard.press('Escape');
+		await expect(appearance.getByRole('tooltip')).toHaveCount(0);
+		const light = appearance.getByRole('button', {
+			name: locale === 'en' ? 'Light' : 'Hell',
+			exact: true
+		});
+		await light.focus();
+		await expect(appearance.getByRole('tooltip')).toHaveText(
+			locale === 'en' ? 'Switch to light theme' : 'Zum hellen Design wechseln'
+		);
+	}
 });
 
 test('mobile settings show full language names above the two theme options', async ({ page }) => {
@@ -171,8 +183,8 @@ test('mobile settings show full language names above the two theme options', asy
 	await page.locator('.ps-navigation .settings > summary').click();
 	const popup = page.locator('.ps-navigation .settings-panel');
 	const language = popup.getByRole('group').first();
-	await expect(language.locator('a[href^="/en"]')).toContainText('english');
-	await expect(language.locator('a[href^="/de"]')).toContainText('deutsch');
+	await expect(language.locator('a[href*="/en"]')).toContainText('english');
+	await expect(language.locator('a[href*="/de"]')).toContainText('deutsch');
 	const appearance = popup.getByRole('group').nth(1);
 	await expect(appearance.getByRole('button')).toHaveCount(2);
 	await expect(appearance).toContainText('Light');

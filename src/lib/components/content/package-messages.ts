@@ -1,21 +1,50 @@
-/** Page Sections 0.8 has two fixed English chrome strings. Keep this bridge
- * until the package exposes labels; all translations come from the site API. */
-export type PackageMessages = { date: string; closePopup: string };
+import type { Messages } from '#lib/i18n/messages.js';
+
+/** Translation bridge for labels that Page Sections 0.8 does not expose as props.
+ * Rendering and behavior remain in the package; translations come from /api/site. */
+export type PackageMessages = Messages['components'];
+const fixedLabels = {
+	'Close popup': 'closePopup',
+	'Close details': 'closePopup',
+	Breadcrumb: 'breadcrumb',
+	'Mobile pages': 'mobilePages',
+	Tags: 'tags'
+} as const;
+function escapeAttribute(text: string) {
+	return text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+}
 export function translatePackageHtml(html: string, messages: PackageMessages) {
-	const escaped = messages.closePopup
-		.replaceAll('&', '&amp;')
-		.replaceAll('"', '&quot;')
-		.replaceAll('<', '&lt;');
-	return html.replaceAll('aria-label="Close popup"', 'aria-label="' + escaped + '"');
+	for (const [source, key] of Object.entries(fixedLabels))
+		html = html.replaceAll(
+			'aria-label="' + source + '"',
+			'aria-label="' + escapeAttribute(messages[key]) + '"'
+		);
+	return html.replace(
+		/aria-label="Show pages in ([^"]*)"/g,
+		(_, title: string) =>
+			'aria-label="' + escapeAttribute(messages.showPagesIn).replace('{title}', title) + '"'
+	);
 }
 export function localizePackage(node: HTMLElement, messages: PackageMessages) {
 	function apply() {
 		node.querySelectorAll('.ps-timeline .axis-caption').forEach((caption) => {
 			if (caption.textContent !== messages.date) caption.textContent = messages.date;
 		});
-		node.querySelectorAll('.ps-popup-close').forEach((button) => {
-			if (button.getAttribute('aria-label') !== messages.closePopup)
-				button.setAttribute('aria-label', messages.closePopup);
+		for (const [source, key] of Object.entries(fixedLabels)) {
+			node
+				.querySelectorAll<HTMLElement>(
+					'[aria-label="' + source + '"], [data-site-package-label="' + key + '"]'
+				)
+				.forEach((control) => {
+					control.dataset.sitePackageLabel = key;
+					if (control.getAttribute('aria-label') !== messages[key])
+						control.setAttribute('aria-label', messages[key]);
+				});
+		}
+		node.querySelectorAll('.ps-sidebar-navigation summary').forEach((control) => {
+			const title = control.closest('li')?.querySelector(':scope > a')?.textContent?.trim() ?? '';
+			const label = messages.showPagesIn.replace('{title}', title);
+			if (control.getAttribute('aria-label') !== label) control.setAttribute('aria-label', label);
 		});
 	}
 	const observer = new MutationObserver(apply);

@@ -2,9 +2,9 @@ export type Model = {
 	id: string;
 	name: string;
 	image: string;
-  geometry?: string;
+	geometry?: string;
 	description?: string;
-  media?: MediaElements;
+	media?: MediaElements;
 	usps?: Usps;
 };
 
@@ -19,21 +19,21 @@ export type MediaElement = Image | Video;
 
 /** Type representing an image with a URL and an optional alt text. */
 export type Image = {
-    type: MediaType.image;
-    src: string;
-    alt: string;
-}
+	type: MediaType.image;
+	src: string;
+	alt: string;
+};
 
 export type Video = {
-    type: MediaType.video;
-    src: string;
-    poster: string;
-    alt: string;
-}
+	type: MediaType.video;
+	src: string;
+	poster: string;
+	alt: string;
+};
 
-export enum MediaType{
-    image='image',
-    video='video'
+export enum MediaType {
+	image = 'image',
+	video = 'video'
 }
 
 // USPS
@@ -43,4 +43,4 @@ export type Usps = Usp[];
 export type Usp = {
 	icon: string;
 	label: string;
-}
+};

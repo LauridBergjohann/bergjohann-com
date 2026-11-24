@@ -7,7 +7,14 @@ type TextMessages = Omit<Messages, 'links' | 'brand' | 'settings'> & {
 };
 const translations: Record<Locale, TextMessages> = {
 	en: {
-		components: { date: 'Date', closePopup: 'Close popup' },
+		components: {
+			date: 'Date',
+			closePopup: 'Close popup',
+			breadcrumb: 'Breadcrumb',
+			mobilePages: 'Mobile pages',
+			tags: 'Tags',
+			showPagesIn: 'Show pages in {title}'
+		},
 		error: {
 			notFound: 'Page not found',
 			failed: 'Something went wrong',
@@ -66,7 +73,14 @@ const translations: Record<Locale, TextMessages> = {
 		}
 	},
 	de: {
-		components: { date: 'Datum', closePopup: 'Popup schließen' },
+		components: {
+			date: 'Datum',
+			closePopup: 'Popup schließen',
+			breadcrumb: 'Brotkrumennavigation',
+			mobilePages: 'Mobile Seitennavigation',
+			tags: 'Schlagwörter',
+			showPagesIn: 'Seiten in {title} anzeigen'
+		},
 		error: {
 			notFound: 'Seite nicht gefunden',
 			failed: 'Etwas ist schiefgelaufen',

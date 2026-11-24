@@ -30,3 +30,6 @@ playwright-report/
 storybook-static
 
 .npm-cache/
+
+# Chromium diagnostics from local browser checks
+debug.log

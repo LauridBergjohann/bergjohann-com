@@ -50,3 +50,16 @@
 .settings .language-options .icon {
 	display: none;
 }
+
+/* Restore semantic list markers cleared by Tailwind's preflight. */
+.site-page-sections .ps-prose ul {
+	list-style: disc;
+	padding-inline-start: 1.5rem;
+}
+.site-page-sections .ps-prose ol {
+	list-style: decimal;
+	padding-inline-start: 1.5rem;
+}
+.site-page-sections .ps-prose li + li {
+	margin-block-start: 0.5rem;
+}
