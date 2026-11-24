@@ -1,0 +1,205 @@
+{
+	"id": "spatial-elements",
+	"slugs": {
+		"en": "projects/spatial-elements",
+		"de": "projekte/spatial-elements"
+	},
+	"title": "Spatial Elements",
+	"pageTitle": "Spatial Elements · Laurid Bergjohann",
+	"description": {
+		"en": "Interactive 3D models alongside real content. Build collections and detail pages with SvelteKit, Page Sections and three.js.",
+		"de": "Interaktive 3D-Modelle neben echten Inhalten. Sammlungen und Detailseiten mit SvelteKit, Page Sections und three.js gestalten."
+	},
+	"breadcrumbs": [
+		{
+			"label": {
+				"en": "Projects",
+				"de": "Projekte"
+			},
+			"href": "/projects"
+		},
+		{
+			"label": "Spatial Elements"
+		}
+	],
+	"hero": {
+		"type": "hero",
+		"id": "spatial-elements-hero",
+		"title": "Spatial Elements",
+		"headline": "Spatial Elements",
+		"eyebrow": {
+			"en": "SvelteKit · Interactive 3D",
+			"de": "SvelteKit · Interaktives 3D"
+		},
+		"headingLevel": 1,
+		"composition": "artwork",
+		"imageSide": "left",
+		"size": "l",
+		"spacing": "loose",
+		"layout": "wide",
+		"background": {
+			"color": "transparentToStandard",
+			"size": "full"
+		},
+		"introduction": {
+			"en": "Interactive 3D models alongside real content. Build collections and detail pages with SvelteKit, Page Sections and three.js.",
+			"de": "Interaktive 3D-Modelle neben echten Inhalten. Sammlungen und Detailseiten mit SvelteKit, Page Sections und three.js gestalten."
+		},
+		"image": {
+			"src": "/images/projects/spatial-elements-light.webp",
+			"srcDark": "/images/projects/spatial-elements-dark.webp",
+			"alt": {
+				"en": "A three-dimensional object combined with a website interface",
+				"de": "Ein dreidimensionales Objekt in Verbindung mit einer Website-Oberfläche"
+			},
+			"objectFit": "contain"
+		},
+		"actions": [
+			{
+				"label": {
+					"en": "Explore the website",
+					"de": "Website entdecken"
+				},
+				"href": "https://spatial-elements.bergjohann.com/",
+				"variant": "primary"
+			},
+			{
+				"label": {
+					"en": "Package on npm",
+					"de": "Paket auf npm"
+				},
+				"href": "https://www.npmjs.com/package/@spatial-elements/sveltekit",
+				"variant": "secondary"
+			},
+			{
+				"label": {
+					"en": "Source on GitHub",
+					"de": "Quellcode auf GitHub"
+				},
+				"href": "https://github.com/LauridBergjohann/spatial-elements",
+				"variant": "secondary"
+			}
+		]
+	},
+	"sections": [
+		{
+			"type": "image",
+			"id": "idea",
+			"title": {
+				"en": "The idea",
+				"de": "Die Idee"
+			},
+			"headline": {
+				"en": "Content with another dimension.",
+				"de": "Inhalte mit einer weiteren Dimension."
+			},
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"imageSide": "right",
+			"image": {
+				"src": "/images/projects/spatial-collections.svg",
+				"alt": {
+					"en": "Spatial collections connect cards, carousels and detail pages",
+					"de": "Räumliche Sammlungen verbinden Karten, Karussells und Detailseiten"
+				},
+				"aspect": "16/9",
+				"objectFit": "contain"
+			},
+			"description": {
+				"en": "A 3D model becomes more useful when it sits alongside the story behind it. Spatial Elements connects interactive models with ordinary HTML, images and links. Visitors can move from a collection to a detail page while a shared rendering stage keeps the spatial experience connected.",
+				"de": "Ein 3D-Modell wird hilfreicher, wenn die Geschichte dahinter danebensteht. Spatial Elements verbindet interaktive Modelle mit normalem HTML, Bildern und Links. Besucher können von einer Sammlung zur Detailseite wechseln, während eine gemeinsame Rendering-Fläche die räumliche Darstellung zusammenhält."
+			}
+		},
+		{
+			"type": "richText",
+			"id": "building-blocks",
+			"title": {
+				"en": "What it offers",
+				"de": "Was es bietet"
+			},
+			"headline": {
+				"en": "Models and stories belong together.",
+				"de": "Modelle und Geschichten gehören zusammen."
+			},
+			"layout": "narrow",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"blocks": [
+				{
+					"type": "list",
+					"items": [
+						{
+							"en": "Spatial card grids, carousels and detail pages built on Page Sections.",
+							"de": "Räumliche Kartenraster, Karussells und Detailseiten auf Basis von Page Sections."
+						},
+						{
+							"en": "A shared three.js rendering stage with persistent assets and navigation state.",
+							"de": "Eine gemeinsame three.js-Rendering-Fläche mit wiederverwendeten Assets und Navigationszustand."
+						},
+						{
+							"en": "Your own GLB models, HDR environments, materials and interface texts.",
+							"de": "Eigene GLB-Modelle, HDR-Umgebungen, Materialien und Oberflächentexte."
+						},
+						{
+							"en": "Real links, meaningful HTML and supplied poster images keep content available without WebGPU.",
+							"de": "Echte Links, aussagekräftiges HTML und hinterlegte Vorschaubilder halten die Inhalte auch ohne WebGPU zugänglich."
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "panel",
+			"id": "explore",
+			"title": {
+				"en": "Try it",
+				"de": "Ausprobieren"
+			},
+			"headline": {
+				"en": "See it in action.",
+				"de": "Im Einsatz entdecken."
+			},
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"tone": "muted",
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"en": "The showcase demonstrates interactive collections and detail pages. Spatial Elements is available as a beta; the documentation includes setup instructions and examples.",
+						"de": "Die Showcase zeigt interaktive Sammlungen und Detailseiten. Spatial Elements ist als Beta verfügbar; die Dokumentation enthält Hinweise zur Einrichtung und Beispiele."
+					}
+				}
+			],
+			"actions": [
+				{
+					"label": {
+						"en": "Open the project website",
+						"de": "Projektwebsite öffnen"
+					},
+					"href": "https://spatial-elements.bergjohann.com/",
+					"variant": "primary"
+				},
+				{
+					"label": {
+						"en": "Explore the other project",
+						"de": "Das andere Projekt entdecken"
+					},
+					"href": "/projects/page-sections",
+					"variant": "text"
+				}
+			]
+		}
+	]
+}

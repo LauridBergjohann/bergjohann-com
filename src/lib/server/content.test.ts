@@ -1,8 +1,8 @@
 ﻿import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { ContentPage } from '$lib/api/content';
-import { locales, pathFor } from '$lib/i18n/locale';
+import type { ContentPage } from '#lib/api/content.js';
+import { locales, pathFor } from '#lib/i18n/locale.js';
 import { findPageBySlug, getPage, getPages } from './content';
 
 function visit(
@@ -48,6 +48,8 @@ describe('localized page content', () => {
 			'home',
 			'blog',
 			'projects',
+			'page-sections',
+			'spatial-elements',
 			'workbench',
 			'about',
 			'privacy',

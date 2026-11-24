@@ -1,8 +1,8 @@
 import type { SectionData } from '@page-sections/core';
 import { describe, expect, it } from 'vitest';
-import { getPages, getPage } from '$lib/server/content';
-import { getSite } from '$lib/server/site';
-import { searchPages } from '$lib/server/search';
+import { getPages, getPage } from '#lib/server/content.js';
+import { getSite } from '#lib/server/site.js';
+import { searchPages } from '#lib/server/search.js';
 
 function allSections(sections: SectionData[]): SectionData[] {
 	return sections.flatMap((section) => [
@@ -16,11 +16,7 @@ function allSections(sections: SectionData[]): SectionData[] {
 describe('Page Sections content contract', () => {
 	it('indexes cards, nested text and structured contact details in both languages', () => {
 		for (const locale of ['en', 'de'] as const) {
-			for (const query of [
-				'THREE.JS',
-				'SvelteKit',
-				locale === 'en' ? 'conversations' : 'Gespräche'
-			])
+			for (const query of ['THREE.JS', 'SvelteKit', 'Page Sections'])
 				expect(searchPages(locale, query).pages.map((page) => page.id)).toContain('home');
 			expect(searchPages(locale, 'info@bergjohann.com').pages.map((page) => page.id)).toEqual(
 				expect.arrayContaining(['privacy', 'imprint'])
@@ -36,9 +32,16 @@ describe('Page Sections content contract', () => {
 				expect(new Set(sections.map((section) => section.id)).size).toBe(sections.length);
 				for (const section of sections) {
 					expect(section.title.trim()).not.toBe('');
-					expect(['hero', 'richText', 'panel', 'grid', 'cardGrid', 'image', 'video']).toContain(
-						section.type
-					);
+					expect([
+						'hero',
+						'richText',
+						'panel',
+						'grid',
+						'cardGrid',
+						'image',
+						'video',
+						'timeline'
+					]).toContain(section.type);
 					if (section.background) expect(typeof section.background).toBe('object');
 				}
 				expect(page.sections.every((section) => section.headingLevel !== 1)).toBe(true);
@@ -60,8 +63,8 @@ describe('Page Sections content contract', () => {
 	});
 	it('keeps navigation labels distinct from visible headlines and legal text structured', () => {
 		const section = getPage('en', '')!.sections[0];
-		expect(section.title).toBe('Topics');
-		expect(section.headline).toBe('What I’m exploring.');
+		expect(section.title).toBe('Projects');
+		expect(section.headline).toBe('Tools I’m building.');
 		const legal = getPage('en', 'privacy')!.sections[0];
 		expect(legal.type).toBe('richText');
 		if (legal.type !== 'richText') throw new Error('Missing legal blocks');

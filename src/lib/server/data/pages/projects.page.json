@@ -9,8 +9,8 @@
 		"de": "Projekte"
 	},
 	"description": {
-		"en": "Projects in software, user experience and model making.",
-		"de": "Projekte rund um Software, User Experience und Modellbau."
+		"en": "Page Sections and Spatial Elements: my libraries for content-driven websites and interactive 3D.",
+		"de": "Page Sections und Spatial Elements: meine Bibliotheken für inhaltsgetriebene Websites und interaktives 3D."
 	},
 	"hero": {
 		"id": "projects-hero",
@@ -33,8 +33,8 @@
 			"de": "Projekte"
 		},
 		"introduction": {
-			"en": "This project section is a work in progress.",
-			"de": "Dieser Projektbereich entsteht gerade."
+			"en": "I build tools that bring content, design and technology together. These two projects share a foundation: clear interfaces, reusable components and room to experiment.",
+			"de": "Ich entwickle Werkzeuge, die Inhalte, Gestaltung und Technik zusammenbringen. Diese beiden Projekte verbindet eine gemeinsame Grundlage: klare Oberflächen, wiederverwendbare Komponenten und Platz zum Experimentieren."
 		},
 		"textBackground": false,
 		"image": {
@@ -44,5 +44,76 @@
 			"objectFit": "contain"
 		}
 	},
-	"sections": []
+	"sections": [
+		{
+			"type": "cardGrid",
+			"id": "project-library",
+			"title": {
+				"en": "My projects",
+				"de": "Meine Projekte"
+			},
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"cardSize": "l",
+			"cardTone": "muted",
+			"mediaAspect": "3/2",
+			"mediaFit": "contain",
+			"itemSpan": {
+				"xs": 4,
+				"s": 6,
+				"m": 6,
+				"l": 6
+			},
+			"list": [
+				{
+					"id": "page-sections",
+					"title": "Page Sections",
+					"eyebrow": {
+						"en": "Svelte · Content & layout",
+						"de": "Svelte · Inhalte & Layout"
+					},
+					"description": {
+						"en": "Reusable sections for content-driven websites. A shared system for layout, navigation and theme – from a simple page to an interactive timeline.",
+						"de": "Wiederverwendbare Sections für inhaltsgetriebene Websites. Ein gemeinsames System für Layout, Navigation und Theme – von der einfachen Seite bis zur interaktiven Timeline."
+					},
+					"image": {
+						"src": "/images/projects/page-sections-light.webp",
+						"srcDark": "/images/projects/page-sections-dark.webp",
+						"alt": {
+							"en": "Layered page layouts with a hero, cards and a shared content grid",
+							"de": "Geschichtete Seitenlayouts mit Hero, Karten und gemeinsamem Inhaltsraster"
+						},
+						"objectFit": "contain"
+					},
+					"href": "/projects/page-sections"
+				},
+				{
+					"id": "spatial-elements",
+					"title": "Spatial Elements",
+					"eyebrow": {
+						"en": "SvelteKit · Interactive 3D",
+						"de": "SvelteKit · Interaktives 3D"
+					},
+					"description": {
+						"en": "Interactive 3D models alongside real content. Build collections and detail pages with SvelteKit, Page Sections and three.js.",
+						"de": "Interaktive 3D-Modelle neben echten Inhalten. Sammlungen und Detailseiten mit SvelteKit, Page Sections und three.js gestalten."
+					},
+					"image": {
+						"src": "/images/projects/spatial-elements-light.webp",
+						"srcDark": "/images/projects/spatial-elements-dark.webp",
+						"alt": {
+							"en": "A three-dimensional object combined with a website interface",
+							"de": "Ein dreidimensionales Objekt in Verbindung mit einer Website-Oberfläche"
+						},
+						"objectFit": "contain"
+					},
+					"href": "/projects/spatial-elements"
+				}
+			]
+		}
+	]
 }

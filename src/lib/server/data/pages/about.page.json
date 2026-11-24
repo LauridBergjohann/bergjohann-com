@@ -33,8 +33,8 @@
 			"de": "Über mich"
 		},
 		"introduction": {
-			"en": "This section about me is a work in progress.",
-			"de": "Dieser Bereich über mich entsteht gerade."
+			"en": "I’m Laurid Bergjohann. I enjoy understanding how things work – and building things that make them easier to use. My interests connect user experience, software architecture and model making.",
+			"de": "Ich bin Laurid Bergjohann. Ich verstehe gerne, wie Dinge funktionieren – und baue Dinge, die ihre Nutzung einfacher machen. Meine Interessen verbinden User Experience, Softwarearchitektur und Modellbau."
 		},
 		"textBackground": false,
 		"image": {
@@ -44,5 +44,187 @@
 			"objectFit": "contain"
 		}
 	},
-	"sections": []
+	"sections": [
+		{
+			"type": "richText",
+			"id": "about-me",
+			"title": {
+				"en": "A little about me",
+				"de": "Ein wenig über mich"
+			},
+			"headline": {
+				"en": "Curiosity, in code and in miniature.",
+				"de": "Neugier, in Code und im Kleinen."
+			},
+			"layout": "narrow",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"en": "I like working where design and technology meet: interfaces that make sense, software with a clear structure, and interactive ideas that can be tried out. Page Sections and Spatial Elements are two projects where these interests come together.",
+						"de": "Ich arbeite gerne dort, wo Gestaltung und Technik zusammenkommen: an verständlichen Oberflächen, klar strukturierter Software und interaktiven Ideen zum Ausprobieren. In Page Sections und Spatial Elements kommen diese Interessen zusammen."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"en": "Away from the screen, I enjoy building models – from ships and aircraft to trucks and small worlds. One of them is Zeewijk, a fictional Dutch town in H0 scale. This website is my place to share projects and the things I learn while making them.",
+						"de": "Abseits des Bildschirms baue ich gerne Modelle – von Schiffen und Flugmodellen bis zu Lkw und kleinen Welten. Eine davon ist Zeewijk, eine fiktive niederländische Stadt im Maßstab H0. Auf dieser Website teile ich Projekte und das, was ich beim Bauen lerne."
+					}
+				}
+			]
+		},
+		{
+			"type": "timeline",
+			"id": "journey",
+			"title": {
+				"en": "My journey",
+				"de": "Mein Weg"
+			},
+			"headline": {
+				"en": "A few milestones.",
+				"de": "Ein paar Meilensteine."
+			},
+			"introduction": {
+				"en": "A first look at my projects, starting with milestones documented in their repositories. There is room for more of my story here.",
+				"de": "Ein erster Blick auf meine Projekte, beginnend mit Meilensteinen aus ihren Repositories. Hier ist Platz für weitere Stationen meines Wegs."
+			},
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"locale": {
+				"en": "en-GB",
+				"de": "de-DE"
+			},
+			"presentLabel": {
+				"en": "Present",
+				"de": "Heute"
+			},
+			"emptyLabel": {
+				"en": "Select a category to explore the timeline.",
+				"de": "Wähle eine Kategorie, um die Timeline zu entdecken."
+			},
+			"direction": "ascending",
+			"start": "2026-09",
+			"end": "2026-12",
+			"referenceDate": "2026-11-24",
+			"categories": [
+				{
+					"id": "spatial-elements",
+					"title": "Spatial Elements",
+					"icon": "layers",
+					"color": "#168d91",
+					"events": [
+						{
+							"id": "spatial-repository",
+							"type": "point",
+							"date": "2026-09-25",
+							"icon": "code",
+							"title": {
+								"en": "Spatial Elements takes shape",
+								"de": "Spatial Elements nimmt Form an"
+							},
+							"description": {
+								"en": "The Spatial Elements package repository starts with a rendering core and a SvelteKit adapter. It creates a foundation for bringing models and content together.",
+								"de": "Das Paket-Repository von Spatial Elements startet mit einem Rendering-Kern und einem SvelteKit-Adapter. Damit entsteht eine Grundlage, um Modelle und Inhalte zusammenzubringen."
+							},
+							"image": {
+								"src": "/images/projects/spatial-elements-light.webp",
+								"srcDark": "/images/projects/spatial-elements-dark.webp",
+								"alt": {
+									"en": "A three-dimensional object combined with a website interface",
+									"de": "Ein dreidimensionales Objekt in Verbindung mit einer Website-Oberfläche"
+								},
+								"objectFit": "contain"
+							},
+							"action": {
+								"label": {
+									"en": "Explore Spatial Elements",
+									"de": "Spatial Elements entdecken"
+								},
+								"href": "/projects/spatial-elements",
+								"variant": "primary"
+							}
+						}
+					]
+				},
+				{
+					"id": "page-sections",
+					"title": "Page Sections",
+					"icon": "layers",
+					"color": "#169b63",
+					"events": [
+						{
+							"id": "page-sections-repository",
+							"type": "point",
+							"date": "2026-11-06",
+							"icon": "book-open",
+							"title": {
+								"en": "A shared foundation for pages",
+								"de": "Eine gemeinsame Grundlage für Seiten"
+							},
+							"description": {
+								"en": "The first Page Sections repository commits and release preparation bring reusable Svelte components, navigation and project documentation together.",
+								"de": "Die ersten Repository-Commits und Release-Vorbereitungen von Page Sections bringen wiederverwendbare Svelte-Komponenten, Navigation und Projektdokumentation zusammen."
+							},
+							"image": {
+								"src": "/images/projects/page-sections-light.webp",
+								"srcDark": "/images/projects/page-sections-dark.webp",
+								"alt": {
+									"en": "Layered page layouts with a hero, cards and a shared content grid",
+									"de": "Geschichtete Seitenlayouts mit Hero, Karten und gemeinsamem Inhaltsraster"
+								},
+								"objectFit": "contain"
+							},
+							"action": {
+								"label": {
+									"en": "Explore Page Sections",
+									"de": "Page Sections entdecken"
+								},
+								"href": "/projects/page-sections",
+								"variant": "primary"
+							}
+						},
+						{
+							"id": "page-sections-timeline",
+							"type": "point",
+							"date": "2026-11-24",
+							"icon": "git-pull-request",
+							"title": {
+								"en": "Interactive timelines",
+								"de": "Interaktive Timelines"
+							},
+							"description": {
+								"en": "Page Sections 0.8.0 adds interactive timelines and refines motion, popups and tooltips. This timeline uses the same component.",
+								"de": "Page Sections 0.8.0 ergänzt interaktive Timelines und verfeinert Animationen, Popups und Tooltips. Auch diese Timeline verwendet dieselbe Komponente."
+							},
+							"tags": [
+								{
+									"en": "Components",
+									"de": "Komponenten"
+								},
+								"Svelte"
+							],
+							"action": {
+								"label": {
+									"en": "Read about Page Sections",
+									"de": "Mehr über Page Sections"
+								},
+								"href": "/projects/page-sections",
+								"variant": "secondary"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
 }
