@@ -1,6 +1,6 @@
 import type { Messages } from '#lib/i18n/messages.js';
 
-/** Translation bridge for labels that Page Sections 0.8 does not expose as props.
+/** Translation bridge for shared package labels not configured by page content.
  * Rendering and behavior remain in the package; translations come from /api/site. */
 export type PackageMessages = Messages['components'];
 const fixedLabels = {
@@ -27,9 +27,6 @@ export function translatePackageHtml(html: string, messages: PackageMessages) {
 }
 export function localizePackage(node: HTMLElement, messages: PackageMessages) {
 	function apply() {
-		node.querySelectorAll('.ps-timeline .axis-caption').forEach((caption) => {
-			if (caption.textContent !== messages.date) caption.textContent = messages.date;
-		});
 		for (const [source, key] of Object.entries(fixedLabels)) {
 			node
 				.querySelectorAll<HTMLElement>(

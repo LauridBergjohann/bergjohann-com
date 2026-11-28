@@ -63,7 +63,7 @@ const translations: Record<Locale, TextMessages> = {
 			error: 'Search is currently unavailable. Please try again.'
 		},
 		footer: {
-			tagline: 'UX · Engineering · Model Worlds',
+			tagline: 'Software Architecture · UX · 3D Interactions',
 			navigation: 'Footer navigation',
 			social: 'Social media',
 			source: 'GitHub',
@@ -129,7 +129,7 @@ const translations: Record<Locale, TextMessages> = {
 			error: 'Die Suche ist gerade nicht verfügbar. Bitte versuche es erneut.'
 		},
 		footer: {
-			tagline: 'UX · Softwareentwicklung · Modellwelten',
+			tagline: 'Softwarearchitektur · UX · 3D Interaktionen',
 			navigation: 'Fußnavigation',
 			social: 'Soziale Medien',
 			source: 'GitHub',

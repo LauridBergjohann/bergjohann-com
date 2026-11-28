@@ -142,6 +142,8 @@ test('package groups and tooltips describe preferences in both languages', async
 		await page.goto('/' + locale);
 		const language = page.locator('[data-header-language]:visible');
 		const german = language.locator('a[href*="/de"]');
+		// The native link works before hydration; its tooltip is attached by the action.
+		await expect(german).toHaveAttribute('hreflang', 'de');
 		await german.hover();
 		await expect(language.getByRole('tooltip')).toHaveText(
 			locale === 'en' ? 'Switch to German' : 'Deutsch ist als Sprache ausgewählt'

@@ -23,7 +23,7 @@
 		"headingLevel": 1,
 		"spacing": "none",
 		"background": {
-			"color": "transparentToStandard",
+			"color": "transparentToMuted",
 			"size": "full"
 		},
 		"layout": "full",
@@ -40,13 +40,14 @@
 			"en": "Laurid Bergjohann |  UX · Architecture · Coding",
 			"de": "Laurid Bergjohann | UX · Architektur · Coding"
 		},
-		"textBackground": false,
+		"textBackground": true,
 		"image": {
 			"src": "/images/heroes/home-light.png",
 			"srcDark": "/images/heroes/home.png",
 			"alt": "",
 			"objectFit": "contain"
 		},
+		"imageSide": "left",
 		"actions": [
 			{
 				"href": "/projects",
@@ -82,13 +83,13 @@
 				"de": "Ich arbeite an zwei Bibliotheken, die zusammengehören: Page Sections gibt Inhalten eine Struktur. Spatial Elements ergänzt eine interaktive Dimension."
 			},
 			"layout": "wide",
-			"spacing": "spacious",
+			"spacing": "normal",
 			"background": {
-				"color": "standard",
+				"color": "muted",
 				"size": "full"
 			},
 			"cardSize": "l",
-			"cardTone": "muted",
+			"cardTone": "standard",
 			"mediaAspect": "3/2",
 			"mediaFit": "contain",
 			"list": [
@@ -139,7 +140,7 @@
 			]
 		},
 		{
-			"type": "cardGrid",
+			"type": "features",
 			"id": "references",
 			"title": {
 				"en": "References",
@@ -150,16 +151,11 @@
 				"de": "Referenzen"
 			},
 			"layout": "wide",
-			"spacing": "loose",
+			"spacing": "spacious",
 			"background": {
-				"color": "standard",
+				"color": "mutedToTransparent",
 				"size": "full"
 			},
-			"cardSize": "m",
-			"cardTone": "muted",
-			"mediaAspect": "4/3",
-			"mediaFit": "contain",
-			"textAlign": "center",
 			"list": [
 				{
 					"id": "page-sections",
@@ -168,11 +164,10 @@
 						"de": "erstellt mit Page Sections"
 					},
 					"href": "https://page-sections.bergjohann.com/",
-					"image": {
-						"src": "/images/technology/page-sections.svg",
-						"alt": "",
-						"width": 128,
-						"height": 128
+					"icon": "brand:page-sections",
+					"description": {
+						"en": "Composable page layouts",
+						"de": "Komponierbare Seitenlayouts"
 					}
 				},
 				{
@@ -182,11 +177,10 @@
 						"de": "engagiert in Spatial Elements"
 					},
 					"href": "https://spatial-elements.bergjohann.com/",
-					"image": {
-						"src": "/images/technology/spatial-elements.svg",
-						"alt": "",
-						"width": 128,
-						"height": 128
+					"icon": "brand:spatial-elements",
+					"description": {
+						"en": "Interactive 3D experiences",
+						"de": "Interaktive 3D-Erlebnisse"
 					}
 				},
 				{
@@ -196,11 +190,10 @@
 						"de": "ermöglicht durch SvelteKit"
 					},
 					"href": "https://svelte.dev/",
-					"image": {
-						"src": "/images/technology/svelte.svg",
-						"alt": "",
-						"width": 128,
-						"height": 128
+					"icon": "brand:svelte",
+					"description": {
+						"en": "Reactive components and applications",
+						"de": "Reaktive Komponenten und Anwendungen"
 					}
 				},
 				{
@@ -210,12 +203,10 @@
 						"de": "Fan von three.js"
 					},
 					"href": "https://threejs.org/",
-					"image": {
-						"src": "/images/technology/threejs.svg",
-						"srcDark": "/images/technology/threejs-dark.svg",
-						"alt": "",
-						"width": 128,
-						"height": 128
+					"icon": "brand:threejs",
+					"description": {
+						"en": "3D graphics for the web",
+						"de": "3D-Grafik für das Web"
 					}
 				},
 				{
@@ -225,12 +216,10 @@
 						"de": "unterstützt durch Codex"
 					},
 					"href": "https://chatgpt.com/codex",
-					"image": {
-						"src": "/images/technology/codex.svg",
-						"srcDark": "/images/technology/codex-dark.svg",
-						"alt": "",
-						"width": 128,
-						"height": 128
+					"icon": "brand:codex",
+					"description": {
+						"en": "AI-assisted development",
+						"de": "KI-gestützte Entwicklung"
 					}
 				},
 				{
@@ -240,12 +229,10 @@
 						"de": "bereitgestellt durch Vercel"
 					},
 					"href": "https://vercel.com/",
-					"image": {
-						"src": "/images/technology/vercel.svg",
-						"srcDark": "/images/technology/vercel-dark.svg",
-						"alt": "",
-						"width": 128,
-						"height": 128
+					"icon": "brand:vercel",
+					"description": {
+						"en": "Hosting and deployments",
+						"de": "Hosting und Deployments"
 					}
 				},
 				{
@@ -255,15 +242,16 @@
 						"de": "Quellcode auf GitHub"
 					},
 					"href": "https://github.com/LauridBergjohann/bergjohann-com",
-					"image": {
-						"src": "/images/technology/github.svg",
-						"srcDark": "/images/technology/github-dark.svg",
-						"alt": "",
-						"width": 128,
-						"height": 128
+					"icon": "brand:github",
+					"description": {
+						"en": "Source and collaboration",
+						"de": "Quellcode und Zusammenarbeit"
 					}
 				}
-			]
+			],
+			"featureSize": "m",
+			"iconTone": "standard",
+			"headingAlign": "center"
 		}
 	]
 }

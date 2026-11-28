@@ -90,15 +90,20 @@ for (const width of [390, 1920]) {
 				'color',
 				mode === 'light' ? 'rgb(255, 255, 255)' : 'rgb(28, 30, 34)'
 			);
-			for (const id of ['projects', 'references']) {
+			for (const id of ['projects']) {
 				const surfaces = page.locator(`#${id} [data-ps-card-part="surface"]`);
 				for (const surface of await surfaces.all()) {
 					await expect(surface).toHaveCSS(
 						'background-color',
-						mode === 'light' ? 'rgb(242, 242, 242)' : 'rgb(66, 69, 77)'
+						mode === 'light' ? 'rgb(255, 255, 255)' : 'rgb(47, 49, 55)'
 					);
 				}
 			}
+			await expect(page.locator('#references .ps-feature')).toHaveCount(7);
+			await expect(page.locator('#references .icon-circle').first()).toHaveCSS(
+				'background-color',
+				mode === 'light' ? 'rgb(255, 255, 255)' : 'rgb(47, 49, 55)'
+			);
 			await page.goto('/en/imprint');
 			await expect(page.locator('#imprint-publisher .ps-panel')).toHaveCSS(
 				'background-color',
@@ -123,7 +128,7 @@ for (const width of [390, 1920]) {
 		expect(artwork.width).toBeGreaterThan(100);
 		expect(artwork.height).toBeGreaterThan(100);
 		await expect(page.locator('#projects h2')).toHaveText('Werkzeuge, die ich entwickle.');
-		for (const id of ['projects', 'references']) {
+		for (const id of ['projects']) {
 			const cards = page.locator(`#${id} .ps-card`);
 			const heights = await cards.evaluateAll((elements) =>
 				elements.map((el) => el.getBoundingClientRect().height)
@@ -133,6 +138,18 @@ for (const width of [390, 1920]) {
 				expect(await text.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
 			}
 		}
+		await expect(page.locator('#references .ps-feature')).toHaveCount(7);
+		await expect(page.locator('#references .ps-features')).toHaveAttribute(
+			'data-ps-card-size',
+			'm'
+		);
+		for (const feature of await page.locator('#references .ps-feature').all()) {
+			await expect(feature).toHaveCSS('text-align', 'center');
+			await expect(feature.locator('img')).toHaveAttribute('src', /\/images\/technology\//);
+		}
+		await page
+			.locator('#references')
+			.screenshot({ path: test.info().outputPath('references.png') });
 		await page.goto('/de/datenschutz');
 		const body = (await page.locator('[data-body-layout="narrow"]').boundingBox())!;
 		expect(body.width).toBeLessThanOrEqual(780);

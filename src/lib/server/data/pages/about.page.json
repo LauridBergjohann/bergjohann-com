@@ -9,8 +9,8 @@
 		"de": "Über mich"
 	},
 	"description": {
-		"en": "A little about Laurid Bergjohann and this personal workshop.",
-		"de": "Ein wenig über Laurid Bergjohann und diese persönliche Werkstatt."
+		"en": "I’m Laurid Bergjohann, a software architect working on digital platforms and interactive applications. Explore my work, projects and publications.",
+		"de": "Ich bin Laurid Bergjohann, Softwarearchitekt für digitale Plattformen und interaktive Anwendungen. Einblicke in meine Arbeit, Projekte und Veröffentlichungen."
 	},
 	"hero": {
 		"id": "about-hero",
@@ -33,8 +33,8 @@
 			"de": "Über mich"
 		},
 		"introduction": {
-			"en": "I’m Laurid Bergjohann. I enjoy understanding how things work – and building things that make them easier to use. My interests connect user experience, software architecture and model making.",
-			"de": "Ich bin Laurid Bergjohann. Ich verstehe gerne, wie Dinge funktionieren – und baue Dinge, die ihre Nutzung einfacher machen. Meine Interessen verbinden User Experience, Softwarearchitektur und Modellbau."
+			"en": "I’m Laurid Bergjohann, a software architect working on digital platforms and connected products. I’m particularly interested in how software architecture and clear interaction fit together — from industrial 3D tools to the applications and services behind them. I currently work at Vaillant.",
+			"de": "Ich bin Laurid Bergjohann, Softwarearchitekt. Ich arbeite an digitalen Plattformen und vernetzten Produkten. Besonders interessiert mich, wie technische Strukturen und eine verständliche Bedienung zusammenpassen – von industriellen 3D-Werkzeugen bis zu den Anwendungen und Diensten dahinter. Aktuell bin ich bei Vaillant tätig."
 		},
 		"textBackground": false,
 		"image": {
@@ -42,20 +42,211 @@
 			"srcDark": "/images/heroes/about.png",
 			"alt": "",
 			"objectFit": "contain"
-		}
+		},
+		"actions": [
+			{
+				"label": {
+					"en": "Selected work",
+					"de": "Ausgewählte Arbeiten"
+				},
+				"href": "#selected-work",
+				"variant": "primary"
+			},
+			{
+				"label": {
+					"en": "Timeline",
+					"de": "Lebenslauf"
+				},
+				"href": "#journey",
+				"variant": "secondary"
+			}
+		]
 	},
 	"sections": [
 		{
-			"type": "richText",
-			"id": "about-me",
+			"type": "features",
+			"id": "focus",
 			"title": {
-				"en": "A little about me",
-				"de": "Ein wenig über mich"
+				"en": "Focus",
+				"de": "Schwerpunkte"
 			},
 			"headline": {
-				"en": "Curiosity, in code and in miniature.",
-				"de": "Neugier, in Code und im Kleinen."
+				"en": "How I approach software.",
+				"de": "Wie ich an Software herangehe."
 			},
+			"headingLevel": 2,
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"introduction": {
+				"en": "My background spans electrical engineering, interactive 3D applications and connected platforms. I have worked as a developer, led teams and taken on architecture roles. These experiences shape how I look at a product: how people use it, the systems behind it and how the people developing it work together.",
+				"de": "Mein Hintergrund reicht von Elektrotechnik und interaktiven 3D-Anwendungen bis zur Entwicklung vernetzter Plattformen. Ich habe selbst entwickelt, Teams geleitet und als Architekt gearbeitet. Diese Erfahrungen prägen meinen Blick auf ein Produkt: die Bedienung, die Systeme dahinter und die Zusammenarbeit der Menschen, die es weiterentwickeln."
+			},
+			"featureSize": "m",
+			"iconTone": "primary",
+			"list": [
+				{
+					"id": "focus-platforms",
+					"icon": "layers",
+					"title": {
+						"en": "Platforms and connected products",
+						"de": "Plattformen und vernetzte Produkte"
+					},
+					"description": {
+						"en": "I design clear architectures for connected applications, services and devices.",
+						"de": "Ich entwickle klare Architekturen für vernetzte Anwendungen, Dienste und Geräte."
+					}
+				},
+				{
+					"id": "focus-interaction",
+					"icon": "palette",
+					"title": {
+						"en": "UX and interactive 3D",
+						"de": "UX und interaktives 3D"
+					},
+					"description": {
+						"en": "I design clear interfaces and direct 3D interaction for complex tasks.",
+						"de": "Ich gestalte verständliche Oberflächen und direkte 3D-Interaktion für komplexe Aufgaben."
+					}
+				},
+				{
+					"id": "focus-collaboration",
+					"icon": "git-pull-request",
+					"title": {
+						"en": "Architecture and collaboration",
+						"de": "Architektur und Zusammenarbeit"
+					},
+					"description": {
+						"en": "I help teams make technical decisions together and put them into practice.",
+						"de": "Ich unterstütze Teams dabei, technische Entscheidungen gemeinsam zu treffen und umzusetzen."
+					}
+				}
+			]
+		},
+		{
+			"type": "cardGrid",
+			"id": "selected-work",
+			"title": {
+				"en": "Selected work",
+				"de": "Ausgewählte Arbeiten"
+			},
+			"headline": {
+				"en": "Three examples of my work.",
+				"de": "Drei Beispiele aus meiner Arbeit."
+			},
+			"headingLevel": 2,
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			},
+			"introduction": {
+				"en": "These projects show the kinds of challenges I have worked on, from how people use an individual tool to the architecture of a shared platform.",
+				"de": "An diesen Projekten lässt sich zeigen, womit ich mich beschäftigt habe: von der Bedienung eines einzelnen Werkzeugs bis zur Architektur einer gemeinsamen Plattform."
+			},
+			"cardSize": "l",
+			"cardTone": "standard",
+			"cardShadow": false,
+			"contentPlacement": "below",
+			"textAlign": "start",
+			"list": [
+				{
+					"id": "selected-engineeringtool",
+					"title": "item Engineeringtool",
+					"eyebrow": {
+						"en": "3D · Product development · Manufacturing",
+						"de": "3D · Produktentwicklung · Fertigung"
+					},
+					"footer": {
+						"en": "Development and technical leadership · 2014–2020",
+						"de": "Entwicklung und technische Führung · 2014–2020"
+					},
+					"description": {
+						"en": "At item, my team and I developed browser-based 3D configurators and then the Engineeringtool for creating custom constructions. My contribution included development and technical leadership. We worked on collision detection, snapping, assembly clearances and understandable controls in a 3D environment. Transferring design data to manufacturing was equally important. The first version was released in 2017. The project taught me a great deal about the close relationship between interaction design, industrial requirements and technical implementation.",
+						"de": "Bei item entwickelte ich mit meinem Team browserbasierte 3D-Konfiguratoren und anschließend das Engineeringtool für freie Konstruktionen. Mein Beitrag umfasste Entwicklung und technische Führung. Wir beschäftigten uns mit Kollisionserkennung, Einrastpunkten, Montagefreiräumen und einer verständlichen Bedienung im 3D-Raum. Ebenso wichtig war die Übergabe der Konstruktionsdaten an die Fertigung. Die erste Version erschien 2017. An diesem Projekt habe ich viel darüber gelernt, wie eng Benutzerführung, industrielle Anforderungen und die technische Umsetzung zusammenhängen."
+					},
+					"actions": [
+						{
+							"label": {
+								"en": "Engineeringtool at item",
+								"de": "Engineeringtool bei item"
+							},
+							"href": {
+								"en": "https://www.item24.com/en-de/online-tools/engineeringtool",
+								"de": "https://www.item24.com/de-de/online-tools/engineeringtool"
+							},
+							"variant": "secondary"
+						}
+					]
+				},
+				{
+					"id": "selected-item-platform",
+					"title": {
+						"en": "item’s global platform",
+						"de": "Die globale Plattform von item"
+					},
+					"eyebrow": {
+						"en": "Platform architecture · Cloud · Collaboration",
+						"de": "Plattformarchitektur · Cloud · Zusammenarbeit"
+					},
+					"footer": {
+						"en": "Platform Experience Owner and software architect · 2021–2025",
+						"de": "Platform Experience Owner und Softwarearchitekt · 2021–2025"
+					},
+					"description": {
+						"en": "After returning to item, I worked as a Platform Experience Owner and software architect on connecting individual digital tools into a shared platform. Product configuration, engineering and e-commerce needed to fit together and support international operation. My focus was on cloud architecture, domain-driven design and the relationships between applications and teams. This also meant treating the individual tools as parts of a shared product and coordinating how they would develop together.",
+						"de": "Nach meiner Rückkehr zu item arbeitete ich als Platform Experience Owner und Softwarearchitekt daran, einzelne digitale Werkzeuge zu einer gemeinsamen Plattform zu verbinden. Produktkonfiguration, Engineering und E-Commerce sollten zusammenpassen und international betrieben werden können. Mein Schwerpunkt lag auf Cloud-Architektur, Domain-driven Design und dem Zusammenspiel von Anwendungen und Teams. Dabei ging es auch darum, die einzelnen Werkzeuge als Teile eines gemeinsamen Produkts zu betrachten und ihre Weiterentwicklung aufeinander abzustimmen."
+					}
+				},
+				{
+					"id": "selected-open-source",
+					"title": {
+						"en": "Spatial Elements and Page Sections",
+						"de": "Spatial Elements und Page Sections"
+					},
+					"eyebrow": {
+						"en": "Open source · Svelte · Tools of my own",
+						"de": "Open Source · Svelte · Eigene Werkzeuge"
+					},
+					"footer": {
+						"en": "Development and documentation · Since 2026",
+						"de": "Entwicklung und Dokumentation · Seit 2026"
+					},
+					"description": {
+						"en": "Similar challenges keep coming up in my own web projects. With Page Sections, I develop reusable components and a shared content model for websites like this one. Spatial Elements brings interactive 3D models together with interfaces and contextual information. Both projects give me room to explore APIs, presentation and interaction in real applications. I develop them around the needs of my own websites and make the source code, examples and documentation publicly available, turning ideas into something others can try and understand.",
+						"de": "In meinen eigenen Webprojekten entstehen immer wieder ähnliche Aufgaben. Mit Page Sections entwickle ich wiederverwendbare Komponenten und ein gemeinsames Inhaltsmodell für Seiten wie diese. Spatial Elements verbindet interaktive 3D-Modelle mit passenden Oberflächen und Informationen. Beide Projekte geben mir Raum, Schnittstellen, Darstellung und Bedienung an konkreten Anwendungen auszuprobieren. Ich entwickle sie aus den Anforderungen meiner eigenen Websites heraus und mache Quellcode, Beispiele und Dokumentation öffentlich zugänglich. So kann ich Ideen praktisch umsetzen und für andere nachvollziehbar machen."
+					},
+					"actions": [
+						{
+							"label": "Spatial Elements",
+							"href": "https://spatial-elements.bergjohann.com/",
+							"variant": "secondary"
+						},
+						{
+							"label": "Page Sections",
+							"href": "https://page-sections.bergjohann.com/",
+							"variant": "secondary"
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "richText",
+			"id": "sharing-knowledge",
+			"title": {
+				"en": "Sharing knowledge",
+				"de": "Wissen weitergeben"
+			},
+			"headline": {
+				"en": "Sharing experiences and exploring ideas together.",
+				"de": "Erfahrungen erklären und gemeinsam weiterdenken."
+			},
+			"headingLevel": 2,
 			"layout": "narrow",
 			"spacing": "spacious",
 			"background": {
@@ -66,16 +257,94 @@
 				{
 					"type": "paragraph",
 					"text": {
-						"en": "I like working where design and technology meet: interfaces that make sense, software with a clear structure, and interactive ideas that can be tried out. Page Sections and Spatial Elements are two projects where these interests come together.",
-						"de": "Ich arbeite gerne dort, wo Gestaltung und Technik zusammenkommen: an verständlichen Oberflächen, klar strukturierter Software und interaktiven Ideen zum Ausprobieren. In Page Sections und Spatial Elements kommen diese Interessen zusammen."
+						"en": "During my time at university, I taught usability, UI and UX and contributed to research publications. I also wrote articles for Heise and tutorials for my own blog. Today, I would like to share more of my experience in product development and software architecture. I’m particularly interested in contributions that use a concrete challenge to explain the decisions involved and what others can learn from them.",
+						"de": "Während meiner Hochschulzeit habe ich Usability, UI und UX unterrichtet und an wissenschaftlichen Veröffentlichungen mitgearbeitet. Dazu kamen Fachartikel für Heise und Tutorials auf meinem eigenen Blog. Heute möchte ich wieder stärker Erfahrungen aus der Produktentwicklung und Softwarearchitektur weitergeben. Besonders interessieren mich Beiträge, die an einer konkreten Aufgabe zeigen, welche Entscheidungen nötig waren und was sich daraus lernen lässt."
 					}
 				},
 				{
 					"type": "paragraph",
 					"text": {
-						"en": "Away from the screen, I enjoy building models – from ships and aircraft to trucks and small worlds. One of them is Zeewijk, a fictional Dutch town in H0 scale. This website is my place to share projects and the things I learn while making them.",
-						"de": "Abseits des Bildschirms baue ich gerne Modelle – von Schiffen und Flugmodellen bis zu Lkw und kleinen Welten. Eine davon ist Zeewijk, eine fiktive niederländische Stadt im Maßstab H0. Auf dieser Website teile ich Projekte und das, was ich beim Bauen lerne."
+						"en": "These are the topics I'm currently interested in:",
+						"de": "Diese Themen möchte beschäftigen mich aktuell:"
 					}
+				},
+				{
+					"type": "list",
+					"items": [
+						[
+							{
+								"type": "strong",
+								"text": {
+									"en": "When tools become a platform: ",
+									"de": "Wenn aus Werkzeugen eine Plattform wird: "
+								}
+							},
+							{
+								"type": "text",
+								"text": {
+									"en": "how requirements for architecture, operations and collaboration change.",
+									"de": "Wie sich die Anforderungen an Architektur, Betrieb und Zusammenarbeit verändern."
+								}
+							}
+						],
+						[
+							{
+								"type": "strong",
+								"text": {
+									"en": "Making complex 3D applications understandable: ",
+									"de": "Komplexe 3D-Anwendungen verständlich bedienen: "
+								}
+							},
+							{
+								"type": "text",
+								"text": {
+									"en": "experiences from industrial configurators and engineering tools.",
+									"de": "Erfahrungen aus industriellen Konfiguratoren und Konstruktionswerkzeugen."
+								}
+							}
+						],
+						[
+							{
+								"type": "strong",
+								"text": {
+									"en": "Developing reusable components: ",
+									"de": "Wiederverwendbare Komponenten entwickeln: "
+								}
+							},
+							{
+								"type": "text",
+								"text": {
+									"en": "how the needs of individual applications lead to shared building blocks and APIs.",
+									"de": "Wie aus Anforderungen eigener Anwendungen gemeinsame Bausteine und Schnittstellen entstehen."
+								}
+							}
+						]
+					]
+				},
+				{
+					"type": "paragraph",
+					"variant": "muted",
+					"text": [
+						{
+							"type": "text",
+							"text": {
+								"en": "You can find my previous publications in the ",
+								"de": "Meine bisherigen Veröffentlichungen findest du in der "
+							}
+						},
+						{
+							"type": "link",
+							"text": {
+								"en": "timeline",
+								"de": "Timeline"
+							},
+							"href": "#journey"
+						},
+						{
+							"type": "text",
+							"text": "."
+						}
+					]
 				}
 			]
 		},
@@ -87,12 +356,12 @@
 				"de": "Mein Weg"
 			},
 			"headline": {
-				"en": "A few milestones.",
-				"de": "Ein paar Meilensteine."
+				"en": "My journey over time.",
+				"de": "Mein Weg im Überblick."
 			},
 			"introduction": {
-				"en": "A first look at my projects, starting with milestones documented in their repositories. There is room for more of my story here.",
-				"de": "Ein erster Blick auf meine Projekte, beginnend mit Meilensteinen aus ihren Repositories. Hier ist Platz für weitere Stationen meines Wegs."
+				"en": "Explore my work, projects, publications and education. Use the categories to choose what interests you, and open individual entries to read more about the challenges and experiences behind them.",
+				"de": "Hier findest du meine beruflichen Stationen, Projekte, Veröffentlichungen und Ausbildung. Über die Kategorien kannst du auswählen, was dich interessiert. Die einzelnen Einträge erzählen mehr über die Aufgaben und Erfahrungen dahinter."
 			},
 			"layout": "wide",
 			"spacing": "spacious",
@@ -112,39 +381,1099 @@
 				"en": "Select a category to explore the timeline.",
 				"de": "Wähle eine Kategorie, um die Timeline zu entdecken."
 			},
-			"direction": "ascending",
-			"start": "2026-09",
-			"end": "2026-12",
-			"referenceDate": "2026-11-24",
+			"direction": "descending",
+			"start": "1996",
+			"headingLevel": 2,
+			"axisPosition": "top",
+			"stageWidth": "full",
+			"initialScale": 0.2,
+			"clustering": true,
+			"zoomLabel": {
+				"en": "Zoom",
+				"de": "Zoom"
+			},
+			"categoriesLabel": {
+				"en": "Categories",
+				"de": "Kategorien"
+			},
+			"eventsLabel": {
+				"en": "Events",
+				"de": "Ereignisse"
+			},
+			"closeLabel": {
+				"en": "Close",
+				"de": "Schließen"
+			},
 			"categories": [
 				{
-					"id": "spatial-elements",
-					"title": "Spatial Elements",
-					"icon": "layers",
-					"color": "#168d91",
+					"id": "education",
+					"title": {
+						"en": "Education",
+						"de": "Bildung"
+					},
+					"icon": "school",
+					"color": "#8256b8",
 					"events": [
 						{
-							"id": "spatial-repository",
-							"type": "point",
-							"date": "2026-09-25",
-							"icon": "code",
+							"id": "education-roentgen",
+							"type": "period",
+							"start": "1996-09-01",
+							"end": "2004-07-31",
+							"icon": "school",
+							"label": "Röntgen-Gymnasium",
 							"title": {
-								"en": "Spatial Elements takes shape",
-								"de": "Spatial Elements nimmt Form an"
+								"en": "Röntgen-Gymnasium · Secondary education",
+								"de": "Röntgen-Gymnasium · Mittlere Reife"
 							},
 							"description": {
-								"en": "The Spatial Elements package repository starts with a rendering core and a SvelteKit adapter. It creates a foundation for bringing models and content together.",
-								"de": "Das Paket-Repository von Spatial Elements startet mit einem Rendering-Kern und einem SvelteKit-Adapter. Damit entsteht eine Grundlage, um Modelle und Inhalte zusammenzubringen."
+								"en": "I attended Röntgen-Gymnasium in Remscheid and completed the Mittlere Reife. During these years, I began experimenting with websites, digital graphics and 3D modelling outside school.",
+								"de": "Ich besuchte das Röntgen-Gymnasium in Remscheid und schloss dort mit der Mittleren Reife ab. In diese Zeit fallen auch meine ersten eigenen Websites und Experimente mit digitaler Gestaltung und 3D-Modellierung."
 							},
-							"image": {
-								"src": "/images/projects/spatial-elements-light.webp",
-								"srcDark": "/images/projects/spatial-elements-dark.webp",
-								"alt": {
-									"en": "A three-dimensional object combined with a website interface",
-									"de": "Ein dreidimensionales Objekt in Verbindung mit einer Website-Oberfläche"
+							"tags": [
+								{
+									"en": "School",
+									"de": "Schule"
 								},
-								"objectFit": "contain"
+								"Remscheid"
+							]
+						},
+						{
+							"id": "education-haspel",
+							"type": "period",
+							"start": "2004-08-01",
+							"end": "2006-05-31",
+							"icon": "school",
+							"label": {
+								"en": "Abitur · Electrical engineering",
+								"de": "Abitur · Elektrotechnik"
 							},
+							"title": {
+								"en": "Berufskolleg am Haspel · Abitur",
+								"de": "Berufskolleg am Haspel · Abitur"
+							},
+							"description": {
+								"en": "At the technically oriented Berufskolleg am Haspel in Wuppertal, I completed the Abitur with advanced courses in English and electrical engineering. It gave me the opportunity to explore electronics more deeply while preparing for university.",
+								"de": "Am technisch ausgerichteten Berufskolleg am Haspel in Wuppertal machte ich mein Abitur mit den Leistungskursen Englisch und Elektrotechnik. Hier konnte ich mein Interesse an Elektronik vertiefen und mich auf das Studium vorbereiten."
+							},
+							"tags": [
+								{
+									"en": "Electrical engineering",
+									"de": "Elektrotechnik"
+								},
+								{
+									"en": "English",
+									"de": "Englisch"
+								}
+							]
+						},
+						{
+							"id": "education-wuppertal",
+							"type": "period",
+							"start": "2006-09-01",
+							"end": "2007-07-31",
+							"icon": "university",
+							"label": {
+								"en": "studied Electrical engineering",
+								"de": "Studium Elektrotechnik"
+							},
+							"title": {
+								"en": "Electrical engineering studies at the University of Wuppertal",
+								"de": "Studium der Elektrotechnik an der Universität Wuppertal"
+							},
+							"description": {
+								"en": "I began studying electrical engineering in the Systems and Components programme at the University of Wuppertal. I then transferred to Düsseldorf to focus on automation engineering.",
+								"de": "An der Universität Wuppertal begann ich mein Elektrotechnikstudium im Studiengang Systems and Components. Anschließend wechselte ich nach Düsseldorf, um mich auf Automatisierungstechnik zu konzentrieren."
+							},
+							"tags": [
+								{
+									"en": "Electrical engineering",
+									"de": "Elektrotechnik"
+								},
+								"Systems and Components"
+							]
+						},
+						{
+							"id": "education-duesseldorf-bsc",
+							"type": "period",
+							"start": "2007-08-01",
+							"end": "2012-01-31",
+							"icon": "university",
+							"label": {
+								"en": "studied Automation engineering",
+								"de": "Studium Automatisierungstechnik"
+							},
+							"title": {
+								"en": "Communications and Information Technology studies in Düsseldorf",
+								"de": "Studium Communications and Information Technology in Düsseldorf"
+							},
+							"description": {
+								"en": "At Düsseldorf University of Applied Sciences, I studied Communications and Information Technology in the Department of Electrical Engineering, specialising in Automation Engineering. My studies covered industrial systems, networks and process automation. I was particularly interested in connecting these subjects with web technologies and clear visualisation.",
+								"de": "An der Hochschule Düsseldorf studierte ich Communications and Information Technology im Fachbereich Elektrotechnik mit der Fachrichtung Automatisierungstechnik. Ich beschäftigte mich mit industriellen Systemen, Netzwerken und Prozessautomatisierung. Besonders spannend fand ich es, diese Themen mit Webtechnologien und verständlichen Visualisierungen zu verbinden."
+							},
+							"tags": [
+								"B.Sc.",
+								{
+									"en": "Automation engineering",
+									"de": "Automatisierungstechnik"
+								}
+							]
+						},
+						{
+							"id": "education-master",
+							"type": "period",
+							"start": "2012-02-01",
+							"end": "2014-06-29",
+							"icon": "university",
+							"label": {
+								"en": "studied Media informatics",
+								"de": "Studium Medieninformatik"
+							},
+							"title": {
+								"en": "Media informatics studies · Virtual Environments",
+								"de": "Studium Medieninformatik · Virtuelle Umgebungen"
+							},
+							"description": {
+								"en": "At Düsseldorf University of Applied Sciences, I studied Media Informatics in the Department of Media, specialising in Virtual Environments. Working with people from engineering, media and design opened up new perspectives on interactive systems. My research projects explored 3D applications, sensing, tracking and human–computer interaction.",
+								"de": "An der Hochschule Düsseldorf studierte ich Medieninformatik im Fachbereich Medien mit der Fachrichtung Virtuelle Umgebungen. Die Zusammenarbeit mit Menschen aus Technik, Medien und Gestaltung eröffnete mir neue Perspektiven auf interaktive Systeme. In Forschungsprojekten beschäftigte ich mich unter anderem mit 3D-Anwendungen, Sensorik, Tracking und Mensch-Maschine-Interaktion."
+							},
+							"tags": [
+								"M.Sc.",
+								{
+									"en": "Virtual environments",
+									"de": "Virtuelle Umgebungen"
+								},
+								"WebGL"
+							]
+						}
+					]
+				},
+				{
+					"id": "career",
+					"title": {
+						"en": "Work",
+						"de": "Beruf"
+					},
+					"icon": "briefcase",
+					"color": "#2f6ea6",
+					"events": [
+						{
+							"id": "work-bicycle-courier",
+							"type": "period",
+							"start": "2001-03-01",
+							"end": "2006-05-30",
+							"icon": "bike",
+							"label": {
+								"en": "Bicycle courier",
+								"de": "Fahrradkurier"
+							},
+							"title": {
+								"en": "Bicycle courier for a local pharmacy",
+								"de": "Fahrradkurier für eine örtliche Apotheke"
+							},
+							"description": {
+								"en": "Alongside school, I delivered medication by bicycle. I enjoyed the riding, the independence and the contact with people who depended on the deliveries. It was an early experience of work that felt useful and was also fun.",
+								"de": "Neben der Schule lieferte ich mit dem Fahrrad Medikamente aus. Ich mochte das Radfahren, die selbstständige Arbeit und den Kontakt zu Menschen, die auf die Lieferungen angewiesen waren. Hier habe ich früh erlebt, dass Arbeit sinnvoll sein und gleichzeitig Freude machen kann."
+							},
+							"tags": [
+								{
+									"en": "Part-time work",
+									"de": "Nebenjob"
+								},
+								{
+									"en": "Responsibility",
+									"de": "Verantwortung"
+								}
+							]
+						},
+						{
+							"id": "work-digital-constructions",
+							"type": "period",
+							"start": "2002",
+							"end": "2003",
+							"icon": "palette",
+							"label": {
+								"en": "Digital Constructions · 3D & web",
+								"de": "Digital Constructions · 3D & Web"
+							},
+							"title": {
+								"en": "Digital Constructions · 3D and web design",
+								"de": "Digital Constructions · 3D- und Webdesign"
+							},
+							"description": {
+								"en": "At a web agency in Remscheid, I created small 3D animations alongside school and gained experience in professional web design. Work involving Wera introduced me to product presentation, brand identity and the structure of digital product catalogues.",
+								"de": "Bei einer Webagentur in Remscheid erstellte ich neben der Schule kleinere 3D-Animationen und sammelte Erfahrungen im professionellen Webdesign. Durch Arbeiten im Umfeld von Wera lernte ich mehr über Produktpräsentation, Markenauftritt und den Aufbau digitaler Produktkataloge."
+							},
+							"tags": [
+								{
+									"en": "3D animation",
+									"de": "3D-Animation"
+								},
+								{
+									"en": "Web design",
+									"de": "Webdesign"
+								},
+								{
+									"en": "Product communication",
+									"de": "Produktkommunikation"
+								}
+							]
+						},
+						{
+							"id": "work-ahorn-design",
+							"type": "period",
+							"start": "2004",
+							"end": "2006",
+							"icon": "briefcase",
+							"label": {
+								"en": "Ahorn Design · Co-founder",
+								"de": "Ahorn Design · Mitgründer"
+							},
+							"title": {
+								"en": "Ahorn Design · Co-founder, developer and designer",
+								"de": "Ahorn Design · Mitgründer, Entwickler und Designer"
+							},
+							"description": {
+								"en": "A school friend and I founded Ahorn Design to turn our enthusiasm for websites and 3D into paid work. Alongside school, we designed and developed websites and produced small animations. We ran the business together until we finished school and decided to pursue our studies.",
+								"de": "Mit einem Schulfreund gründete ich Ahorn Design, um unsere Begeisterung für Websites und 3D auch beruflich einzusetzen. Neben der Schule gestalteten und entwickelten wir Websites und produzierten kleinere Animationen. Wir führten das Unternehmen gemeinsam bis zum Abitur und entschieden uns anschließend für das Studium."
+							},
+							"tags": [
+								{
+									"en": "Co-founding",
+									"de": "Gründung"
+								},
+								{
+									"en": "Web development",
+									"de": "Webentwicklung"
+								},
+								"Design"
+							]
+						},
+						{
+							"id": "work-caritas",
+							"type": "period",
+							"start": "2006-09-01",
+							"end": "2007-11-30",
+							"icon": "book-open",
+							"label": {
+								"en": "Caritas Wuppertal",
+								"de": "Caritas Wuppertal"
+							},
+							"title": {
+								"en": "Caritas Wuppertal · German language teacher",
+								"de": "Caritas Wuppertal · Deutschlehrer"
+							},
+							"description": {
+								"en": "While completing my Abitur, I taught German to refugees from Eritrea. Explaining my native language helped me learn how to structure unfamiliar material and adapt to different learners. I particularly enjoyed the cultural exchange, which also encouraged me to start learning Dutch.",
+								"de": "Während meines Abiturs unterrichtete ich bei der Caritas Geflüchtete aus Eritrea in Deutsch. Meine Muttersprache zu erklären, hat mir viel darüber beigebracht, wie man unbekannte Inhalte strukturiert und auf unterschiedliche Lernende eingeht. Besonders mochte ich den kulturellen Austausch, der mich auch zum Niederländischlernen motivierte."
+							},
+							"tags": [
+								{
+									"en": "Teaching",
+									"de": "Lehre"
+								},
+								{
+									"en": "Communication",
+									"de": "Kommunikation"
+								}
+							]
+						},
+						{
+							"id": "work-lebenshilfe",
+							"type": "period",
+							"start": "2006-06-01",
+							"end": "2006-08-30",
+							"icon": "briefcase",
+							"label": {
+								"en": "Lebenshilfe",
+								"de": "Lebenshilfe"
+							},
+							"title": {
+								"en": "Lebenshilfe Wermelskirchen · Summer job in production",
+								"de": "Lebenshilfe Wermelskirchen · Sommerjob in der Produktion"
+							},
+							"description": {
+								"en": "After finishing school, I spent the summer working on a production line. The experience gave me a practical understanding of the demands of a full working day and strengthened my motivation to find a field that would keep me curious and engaged.",
+								"de": "Nach dem Abitur arbeitete ich einen Sommer lang am Fließband. Dabei lernte ich die Anforderungen eines vollen Arbeitstags praktisch kennen. Die Erfahrung bestärkte mich darin, ein Tätigkeitsfeld zu suchen, das mich interessiert und in dem ich mich weiterentwickeln kann."
+							},
+							"tags": [
+								{
+									"en": "Production",
+									"de": "Produktion"
+								},
+								{
+									"en": "Practical experience",
+									"de": "Praxiserfahrung"
+								}
+							]
+						},
+						{
+							"id": "work-hsd-student-assistant",
+							"type": "period",
+							"start": "2007-10-01",
+							"end": "2012-01-31",
+							"icon": "graduation-cap",
+							"label": {
+								"en": "HSD · Student research assistant",
+								"de": "HSD · Wissenschaftliche Hilfskraft"
+							},
+							"title": {
+								"en": "Hochschule Düsseldorf · Student research assistant",
+								"de": "Hochschule Düsseldorf · Wissenschaftliche Hilfskraft"
+							},
+							"description": {
+								"en": "In the electrical engineering department, I helped communicate the university's projects through its website and a YouTube channel. My work combined writing, visual presentation and making technical subjects accessible to a wider audience.",
+								"de": "Im Fachbereich Elektrotechnik unterstützte ich die Kommunikation von Hochschulprojekten über die Website und einen YouTube-Kanal. Dabei verband ich redaktionelle Arbeit mit visueller Gestaltung und der Aufgabe, technische Themen einem größeren Publikum zugänglich zu machen."
+							},
+							"tags": [
+								{
+									"en": "Science communication",
+									"de": "Wissenschaftskommunikation"
+								},
+								"Web",
+								"YouTube"
+							]
+						},
+						{
+							"id": "work-hsd-research-associate",
+							"type": "period",
+							"start": "2012-02-01",
+							"end": "2014-06-30",
+							"icon": "graduation-cap",
+							"label": {
+								"en": "HSD · Research associate",
+								"de": "HSD · Wissenschaftlicher Mitarbeiter"
+							},
+							"title": {
+								"en": "Hochschule Düsseldorf · Research associate",
+								"de": "Hochschule Düsseldorf · Wissenschaftlicher Mitarbeiter"
+							},
+							"description": {
+								"en": "After my bachelor's degree, I worked in automation engineering and media. I supported research projects, supervised students and assisted with teaching and examinations. My work brought together industrial systems, web technologies, interactive 3D and human–computer interaction.",
+								"de": "Nach meinem Bachelorabschluss arbeitete ich in den Bereichen Automatisierungstechnik und Medien. Ich betreute Forschungsprojekte und Studierende und unterstützte Lehre und Prüfungen. Inhaltlich verbanden sich dabei industrielle Systeme, Webtechnologien, interaktives 3D und Mensch-Maschine-Interaktion."
+							},
+							"tags": [
+								{
+									"en": "Research",
+									"de": "Forschung"
+								},
+								{
+									"en": "Automation",
+									"de": "Automatisierung"
+								},
+								"Human–Computer Interaction"
+							]
+						},
+						{
+							"id": "work-heise",
+							"type": "period",
+							"start": "2013",
+							"end": "2014",
+							"icon": "book-open",
+							"label": {
+								"en": "Heise · Technical author",
+								"de": "Heise · Fachautor"
+							},
+							"title": {
+								"en": "Heise Verlag · Technical author",
+								"de": "Heise Verlag · Fachautor"
+							},
+							"description": {
+								"en": "During my master's studies, I wrote occasional articles for Heise publications, including iX and c’t Hacks, now known as Make. Writing gave me another way to share technical ideas and explain how they could be put into practice.",
+								"de": "Während meines Masterstudiums schrieb ich gelegentlich Fachartikel für den Heise Verlag, unter anderem für iX und c’t Hacks, heute Make. Das Schreiben war für mich eine weitere Möglichkeit, technische Ideen verständlich zu machen und ihre praktische Umsetzung zu erklären."
+							},
+							"tags": [
+								"iX",
+								"Make",
+								{
+									"en": "Technical writing",
+									"de": "Fachartikel"
+								}
+							]
+						},
+						{
+							"id": "work-item-first",
+							"type": "period",
+							"start": "2014-07-01",
+							"end": "2020-03-31",
+							"icon": "briefcase",
+							"label": {
+								"en": "item · Development & leadership",
+								"de": "item · Entwicklung & Führung"
+							},
+							"title": {
+								"en": "item · Developer, team lead and department head",
+								"de": "item · Entwickler, Teamleiter und Abteilungsleiter"
+							},
+							"description": {
+								"en": "At item Industrietechnik in Solingen, I helped build browser-based 3D configurators and the Engineeringtool. My responsibilities grew from development and team leadership to heading a department of around 40 people. Alongside user experience and manufacturing integration, I worked on scaling the software, cloud infrastructure and agile collaboration.",
+								"de": "Bei item Industrietechnik in Solingen baute ich browserbasierte 3D-Konfiguratoren und das Engineeringtool mit auf. Aus Entwicklung und Teamleitung wurde die Leitung einer Abteilung mit rund 40 Mitarbeitenden. Neben User Experience und Fertigungsanbindung beschäftigte ich mich zunehmend mit der Skalierung der Software, Cloud-Infrastruktur und agiler Zusammenarbeit."
+							},
+							"tags": [
+								"WebGL",
+								{
+									"en": "Leadership",
+									"de": "Führung"
+								},
+								{
+									"en": "Agile collaboration",
+									"de": "Agile Zusammenarbeit"
+								}
+							]
+						},
+						{
+							"id": "work-gira",
+							"type": "period",
+							"start": "2020-04-01",
+							"end": "2020-12-31",
+							"icon": "briefcase",
+							"label": {
+								"en": "Gira · Architecture & product",
+								"de": "Gira · Architektur & Produkt"
+							},
+							"title": {
+								"en": "Gira · Software architect and product owner",
+								"de": "Gira · Softwarearchitekt und Product Owner"
+							},
+							"description": {
+								"en": "At Gira, I contributed to the development of the Gira One smart-home system. The work brought me closer to my roots in electrical engineering while deepening my experience in agile product development, planning and collaboration across disciplines.",
+								"de": "Bei Gira wirkte ich an der Entwicklung des Smart-Home-Systems Gira One mit. Die Arbeit brachte mich wieder näher an meine Wurzeln in der Elektrotechnik. Gleichzeitig vertiefte ich meine Erfahrungen in agiler Produktentwicklung, Planung und der Zusammenarbeit verschiedener Fachrichtungen."
+							},
+							"tags": [
+								"Smart Home",
+								{
+									"en": "Product development",
+									"de": "Produktentwicklung"
+								},
+								{
+									"en": "Software architecture",
+									"de": "Softwarearchitektur"
+								}
+							]
+						},
+						{
+							"id": "work-item-platform",
+							"type": "period",
+							"start": "2021-01-01",
+							"end": "2025-10-31",
+							"icon": "layers",
+							"label": {
+								"en": "item · Platform architecture",
+								"de": "item · Plattformarchitektur"
+							},
+							"title": {
+								"en": "item · Platform experience owner and software architect",
+								"de": "item · Platform Experience Owner und Softwarearchitekt"
+							},
+							"description": {
+								"en": "I returned to item to help connect individual digital tools into a global platform. My focus shifted towards cloud architecture, domain-driven design and the relationships between products, services and teams. I worked on bringing technical structure and a coherent user experience together.",
+								"de": "Ich kehrte zu item zurück, um einzelne digitale Werkzeuge zu einer globalen Plattform zu verbinden. Mein Schwerpunkt verlagerte sich auf Cloud-Architektur, Domain-driven Design und das Zusammenspiel von Produkten, Diensten und Teams. Dabei ging es für mich darum, technische Struktur und eine zusammenhängende Nutzererfahrung miteinander zu verbinden."
+							},
+							"tags": [
+								{
+									"en": "Platforms",
+									"de": "Plattformen"
+								},
+								{
+									"en": "Cloud architecture",
+									"de": "Cloud-Architektur"
+								},
+								"Domain-driven Design"
+							]
+						},
+						{
+							"id": "work-wurm",
+							"type": "period",
+							"start": "2025-11-01",
+							"end": "2026-09-30",
+							"icon": "briefcase",
+							"label": {
+								"en": "Wurm · Architecture & agile coaching",
+								"de": "Wurm · Architektur & Agile Coaching"
+							},
+							"title": {
+								"en": "Wurm · Software architect and agile coach",
+								"de": "Wurm · Softwarearchitekt und Agile Coach"
+							},
+							"description": {
+								"en": "At Wurm in Remscheid, I worked on software architecture and collaboration around connected refrigeration and control systems. I drew on my platform experience to support technical decisions, coordination across teams and more structured agile project planning.",
+								"de": "Bei Wurm in Remscheid arbeitete ich an Softwarearchitektur und Zusammenarbeit im Umfeld vernetzter Kälte- und Regelungstechnik. Meine Erfahrungen aus dem Plattformaufbau brachte ich in technische Entscheidungen, die Abstimmung zwischen Teams und eine strukturierte agile Projektplanung ein."
+							},
+							"tags": [
+								"IoT",
+								{
+									"en": "Software architecture",
+									"de": "Softwarearchitektur"
+								},
+								"Agile Coaching"
+							]
+						},
+						{
+							"id": "work-vaillant",
+							"type": "period",
+							"start": "2026-10-01",
+							"icon": "layers",
+							"label": {
+								"en": "Vaillant · Software architecture",
+								"de": "Vaillant · Softwarearchitektur"
+							},
+							"title": {
+								"en": "Vaillant · Digital Solution Software Architect",
+								"de": "Vaillant · Digital Solution Software Architect"
+							},
+							"description": {
+								"en": "At Vaillant, I continue to work at the intersection of software architecture, digital platforms and IoT. The role builds on my experience with connected products and the systems that support them.",
+								"de": "Bei Vaillant arbeite ich weiter an der Schnittstelle von Softwarearchitektur, digitalen Plattformen und IoT. Dabei knüpfe ich an meine Erfahrungen mit vernetzten Produkten und den dahinterliegenden Systemen an."
+							},
+							"tags": [
+								{
+									"en": "Software architecture",
+									"de": "Softwarearchitektur"
+								},
+								{
+									"en": "Digital platforms",
+									"de": "Digitale Plattformen"
+								},
+								"IoT"
+							]
+						}
+					]
+				},
+				{
+					"id": "degrees",
+					"title": {
+						"en": "Degrees",
+						"de": "Abschlüsse"
+					},
+					"icon": "graduation-cap",
+					"color": "#b85656",
+					"events": [
+						{
+							"id": "degree-mittlere-reife",
+							"type": "point",
+							"date": "2004-07",
+							"icon": "graduation-cap",
+							"label": {
+								"en": "Secondary education",
+								"de": "Mittlere Reife"
+							},
+							"title": {
+								"en": "Röntgen-Gymnasium · Secondary education",
+								"de": "Röntgen-Gymnasium · Mittlere Reife"
+							},
+							"description": {
+								"en": "I completed the Mittlere Reife, a German intermediate secondary-school qualification, at Röntgen-Gymnasium in Remscheid. I then moved to Berufskolleg am Haspel in Wuppertal to continue my education with a technical focus.",
+								"de": "Ich erwarb die Mittlere Reife am Röntgen-Gymnasium in Remscheid. Anschließend wechselte ich an das Berufskolleg am Haspel in Wuppertal, um meine schulische Ausbildung mit einem technischen Schwerpunkt fortzusetzen."
+							},
+							"tags": [
+								{
+									"en": "School",
+									"de": "Schule"
+								},
+								"Remscheid"
+							]
+						},
+						{
+							"id": "degree-a-levels",
+							"type": "point",
+							"date": "2006-05",
+							"icon": "graduation-cap",
+							"label": {
+								"en": "A-Levels",
+								"de": "Abitur"
+							},
+							"title": {
+								"en": "Abitur · General university entrance qualification",
+								"de": "Abitur · Allgemeine Hochschulreife"
+							},
+							"description": {
+								"body": {
+									"en": "I completed the Abitur, the German general university entrance qualification, at Berufskolleg am Haspel in Wuppertal.\n\n- **Advanced courses:** English and Electrical Engineering\n- **Overall grade:** 1.9 (German grading system)",
+									"de": "Ich erwarb die allgemeine Hochschulreife am Berufskolleg am Haspel in Wuppertal.\n\n- **Leistungskurse:** Englisch und Elektrotechnik\n- **Gesamtnote:** 1,9"
+								},
+								"format": "markdown"
+							},
+							"tags": [
+								{
+									"en": "Electrical engineering",
+									"de": "Elektrotechnik"
+								},
+								{
+									"en": "English",
+									"de": "Englisch"
+								}
+							]
+						},
+						{
+							"id": "degree-bachelor",
+							"type": "point",
+							"date": "2011-11-11",
+							"icon": "graduation-cap",
+							"label": "B.Sc. CIT",
+							"title": "Bachelor of Science in Communications and Information Technology (B.Sc. CIT)",
+							"description": {
+								"body": {
+									"en": "I graduated from Düsseldorf University of Applied Sciences with a Bachelor of Science in Communications and Information Technology (B.Sc. CIT).\n\n- **Department:** Electrical Engineering\n- **Specialisation:** Automation Engineering\n- **Overall degree grade:** 2.2 (German grading system)\n\n**Bachelor’s thesis — English translation of the title**\n\n“Concept and Design of an Augmented Reality System for Remote Maintenance and Diagnostics in Industrial and Training Facilities”\n\n- **Thesis grade:** 1.0 (German grading system)",
+									"de": "Ich schloss mein Studium an der Hochschule Düsseldorf mit dem Bachelor of Science in Communications and Information Technology (B.Sc. CIT) ab.\n\n- **Fachbereich:** Elektrotechnik\n- **Fachrichtung:** Automatisierungstechnik\n- **Gesamtnote des Bachelorstudiums:** 2,2\n\n**Bachelorarbeit**\n\n„Konzeption und Entwurf eines Augmented Reality Systems zur Fernwartung und Diagnose, für den Einsatz in Industrie- und Schulungsanlagen“\n\n- **Note der Bachelorarbeit:** 1,0"
+								},
+								"format": "markdown"
+							},
+							"tags": [
+								"B.Sc.",
+								{
+									"en": "Automation engineering",
+									"de": "Automatisierungstechnik"
+								}
+							]
+						},
+						{
+							"id": "degree-master",
+							"type": "point",
+							"date": "2014-07-03",
+							"icon": "graduation-cap",
+							"label": {
+								"en": "M.Sc. Media Informatics",
+								"de": "M.Sc. Medieninformatik"
+							},
+							"title": {
+								"en": "Master of Science in Media Informatics",
+								"de": "Master of Science Medieninformatik"
+							},
+							"description": {
+								"body": {
+									"en": "I graduated from Düsseldorf University of Applied Sciences with a Master of Science in Media Informatics.\n\n- **Department:** Media\n- **Specialisation:** Virtual Environments\n- **Overall degree grade:** 1.4 (German grading system)\n\n**Master’s thesis — English translation of the title**\n\n“Architecture and Development of a Web-Based, Distributed and Collaborative Control and Monitoring System for 3D Plant Automation Using WebGL”\n\n- **Thesis grade:** 1.0 (German grading system)",
+									"de": "Ich schloss mein Studium an der Hochschule Düsseldorf mit dem Master of Science in Medieninformatik ab.\n\n- **Fachbereich:** Medien\n- **Fachrichtung:** Virtuelle Umgebungen\n- **Gesamtnote des Masterstudiums:** 1,4\n\n**Masterarbeit**\n\n„Architektur und Entwicklung eines webbasierten, verteilten und kollaborativen Steuerungs- und Überwachungssystem, für die 3D- Anlagenautomatisierung auf Grundlage von WebGL“\n\n- **Note der Masterarbeit:** 1,0"
+								},
+								"format": "markdown"
+							},
+							"tags": [
+								"M.Sc.",
+								{
+									"en": "Virtual environments",
+									"de": "Virtuelle Umgebungen"
+								},
+								"WebGL"
+							]
+						},
+						{
+							"id": "certification-cpsa-foundation",
+							"type": "point",
+							"date": "2024-09-27",
+							"icon": "award",
+							"label": "iSAQB · CPSA-F",
+							"title": "iSAQB Certified Professional for Software Architecture · Foundation Level",
+							"description": {
+								"en": "Certified by Certible on 27 September 2024. The qualification complements my practical experience in software architecture with the iSAQB Foundation Level framework.",
+								"de": "Zertifiziert durch Certible am 27. September 2024. Die Qualifikation ergänzt meine praktische Erfahrung in der Softwarearchitektur um die Grundlagen des iSAQB Foundation Level."
+							},
+							"tags": [
+								"iSAQB",
+								"CPSA-F",
+								{
+									"en": "Software architecture",
+									"de": "Softwarearchitektur"
+								}
+							],
+							"action": {
+								"label": {
+									"en": "View credential",
+									"de": "Zertifikat ansehen"
+								},
+								"href": "https://badges.certible.com/certible/badge/3875588f-4ca3-4848-8709-2c34fc3545ba",
+								"variant": "secondary"
+							}
+						}
+					]
+				},
+				{
+					"id": "projects",
+					"title": {
+						"en": "Projects",
+						"de": "Projekte"
+					},
+					"icon": "code",
+					"color": "#169b63",
+					"events": [
+						{
+							"id": "project-laulau",
+							"type": "period",
+							"start": "1998",
+							"end": "2002",
+							"icon": "code",
+							"label": "LauLau.de",
+							"title": "LauLau.de",
+							"description": {
+								"en": "My first website was a place to learn HTML and CSS, try out layouts and share things with classmates. Later, I added small PHP scripts for polls and comments. Publishing a page by FTP and seeing it on another computer made the possibilities of the web tangible to me.",
+								"de": "Meine erste Website war ein Ort, um HTML und CSS zu lernen, Gestaltung auszuprobieren und Inhalte mit Mitschülern zu teilen. Später kamen kleine PHP-Skripte für Abstimmungen und Kommentare hinzu. Eine Seite per FTP zu veröffentlichen und auf einem anderen Computer wiederzufinden, machte die Möglichkeiten des Webs für mich greifbar."
+							},
+							"tags": ["HTML", "CSS", "PHP"]
+						},
+						{
+							"id": "project-star-wars-lexicon",
+							"type": "period",
+							"start": "1999",
+							"end": "2003",
+							"icon": "book-open",
+							"label": "Star Wars Lexicon",
+							"title": "Star Wars Lexicon",
+							"description": {
+								"en": "I founded, wrote and designed a fan lexicon about the Star Wars universe. Alongside the articles, I created images and animations with tools such as 3D Studio Max and CorelDRAW. Organising characters, vehicles and objects into visual catalogues sparked an interest that still connects to Spatial Elements today.",
+								"de": "Ich gründete, schrieb und gestaltete ein Fanlexikon rund um das Star-Wars-Universum. Neben den Artikeln entstanden eigene Bilder und Animationen mit Werkzeugen wie 3D Studio Max und CorelDRAW. Figuren, Fahrzeuge und Gegenstände in visuellen Katalogen zu ordnen, weckte ein Interesse, das mich bis heute begleitet – auch bei Spatial Elements."
+							},
+							"tags": [
+								{
+									"en": "Community",
+									"de": "Community"
+								},
+								{
+									"en": "3D modelling",
+									"de": "3D-Modellierung"
+								},
+								{
+									"en": "Digital catalogues",
+									"de": "Digitale Kataloge"
+								}
+							]
+						},
+						{
+							"id": "project-3dgdf",
+							"type": "period",
+							"start": "2002",
+							"end": "2006",
+							"icon": "layers",
+							"label": "3DGDF.com",
+							"title": "3DGDF.com · 3D Game Development Freaks",
+							"description": {
+								"en": "A school friend and I built a website for our games, experiments and freely downloadable 3D models. One project was a submarine game based on ELV's E-XP: my friend wrote the engine and game logic, while I created the models. I also modelled cars, helicopters and characters; one of my Dodge Viper models was used on a video game cover. To show models interactively before download, I experimented with Java applets and later a viewer by Cycore.",
+								"de": "Mit einem Schulfreund betrieb ich eine Website für unsere Spiele, Experimente und frei herunterladbaren 3D-Modelle. Ein Projekt war ein U-Boot-Spiel nach dem Vorbild des E-XP von ELV: Mein Freund schrieb Engine und Spiellogik, ich erstellte die Modelle. Außerdem modellierte ich Autos, Hubschrauber und Figuren; eines meiner Dodge-Viper-Modelle wurde für das Cover eines Videospiels verwendet. Für interaktive Vorschauen vor dem Download experimentierte ich mit Java-Applets und später mit einem Viewer von Cycore."
+							},
+							"tags": [
+								{
+									"en": "Game development",
+									"de": "Spieleentwicklung"
+								},
+								{
+									"en": "3D modelling",
+									"de": "3D-Modellierung"
+								},
+								{
+									"en": "Community",
+									"de": "Community"
+								}
+							]
+						},
+						{
+							"id": "project-micromodellbau",
+							"type": "period",
+							"start": "2009",
+							"end": "2014",
+							"icon": "book-open",
+							"label": "Micromodellbau.net",
+							"title": "Micromodellbau.net",
+							"description": {
+								"en": "On this German-language blog, I shared projects and practical experience with radio-controlled models in 1:87 scale. I wanted to make a small hobby more accessible and exchange ideas with other model makers. Building working models at this scale remains one of my favourite interests.",
+								"de": "Auf diesem deutschsprachigen Blog teilte ich Projekte und praktische Erfahrungen mit ferngesteuerten Modellen im Maßstab 1:87. Ich wollte ein kleines Hobby zugänglicher machen und mich mit anderen Modellbauern austauschen. Funktionsfähige Modelle in dieser Größe zu bauen, gehört bis heute zu meinen liebsten Beschäftigungen."
+							},
+							"tags": [
+								{
+									"en": "Model making",
+									"de": "Modellbau"
+								},
+								"RC",
+								"1:87"
+							]
+						},
+						{
+							"id": "project-bachelor-ar",
+							"type": "point",
+							"date": "2010",
+							"icon": "layers",
+							"label": {
+								"en": "AR for industrial systems",
+								"de": "AR für Industrieanlagen"
+							},
+							"title": {
+								"en": "Augmented reality for industrial systems",
+								"de": "Augmented Reality für industrielle Anlagen"
+							},
+							"description": {
+								"en": "For my bachelor's thesis, I explored an augmented-reality system for remote maintenance and diagnostics in industrial and training facilities. Marker recognition connected real machines with live process data displayed on mobile devices. The project brought together my interests in automation engineering and clear visualisation.",
+								"de": "In meiner Bachelorarbeit beschäftigte ich mich mit einem Augmented-Reality-System zur Fernwartung und Diagnose von Industrie- und Schulungsanlagen. Über Markererkennung verband ich reale Maschinen mit aktuellen Prozessdaten auf mobilen Endgeräten. Das Projekt führte meine Interessen an Automatisierungstechnik und verständlicher Visualisierung zusammen."
+							},
+							"tags": [
+								"Augmented Reality",
+								{
+									"en": "Bachelor's thesis",
+									"de": "Bachelorarbeit"
+								},
+								{
+									"en": "Automation",
+									"de": "Automatisierung"
+								}
+							]
+						},
+						{
+							"id": "project-lauridmeyer",
+							"type": "period",
+							"start": "2011",
+							"end": "2015",
+							"icon": "book-open",
+							"label": "lauridmeyer.com",
+							"title": "lauridmeyer.com",
+							"description": {
+								"en": "An English-language blog about research projects, Arduino, the Internet of Things and real-time visualisation with WebSockets. I published tutorials with example code and video instructions, using the blog to document experiments and make them easier for others to reproduce.",
+								"de": "Ein englischsprachiger Blog über Forschungsprojekte, Arduino, das Internet of Things und Echtzeitvisualisierung mit WebSockets. Ich veröffentlichte Tutorials mit Beispielcode und Videoanleitungen, um Experimente zu dokumentieren und für andere nachvollziehbar zu machen."
+							},
+							"tags": [
+								"Arduino",
+								"IoT",
+								"WebSockets",
+								{
+									"en": "Tutorials",
+									"de": "Anleitungen"
+								}
+							]
+						},
+						{
+							"id": "project-archery",
+							"type": "point",
+							"date": "2013",
+							"icon": "layers",
+							"label": {
+								"en": "Archery simulator",
+								"de": "Bogenschuss-Simulator"
+							},
+							"title": {
+								"en": "Archery simulator · Research and publications",
+								"de": "Bogenschuss-Simulator · Forschung und Veröffentlichungen"
+							},
+							"description": {
+								"en": "During my master's studies, I developed an archery simulator with a fellow student in collaboration with an archery school. A real bow, sensors and tracking allowed users to aim at virtual targets. Combining precise input with a convincing 3D experience was the central challenge. Several publications in 2013 document this research and its further development.",
+								"de": "Während meines Masterstudiums entwickelte ich mit einem Kommilitonen und in Zusammenarbeit mit einer Bogenschule einen Bogenschuss-Simulator. Mit einem echten Bogen, Sensorik und Tracking ließen sich virtuelle Ziele anvisieren. Die zentrale Herausforderung war, präzise Eingaben mit einem überzeugenden 3D-Erlebnis zu verbinden. Mehrere Veröffentlichungen von 2013 dokumentieren diese Forschung und ihre Weiterentwicklung."
+							},
+							"tags": [
+								{
+									"en": "Research",
+									"de": "Forschung"
+								},
+								"3D",
+								{
+									"en": "Interaction design",
+									"de": "Interaktionsdesign"
+								}
+							],
+							"action": {
+								"label": {
+									"en": "View the research paper",
+									"de": "Forschungsbeitrag ansehen"
+								},
+								"href": "https://doi.org/10.1007/978-3-319-03161-3_20",
+								"variant": "secondary"
+							}
+						},
+						{
+							"id": "project-vron",
+							"type": "point",
+							"date": "2013",
+							"icon": "layers",
+							"label": {
+								"en": "VRON · Virtual studio",
+								"de": "VRON · Virtuelles Studio"
+							},
+							"title": "VRON · Virtual Reality over Networks",
+							"description": {
+								"en": "I was part of the university team behind a distributed virtual-studio production. Two separate tracking systems connected real performers and virtual characters in a shared live environment. The project explored interaction across the transitions between a human performer, cyborg, avatar and bot.",
+								"de": "Ich war Teil des Hochschulteams hinter einer verteilten Produktion im virtuellen Studio. Zwei räumlich getrennte Tracking-Systeme verbanden reale Darsteller und virtuelle Figuren in einer gemeinsamen Live-Umgebung. Das Projekt untersuchte Interaktion zwischen Mensch, Cyborg, Avatar und Bot."
+							},
+							"tags": [
+								{
+									"en": "Virtual studio",
+									"de": "Virtuelles Studio"
+								},
+								{
+									"en": "Motion tracking",
+									"de": "Bewegungserfassung"
+								},
+								"Mixed Reality"
+							],
+							"action": {
+								"label": {
+									"en": "Explore the project",
+									"de": "Projekt ansehen"
+								},
+								"href": "https://vsvr.medien.hs-duesseldorf.de/productions/vron2013/index.html.de",
+								"variant": "secondary"
+							}
+						},
+						{
+							"id": "project-master-webgl",
+							"type": "point",
+							"date": "2014-07",
+							"icon": "code",
+							"label": {
+								"en": "WebGL for industrial control",
+								"de": "WebGL für Anlagensteuerung"
+							},
+							"title": {
+								"en": "WebGL for collaborative industrial control",
+								"de": "WebGL für kollaborative Anlagensteuerung"
+							},
+							"description": {
+								"en": "My master's thesis focused on the architecture and development of a web-based, distributed and collaborative control and monitoring system for 3D plant automation. I used WebGL to connect sensor data with a three-dimensional representation of industrial systems. It brought together software architecture, browser-based 3D and automation engineering.",
+								"de": "In meiner Masterarbeit beschäftigte ich mich mit der Architektur und Entwicklung eines webbasierten, verteilten und kollaborativen Steuerungs- und Überwachungssystems für die 3D-Anlagenautomatisierung. Mit WebGL verband ich Sensordaten mit einer dreidimensionalen Darstellung industrieller Anlagen. Damit kamen Softwarearchitektur, 3D im Browser und Automatisierungstechnik zusammen."
+							},
+							"tags": [
+								"WebGL",
+								{
+									"en": "Master's thesis",
+									"de": "Masterarbeit"
+								},
+								{
+									"en": "Digital twins",
+									"de": "Digitale Zwillinge"
+								}
+							]
+						},
+						{
+							"id": "project-item-configurators",
+							"type": "point",
+							"date": "2014",
+							"icon": "layers",
+							"label": {
+								"en": "item · 3D configurators",
+								"de": "item · 3D-Konfiguratoren"
+							},
+							"title": {
+								"en": "item · Starting work on 3D configurators",
+								"de": "item · Einstieg in die Entwicklung von 3D-Konfiguratoren"
+							},
+							"description": {
+								"en": "When I joined item, I brought the idea of using WebGL for product configuration into an industrial setting. Working with a small team, I developed tools for applications such as workbenches. Customers could see proportions accurately, configure products through direct interaction and pass their designs into the ordering process.",
+								"de": "Mit meinem Einstieg bei item brachte ich die Idee, WebGL für die Produktkonfiguration einzusetzen, in ein industrielles Umfeld. Gemeinsam mit einem kleinen Team entwickelte ich Werkzeuge unter anderem für Arbeitsplätze. Kunden konnten Proportionen genau beurteilen, Produkte direkt in 3D konfigurieren und ihre Entwürfe in den Bestellprozess übernehmen."
+							},
+							"tags": [
+								"WebGL",
+								{
+									"en": "Product configuration",
+									"de": "Produktkonfiguration"
+								},
+								"UX"
+							]
+						},
+						{
+							"id": "project-item-engineeringtool",
+							"type": "point",
+							"date": "2017",
+							"icon": "rocket",
+							"label": {
+								"en": "item Engineeringtool · First release",
+								"de": "item Engineeringtool · Erste Version"
+							},
+							"title": {
+								"en": "item Engineeringtool · First release",
+								"de": "item Engineeringtool · Erste Veröffentlichung"
+							},
+							"description": {
+								"en": "The Engineeringtool extended our configurators into a browser-based environment for freely designing constructions. I helped build the tool with my team, working on interaction in 3D, collision detection, snapping and assembly clearances. Connecting the resulting design data to manufacturing was just as important as making the tool approachable.",
+								"de": "Das Engineeringtool erweiterte unsere Konfiguratoren um eine browserbasierte Umgebung für freie Konstruktionen. Mit meinem Team baute ich das Werkzeug auf und beschäftigte mich mit 3D-Interaktion, Kollisionserkennung, Einrastpunkten und Montagefreiräumen. Die Übergabe der Konstruktionsdaten an die Fertigung war dabei ebenso wichtig wie eine verständliche Bedienung."
+							},
+							"tags": [
+								"WebGL",
+								"CAD",
+								{
+									"en": "Manufacturing integration",
+									"de": "Fertigungsanbindung"
+								}
+							]
+						},
+						{
+							"id": "project-gira-one",
+							"type": "period",
+							"start": "2020-04",
+							"end": "2021-01",
+							"icon": "layers",
+							"label": {
+								"en": "Gira One · My contribution",
+								"de": "Gira One · Meine Mitarbeit"
+							},
+							"title": {
+								"en": "Gira One · My contribution",
+								"de": "Gira One · Meine Mitarbeit"
+							},
+							"description": {
+								"en": "During my time at Gira, I contributed as a software architect and product owner to the development of a new smart-home system. The project connected physical building technology with software and gave me the opportunity to work closely with specialists across disciplines.",
+								"de": "Während meiner Zeit bei Gira wirkte ich als Softwarearchitekt und Product Owner an der Entwicklung eines neuen Smart-Home-Systems mit. Das Projekt verband reale Gebäudetechnik mit Software und gab mir die Möglichkeit, eng mit unterschiedlichen Fachrichtungen zusammenzuarbeiten."
+							},
+							"tags": [
+								"Smart Home",
+								"IoT",
+								{
+									"en": "Product development",
+									"de": "Produktentwicklung"
+								}
+							]
+						},
+						{
+							"id": "project-item-platform",
+							"type": "period",
+							"start": "2021-02",
+							"end": "2025-10",
+							"icon": "layers",
+							"label": {
+								"en": "item · Global platform",
+								"de": "item · Globale Plattform"
+							},
+							"title": {
+								"en": "item · My contribution to the global platform",
+								"de": "item · Meine Mitarbeit an der globalen Plattform"
+							},
+							"description": {
+								"en": "After returning to item, I worked on connecting previously separate tools into a shared digital platform. The challenge was to bring product configuration, engineering and commerce together while creating a sound foundation for international operation and further development.",
+								"de": "Nach meiner Rückkehr zu item arbeitete ich daran, zuvor einzelne Werkzeuge zu einer gemeinsamen digitalen Plattform zu verbinden. Die Herausforderung bestand darin, Produktkonfiguration, Engineering und E-Commerce zusammenzuführen und eine tragfähige Grundlage für internationalen Betrieb und Weiterentwicklung zu schaffen."
+							},
+							"tags": [
+								{
+									"en": "Platforms",
+									"de": "Plattformen"
+								},
+								"Cloud",
+								"Domain-driven Design"
+							]
+						},
+						{
+							"id": "project-bergjohann",
+							"type": "period",
+							"start": "2026",
+							"icon": "code",
+							"label": "bergjohann.com",
+							"title": "bergjohann.com",
+							"description": {
+								"en": "My personal workshop for software architecture, coding, user experience and model making. I use this website to share projects, document experiments and write about what I learn along the way. It also gives me a place to use and develop Page Sections and Spatial Elements in practice.",
+								"de": "Meine persönliche Werkstatt für Softwarearchitektur, Coding, User Experience und Modellbau. Auf dieser Website teile ich Projekte, dokumentiere Experimente und schreibe darüber, was ich dabei lerne. Gleichzeitig kann ich Page Sections und Spatial Elements hier praktisch einsetzen und weiterentwickeln."
+							},
+							"tags": [
+								"SvelteKit",
+								{
+									"en": "Personal website",
+									"de": "Persönliche Website"
+								},
+								{
+									"en": "Experiments",
+									"de": "Experimente"
+								}
+							]
+						},
+						{
+							"id": "project-spatial-elements",
+							"type": "period",
+							"start": "2026-09-25",
+							"icon": "layers",
+							"label": "Spatial Elements",
+							"title": "Spatial Elements",
+							"description": {
+								"en": "Spatial Elements brings interactive 3D objects and website content together. Starting with a rendering core and a SvelteKit adapter, I am developing a foundation for presenting models alongside useful interfaces and contextual information. The project continues an interest that began with my early experiments in digital catalogues and 3D previews.",
+								"de": "Spatial Elements bringt interaktive 3D-Objekte und Website-Inhalte zusammen. Ausgehend von einem Rendering-Kern und einem SvelteKit-Adapter entwickle ich eine Grundlage, um Modelle mit passenden Oberflächen und Informationen zu verbinden. Das Projekt führt ein Interesse weiter, das mit meinen frühen Experimenten zu digitalen Katalogen und 3D-Vorschauen begann."
+							},
+							"tags": ["3D", "Svelte", "Open Source"],
 							"action": {
 								"label": {
 									"en": "Explore Spatial Elements",
@@ -153,37 +1482,26 @@
 								"href": "/projects/spatial-elements",
 								"variant": "primary"
 							}
-						}
-					]
-				},
-				{
-					"id": "page-sections",
-					"title": "Page Sections",
-					"icon": "layers",
-					"color": "#169b63",
-					"events": [
+						},
 						{
-							"id": "page-sections-repository",
-							"type": "point",
-							"date": "2026-11-06",
-							"icon": "book-open",
-							"title": {
-								"en": "A shared foundation for pages",
-								"de": "Eine gemeinsame Grundlage für Seiten"
-							},
+							"id": "project-page-sections",
+							"type": "period",
+							"start": "2026-11-06",
+							"icon": "layers",
+							"label": "Page Sections",
+							"title": "Page Sections",
 							"description": {
-								"en": "The first Page Sections repository commits and release preparation bring reusable Svelte components, navigation and project documentation together.",
-								"de": "Die ersten Repository-Commits und Release-Vorbereitungen von Page Sections bringen wiederverwendbare Svelte-Komponenten, Navigation und Projektdokumentation zusammen."
+								"en": "Page Sections provides reusable components for structuring and presenting website content. The project brings page sections, navigation and documentation together around a shared content model. I use it on this website and develop it alongside the needs of my own projects.",
+								"de": "Page Sections bietet wiederverwendbare Komponenten, um Website-Inhalte zu strukturieren und darzustellen. Das Projekt verbindet Seitenabschnitte, Navigation und Dokumentation über ein gemeinsames Inhaltsmodell. Ich nutze es auf dieser Website und entwickle es mit den Anforderungen meiner eigenen Projekte weiter."
 							},
-							"image": {
-								"src": "/images/projects/page-sections-light.webp",
-								"srcDark": "/images/projects/page-sections-dark.webp",
-								"alt": {
-									"en": "Layered page layouts with a hero, cards and a shared content grid",
-									"de": "Geschichtete Seitenlayouts mit Hero, Karten und gemeinsamem Inhaltsraster"
+							"tags": [
+								"Svelte",
+								{
+									"en": "Components",
+									"de": "Komponenten"
 								},
-								"objectFit": "contain"
-							},
+								"Open Source"
+							],
 							"action": {
 								"label": {
 									"en": "Explore Page Sections",
@@ -194,24 +1512,32 @@
 							}
 						},
 						{
-							"id": "page-sections-timeline",
+							"id": "project-page-sections-timeline",
 							"type": "point",
 							"date": "2026-11-24",
 							"icon": "git-pull-request",
+							"label": {
+								"en": "Page Sections · First timeline",
+								"de": "Page Sections · Erste Timeline"
+							},
 							"title": {
-								"en": "Interactive timelines",
-								"de": "Interaktive Timelines"
+								"en": "Page Sections 0.8.0 · Interactive timelines",
+								"de": "Page Sections 0.8.0 · Interaktive Timelines"
 							},
 							"description": {
-								"en": "Page Sections 0.8.0 adds interactive timelines and refines motion, popups and tooltips. This timeline uses the same component.",
-								"de": "Page Sections 0.8.0 ergänzt interaktive Timelines und verfeinert Animationen, Popups und Tooltips. Auch diese Timeline verwendet dieselbe Komponente."
+								"en": "Version 0.8.0 adds interactive timelines and refines motion, popups and tooltips. The component brings parallel areas of a person's life or a project's history together, with details opening at the selected event. This page uses that same timeline component.",
+								"de": "Version 0.8.0 ergänzt interaktive Timelines und verfeinert Animationen, Popups und Tooltips. Die Komponente verbindet parallele Lebensbereiche oder Projektverläufe und öffnet Details direkt am ausgewählten Ereignis. Auch diese Seite verwendet dieselbe Timeline-Komponente."
 							},
 							"tags": [
 								{
 									"en": "Components",
 									"de": "Komponenten"
 								},
-								"Svelte"
+								"Svelte",
+								{
+									"en": "Interaction design",
+									"de": "Interaktionsdesign"
+								}
 							],
 							"action": {
 								"label": {
@@ -219,6 +1545,268 @@
 									"de": "Mehr über Page Sections"
 								},
 								"href": "/projects/page-sections",
+								"variant": "secondary"
+							}
+						}
+					]
+				},
+				{
+					"id": "publications",
+					"title": {
+						"en": "Publications",
+						"de": "Veröffentlichungen"
+					},
+					"icon": "book-open",
+					"color": "#b87816",
+					"events": [
+						{
+							"id": "publication-woas-project-2012",
+							"type": "point",
+							"date": "2012-07",
+							"icon": "book-open",
+							"label": {
+								"en": "WOAS · Project introduction",
+								"de": "WOAS · Projektvorstellung"
+							},
+							"title": "The WOAS project: Web-oriented Automation System",
+							"description": {
+								"en": "Joint contribution to REV 2012 in Bilbao, Spain. The paper introduces the goals and early results of the WOAS research project, which explores an automation architecture based on web technologies.",
+								"de": "Gemeinsamer Beitrag zur REV 2012 in Bilbao, Spanien. Die Arbeit stellt Ziele und erste Ergebnisse des WOAS-Forschungsprojekts vor, das eine Automatisierungsarchitektur auf Basis von Webtechnologien untersucht."
+							},
+							"tags": [
+								"REV 2012",
+								"WOAS",
+								{
+									"en": "Automation",
+									"de": "Automatisierung"
+								}
+							],
+							"action": {
+								"label": {
+									"en": "View publication",
+									"de": "Veröffentlichung ansehen"
+								},
+								"href": "https://doi.org/10.1109/REV.2012.6293096",
+								"variant": "secondary"
+							}
+						},
+						{
+							"id": "publication-virtual-archery-3dui",
+							"type": "point",
+							"date": "2013-03",
+							"icon": "book-open",
+							"label": {
+								"en": "Virtual archery · 3DUI",
+								"de": "Virtuelles Bogenschießen · 3DUI"
+							},
+							"title": "Virtual archery with tangible interaction",
+							"description": {
+								"en": "Joint conference paper for IEEE 3DUI 2013 in Orlando. The work connects a physical bow with a virtual archery environment and explores interaction through a real object.",
+								"de": "Gemeinsamer Konferenzbeitrag zur IEEE 3DUI 2013 in Orlando. Die Arbeit verbindet einen echten Bogen mit einer virtuellen Bogenschießumgebung und untersucht die Interaktion über einen realen Gegenstand."
+							},
+							"tags": [
+								"IEEE 3DUI 2013",
+								{
+									"en": "Tangible interaction",
+									"de": "Greifbare Interaktion"
+								}
+							],
+							"action": {
+								"label": {
+									"en": "View publication",
+									"de": "Veröffentlichung ansehen"
+								},
+								"href": "https://doi.org/10.1109/3DUI.2013.6550199",
+								"variant": "secondary"
+							}
+						},
+						{
+							"id": "publication-etfa-2013",
+							"type": "point",
+							"date": "2013-09-12",
+							"icon": "book-open",
+							"label": {
+								"en": "WOAS · System architecture",
+								"de": "WOAS · Systemarchitektur"
+							},
+							"title": "Architecture of a Web-oriented Automation System",
+							"description": {
+								"en": "Joint conference contribution to ETFA 2013 in Cagliari, Italy. We describe an architecture that applies web technologies to industrial automation, including automation services and the integration of devices through virtual representations.",
+								"de": "Gemeinsamer Konferenzbeitrag zur ETFA 2013 in Cagliari, Italien. Wir beschreiben eine Architektur, die Webtechnologien auf die industrielle Automatisierung überträgt – mit Automatisierungsdiensten und der Einbindung von Geräten über virtuelle Repräsentationen."
+							},
+							"tags": [
+								"ETFA 2013",
+								{
+									"en": "Automation",
+									"de": "Automatisierung"
+								},
+								{
+									"en": "Web architecture",
+									"de": "Webarchitektur"
+								}
+							],
+							"action": {
+								"label": {
+									"en": "View publication",
+									"de": "Veröffentlichung ansehen"
+								},
+								"href": "https://doi.org/10.1109/ETFA.2013.6648011",
+								"variant": "secondary"
+							}
+						},
+						{
+							"id": "publication-mobile-virtual-archery",
+							"type": "point",
+							"date": "2013-11",
+							"icon": "book-open",
+							"label": {
+								"en": "Mobile virtual archery",
+								"de": "Mobiles virtuelles Bogenschießen"
+							},
+							"title": "Mobile virtual archery",
+							"description": {
+								"en": "Joint contribution to SIGGRAPH Asia 2013 in Hong Kong. The project brings virtual archery to a mobile setup, using a smartphone attached to a real bow as a view into a 3D environment.",
+								"de": "Gemeinsamer Beitrag zur SIGGRAPH Asia 2013 in Hongkong. Das Projekt überträgt virtuelles Bogenschießen auf einen mobilen Aufbau: Ein Smartphone an einem echten Bogen dient als Fenster in eine 3D-Umgebung."
+							},
+							"tags": [
+								"SIGGRAPH Asia 2013",
+								{
+									"en": "Mobile interaction",
+									"de": "Mobile Interaktion"
+								}
+							],
+							"action": {
+								"label": {
+									"en": "View publication",
+									"de": "Veröffentlichung ansehen"
+								},
+								"href": "https://doi.org/10.1145/2543651.2543684",
+								"variant": "secondary"
+							}
+						},
+						{
+							"id": "publication-mobile-virtual-archery-demo",
+							"type": "point",
+							"date": "2013-11",
+							"icon": "book-open",
+							"label": {
+								"en": "Mobile virtual archery · Demo",
+								"de": "Mobiles Bogenschießen · Demo"
+							},
+							"title": "Demonstration of mobile virtual archery",
+							"description": {
+								"en": "A separate demonstration contribution to SIGGRAPH Asia 2013 in Hong Kong, accompanying the mobile archery research. It presents the interaction between a real bow, sensors and a smartphone-based virtual environment.",
+								"de": "Ein eigenständiger Demonstrationsbeitrag zur SIGGRAPH Asia 2013 in Hongkong, begleitend zur Forschung am mobilen Bogensimulator. Im Mittelpunkt steht das Zusammenspiel von echtem Bogen, Sensorik und einer virtuellen Umgebung auf dem Smartphone."
+							},
+							"tags": [
+								"SIGGRAPH Asia 2013",
+								{
+									"en": "Demonstration",
+									"de": "Demonstration"
+								}
+							],
+							"action": {
+								"label": {
+									"en": "View publication",
+									"de": "Veröffentlichung ansehen"
+								},
+								"href": "https://doi.org/10.1145/2543651.2543658",
+								"variant": "secondary"
+							}
+						},
+						{
+							"id": "publication-cvmp-2013",
+							"type": "point",
+							"date": "2013-11-06",
+							"icon": "book-open",
+							"label": {
+								"en": "Virtual studio · Four states",
+								"de": "Virtuelles Studio · Vier Zustände"
+							},
+							"title": "Four Metamorphosis States in a Distributed Virtual (TV) Studio: Human, Cyborg, Avatar, and Bot",
+							"description": {
+								"en": "Joint contribution to CVMP 2013 in London. Using a distributed live production, the paper examines interaction between real performers and virtual objects across the states of human, cyborg, avatar and bot.",
+								"de": "Gemeinsamer Beitrag zur CVMP 2013 in London. Anhand einer verteilten Live-Produktion untersucht die Arbeit die Interaktion zwischen realen Darstellern und virtuellen Objekten in den Zuständen Mensch, Cyborg, Avatar und Bot."
+							},
+							"tags": [
+								"CVMP 2013",
+								{
+									"en": "Virtual studio",
+									"de": "Virtuelles Studio"
+								},
+								"Mixed Reality"
+							],
+							"action": {
+								"label": {
+									"en": "View publication",
+									"de": "Veröffentlichung ansehen"
+								},
+								"href": "https://vsvr.medien.hs-duesseldorf.de/publications/cvmp2013-vron-abstract.html",
+								"variant": "secondary"
+							}
+						},
+						{
+							"id": "publication-ace-2013",
+							"type": "point",
+							"date": "2013-11-13",
+							"icon": "book-open",
+							"label": {
+								"en": "Goin’ Goblins · Interaction design",
+								"de": "Goin’ Goblins · Interaktionsdesign"
+							},
+							"title": "Goin’ Goblins - Iterative Design of an Entertaining Archery Experience",
+							"description": {
+								"en": "Joint contribution to ACE 2013 in Boekelo, the Netherlands. We describe the iterative development of an archery experience that combines a real bow, sensors and a virtual 3D environment, with particular attention to convincing interaction and engaging gameplay.",
+								"de": "Gemeinsamer Beitrag zur ACE 2013 in Boekelo, Niederlande. Wir beschreiben die iterative Entwicklung eines Bogenschießerlebnisses mit echtem Bogen, Sensorik und virtueller 3D-Umgebung. Im Mittelpunkt stehen eine überzeugende Interaktion und ein unterhaltsames Spielerlebnis."
+							},
+							"tags": [
+								"ACE 2013",
+								{
+									"en": "Interaction design",
+									"de": "Interaktionsdesign"
+								},
+								{
+									"en": "Game experience",
+									"de": "Spielerlebnis"
+								}
+							],
+							"action": {
+								"label": {
+									"en": "View publication",
+									"de": "Veröffentlichung ansehen"
+								},
+								"href": "https://doi.org/10.1007/978-3-319-03161-3_20",
+								"variant": "secondary"
+							}
+						},
+						{
+							"id": "publication-rev-2014",
+							"type": "point",
+							"date": "2014-02-27",
+							"icon": "book-open",
+							"label": {
+								"en": "Automation services from the cloud",
+								"de": "Automatisierungsdienste aus der Cloud"
+							},
+							"title": "Automation Services from the Cloud",
+							"description": {
+								"en": "Joint conference contribution to REV 2014 in Porto, Portugal, on the use of cloud-based automation services. The work connects web-oriented architectures with industrial process control.",
+								"de": "Gemeinsamer Konferenzbeitrag zur REV 2014 in Porto, Portugal, über den Einsatz cloudbasierter Automatisierungsdienste. Die Arbeit verbindet weborientierte Architekturen mit industrieller Prozesssteuerung."
+							},
+							"tags": [
+								"REV 2014",
+								"Cloud",
+								{
+									"en": "Process control",
+									"de": "Prozesssteuerung"
+								}
+							],
+							"action": {
+								"label": {
+									"en": "View publication",
+									"de": "Veröffentlichung ansehen"
+								},
+								"href": "https://doi.org/10.1109/REV.2014.6784271",
 								"variant": "secondary"
 							}
 						}

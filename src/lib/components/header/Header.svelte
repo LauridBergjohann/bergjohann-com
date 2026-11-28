@@ -75,7 +75,7 @@
 	<PageHeader
 		items={menuItems}
 		closeKey={currentPath}
-		scrollBehavior="delayed"
+		scrollBehavior="fixed"
 		label={messages.navigation.main}
 		menuLabel={messages.navigation.open}
 		settingsLabel={messages.settings.title}
@@ -134,6 +134,10 @@
 </div>
 
 <style>
+	/* Let the package's desktop sticky header use the full page as its containing block. */
+	.site-header {
+		display: contents;
+	}
 	.mobile-search {
 		line-height: 1;
 	}

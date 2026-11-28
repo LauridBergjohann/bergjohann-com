@@ -23,7 +23,7 @@
 		"headingLevel": 1,
 		"spacing": "none",
 		"background": {
-			"color": "transparent",
+			"color": "transparentToMuted",
 			"size": "full"
 		},
 		"layout": "full",
@@ -55,11 +55,11 @@
 			"layout": "wide",
 			"spacing": "spacious",
 			"background": {
-				"color": "standard",
+				"color": "muted",
 				"size": "full"
 			},
 			"cardSize": "l",
-			"cardTone": "muted",
+			"cardTone": "standard",
 			"mediaAspect": "3/2",
 			"mediaFit": "contain",
 			"list": [

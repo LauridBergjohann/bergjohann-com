@@ -46,10 +46,10 @@ You can preview the production build with `npm run preview`.
 ### Page Sections integration
 
 Content pages use the published `@page-sections/core` and `@page-sections/svelte`
-packages, pinned to 0.8.0. No sibling checkout or workspace alias is needed.
+packages, pinned to 0.9.3. No sibling checkout or workspace alias is needed.
 
-The homepage collections select `cardTone: "muted"` in their JSON documents to
-separate cards from the standard section background. Panels use `tone` with the
+The homepage project cards select `cardTone: "standard"` against a muted section
+background. References use centered features with standard icon circles. Panels use `tone` with the
 same `standard`/`muted` palette; the imprint publisher explicitly selects muted.
 Navigation elevation, neutral menu text and hero eyebrow/paragraph spacing come
 from the package. Host preference groups share its `--ps-navigation-shadow` token
@@ -58,8 +58,10 @@ Primary action text uses the inverse surface color: white in light mode and dark
 text on the lighter teal accent in dark mode.
 
 - The localized content API serves public `PageData` and `SectionData` models with
-  site routing and SEO metadata. There is no `SectionTypeMap` augmentation or custom
-  renderer. Bilingual page documents live in `src/lib/server/data/pages/*.page.json`.
+  site routing and SEO metadata. There is no `SectionTypeMap` augmentation.
+  Bilingual page documents live in `src/lib/server/data/pages/*.page.json`.
+  The features renderer delegates layout to FeatureSection and resolves `brand:`
+  icon keys to local light/dark technology marks through the package's icon snippet.
 - `ContentPage.svelte` composes the package's `ContentPage`, `HeroSection` and `Sections`.
   Since 0.8.0, the hero is rendered explicitly as a child of the page.
   Artwork heroes, card grids (topics/projects), nested grids with text
@@ -67,11 +69,14 @@ text on the lighter teal accent in dark mode.
   built-in renderers. Legal bodies use `bodyLayout: 'narrow'`; addresses and email
   links remain semantic HTML. SvelteKit owns document titles and SEO.
 - Cards retain complete descriptions and equal heights within each row. Homepage
-  cards use size L and cover images; the whole card links to its destination. Demo images use
+  cards use size L and contain images; the whole card links to its destination. Demo images use
   a separate 3:2 media area with `mediaFit: 'contain'`, independent of text height.
 - `Header.svelte` supplies items, logo, search and preference controls to
   `Header`. The package owns the mobile menu below 1200px, settings below
-  1600px, and delayed scrolling (32px). Its canonical header is 1536px at 2XL.
+  1600px, and `scrollBehavior="fixed"` throughout the application. At XL and above it
+  scrolls into its docked position; smaller layouts remain fixed at the viewport top.
+  The host wrapper uses `display: contents` so it does not constrain desktop stickiness.
+  Its canonical header is 1536px at 2XL.
   Native disclosures and the site's search popover work without JavaScript.
 - `PageSectionsTheme.svelte` connects package components to the website theme
   store after mounting. Before hydration and without JavaScript, media follow
@@ -187,7 +192,7 @@ at / so the existing language detection remains available.
 
 ## Projects and biography content
 
-The homepage's project teaser and References grid live in
+The homepage's project teaser and References feature section live in
 `src/lib/server/data/pages/home.page.json`. The large overview cards live in
 `projects.page.json`; the two detail documents are `page-sections.page.json`
 and `spatial-elements.page.json`. They are served through the existing page API,
@@ -197,21 +202,20 @@ Edit the biography and timeline in **`src/lib/server/data/pages/about.page.json`
 The section with `id: "journey"` contains `categories[].events[]`. Every event
 has a stable ID, a `point` date or `period` start/end, and translated title and
 description. Optional `image`, Lucide `icon`, `tags` and `action` add details.
+The timeline renderer in `src/lib/components/content/Timeline.svelte` resolves the
+site's icon keys, including `school` and `university`, through the package's
+`eventIcon` snippet. Add further Lucide imports to its registry when introducing
+new keys; unknown keys fall back to the category icon, then `layers`.
 Dates use `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; an omitted period end means ongoing.
 Keep `start`/`end` in sync with the range you want to show, or remove them for
 automatic bounds. Remove or update `referenceDate` when adding ongoing events.
 Set `direction` to `ascending` or `descending` to choose chronological order.
 
-The initial timeline intentionally contains repository milestones, not inferred
-education or employment:
-
-- Spatial Elements repository initialized: 2026-09-25.
-- Page Sections initial commits/release preparation: 2026-11-06.
-- Page Sections 0.8.0 with timelines: 2026-11-24.
-
-These dates come from the respective repositories' Git histories. Replace or
-extend them with personal dates when ready. The biography draws only on the
-previous site's stated interests and Zeewijk model-making project.
+The author-maintained biography now includes work, projects, publications and
+education/certifications. It uses a full-width stage, an axis above the events
+and localized zoom, category, event and close labels.
+Keep these personal details and translations in the JSON document.
+References use feature size M, centered copy and linked icon circles.
 
 Project artwork and technology marks are hosted locally under
 `static/images/projects/` and `static/images/technology/`; their NOTICE files
@@ -219,7 +223,7 @@ record provenance. No remote image request is required.
 
 ## Package integration and upgrades
 
-Dependencies were refreshed against npm on 2026-11-24: Page Sections 0.8.0,
+Page Sections was updated from npm to 0.9.3 on 2026-11-28. The remaining toolchain is
 SvelteKit 3.4, Svelte 5.59, Vite 8.3, Vitest 5.1 and Playwright 1.65.
 TypeScript stays on the latest compatible 6.0 line: SvelteKit 3.4, svelte-check
 4.7 and typescript-eslint 8.74 do not yet accept TypeScript 7 in their peer ranges.
@@ -235,6 +239,6 @@ site behavior: API search, persisted preferences, locale URLs and branding.
 Lucide replaces Feather for interface icons. The package owns hover effects,
 motion, reduced-motion behavior and popup dismissal on scroll.
 
-Page Sections 0.8 still fixes some captions and accessibility labels in English. `components/content/package-messages.ts` bridges the date caption, close label, breadcrumbs, tags and mobile navigation labels
+`components/content/package-messages.ts` bridges remaining English close labels, breadcrumbs, tags and mobile navigation labels
 using `messages.components` from the site API (including SSR close labels).
 Remove the bridge when the package exposes those labels as properties.

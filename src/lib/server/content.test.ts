@@ -1,6 +1,7 @@
 ﻿import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import type { SectionData } from '@page-sections/core';
 import type { ContentPage } from '#lib/api/content.js';
 import { locales, pathFor } from '#lib/i18n/locale.js';
 import { findPageBySlug, getPage, getPages } from './content';
@@ -105,9 +106,19 @@ describe('localized page content', () => {
 		for (const locale of locales) {
 			const validPaths = new Set(getPages(locale).map((page) => pathFor(locale, page.slug)));
 			for (const page of getPages(locale)) {
+				const sectionIds = new Set([page.hero.id]);
+				function collectSections(sections: SectionData[]) {
+					for (const section of sections) {
+						sectionIds.add(section.id);
+						if (section.type === 'grid')
+							for (const block of section.blocks) collectSections(block.sections);
+					}
+				}
+				collectSections(page.sections);
 				visit(page, (value, path) => {
 					if (path.at(-1) !== 'href' || typeof value !== 'string') return;
-					if (value.startsWith('/')) expect(validPaths.has(value), value).toBe(true);
+					if (value.startsWith('#')) expect(sectionIds.has(value.slice(1)), value).toBe(true);
+					else if (value.startsWith('/')) expect(validPaths.has(value), value).toBe(true);
 					else expect(new URL(value).protocol).toMatch(/^(https:|mailto:)$/);
 				});
 			}

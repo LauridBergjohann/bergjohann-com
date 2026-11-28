@@ -38,6 +38,7 @@ describe('Page Sections content contract', () => {
 						'panel',
 						'grid',
 						'cardGrid',
+						'features',
 						'image',
 						'video',
 						'timeline'
