@@ -1,0 +1,4 @@
+Project artwork reused from the author's project websites on 2026-11-24.
+Page Sections: https://github.com/LauridBergjohann/page-sections (apps/website/static/hero-{light,dark}.webp and illustrations/page-layout.svg).
+Spatial Elements: https://github.com/LauridBergjohann/spatial-elements (apps/website/static/assets/website/hero-{light,dark}.webp and documentation/diagrams/collections.svg).
+Copyright Laurid Bergjohann. Source repositories licensed under MPL-2.0.

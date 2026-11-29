@@ -1,0 +1,206 @@
+{
+	"id": "page-sections",
+	"icon": "panels-top-left",
+	"slugs": {
+		"en": "projects/page-sections",
+		"de": "projekte/page-sections"
+	},
+	"title": "Page Sections",
+	"pageTitle": "Page Sections · Laurid Bergjohann",
+	"description": {
+		"en": "Reusable sections for content-driven websites. A shared system for layout, navigation and theme – from a simple page to an interactive timeline.",
+		"de": "Wiederverwendbare Sections für inhaltsgetriebene Websites. Ein gemeinsames System für Layout, Navigation und Theme – von der einfachen Seite bis zur interaktiven Timeline."
+	},
+	"breadcrumbs": [
+		{
+			"label": {
+				"en": "Projects",
+				"de": "Projekte"
+			},
+			"href": "/projects"
+		},
+		{
+			"label": "Page Sections"
+		}
+	],
+	"sections": [
+		{
+			"type": "hero",
+			"id": "page-sections-hero",
+			"title": "Page Sections",
+			"headline": "Page Sections",
+			"eyebrow": {
+				"en": "Svelte · Content & layout",
+				"de": "Svelte · Inhalte & Layout"
+			},
+			"headingLevel": 1,
+			"composition": "artwork",
+			"imageSide": "left",
+			"size": "l",
+			"spacing": "loose",
+			"layout": "wide",
+			"background": {
+				"color": "transparentToStandard",
+				"size": "full"
+			},
+			"introduction": {
+				"en": "Reusable sections for content-driven websites. A shared system for layout, navigation and theme – from a simple page to an interactive timeline.",
+				"de": "Wiederverwendbare Sections für inhaltsgetriebene Websites. Ein gemeinsames System für Layout, Navigation und Theme – von der einfachen Seite bis zur interaktiven Timeline."
+			},
+			"image": {
+				"src": "/images/projects/page-sections-light.webp",
+				"srcDark": "/images/projects/page-sections-dark.webp",
+				"alt": {
+					"en": "Layered page layouts with a hero, cards and a shared content grid",
+					"de": "Geschichtete Seitenlayouts mit Hero, Karten und gemeinsamem Inhaltsraster"
+				},
+				"objectFit": "contain"
+			},
+			"actions": [
+				{
+					"label": {
+						"en": "Explore the website",
+						"de": "Website entdecken"
+					},
+					"href": "https://page-sections.bergjohann.com/",
+					"variant": "primary"
+				},
+				{
+					"label": {
+						"en": "Package on npm",
+						"de": "Paket auf npm"
+					},
+					"href": "https://www.npmjs.com/package/@page-sections/svelte",
+					"variant": "secondary"
+				},
+				{
+					"label": {
+						"en": "Source on GitHub",
+						"de": "Quellcode auf GitHub"
+					},
+					"href": "https://github.com/LauridBergjohann/page-sections",
+					"variant": "secondary"
+				}
+			]
+		},
+		{
+			"type": "image",
+			"id": "idea",
+			"title": {
+				"en": "The idea",
+				"de": "Die Idee"
+			},
+			"headline": {
+				"en": "From content to a complete page.",
+				"de": "Von Inhalten zur fertigen Seite."
+			},
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"imageSide": "right",
+			"image": {
+				"src": "/images/projects/page-layout.svg",
+				"alt": {
+					"en": "A page layout with navigation, content sections and a footer",
+					"de": "Seitenlayout mit Navigation, Inhaltsabschnitten und Footer"
+				},
+				"aspect": "16/9",
+				"objectFit": "contain"
+			},
+			"description": {
+				"en": "I want to concentrate on content without rebuilding the same page structure each time. Page Sections provides heroes, text, images, cards, code and timelines in one responsive layout system. The same components supply navigation, buttons, popups and tooltips – including on this website.",
+				"de": "Ich möchte mich auf Inhalte konzentrieren, ohne die gleiche Seitenstruktur immer wieder neu zu bauen. Page Sections liefert Heroes, Texte, Bilder, Karten, Code und Timelines in einem gemeinsamen responsiven Layoutsystem. Dazu kommen Navigation, Buttons, Popups und Tooltips – auch auf dieser Website."
+			}
+		},
+		{
+			"type": "richText",
+			"id": "building-blocks",
+			"title": {
+				"en": "What it offers",
+				"de": "Was es bietet"
+			},
+			"headline": {
+				"en": "One system, many kinds of content.",
+				"de": "Ein System, viele Arten von Inhalt."
+			},
+			"layout": "narrow",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"blocks": [
+				{
+					"type": "list",
+					"items": [
+						{
+							"en": "Reusable Svelte 5 components with a framework-independent content model in @page-sections/core.",
+							"de": "Wiederverwendbare Svelte-5-Komponenten mit einem frameworkunabhängigen Inhaltsmodell in @page-sections/core."
+						},
+						{
+							"en": "Shared grids, spacing and theme tokens for coherent pages at different screen sizes.",
+							"de": "Gemeinsame Raster, Abstände und Theme-Tokens für stimmige Seiten auf unterschiedlichen Bildschirmgrößen."
+						},
+						{
+							"en": "HTML and server rendering first; interactions enhance the content in the browser.",
+							"de": "HTML und serverseitige Darstellung als Grundlage; Interaktionen ergänzen die Inhalte im Browser."
+						},
+						{
+							"en": "Serializable page data that can come from JSON, an API or a CMS.",
+							"de": "Serialisierbare Seitendaten, die aus JSON, einer API oder einem CMS kommen können."
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "panel",
+			"id": "explore",
+			"title": {
+				"en": "Try it",
+				"de": "Ausprobieren"
+			},
+			"headline": {
+				"en": "See it in action.",
+				"de": "Im Einsatz entdecken."
+			},
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"tone": "muted",
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"en": "The project website is built with Page Sections itself. Explore the components, try the examples and find the documentation for your own website.",
+						"de": "Die Projektwebsite ist selbst mit Page Sections gebaut. Entdecke die Komponenten, probiere die Beispiele aus und finde die Dokumentation für deine eigene Website."
+					}
+				}
+			],
+			"actions": [
+				{
+					"label": {
+						"en": "Open the project website",
+						"de": "Projektwebsite öffnen"
+					},
+					"href": "https://page-sections.bergjohann.com/",
+					"variant": "primary"
+				},
+				{
+					"label": {
+						"en": "Explore the other project",
+						"de": "Das andere Projekt entdecken"
+					},
+					"href": "/projects/spatial-elements",
+					"variant": "text"
+				}
+			]
+		}
+	]
+}

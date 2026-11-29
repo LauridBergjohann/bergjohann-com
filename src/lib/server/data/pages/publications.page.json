@@ -1,0 +1,587 @@
+{
+	"id": "publications",
+	"icon": "book-open",
+	"slugs": {
+		"en": "about/publications",
+		"de": "ueber-mich/veroeffentlichungen"
+	},
+	"title": {
+		"en": "Publications",
+		"de": "Veröffentlichungen"
+	},
+	"description": {
+		"en": "Selected publications on web-oriented automation, virtual environments and interaction design.",
+		"de": "Ausgewählte Veröffentlichungen zu weborientierter Automatisierung, virtuellen Umgebungen und Interaktionsdesign."
+	},
+	"sections": [
+		{
+			"type": "richText",
+			"id": "publications-introduction",
+			"title": {
+				"en": "Publications",
+				"de": "Veröffentlichungen"
+			},
+			"headline": {
+				"en": "Publications",
+				"de": "Veröffentlichungen"
+			},
+			"eyebrow": {
+				"en": "Research and practice",
+				"de": "Forschung und Praxis"
+			},
+			"headingLevel": 1,
+			"headingSize": "l",
+			"layout": "narrow",
+			"spacing": "spacious",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "In meinen Veröffentlichungen geht es um interaktive 3D-Anwendungen, neue Eingabegeräte und die Verbindung von Webtechnologien mit industrieller Automatisierung. Die Beiträge sind während meines Studiums und meiner Arbeit an der Hochschule Düsseldorf entstanden. Einige dieser Arbeiten habe ich auf internationalen Konferenzen selbst vorgestellt. Hier findest du meine Masterarbeit, wissenschaftliche Veröffentlichungen und zwei Artikel für Heise – jeweils mit einem kurzen Einblick und einem Link zum Weiterlesen.",
+						"en": "My publications explore interactive 3D applications, new input devices and the use of web technologies in industrial automation. They grew out of my studies and research at the University of Applied Sciences Düsseldorf. I presented several of these works at international conferences. Here you can find my master’s thesis, scientific papers and two articles for Heise, each with a brief introduction and a link to read more."
+					}
+				},
+				{
+					"type": "paragraph",
+					"variant": "muted",
+					"text": {
+						"en": "These works were published mainly under my former name, Laurid Meyer.",
+						"de": "Die Arbeiten sind weitestgehend unter meinem früheren Namen Laurid Meyer erschienen."
+					}
+				}
+			]
+		},
+		{
+			"type": "hero",
+			"id": "publication-master-thesis-2014-webgl-automation",
+			"title": {
+				"en": "WebGL for collaborative industrial automation",
+				"de": "WebGL für kollaborative Anlagenautomatisierung"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "left",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"en": "2014 · Master’s thesis · University of Applied Sciences Düsseldorf",
+				"de": "2014 · Masterarbeit · Hochschule Düsseldorf"
+			},
+			"headline": {
+				"en": "WebGL for collaborative industrial automation",
+				"de": "WebGL für kollaborative Anlagenautomatisierung"
+			},
+			"introduction": {
+				"en": "For my master’s thesis, I developed PIACS, a research prototype for operating and monitoring technical systems through a browser. Its interface connects process data with interactive 3D models and provides views for desktop, tablet and smartphone. A WebGL editor links plant models and controls to process data. I explored its use with the Fab21 model factory at the University of Applied Sciences Düsseldorf, among other examples.",
+				"de": "Für meine Masterarbeit habe ich PIACS entwickelt: einen Forschungsprototyp, der technische Anlagen über den Browser bedienbar macht. Die Oberfläche verbindet Prozessdaten mit interaktiven 3D-Modellen und bietet Ansichten für Desktop, Tablet und Smartphone. In einem WebGL-Editor lassen sich Anlagenmodelle und Bedienelemente mit Prozessdaten verknüpfen. Erprobt habe ich das unter anderem an der Modellfabrik Fab21 der Hochschule Düsseldorf."
+			},
+			"image": {
+				"src": "/images/publications/master-thesis-2014-webgl-automation.webp",
+				"alt": {
+					"de": "Aufgefächerte Seiten meiner Masterarbeit: Titelseite links, dahinter Systemarchitektur, responsive Weboberfläche, 3D-Editor und Fotos der Modellfabrik Fab21.",
+					"en": "Fanned pages of my master’s thesis: the title page on the left, followed by the system architecture, responsive web interface, 3D editor and photographs of the Fab21 model factory."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			}
+		},
+		{
+			"type": "hero",
+			"id": "publication-rev-2014-automation-cloud",
+			"title": {
+				"en": "Automation Services from the Cloud",
+				"de": "Automation Services from the Cloud"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "right",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "Speaker · Februar 2014 · REV 2014 · Porto, Portugal",
+				"en": "Speaker · February 2014 · REV 2014 · Porto, Portugal"
+			},
+			"headline": {
+				"en": "Automation Services from the Cloud",
+				"de": "Automation Services from the Cloud"
+			},
+			"introduction": {
+				"de": "Gemeinsam mit Reinhard Langmann habe ich untersucht, wie sich Automatisierungsfunktionen als Dienste bereitstellen lassen. Der Beitrag stellt das WOAS-Konzept vor: Webtechnologien verbinden eine gemeinsame Laufzeitumgebung, einzelne Dienste und virtuelle Geräte. An einem Prototyp zeigen wir das Zusammenspiel und vergleichen den Ansatz mit klassischen Automatisierungssystemen. Dabei geht es auch um neue Möglichkeiten, Funktionen flexibel zusammenzustellen und bereitzustellen. Unsere Arbeit habe ich auf der REV 2014 in Porto vorgestellt.",
+				"en": "Together with Reinhard Langmann, I explored how automation functions can be provided as services. The paper introduces the WOAS concept, which uses web technologies to connect a shared runtime, individual services and virtual devices. We demonstrate their interaction in a prototype and compare the approach with conventional automation systems, including new ways to compose and provide the functions an application needs. I presented our work at REV 2014 in Porto."
+			},
+			"image": {
+				"src": "/images/publications/rev-2014-automation-cloud.webp",
+				"alt": {
+					"de": "Aufgefächerte Originalseiten von „Automation Services from the Cloud“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
+					"en": "Original pages of “Automation Services from the Cloud” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			},
+			"actions": [
+				{
+					"label": {
+						"en": "View publication",
+						"de": "Veröffentlichung ansehen"
+					},
+					"href": "https://doi.org/10.1109/REV.2014.6784271",
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"type": "hero",
+			"id": "publication-siggraph-asia-2013-mobile-archery",
+			"title": {
+				"en": "Mobile virtual archery",
+				"de": "Mobile virtual archery"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "left",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "November 2013 · SIGGRAPH Asia · Hongkong",
+				"en": "November 2013 · SIGGRAPH Asia · Hong Kong"
+			},
+			"headline": {
+				"de": "Mobile virtual archery",
+				"en": "Mobile virtual archery"
+			},
+			"introduction": {
+				"de": "Für die mobile Variante unseres Bogenschieß-Simulators kombinierten wir einen echten Bogen mit einem Smartphone. Das Display wird zum Fenster in eine virtuelle Landschaft, während Sensoren das Spannen, Zielen und Lösen erfassen. So verbindet das System das spürbare Feedback des Bogens mit einer mobilen 3D-Anwendung. Zur SIGGRAPH Asia 2013 erschienen dazu zwei zusammengehörige Beiträge: eine Beschreibung des Projekts und ein eigener Beitrag zur Demonstration.",
+				"en": "For the mobile version of our archery simulator, we combined a real bow with a smartphone. Its screen acts as a window into a virtual landscape, while sensors capture drawing, aiming and releasing. The system connects the physical feedback of the bow with a mobile 3D application. Two related contributions were published for SIGGRAPH Asia 2013: one introducing the project and a separate paper documenting its demonstration."
+			},
+			"image": {
+				"src": "/images/publications/siggraph-asia-2013-mobile-archery.webp",
+				"alt": {
+					"de": "Titelkarte zu „Mobile virtual archery“ mit dem Logo der SIGGRAPH Asia 2013, dahinter das originale Projektfoto des mobilen Bogenschieß-Simulators.",
+					"en": "Title card for “Mobile virtual archery” with the SIGGRAPH Asia 2013 logo, with the original mobile virtual archery project photograph behind it."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			},
+			"actions": [
+				{
+					"label": {
+						"de": "Fachbeitrag ansehen",
+						"en": "View paper"
+					},
+					"href": "https://doi.org/10.1145/2543651.2543684",
+					"variant": "text"
+				},
+				{
+					"label": {
+						"de": "Demonstrationsbeitrag ansehen",
+						"en": "View demonstration paper"
+					},
+					"href": "https://doi.org/10.1145/2543651.2543658",
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"type": "hero",
+			"id": "publication-ace-2013-goin-goblins",
+			"title": {
+				"en": "Goin’ Goblins – Iterative Design of an Entertaining Archery Experience",
+				"de": "Goin’ Goblins – Iterative Design of an Entertaining Archery Experience"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "right",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "Speaker · November 2013 · ACE 2013 · Boekelo, Niederlande",
+				"en": "Speaker · November 2013 · ACE 2013 · Boekelo, The Netherlands"
+			},
+			"headline": {
+				"en": "Goin’ Goblins – Iterative Design of an Entertaining Archery Experience",
+				"de": "Goin’ Goblins – Iterative Design of an Entertaining Archery Experience"
+			},
+			"introduction": {
+				"de": "Aus unserem Bogenschieß-Simulator entstand mit Goin’ Goblins ein kleines 3D-Abenteuer für Messen und Ausstellungen. Gemeinsam entwickelten wir Spielwelt, Aufgaben und zusätzliche Interaktionen bis hin zu einem Modus für zwei Spieler. Der Beitrag beschreibt diesen schrittweisen Entwurfsprozess und die Erfahrungen mit Besuchern. Dabei zeigte sich auch, welche technisch interessanten Ideen in einer kurzen Spielsituation tatsächlich verständlich und unterhaltsam sind. Diesen Entwicklungsprozess habe ich auf der ACE 2013 in Boekelo vorgestellt.",
+				"en": "Goin’ Goblins grew from our archery simulator into a small 3D adventure for trade fairs and exhibitions. Together, we developed the game world, tasks and additional interactions, including a two-player mode. The paper follows this iterative design process and our experience with visitors. It also examines which technically interesting ideas remain understandable and enjoyable when people only have a short time to play. I presented this development process at ACE 2013 in Boekelo."
+			},
+			"image": {
+				"src": "/images/publications/ace-2013-goin-goblins.webp",
+				"alt": {
+					"de": "Aufgefächerte Originalseiten von „Goin’ Goblins – Iterative Design of an Entertaining Archery Experience“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
+					"en": "Original pages of “Goin’ Goblins – Iterative Design of an Entertaining Archery Experience” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			},
+			"actions": [
+				{
+					"label": {
+						"en": "View publication",
+						"de": "Veröffentlichung ansehen"
+					},
+					"href": "https://doi.org/10.1007/978-3-319-03161-3_20",
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"type": "hero",
+			"id": "publication-cvmp-2013-four-states",
+			"title": {
+				"en": "Four Metamorphosis States in a Distributed Virtual (TV) Studio: Human, Cyborg, Avatar, and Bot",
+				"de": "Four Metamorphosis States in a Distributed Virtual (TV) Studio: Human, Cyborg, Avatar, and Bot"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "left",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "November 2013 · CVMP 2013 · London, Vereinigtes Königreich",
+				"en": "November 2013 · CVMP 2013 · London, United Kingdom"
+			},
+			"headline": {
+				"en": "Four Metamorphosis States in a Distributed Virtual (TV) Studio: Human, Cyborg, Avatar, and Bot",
+				"de": "Four Metamorphosis States in a Distributed Virtual (TV) Studio: Human, Cyborg, Avatar, and Bot"
+			},
+			"introduction": {
+				"de": "Für eine verteilte Live-Produktion brachten wir Menschen und virtuelle Figuren in einer gemeinsamen Szene zusammen. Zwei räumlich getrennte Tracking-Systeme erfassten die Bewegungen der Darsteller; im virtuellen Studio begegneten sich Mensch, Cyborg, Avatar und Bot. Am Beispiel einer geworfenen virtuellen Scheibe beschreibt der Beitrag das Zusammenspiel von Tracking, Animation und Rendering sowie die unterschiedlichen Möglichkeiten, eine Figur zu steuern.",
+				"en": "For a distributed live production, we brought human performers and virtual characters together in a shared scene. Two tracking systems in separate locations captured the performers’ movements, bringing human, cyborg, avatar and bot into the virtual studio. Using a virtual disc passed between the characters, the paper explains how tracking, animation and rendering work together and explores different degrees of control over a character."
+			},
+			"image": {
+				"src": "/images/publications/cvmp-2013-four-states.webp",
+				"alt": {
+					"de": "Aufgefächerte Originalseiten von „Four metamorphosis states in a distributed Virtual (TV) Studio: Human, Cyborg, Avatar, Bot“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
+					"en": "Original pages of “Four metamorphosis states in a distributed Virtual (TV) Studio: Human, Cyborg, Avatar, Bot” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			},
+			"actions": [
+				{
+					"label": {
+						"en": "View publication",
+						"de": "Veröffentlichung ansehen"
+					},
+					"href": "https://vsvr.medien.hs-duesseldorf.de/publications/cvmp2013-vron-abstract.html",
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"type": "hero",
+			"id": "publication-etfa-2013-web-oriented-automation",
+			"title": {
+				"en": "Architecture of a Web-oriented Automation System",
+				"de": "Architecture of a Web-oriented Automation System"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "right",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "Speaker · September 2013 · ETFA 2013 · Cagliari, Italien",
+				"en": "Speaker · September 2013 · ETFA 2013 · Cagliari, Italy"
+			},
+			"headline": {
+				"en": "Architecture of a Web-oriented Automation System",
+				"de": "Architecture of a Web-oriented Automation System"
+			},
+			"introduction": {
+				"de": "In diesem Beitrag haben Reinhard Langmann und ich die Architektur eines webbasierten Automatisierungssystems beschrieben. Im Mittelpunkt stehen der gemeinsame Systemkern, austauschbare Automatisierungsdienste und die Anbindung realer Geräte über virtuelle Schnittstellen. Ein Demonstrator zeigt, wie sich daraus eine Anwendung zur Bedienung und Überwachung zusammensetzen lässt. Erste Tests und der Vergleich mit herkömmlichen Systemen ordnen die Möglichkeiten des Ansatzes ein. Die Architektur habe ich auf der ETFA 2013 in Cagliari vorgestellt.",
+				"en": "In this paper, Reinhard Langmann and I described the architecture of a web-oriented automation system. It focuses on the shared system kernel, interchangeable automation services and the connection of physical devices through virtual interfaces. A demonstrator shows how these parts can form an application for operation and monitoring. Initial tests and a comparison with conventional systems put the approach into context. I presented this architecture at ETFA 2013 in Cagliari."
+			},
+			"image": {
+				"src": "/images/publications/etfa-2013-web-oriented-automation.webp",
+				"alt": {
+					"de": "Aufgefächerte Originalseiten von „Architecture of a Web-oriented Automation System“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
+					"en": "Original pages of “Architecture of a Web-oriented Automation System” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			},
+			"actions": [
+				{
+					"label": {
+						"en": "View publication",
+						"de": "Veröffentlichung ansehen"
+					},
+					"href": "https://doi.org/10.1109/ETFA.2013.6648011",
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"type": "hero",
+			"id": "publication-ix-2013-08-leap-motion",
+			"title": {
+				"de": "Sprung nach vorn",
+				"en": "Sprung nach vorn"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "left",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "iX · Ausgabe 08/2013 · S. 60–67",
+				"en": "iX · Issue 08/2013 · pp. 60–67"
+			},
+			"headline": {
+				"de": "Sprung nach vorn",
+				"en": "Sprung nach vorn"
+			},
+			"introduction": {
+				"en": "Together with Christian Geiger, I examined the Leap Motion Controller, from its hardware and gesture recognition to developing custom applications. We explored how useful freehand gestures are for controlling a computer and where the limitations lie, including the lack of feedback and arm fatigue. Our article was featured on the cover of iX 08/2013.",
+				"de": "Gemeinsam mit Christian Geiger habe ich den Leap Motion Controller untersucht: von der Hardware und Gestenerkennung bis zur Entwicklung eigener Anwendungen. Uns interessierte, wie sinnvoll sich ein Computer mit freien Handbewegungen bedienen lässt und wo die Grenzen liegen – etwa bei fehlender Rückmeldung oder müden Armen. Mit dem Beitrag haben wir es auf die Titelseite der iX 08/2013 geschafft."
+			},
+			"image": {
+				"src": "/images/publications/ix-2013-08-leap-motion.webp",
+				"alt": {
+					"de": "Cover der iX 08/2013 links, dahinter ausgewählte Seiten des Artikels über den Leap Motion Controller in Lesereihenfolge.",
+					"en": "The cover of iX 08/2013 on the left, with selected pages of the Leap Motion Controller article fanned out behind it in reading order."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			},
+			"actions": [
+				{
+					"label": {
+						"de": "Ausgabe im Heise-Archiv ansehen",
+						"en": "View issue in the Heise archive"
+					},
+					"href": "https://www.heise.de/select/ix/archiv/2013/8",
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"type": "hero",
+			"id": "publication-3dui-2013-virtual-archery",
+			"title": {
+				"en": "Virtual Archery with Tangible Interaction",
+				"de": "Virtual Archery with Tangible Interaction"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "right",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "März 2013 · IEEE 3DUI · Orlando, USA",
+				"en": "March 2013 · IEEE 3DUI · Orlando, USA"
+			},
+			"headline": {
+				"en": "Virtual Archery with Tangible Interaction",
+				"de": "Virtual Archery with Tangible Interaction"
+			},
+			"introduction": {
+				"de": "Unser Bogenschieß-Simulator verbindet einen echten Bogen mit einer virtuellen 3D-Umgebung. Ein Dämpfungssystem ermöglicht das Spannen und Lösen ohne fliegenden Pfeil; Sensoren übertragen die Bewegungen in die Simulation. Gemeinsam entwickelten wir außerdem greifbare Bedienelemente für zusätzliche Interaktionen. Der Beitrag beschreibt den Aufbau und erste Erfahrungen mit Besuchern – mit dem Ziel, traditionelles Bogenschießen verständlich, körperlich erfahrbar und unterhaltsam zu machen.",
+				"en": "Our archery simulator connects a real bow to a virtual 3D environment. A damping system allows users to draw and release without firing an arrow, while sensors translate their movements into the simulation. We also developed tangible controls for additional interactions. The paper describes the system and early visitor feedback, aiming to make traditional archery understandable, physically engaging and enjoyable."
+			},
+			"image": {
+				"src": "/images/publications/3dui-2013-virtual-archery.webp",
+				"alt": {
+					"de": "Aufgefächerte Originalseiten von „Virtual Archery with Tangible Interaction“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
+					"en": "Original pages of “Virtual Archery with Tangible Interaction” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			},
+			"actions": [
+				{
+					"label": {
+						"en": "View publication",
+						"de": "Veröffentlichung ansehen"
+					},
+					"href": "https://doi.org/10.1109/3DUI.2013.6550199",
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"type": "hero",
+			"id": "publication-ct-hacks-2012-03-sphero",
+			"title": {
+				"de": "Kugelroboter steuern",
+				"en": "Kugelroboter steuern"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "left",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "c’t Hacks · Ausgabe 03/2012 · S. 132–138",
+				"en": "c’t Hacks · Issue 03/2012 · pp. 132–138"
+			},
+			"headline": {
+				"de": "Kugelroboter steuern",
+				"en": "Kugelroboter steuern"
+			},
+			"introduction": {
+				"en": "My first article for Heise explored Sphero, a robotic ball controlled with a smartphone. Together with Daniel Drochtert and Christian Geiger, I examined its hardware, sensors and programming interfaces. Using Android examples, we show how to program movements and read sensor data. We also explore using the robot itself as an input device.",
+				"de": "Mein erster Artikel für Heise drehte sich um Sphero, einen Kugelroboter, der sich per Smartphone steuern lässt. Gemeinsam mit Daniel Drochtert und Christian Geiger habe ich mir seine Hardware, Sensorik und Programmierschnittstellen angesehen. An Android-Beispielen zeigen wir, wie sich Bewegungen programmieren und Sensordaten auslesen lassen. Außerdem geht es darum, den Roboter selbst als Eingabegerät zu nutzen."
+			},
+			"image": {
+				"src": "/images/publications/ct-hacks-2012-03-sphero.webp",
+				"alt": {
+					"de": "Cover der c’t Hacks 03/2012 links, dahinter ausgewählte Seiten des Sphero-Artikels in Lesereihenfolge.",
+					"en": "The cover of c’t Hacks 03/2012 on the left, with selected pages of the Sphero article fanned out behind it in reading order."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			},
+			"actions": [
+				{
+					"label": {
+						"de": "Ausgabe im Heise-Archiv ansehen",
+						"en": "View issue in the Heise archive"
+					},
+					"href": "https://www.heise.de/select/make/archiv/2012/3",
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"type": "hero",
+			"id": "publication-rev-2012-woas-project",
+			"title": {
+				"en": "The WOAS project: Web-oriented Automation System",
+				"de": "The WOAS project: Web-oriented Automation System"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "right",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "Speaker · Juli 2012 · REV 2012 · Bilbao, Spanien",
+				"en": "Speaker · July 2012 · REV 2012 · Bilbao, Spain"
+			},
+			"headline": {
+				"en": "The WOAS project: Web-oriented Automation System",
+				"de": "The WOAS project: Web-oriented Automation System"
+			},
+			"introduction": {
+				"de": "Mit WOAS untersuchten wir, wie sich Webtechnologien für industrielle Automatisierung nutzen lassen. Dieser frühe Beitrag stellt die Ziele und ersten Ergebnisse des Forschungsprojekts vor. Im Mittelpunkt steht eine Architektur, in der Automatisierungsfunktionen über definierte Schnittstellen zusammenarbeiten können. Damit begann eine Arbeit an Diensten, Geräteanbindung und webbasierten Bedienoberflächen, die wir in späteren Veröffentlichungen weiter ausgeführt haben. Das Projekt habe ich auf der REV 2012 in Bilbao vorgestellt.",
+				"en": "In the WOAS project, we explored how web technologies could be used for industrial automation. This early contribution introduces the research goals and initial results. It focuses on an architecture in which automation functions can work together through defined interfaces. The project began a line of work on services, device integration and browser-based interfaces that we developed further in later publications. I presented the project at REV 2012 in Bilbao."
+			},
+			"image": {
+				"src": "/images/publications/rev-2012-woas-project.webp",
+				"alt": {
+					"de": "Titelkarte zu „The WOAS project“ mit dem REV-2012-Logo, dahinter originale Fotos der Universität Deusto in Bilbao.",
+					"en": "Title card for “The WOAS project” with the REV 2012 logo, with original photographs of the University of Deusto in Bilbao behind it."
+				},
+				"aspect": "16/9",
+				"objectFit": "contain",
+				"width": 1600,
+				"height": 900
+			},
+			"actions": [
+				{
+					"label": {
+						"en": "View publication",
+						"de": "Veröffentlichung ansehen"
+					},
+					"href": "https://doi.org/10.1109/REV.2012.6293096",
+					"variant": "text"
+				}
+			]
+		}
+	]
+}

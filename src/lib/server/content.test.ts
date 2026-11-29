@@ -1,8 +1,9 @@
 ﻿import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { ContentPage } from '$lib/api/content';
-import { locales, pathFor } from '$lib/i18n/locale';
+import type { SectionData } from '@page-sections/core';
+import type { ContentPage } from '#lib/api/content.js';
+import { locales, pathFor } from '#lib/i18n/locale.js';
 import { findPageBySlug, getPage, getPages } from './content';
 
 function visit(
@@ -36,20 +37,27 @@ describe('localized page content', () => {
 	it('does not expose mutable cached JSON documents through its responses', () => {
 		const original = getPage('en', '')!;
 		const response = getPage('en', '')!;
-		response.hero.headline = 'Changed by a consumer';
-		response.hero.actions![0].href = '/changed';
+		const hero = response.sections[0];
+		if (hero.type !== 'hero') throw new Error('Missing home hero');
+		hero.headline = 'Changed by a consumer';
+		hero.actions![0].href = '/changed';
 		response.slugs.de = 'changed';
 		response.sections.length = 0;
 		expect(getPage('en', '')).toEqual(original);
-		expect(getPage('de', '')?.hero.headline).toBe('Bleib neugierig. Erschaffe Neues.');
+		expect(getPage('de', '')?.sections[0].headline).toBe('Bleib neugierig. Erschaffe Neues.');
 	});
 	it('resolves each translated slug to the same page identity', () => {
 		const expectedIds = [
 			'home',
 			'blog',
 			'projects',
+			'page-sections',
+			'spatial-elements',
 			'workbench',
 			'about',
+			'career',
+			'publications',
+			'hobbies',
 			'privacy',
 			'imprint',
 			'sections'
@@ -71,8 +79,8 @@ describe('localized page content', () => {
 	});
 
 	it('returns translated text while exposing only slugs for the other language', () => {
-		expect(getPage('de', 'datenschutz')?.hero.headline).toBe('Datenschutzerklärung');
-		expect(getPage('en', 'privacy')?.hero.headline).toBe('Privacy Policy');
+		expect(getPage('de', 'datenschutz')?.sections[0].headline).toBe('Datenschutzerklärung');
+		expect(getPage('en', 'privacy')?.sections[0].headline).toBe('Privacy Policy');
 		for (const locale of locales) {
 			for (const page of getPages(locale)) {
 				visit(page, (value, path) => {
@@ -101,16 +109,38 @@ describe('localized page content', () => {
 
 	it('links only to existing pages in the active language or valid external destinations', () => {
 		for (const locale of locales) {
-			const validPaths = new Set(getPages(locale).map((page) => pathFor(locale, page.slug)));
-			for (const page of getPages(locale)) {
+			const pages = getPages(locale);
+			const targets = new Map(pages.map((page) => [pathFor(locale, page.slug), page]));
+			function anchors(page: ContentPage) {
+				const sectionIds = new Set<string>();
+				function collectSections(sections: SectionData[]) {
+					for (const section of sections) {
+						sectionIds.add(section.id);
+						if (section.type === 'grid')
+							for (const block of section.blocks) collectSections(block.sections);
+					}
+				}
+				collectSections(page.sections);
+				return sectionIds;
+			}
+			for (const page of pages) {
 				visit(page, (value, path) => {
 					if (path.at(-1) !== 'href' || typeof value !== 'string') return;
-					if (value.startsWith('/')) expect(validPaths.has(value), value).toBe(true);
-					else expect(new URL(value).protocol).toMatch(/^(https:|mailto:)$/);
+					if (value.startsWith('#') || value.startsWith('/')) {
+						const url = new URL(value, `https://bergjohann.com${pathFor(locale, page.slug)}`);
+						const target = targets.get(url.pathname.replace(/\/+$/, ''));
+						expect(target, value).toBeDefined();
+						if (target && url.hash)
+							expect(anchors(target).has(decodeURIComponent(url.hash.slice(1))), value).toBe(true);
+					} else expect(new URL(value).protocol).toMatch(/^(https:|mailto:)$/);
 				});
 			}
 		}
-		expect(getPage('de', '')?.hero.actions?.[0].href).toBe('/de/projekte');
-		expect(getPage('en', '')?.hero.actions?.[0].href).toBe('/en/projects');
+		expect(
+			getPage('de', '')?.sections.find((section) => section.type === 'hero')?.actions?.[0].href
+		).toBe('/de/projekte');
+		expect(
+			getPage('en', '')?.sections.find((section) => section.type === 'hero')?.actions?.[0].href
+		).toBe('/en/projects');
 	});
 });

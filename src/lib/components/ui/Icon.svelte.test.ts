@@ -4,10 +4,10 @@ import Icon from './Icon.svelte';
 
 it('updates the SVG when its icon or size changes', async () => {
 	const screen = await render(Icon, { props: { id: 'sun', size: 18 } });
-	expect(screen.container.querySelector('svg')).toHaveClass('feather-sun');
+	expect(screen.container.querySelector('svg')).toHaveClass('lucide-sun');
 	await screen.rerender({ id: 'moon', size: 32 });
 	const icon = screen.container.querySelector('svg');
-	expect(icon).toHaveClass('feather-moon');
+	expect(icon).toHaveClass('lucide-moon');
 	expect(icon).toHaveAttribute('width', '32');
 	expect(icon).toHaveAttribute('height', '32');
 });

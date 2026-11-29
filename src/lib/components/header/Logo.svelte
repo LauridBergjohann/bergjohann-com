@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Asset, PathnameWithSearchOrHash } from '$app/types';
+	import type { AssetPath, PathnameWithSearchOrHash } from '$app/types';
 	import { asset, resolve } from '$app/paths';
-	import type { Messages } from '$lib/i18n/messages';
+	import type { Messages } from '#lib/i18n/messages.js';
 	let { messages }: { messages: Messages } = $props();
 </script>
 
@@ -11,7 +11,7 @@
 	class="brand"
 >
 	<img
-		src={asset(messages.brand.logoLight as Asset)}
+		src={asset(messages.brand.logoLight as AssetPath)}
 		alt=""
 		width="645"
 		height="154"
@@ -19,7 +19,7 @@
 	/>
 
 	<img
-		src={asset(messages.brand.logoDark as Asset)}
+		src={asset(messages.brand.logoDark as AssetPath)}
 		alt=""
 		width="645"
 		height="154"

@@ -1,12 +1,20 @@
-import { site } from '$lib/site';
-import { pathFor, type Locale } from '$lib/i18n/locale';
-import type { Messages } from '$lib/i18n/messages';
+import { site } from '#lib/site.js';
+import { pathFor, type Locale } from '#lib/i18n/locale.js';
+import type { Messages } from '#lib/i18n/messages.js';
 
 type TextMessages = Omit<Messages, 'links' | 'brand' | 'settings'> & {
 	settings: Omit<Messages['settings'], 'names'>;
 };
 const translations: Record<Locale, TextMessages> = {
 	en: {
+		components: {
+			date: 'Date',
+			closePopup: 'Close popup',
+			breadcrumb: 'Breadcrumb',
+			mobilePages: 'Mobile pages',
+			tags: 'Tags',
+			showPagesIn: 'Show pages in {title}'
+		},
 		error: {
 			notFound: 'Page not found',
 			failed: 'Something went wrong',
@@ -55,7 +63,7 @@ const translations: Record<Locale, TextMessages> = {
 			error: 'Search is currently unavailable. Please try again.'
 		},
 		footer: {
-			tagline: 'UX · Engineering · Model Worlds',
+			tagline: 'Software Architecture · UX · 3D Interactions',
 			navigation: 'Footer navigation',
 			social: 'Social media',
 			source: 'GitHub',
@@ -65,6 +73,14 @@ const translations: Record<Locale, TextMessages> = {
 		}
 	},
 	de: {
+		components: {
+			date: 'Datum',
+			closePopup: 'Popup schließen',
+			breadcrumb: 'Brotkrumennavigation',
+			mobilePages: 'Mobile Seitennavigation',
+			tags: 'Schlagwörter',
+			showPagesIn: 'Seiten in {title} anzeigen'
+		},
 		error: {
 			notFound: 'Seite nicht gefunden',
 			failed: 'Etwas ist schiefgelaufen',
@@ -113,7 +129,7 @@ const translations: Record<Locale, TextMessages> = {
 			error: 'Die Suche ist gerade nicht verfügbar. Bitte versuche es erneut.'
 		},
 		footer: {
-			tagline: 'UX · Softwareentwicklung · Modellwelten',
+			tagline: 'Softwarearchitektur · UX · 3D Interaktionen',
 			navigation: 'Fußnavigation',
 			social: 'Soziale Medien',
 			source: 'GitHub',

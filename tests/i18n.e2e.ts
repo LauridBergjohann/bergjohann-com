@@ -6,15 +6,65 @@ const pagePairs = [
 	{ en: '', de: '' },
 	{ en: 'blog', de: 'blog' },
 	{ en: 'projects', de: 'projekte' },
+	{ en: 'projects/page-sections', de: 'projekte/page-sections' },
+	{ en: 'projects/spatial-elements', de: 'projekte/spatial-elements' },
 	{ en: 'workbench', de: 'werkbank' },
 	{ en: 'about', de: 'ueber-mich' },
+	{ en: 'about/career', de: 'ueber-mich/werdegang' },
+	{ en: 'about/publications', de: 'ueber-mich/veroeffentlichungen' },
+	{ en: 'about/hobbies', de: 'ueber-mich/hobbies' },
 	{ en: 'privacy', de: 'datenschutz' },
 	{ en: 'imprint', de: 'impressum' }
 ] as const;
 
 const pathFor = (locale: 'en' | 'de', slug: string) => `/${locale}${slug ? `/${slug}` : ''}`;
 const languageLink = (page: Page, locale: 'en' | 'de') =>
-	page.locator(`a[hreflang="${locale}"]:visible`);
+	page.locator(`[data-header-language]:visible a[href*="/${locale}"]`);
+
+for (const locale of ['de', 'en'] as const) {
+	for (const width of [390, 1800]) {
+		test(`menu selection follows anchored client navigation in ${locale} at ${width}px`, async ({
+			page
+		}) => {
+			const about = pathFor(locale, locale === 'de' ? 'ueber-mich' : 'about');
+			const career = `${about}/${locale === 'de' ? 'werdegang' : 'career'}`;
+			const publications = `${about}/${locale === 'de' ? 'veroeffentlichungen' : 'publications'}`;
+			await page.setViewportSize({ width, height: 1000 });
+			await page.goto(career);
+			await expect(page.locator('[data-header-appearance] button').first()).toBeEnabled();
+			await page.evaluate(() => {
+				document.documentElement.dataset.navigationDocument = 'original';
+			});
+
+			async function expectSelection(href: string) {
+				for (const menu of ['.desktop-menu', '.mobile-menu']) {
+					await expect(page.locator(`${menu} a[href="${about}"]`)).toHaveClass(/\bactive\b/);
+					await expect(page.locator(`${menu} a[aria-current="page"]`)).toHaveAttribute(
+						'href',
+						href
+					);
+				}
+				if (width >= 1200) {
+					await expect(page.locator('.ps-main-menu')).toHaveAttribute(
+						'data-ps-selection-ready',
+						''
+					);
+				}
+				await expect(page.locator('html')).toHaveAttribute('data-navigation-document', 'original');
+			}
+
+			await expectSelection(career);
+			// The authored link includes a trailing slash before its fragment.
+			await page.locator('main a[href$="/#publications-introduction"]').first().click();
+			await expect(page).toHaveURL(new RegExp(`${publications}/?#publications-introduction$`));
+			await expectSelection(publications);
+			await page.goBack();
+			await expectSelection(career);
+			await page.goForward();
+			await expectSelection(publications);
+		});
+	}
+}
 
 function untranslatedObjects(value: unknown, path = ''): string[] {
 	if (!value || typeof value !== 'object') return [];
@@ -79,10 +129,24 @@ for (const slugs of pagePairs) {
 				expect(typeof data.title).toBe('string');
 				expect(typeof data.description).toBe('string');
 				expect(untranslatedObjects(data)).toEqual([]);
+				const breadcrumb = page.locator('.breadcrumbs nav');
+				if (!slugs[locale]) {
+					await expect(breadcrumb).toHaveCount(0);
+				} else {
+					await expect(breadcrumb).toBeVisible();
+					await expect(breadcrumb.locator('.home a')).toHaveAttribute('href', `/${locale}`);
+					await expect(breadcrumb.locator('.home svg')).toBeVisible();
+					await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(data.title);
+					const parentSlug = slugs[locale].split('/').slice(0, -1).join('/');
+					if (parentSlug) {
+						await expect(breadcrumb.locator(`a[href="/${locale}/${parentSlug}"]`)).toBeVisible();
+					}
+				}
 				responses.push(data);
 			}
 			expect(structureOf(responses[0].sections)).toEqual(structureOf(responses[1].sections));
-			if (slugs.en !== 'blog') expect(responses[0].title).not.toBe(responses[1].title);
+			if (slugs.en !== 'blog' && !slugs.en.startsWith('projects/'))
+				expect(responses[0].title).not.toBe(responses[1].title);
 		} finally {
 			await context.close();
 		}
@@ -120,7 +184,7 @@ test('server language detection and mobile language links work without JavaScrip
 		await page.locator('.ps-navigation .settings > summary').click();
 		const popup = page.locator('.ps-navigation .settings-panel');
 		await expect(popup).toBeVisible();
-		await expect(popup.getByRole('group').first().locator('a[hreflang="en"]')).toBeVisible();
+		await expect(popup.getByRole('group').first().locator('a[href*="/en"]')).toBeVisible();
 		await languageLink(page, 'en').click();
 		expect(new URL(page.url()).pathname).toBe('/en/privacy');
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy Policy');
@@ -272,7 +336,7 @@ test('mobile navigation and search remain usable without JavaScript', async ({
 			.getByRole('link', { name: 'Projekte', exact: true })
 			.click();
 		await expect(page).toHaveURL(/\/de\/projekte$/);
-		await page.locator('button[popovertarget="mobile-search"]').click();
+		await page.locator('.mobile-search > summary').click();
 		await page.locator('#mobile-search input[name="q"]').fill('Projekte');
 		await page.locator('#mobile-search button[type="submit"]').click();
 		await expect(page).toHaveURL(/\/de\/suche\?q=Projekte$/);

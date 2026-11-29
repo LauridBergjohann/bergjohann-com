@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
+	import { localizePackage, type PackageMessages } from './package-messages';
 	import { PageShell } from '@page-sections/svelte';
-	import { themePreference, type ThemePreference } from '$lib/theme';
-	let { children }: { children: Snippet } = $props();
+	import { themePreference, type ThemePreference } from '#lib/theme.js';
+	let { children, messages }: { children: Snippet; messages: PackageMessages } = $props();
 	// Subscribe only in the browser: the existing store owns system/session preferences.
 	// Undefined on the server lets package images use prefers-color-scheme without JS.
 	let mode = $state<ThemePreference>();
@@ -13,7 +14,7 @@
 	);
 </script>
 
-<div class="site-page-sections">
+<div class="site-page-sections" use:localizePackage={messages}>
 	<PageShell
 		{mode}
 		theme={{

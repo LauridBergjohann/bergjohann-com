@@ -1,0 +1,401 @@
+{
+	"id": "hobbies",
+	"icon": "heart",
+	"slugs": {
+		"en": "about/hobbies",
+		"de": "ueber-mich/hobbies"
+	},
+	"title": {
+		"en": "Hobbies and Interests",
+		"de": "Hobbies und Interessen"
+	},
+	"description": {
+		"en": "Model making, interactive 3D and my own software projects give me room to explore ideas and build things.",
+		"de": "Modellbau, interaktives 3D und eigene Softwareprojekte geben mir Raum, Ideen auszuprobieren und Dinge zu bauen."
+	},
+	"sections": [
+		{
+			"id": "hobbies-hero",
+			"type": "hero",
+			"title": {
+				"de": "Hobbys und Interessen",
+				"en": "Hobbies and interests"
+			},
+			"composition": "overlay",
+			"size": "s",
+			"headingLevel": 1,
+			"headingSize": "l",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "Hobbys und Interessen",
+				"en": "Hobbies and interests"
+			},
+			"headline": {
+				"de": "Was ich sonst gerne mache.",
+				"en": "What I enjoy outside work."
+			},
+			"introduction": {
+				"de": "Ich fahre gerne Fahrrad, gehe regelmäßig segeln und beschäftige mich mit Modellbau. Auch Softwareentwicklung gehört für mich in die Freizeit: Mit Page Sections und Spatial Elements setze ich eigene Ideen um.",
+				"en": "I enjoy cycling, sailing and building models. Software development is also part of my free time: Page Sections and Spatial Elements are two projects where I put my own ideas into practice."
+			}
+		},
+		{
+			"id": "hobbies-sailing",
+			"type": "hero",
+			"title": {
+				"de": "Segeln",
+				"en": "Sailing"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "left",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "Segeln",
+				"en": "Sailing"
+			},
+			"headline": {
+				"de": "Gerne auf dem Wasser.",
+				"en": "Happy on the water."
+			},
+			"introduction": {
+				"de": "2010 habe ich meinen Motorboot- und Segelschein gemacht und gehe seitdem regelmäßig segeln. Besonders gerne bin ich in Friesland in den Niederlanden unterwegs. Am meisten Spaß macht es mir, wenn ich mit Freunden segeln gehe und wir die Zeit auf dem Wasser gemeinsam verbringen.",
+				"en": "I earned my motorboat and sailing qualifications in 2010 and have sailed regularly ever since. I particularly enjoy sailing in Friesland in the Netherlands. What I enjoy most is going sailing with friends and spending time on the water together."
+			},
+			"image": {
+				"src": "/images/hobbies/sailing.webp",
+				"alt": {
+					"en": "Laurid Bergjohann sailing with another person aboard the boat.",
+					"de": "Laurid Bergjohann beim Segeln mit einer weiteren Person an Bord."
+				},
+				"width": 1360,
+				"height": 765,
+				"aspect": "16/9",
+				"objectFit": "contain"
+			}
+		},
+		{
+			"id": "hobbies-cycling",
+			"type": "hero",
+			"title": {
+				"de": "Radfahren",
+				"en": "Cycling"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "right",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "Radfahren",
+				"en": "Cycling"
+			},
+			"headline": {
+				"de": "Am liebsten auf zwei Rädern.",
+				"en": "Preferably on two wheels."
+			},
+			"introduction": {
+				"de": "Mit 15 habe ich angefangen, für eine örtliche Apotheke Medikamente mit dem Fahrrad auszuliefern. Von 2001 bis 2006 war das mein Nebenjob. Für mich fühlte es sich an, als würde ich für etwas bezahlt, das ich ohnehin gerne machte. Auch die Begegnungen mit den Menschen, denen ich die Medikamente brachte, haben mich geprägt. Die Freude am Radfahren begleitet mich bis heute.",
+				"en": "At 15, I started delivering medicines by bicycle for a local pharmacy. It was my part-time job from 2001 to 2006. To me, it felt like being paid to do something I already enjoyed. Meeting the people I delivered to also left a lasting impression on me. The enjoyment of cycling has stayed with me ever since."
+			},
+			"image": {
+				"src": "/images/hobbies/cycling-courier.webp",
+				"alt": {
+					"en": "Laurid Bergjohann with his bicycle during his time as a bicycle courier.",
+					"de": "Laurid Bergjohann mit seinem Fahrrad während seiner Zeit als Fahrradkurier."
+				},
+				"width": 1600,
+				"height": 900,
+				"aspect": "16/9",
+				"objectFit": "contain"
+			}
+		},
+		{
+			"id": "hobbies-aviation",
+			"type": "hero",
+			"title": {
+				"de": "Luftfahrt und RC-Flugmodelle",
+				"en": "Aviation and RC model aircraft"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "left",
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"textBackground": false,
+			"eyebrow": {
+				"de": "Luftfahrt und RC-Flugmodelle",
+				"en": "Aviation and RC model aircraft"
+			},
+			"headline": {
+				"de": "Begeisterung fürs Fliegen.",
+				"en": "A fascination with flight."
+			},
+			"introduction": {
+				"de": "Luftfahrt begeistert mich, besonders Hubschrauber, aber auch Segelflugzeuge und Wasserflugzeuge. Da die großen Vorbilder mein Budget etwas überschreiten, lebe ich diese Begeisterung lieber im Kleinen aus: Ich baue und fliege ferngesteuerte Flugzeuge und Helikopter. Mehr zu meinen Modellen und der Technik dahinter gibt es in der Werkbank.",
+				"en": "Aviation fascinates me, especially helicopters, but also gliders and seaplanes. Full-size aircraft are a little beyond my budget, so I pursue this interest on a smaller scale: I build and fly radio-controlled planes and helicopters. You can find more about my models and the technology behind them in the Workbench section."
+			},
+			"image": {
+				"src": "/images/hobbies/aviation-helicopter.webp",
+				"alt": {
+					"de": "Laurid Bergjohann im Cockpit eines Hubschraubers.",
+					"en": "Laurid Bergjohann in a helicopter cockpit."
+				},
+				"width": 1600,
+				"height": 900,
+				"aspect": "16/9",
+				"objectFit": "contain"
+			},
+			"actions": [
+				{
+					"label": {
+						"de": "Zur Werkbank",
+						"en": "Explore the workbench"
+					},
+					"href": {
+						"de": "/de/werkbank/",
+						"en": "/en/workbench/"
+					},
+					"variant": "secondary"
+				}
+			]
+		},
+		{
+			"id": "hobbies-model-making",
+			"type": "grid",
+			"title": {
+				"de": "Modellbau",
+				"en": "Model making"
+			},
+			"eyebrow": {
+				"de": "Modellbau",
+				"en": "Model making"
+			},
+			"headline": {
+				"de": "Kleine Welten mit viel Technik.",
+				"en": "Small worlds, working details."
+			},
+			"introduction": {
+				"de": "Zum Modellbau bin ich durch meinen Vater und Großvater gekommen. Besonders mag ich Modelle, die sich bewegen, steuern lassen oder leuchten. Eine meiner kleinen Welten ist Zeewijk, eine fiktive niederländische Stadt im Maßstab H0. Mehr dazu und zu meinen anderen Modellbauprojekten gibt es in meiner Werkbank.",
+				"en": "My father and grandfather introduced me to model making. I especially enjoy models that move, respond to controls or light up. One of my miniature worlds is Zeewijk, a fictional Dutch town in H0 scale. My workbench has more about this and my other model-making projects."
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"blocks": [
+				{
+					"id": "hobbies-model-gallery-block",
+					"span": {
+						"xs": 4,
+						"s": 6,
+						"m": 8,
+						"l": 12
+					},
+					"sections": [
+						{
+							"id": "hobbies-model-gallery",
+							"type": "carousel",
+							"title": {
+								"de": "Einblicke in Zeewijk",
+								"en": "A look at Zeewijk"
+							},
+							"layout": "inherit",
+							"spacing": "none",
+							"background": {
+								"color": "transparent",
+								"size": "full"
+							},
+							"cardSize": "l",
+							"cardShadow": false,
+							"cardTone": "standard",
+							"mediaAspect": "4/3",
+							"mediaFit": "cover",
+							"mediaHoverZoom": false,
+							"contentPlacement": "overlay",
+							"textTone": "light",
+							"controls": true,
+							"list": [
+								{
+									"id": "hobbies-gallery-bridges",
+									"title": {
+										"en": "Bridges and buildings",
+										"de": "Brücken und Gebäude"
+									},
+									"image": {
+										"src": "/images/hobbies/zeewijk-bridges.webp",
+										"alt": {
+											"en": "A church, bridges and station building on my Zeewijk model railway.",
+											"de": "Kirche, Brücken und Bahnhofsgebäude auf meiner Modellbahnanlage Zeewijk."
+										},
+										"width": 1600,
+										"height": 1200,
+										"aspect": "4/3",
+										"objectFit": "cover"
+									}
+								},
+								{
+									"id": "hobbies-gallery-rescue-station",
+									"title": {
+										"en": "Beach rescue station",
+										"de": "Rettungsstation am Strand"
+									},
+									"image": {
+										"src": "/images/hobbies/zeewijk-rescue-station.webp",
+										"alt": {
+											"en": "A model beach rescue station with an orange vehicle, beachgoers and a yellow train in the background.",
+											"de": "Eine Rettungsstation mit orangefarbenem Fahrzeug, Strandgästen und einem gelben Zug im Hintergrund."
+										},
+										"width": 1600,
+										"height": 1200,
+										"aspect": "4/3",
+										"objectFit": "cover"
+									}
+								},
+								{
+									"id": "hobbies-gallery-beach",
+									"title": {
+										"en": "Small scenes by the water",
+										"de": "Kleine Szenen am Wasser"
+									},
+									"image": {
+										"src": "/images/hobbies/zeewijk-beach.webp",
+										"alt": {
+											"en": "Miniature figures on Zeewijk’s beach, with a shelter, surfboards and small beach huts.",
+											"de": "Miniaturfiguren am Strand von Zeewijk, mit einem Unterstand, Surfboards und kleinen Strandhütten."
+										},
+										"width": 1440,
+										"height": 1080,
+										"aspect": "4/3",
+										"objectFit": "cover"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "hobbies-workbench-link-block",
+					"span": {
+						"xs": 4,
+						"s": 6,
+						"m": 8,
+						"l": 12
+					},
+					"sections": [
+						{
+							"id": "hobbies-workbench-link",
+							"type": "richText",
+							"title": {
+								"de": "Zur Werkbank",
+								"en": "Explore the workbench"
+							},
+							"layout": "inherit",
+							"spacing": "none",
+							"background": {
+								"color": "transparent",
+								"size": "full"
+							},
+							"blocks": [
+								{
+									"type": "paragraph",
+									"text": [
+										{
+											"type": "link",
+											"text": {
+												"de": "Zur Werkbank",
+												"en": "Explore the workbench"
+											},
+											"href": {
+												"en": "/en/workbench/",
+												"de": "/de/werkbank/"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "hobbies-software",
+			"type": "panel",
+			"title": {
+				"de": "Softwareentwicklung",
+				"en": "Software development"
+			},
+			"eyebrow": {
+				"de": "Softwareentwicklung",
+				"en": "Software development"
+			},
+			"headline": {
+				"de": "Eigene Ideen in Code umsetzen.",
+				"en": "Turning my own ideas into code."
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"tone": "muted",
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Softwareentwicklung ist mein Beruf und ein Hobby. Auch in meiner Freizeit arbeite ich gerne an eigenen Ideen und entwickle Werkzeuge wie Page Sections und Spatial Elements. Im Projektbereich zeige ich, was daraus entsteht.",
+						"en": "Software development is both my job and a hobby. In my free time, I enjoy working on my own ideas and building tools such as Page Sections and Spatial Elements. My projects section shows what comes out of that work."
+					}
+				}
+			],
+			"actions": [
+				{
+					"label": {
+						"de": "Zu meinen Projekten",
+						"en": "Explore my projects"
+					},
+					"href": {
+						"en": "/en/projects/",
+						"de": "/de/projekte/"
+					},
+					"variant": "primary"
+				}
+			]
+		}
+	]
+}

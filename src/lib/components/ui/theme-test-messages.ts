@@ -1,4 +1,4 @@
-import type { Messages } from '$lib/i18n/messages';
+import type { Messages } from '#lib/i18n/messages.js';
 /** Minimal API message fixture used by theme integration tests. */
 export const themeMessages = {
 	settings: { appearance: 'Appearance' },

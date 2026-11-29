@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import Searchbox from './Searchbox.svelte';
-import type { Messages } from '$lib/i18n/messages';
+import type { Messages } from '#lib/i18n/messages.js';
 const messages = {
 	search: {
 		label: 'Search',

@@ -1,5 +1,6 @@
 {
 	"id": "home",
+	"icon": "house",
 	"slugs": {
 		"en": "",
 		"de": ""
@@ -12,313 +13,246 @@
 		"en": "A personal workshop for user experience, user interfaces, software architecture, and model making.",
 		"de": "Eine persönliche Werkstatt für User Experience, Benutzeroberflächen, Softwarearchitektur und Modellbau."
 	},
-	"hero": {
-		"id": "home-hero",
-		"type": "hero",
-		"composition": "artwork",
-		"title": {
-			"en": "Stay curious. Build things.",
-			"de": "Bleib neugierig. Erschaffe Neues."
-		},
-		"headingLevel": 1,
-		"spacing": "none",
-		"background": {
-			"color": "transparentToStandard",
-			"size": "full"
-		},
-		"layout": "full",
-		"size": "l",
-		"headline": {
-			"en": "Stay curious. Build things.",
-			"de": "Bleib neugierig. Erschaffe Neues."
-		},
-		"introduction": {
-			"en": "Exploring user experience, software architecture, and small worlds. A space for ideas, experiments, and things made by hand.",
-			"de": "User Experience, Softwarearchitektur und kleine Welten entdecken. Ein Ort für Ideen, Experimente und Dinge, die von Hand entstehen."
-		},
-		"eyebrow": {
-			"en": "Laurid Bergjohann |  UX · Architecture · Coding",
-			"de": "Laurid Bergjohann | UX · Architektur · Coding"
-		},
-		"textBackground": false,
-		"image": {
-			"src": "/images/heroes/home-light.png",
-			"srcDark": "/images/heroes/home.png",
-			"alt": "",
-			"objectFit": "contain"
-		},
-		"actions": [
-			{
-				"href": "/projects",
-				"label": {
-					"en": "Explore my projects",
-					"de": "Entdecke meine Projekte"
-				},
-				"variant": "primary"
-			},
-			{
-				"href": "/about",
-				"label": {
-					"en": "A little about me",
-					"de": "Ein wenig über mich"
-				}
-			}
-		]
-	},
 	"sections": [
 		{
-			"id": "themen",
-			"type": "cardGrid",
-			"cardSize": "l",
-			"mediaFit": "cover",
-			"cardTone": "muted",
-			"itemSpan": {
-				"xs": 4,
-				"s": 3,
-				"m": 4,
-				"l": 4
-			},
-			"eyebrow": {
-				"en": "01 / Topics",
-				"de": "01 / Themen"
-			},
+			"id": "home-hero",
+			"type": "hero",
+			"composition": "artwork",
 			"title": {
-				"en": "Topics",
-				"de": "Themen"
+				"en": "Stay curious. Build things.",
+				"de": "Bleib neugierig. Erschaffe Neues."
 			},
+			"headingLevel": 1,
+			"spacing": "none",
 			"background": {
-				"color": "standard",
+				"color": "transparentToMuted",
 				"size": "full"
 			},
+			"layout": "full",
+			"size": "l",
 			"headline": {
-				"en": "What I’m exploring.",
-				"de": "Was mich beschäftigt."
+				"en": "Stay curious. Build things.",
+				"de": "Bleib neugierig. Erschaffe Neues."
 			},
 			"introduction": {
-				"en": "The screen and the workbench have more in common than you might think.",
-				"de": "Bildschirm und Werkbank haben mehr gemeinsam, als man vielleicht denkt."
+				"en": "Exploring user experience, software architecture, and small worlds. A space for ideas, experiments, and things made by hand.",
+				"de": "User Experience, Softwarearchitektur und kleine Welten entdecken. Ein Ort für Ideen, Experimente und Dinge, die von Hand entstehen."
 			},
-			"variant": "feature",
-			"layout": "wide",
-			"spacing": "spacious",
-			"divider": "none",
-			"list": [
+			"eyebrow": {
+				"en": "Laurid Bergjohann |  UX · Architecture · Coding",
+				"de": "Laurid Bergjohann | UX · Architektur · Coding"
+			},
+			"textBackground": true,
+			"image": {
+				"src": "/images/heroes/home-light.png",
+				"srcDark": "/images/heroes/home.png",
+				"alt": "",
+				"objectFit": "contain"
+			},
+			"imageSide": "left",
+			"actions": [
 				{
-					"id": "ux",
-					"eyebrow": "01",
-					"title": {
-						"en": "User Experience & Interfaces",
-						"de": "User Experience & Benutzeroberflächen"
+					"href": "/projects",
+					"label": {
+						"en": "Explore my projects",
+						"de": "Entdecke meine Projekte"
 					},
-					"description": {
-						"en": "What makes digital products intuitive and enjoyable to use? Thoughts on interaction, design, and the details in between.",
-						"de": "Was macht digitale Produkte intuitiv und angenehm bedienbar? Gedanken zu Interaktion, Gestaltung und den Details dazwischen."
-					}
+					"variant": "primary"
 				},
 				{
-					"id": "architecture",
-					"eyebrow": "02",
-					"title": {
-						"en": "Software Architecture",
-						"de": "Softwarearchitektur"
-					},
-					"description": {
-						"en": "Structures that work beyond the drawing board. Exploring frontends, platforms, and the reasoning behind technical decisions.",
-						"de": "Strukturen, die auch jenseits des Reißbretts funktionieren. Einblicke in Frontends, Plattformen und die Überlegungen hinter technischen Entscheidungen."
-					}
-				},
-				{
-					"id": "model-making",
-					"eyebrow": "03",
-					"title": {
-						"en": "Model Making & Small Worlds",
-						"de": "Modellbau & kleine Welten"
-					},
-					"description": {
-						"en": "Ships, helicopters, planes, trucks, and a Dutch town in H0 scale. Projects, repairs, and fresh ideas from the workshop.",
-						"de": "Schiffe, Hubschrauber, Flugzeuge, Lkw und eine niederländische Stadt im Maßstab H0. Projekte, Reparaturen und frische Ideen aus der Werkstatt."
+					"href": "/about",
+					"label": {
+						"en": "A little about me",
+						"de": "Ein wenig über mich"
 					}
 				}
 			]
 		},
 		{
-			"id": "projekte",
 			"type": "cardGrid",
-			"cardSize": "l",
-			"mediaFit": "cover",
-			"cardTone": "muted",
-			"itemSpan": {
-				"xs": 4,
-				"s": 6,
-				"m": 4,
-				"l": 6
-			},
-			"eyebrow": {
-				"en": "02 / Projects",
-				"de": "02 / Projekte"
-			},
+			"id": "projects",
 			"title": {
 				"en": "Projects",
 				"de": "Projekte"
 			},
-			"background": {
-				"color": "standard",
-				"size": "full"
-			},
 			"headline": {
-				"en": "On my workbench.",
-				"de": "Auf meiner Werkbank."
+				"en": "Tools I’m building.",
+				"de": "Werkzeuge, die ich entwickle."
 			},
 			"introduction": {
-				"en": "A first look at my projects. More detailed write-ups will follow over time.",
-				"de": "Ein erster Einblick in meine Projekte. Ausführliche Berichte folgen nach und nach."
+				"en": "I’m working on two libraries that belong together: Page Sections gives content a structure. Spatial Elements adds an interactive dimension.",
+				"de": "Ich arbeite an zwei Bibliotheken, die zusammengehören: Page Sections gibt Inhalten eine Struktur. Spatial Elements ergänzt eine interaktive Dimension."
 			},
-			"variant": "feature",
 			"layout": "wide",
-			"spacing": "spacious",
-			"divider": "top",
+			"spacing": "normal",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			},
+			"cardSize": "l",
+			"cardTone": "standard",
+			"mediaAspect": "3/2",
+			"mediaFit": "contain",
 			"list": [
 				{
-					"id": "products-in-3d",
-					"footer": {
-						"en": "Project preview · Full write-up coming soon",
-						"de": "Projektvorschau · Ausführlicher Bericht folgt"
-					},
-					"eyebrow": "WEB / THREE.JS",
-					"title": {
-						"en": "Exploring Products in 3D",
-						"de": "Produkte in 3D entdecken"
+					"id": "page-sections",
+					"title": "Page Sections",
+					"eyebrow": {
+						"en": "Svelte · Content & layout",
+						"de": "Svelte · Inhalte & Layout"
 					},
 					"description": {
-						"en": "Experiments with interactive 3D product views and interfaces that make digital objects feel more tangible.",
-						"de": "Experimente mit interaktiven 3D-Produktansichten und Oberflächen, die digitale Objekte greifbarer machen."
-					}
+						"en": "Reusable sections for content-driven websites. A shared system for layout, navigation and theme – from a simple page to an interactive timeline.",
+						"de": "Wiederverwendbare Sections für inhaltsgetriebene Websites. Ein gemeinsames System für Layout, Navigation und Theme – von der einfachen Seite bis zur interaktiven Timeline."
+					},
+					"image": {
+						"src": "/images/projects/page-sections-light.webp",
+						"srcDark": "/images/projects/page-sections-dark.webp",
+						"alt": {
+							"en": "Layered page layouts with a hero, cards and a shared content grid",
+							"de": "Geschichtete Seitenlayouts mit Hero, Karten und gemeinsamem Inhaltsraster"
+						},
+						"objectFit": "contain"
+					},
+					"href": "/projects/page-sections"
 				},
 				{
-					"id": "zeewijk",
-					"footer": {
-						"en": "Project preview · Full write-up coming soon",
-						"de": "Projektvorschau · Ausführlicher Bericht folgt"
-					},
+					"id": "spatial-elements",
+					"title": "Spatial Elements",
 					"eyebrow": {
-						"en": "MODEL MAKING / H0",
-						"de": "MODELLBAU / H0"
+						"en": "SvelteKit · Interactive 3D",
+						"de": "SvelteKit · Interaktives 3D"
 					},
-					"title": "Zeewijk",
 					"description": {
-						"en": "A fictional Dutch town growing piece by piece, with architecture, little stories, and close attention to detail.",
-						"de": "Eine fiktive niederländische Stadt, die Stück für Stück wächst – mit Architektur, kleinen Geschichten und viel Liebe zum Detail."
-					}
+						"en": "Interactive 3D models alongside real content. Build collections and detail pages with SvelteKit, Page Sections and three.js.",
+						"de": "Interaktive 3D-Modelle neben echten Inhalten. Sammlungen und Detailseiten mit SvelteKit, Page Sections und three.js gestalten."
+					},
+					"image": {
+						"src": "/images/projects/spatial-elements-light.webp",
+						"srcDark": "/images/projects/spatial-elements-dark.webp",
+						"alt": {
+							"en": "A three-dimensional object combined with a website interface",
+							"de": "Ein dreidimensionales Objekt in Verbindung mit einer Website-Oberfläche"
+						},
+						"objectFit": "contain"
+					},
+					"href": "/projects/spatial-elements"
 				}
 			]
 		},
 		{
-			"id": "ueber-mich",
-			"type": "grid",
-			"eyebrow": {
-				"en": "03 / About me",
-				"de": "03 / Über mich"
-			},
+			"type": "features",
+			"id": "references",
 			"title": {
-				"en": "About me",
-				"de": "Über mich"
-			},
-			"background": {
-				"color": "standard",
-				"size": "full"
+				"en": "References",
+				"de": "Referenzen"
 			},
 			"headline": {
-				"en": "Hi, I’m Laurid.",
-				"de": "Hallo, ich bin Laurid."
+				"en": "References",
+				"de": "Referenzen"
 			},
-			"variant": "feature",
 			"layout": "wide",
 			"spacing": "spacious",
-			"divider": "top",
-			"blocks": [
+			"background": {
+				"color": "mutedToTransparent",
+				"size": "full"
+			},
+			"list": [
 				{
-					"id": "about-copy",
-					"span": {
-						"xs": 4,
-						"s": 6,
-						"m": 5,
-						"l": 8
+					"id": "page-sections",
+					"title": {
+						"en": "Page Sections",
+						"de": "Page Sections"
 					},
-					"sections": [
-						{
-							"id": "about-text",
-							"type": "richText",
-							"title": {
-								"en": "About me",
-								"de": "Über mich"
-							},
-							"layout": "inherit",
-							"spacing": "none",
-							"blocks": [
-								{
-									"type": "paragraph",
-									"text": {
-										"en": "I enjoy figuring out how things are put together and how to improve them. That applies just as much to an interface or a software architecture as it does to a model I build myself.",
-										"de": "Ich finde gerne heraus, wie Dinge aufgebaut sind und wie sie sich verbessern lassen. Das gilt für eine Benutzeroberfläche oder eine Softwarearchitektur genauso wie für ein Modell, das ich selbst baue."
-									}
-								},
-								{
-									"type": "paragraph",
-									"text": {
-										"en": "This site is meant to be a personal space for ideas, experiences, and conversations, rather than a glossy portfolio. Over time, I hope it will grow into a blog and a journal of my projects.",
-										"de": "Diese Website soll ein persönlicher Ort für Ideen, Erfahrungen und Gespräche sein, kein Hochglanzportfolio. Mit der Zeit soll daraus ein Blog und ein Tagebuch meiner Projekte entstehen."
-									}
-								}
-							]
-						}
-					]
+					"href": "https://page-sections.bergjohann.com/",
+					"icon": "brand:page-sections",
+					"description": {
+						"en": "Composable page layouts",
+						"de": "Komponierbare Seitenlayouts"
+					}
 				},
 				{
-					"id": "about-aside",
-					"span": {
-						"xs": 4,
-						"s": 6,
-						"m": 3,
-						"l": 4
+					"id": "spatial-elements",
+					"title": {
+						"en": "Spatial Elements",
+						"de": "Spatial Elements"
 					},
-					"sections": [
-						{
-							"id": "about-website",
-							"type": "panel",
-							"title": {
-								"en": "Stay curious. Build things.",
-								"de": "Bleib neugierig. Erschaffe Neues."
-							},
-							"headline": {
-								"en": "Stay curious. Build things.",
-								"de": "Bleib neugierig. Erschaffe Neues."
-							},
-							"layout": "inherit",
-							"spacing": "none",
-							"tone": "muted",
-							"blocks": [
-								{
-									"type": "paragraph",
-									"text": {
-										"en": "This website is built with SvelteKit, TypeScript and Tailwind.",
-										"de": "Diese Website entsteht mit SvelteKit, TypeScript und Tailwind."
-									}
-								}
-							],
-							"actions": [
-								{
-									"href": "https://github.com/LauridBergjohann/bergjohann-com",
-									"label": {
-										"en": "View the website repository",
-										"de": "Zum Quellcode der Website"
-									},
-									"variant": "text"
-								}
-							]
-						}
-					]
+					"href": "https://spatial-elements.bergjohann.com/",
+					"icon": "brand:spatial-elements",
+					"description": {
+						"en": "Interactive 3D experiences",
+						"de": "Interaktive 3D-Erlebnisse"
+					}
+				},
+				{
+					"id": "svelte",
+					"title": {
+						"en": "SvelteKit",
+						"de": "SvelteKit"
+					},
+					"href": "https://svelte.dev/",
+					"icon": "brand:svelte",
+					"description": {
+						"en": "Reactive components and applications",
+						"de": "Reaktive Komponenten und Anwendungen"
+					}
+				},
+				{
+					"id": "threejs",
+					"title": {
+						"en": "three.js",
+						"de": "three.js"
+					},
+					"href": "https://threejs.org/",
+					"icon": "brand:threejs",
+					"description": {
+						"en": "3D graphics for the web",
+						"de": "3D-Grafik für das Web"
+					}
+				},
+				{
+					"id": "codex",
+					"title": {
+						"en": "Codex",
+						"de": "Codex"
+					},
+					"href": "https://chatgpt.com/codex",
+					"icon": "brand:codex",
+					"description": {
+						"en": "AI-assisted development",
+						"de": "KI-gestützte Entwicklung"
+					}
+				},
+				{
+					"id": "vercel",
+					"title": {
+						"en": "Vercel",
+						"de": "Vercel"
+					},
+					"href": "https://vercel.com/",
+					"icon": "brand:vercel",
+					"description": {
+						"en": "Hosting and deployments",
+						"de": "Hosting und Deployments"
+					}
+				},
+				{
+					"id": "github",
+					"title": {
+						"en": "GitHub",
+						"de": "GitHub"
+					},
+					"href": "https://github.com/LauridBergjohann/bergjohann-com",
+					"icon": "brand:github",
+					"description": {
+						"en": "Source and collaboration",
+						"de": "Quellcode und Zusammenarbeit"
+					}
 				}
-			]
+			],
+			"featureSize": "m",
+			"iconTone": "standard",
+			"headingAlign": "center"
 		}
 	]
 }

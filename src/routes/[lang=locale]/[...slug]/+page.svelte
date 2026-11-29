@@ -1,8 +1,9 @@
 <script lang="ts">
-	import ContentPage from '$lib/components/content/ContentPage.svelte';
-	import Container from '$lib/components/ui/Container.svelte';
-	import Link from '$lib/components/helper/Link.svelte';
-	import { pathFor } from '$lib/i18n/locale';
+	import { ContentPage as Page, PrimaryButton } from '@page-sections/svelte';
+	import ContentPage from '#lib/components/content/ContentPage.svelte';
+	import Container from '#lib/components/ui/Container.svelte';
+	import Link from '#lib/components/helper/Link.svelte';
+	import { pathFor } from '#lib/i18n/locale.js';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
 	const origin = 'https://bergjohann.com';
@@ -23,9 +24,20 @@
 	{#if data.search}<meta name="robots" content="noindex, follow" />{/if}
 </svelte:head>
 {#if data.content}
-	<ContentPage page={data.content} />
+	<ContentPage
+		page={data.content}
+		navigation={data.navigation}
+		homeLabel={data.messages.navigation.home}
+	/>
 {:else if data.search}
-	<main>
+	<Page
+		page={{ title: data.title, breadcrumbs: [{ label: data.title }] }}
+		lang={data.locale}
+		class="site-content-page"
+		manageDocumentTitle={false}
+		breadcrumbHomeHref={data.messages.links.home}
+		breadcrumbHomeLabel={data.messages.navigation.home}
+	>
 		<Container width="narrow" class="min-h-[60vh] py-12 sm:py-20">
 			<h1 class="text-4xl font-semibold tracking-tight">{data.messages.search.heading}</h1>
 			<!-- Native GET also works without JavaScript. -->
@@ -36,11 +48,7 @@
 					value={data.search.query}
 					class="min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-4 py-3"
 				/>
-				<button
-					type="submit"
-					class="rounded-lg bg-primary px-5 py-3 text-on-primary hover:bg-primary-hover"
-					>{data.messages.search.submit}</button
-				>
+				<PrimaryButton type="submit">{data.messages.search.submit}</PrimaryButton>
 			</form>
 			{#if !data.search.query}
 				<p class="mt-8 text-muted">{data.messages.search.emptyQuery}</p>
@@ -50,9 +58,9 @@
 					<ul class="mt-6 divide-y divide-border">
 						{#each data.search.pages as hit (hit.id)}
 							<li class="py-5">
-								<Link href={hit.href} class="text-xl text-link underline-offset-4 hover:underline"
-									>{hit.label}</Link
-								>
+								<Link href={hit.href} class="text-xl text-link underline-offset-4 hover:underline">
+									{hit.label}
+								</Link>
 							</li>
 						{/each}
 					</ul>
@@ -65,8 +73,10 @@
 								<li>
 									<Link
 										href={data.messages.links.search + '?q=' + encodeURIComponent(suggestion)}
-										class="text-link hover:underline">{suggestion}</Link
+										class="text-link hover:underline"
 									>
+										{suggestion}
+									</Link>
 								</li>
 							{/each}
 						</ul>
@@ -74,5 +84,5 @@
 				{/if}
 			{/if}
 		</Container>
-	</main>
+	</Page>
 {/if}

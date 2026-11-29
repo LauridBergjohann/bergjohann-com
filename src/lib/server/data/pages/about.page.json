@@ -1,48 +1,274 @@
 {
 	"id": "about",
+	"icon": "user-round",
 	"slugs": {
-		"en": "about",
-		"de": "ueber-mich"
+		"de": "ueber-mich",
+		"en": "about"
 	},
 	"title": {
-		"en": "About",
-		"de": "Über mich"
+		"de": "Über mich",
+		"en": "About"
 	},
 	"description": {
-		"en": "A little about Laurid Bergjohann and this personal workshop.",
-		"de": "Ein wenig über Laurid Bergjohann und diese persönliche Werkstatt."
+		"de": "Ich bin Laurid Bergjohann – Softwarearchitekt, UX-Designer, Entwickler und Bastler. Mehr zu meinem Werdegang, Veröffentlichungen und Interessen.",
+		"en": "I’m Laurid Bergjohann – a software architect, UX designer, developer and tinkerer. Explore my career, publications and interests."
 	},
-	"hero": {
-		"id": "about-hero",
-		"type": "hero",
-		"composition": "artwork",
-		"title": {
-			"en": "About",
-			"de": "Über mich"
+	"sections": [
+		{
+			"id": "about-hero",
+			"type": "hero",
+			"title": {
+				"de": "Über mich",
+				"en": "About"
+			},
+			"headline": {
+				"de": "Ich bin Laurid Bergjohann.",
+				"en": "I’m Laurid Bergjohann."
+			},
+			"headingLevel": 1,
+			"headingSize": "l",
+			"layout": "wide",
+			"spacing": "none",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"eyebrow": {
+				"de": "Über mich",
+				"en": "About me"
+			},
+			"composition": "artwork",
+			"size": "s",
+			"imageSide": "right",
+			"textBackground": false,
+			"introduction": {
+				"de": "Ich bin Softwarearchitekt, UX-Designer, Entwickler und Bastler. Mich interessiert, wie Dinge funktionieren und wie man ihre Nutzung einfacher machen kann. Bei Vaillant arbeite ich an digitalen Plattformen und vernetzten Produkten.",
+				"en": "I’m a software architect, UX designer, developer and tinkerer. I enjoy understanding how things work and finding ways to make them easier to use. At Vaillant, I work on digital platforms and connected products."
+			},
+			"image": {
+				"src": "/images/heroes/about-light.png",
+				"srcDark": "/images/heroes/about.png",
+				"alt": "",
+				"objectFit": "contain"
+			}
 		},
-		"headingLevel": 1,
-		"spacing": "none",
-		"background": {
-			"color": "transparent",
-			"size": "full"
+		{
+			"id": "about-explore",
+			"type": "cardGrid",
+			"title": {
+				"de": "Mehr über mich",
+				"en": "More about me"
+			},
+			"headline": {
+				"de": "Mehr über mich.",
+				"en": "More about me."
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"cardSize": "l",
+			"itemSpan": {
+				"xs": 4,
+				"s": 6,
+				"m": 4,
+				"l": 4
+			},
+			"cardTone": "standard",
+			"cardShadow": false,
+			"mediaAspect": "3/2",
+			"mediaFit": "contain",
+			"mediaHoverZoom": false,
+			"contentPlacement": "below",
+			"textAlign": "start",
+			"list": [
+				{
+					"id": "about-card-career",
+					"title": {
+						"de": "Werdegang",
+						"en": "Career"
+					},
+					"description": {
+						"de": "Meine beruflichen Stationen, Projekte und Ausbildung – mit einer interaktiven Timeline und Einblicken in die Arbeit dahinter.",
+						"en": "My roles, projects and education, with an interactive timeline and a closer look at the work behind them."
+					},
+					"href": {
+						"de": "/de/ueber-mich/werdegang/",
+						"en": "/en/about/career/"
+					},
+					"image": {
+						"src": "/images/about/career-timeline.webp",
+						"alt": {
+							"de": "Illustration eines Zeitstrahls mit Stationen für Ausbildung, Beruf und Projekte.",
+							"en": "Illustration of a timeline with milestones for education, work and projects."
+						},
+						"width": 1600,
+						"height": 900,
+						"aspect": "16/9",
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "about-card-publications",
+					"title": {
+						"de": "Veröffentlichungen",
+						"en": "Publications"
+					},
+					"description": {
+						"de": "Wissenschaftliche Beiträge, Konferenzvorträge und Fachartikel für Heise – mit Einblicken in die Themen und Links zu den Veröffentlichungen.",
+						"en": "Research papers, conference contributions and technical articles for Heise, with introductions to the topics and links to the publications."
+					},
+					"href": {
+						"de": "/de/ueber-mich/veroeffentlichungen/",
+						"en": "/en/about/publications/"
+					},
+					"image": {
+						"src": "/images/publications/ix-2013-08-leap-motion.webp",
+						"alt": {
+							"de": "Aufgefächerte Ansicht der iX-Ausgabe 08/2013 und meines Artikels über den Leap Motion Controller.",
+							"en": "Fanned-out view of iX issue 08/2013 and my article about the Leap Motion Controller."
+						},
+						"width": 1600,
+						"height": 900,
+						"aspect": "16/9",
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "about-card-hobbies",
+					"title": {
+						"de": "Hobbys und Interessen",
+						"en": "Hobbies and interests"
+					},
+					"description": {
+						"de": "Fahrradfahren, Segeln, Luftfahrt und Modellbau. Was mich außerhalb der Arbeit beschäftigt und warum ich auch in der Freizeit gerne entwickle.",
+						"en": "Cycling, sailing, aviation and model making. What I enjoy outside work and why I also like developing software in my free time."
+					},
+					"href": {
+						"de": "/de/ueber-mich/hobbies/",
+						"en": "/en/about/hobbies/"
+					},
+					"image": {
+						"src": "/images/about/hobbies-interests.webp",
+						"alt": {
+							"de": "Illustration eines Fahrrads, eines Segelboots und eines RC-Hubschraubers mit Modellbauzubehör.",
+							"en": "Illustration of a bicycle, sailboat and RC helicopter with model-making accessories."
+						},
+						"width": 1600,
+						"height": 900,
+						"aspect": "16/9",
+						"objectFit": "contain"
+					}
+				}
+			]
 		},
-		"layout": "full",
-		"size": "s",
-		"headline": {
-			"en": "About",
-			"de": "Über mich"
+		{
+			"id": "about-approach",
+			"type": "features",
+			"title": {
+				"de": "Mein Blick auf Software",
+				"en": "My approach to software"
+			},
+			"headline": {
+				"de": "Wie ich an Software herangehe.",
+				"en": "How I approach software."
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			},
+			"featureSize": "l",
+			"iconTone": "standard",
+			"list": [
+				{
+					"id": "about-focus-interaction",
+					"icon": "palette",
+					"title": {
+						"de": "UX und interaktives 3D",
+						"en": "UX and interactive 3D"
+					},
+					"description": {
+						"de": "In Konfiguratoren und Konstruktionswerkzeugen geht es mir um direkte Interaktion, klare Rückmeldungen und verständliche Abläufe.",
+						"en": "In configurators and engineering tools, I focus on direct interaction, clear feedback and understandable workflows."
+					}
+				},
+				{
+					"id": "about-focus-architecture",
+					"icon": "layers",
+					"title": {
+						"de": "Plattformen und Architektur",
+						"en": "Platforms and architecture"
+					},
+					"description": {
+						"de": "Ich achte auf klare fachliche Zuständigkeiten, passende Schnittstellen und gemeinsame Abläufe zwischen den Anwendungen.",
+						"en": "I look for clear domain boundaries, suitable interfaces and shared workflows across applications."
+					}
+				},
+				{
+					"id": "about-focus-collaboration",
+					"icon": "git-pull-request",
+					"title": {
+						"de": "Gemeinsam entwickeln",
+						"en": "Building together"
+					},
+					"description": {
+						"de": "Ich bespreche technische Entscheidungen mit den Teams und lasse Erfahrungen aus der Umsetzung in die Weiterentwicklung einfließen.",
+						"en": "I discuss technical decisions with the teams involved and use lessons from implementation to guide further development."
+					}
+				}
+			],
+			"introduction": {
+				"de": "Mein Hintergrund reicht von der Elektrotechnik über die Forschung an interaktiven Anwendungen bis zur Entwicklung industrieller Software. Ich habe selbst entwickelt, Teams geleitet und digitale Plattformen mit aufgebaut. Dabei interessiert mich das Zusammenspiel: wie Menschen ein Produkt bedienen, wie die Systeme dahinter zusammenarbeiten und wie Teams es weiterentwickeln.",
+				"en": "My background spans electrical engineering, research into interactive applications and industrial software development. I have worked as a developer, led teams and helped build digital platforms. I’m interested in how it all fits together: how people use a product, how the systems behind it work together and how teams develop it further."
+			}
 		},
-		"introduction": {
-			"en": "This section about me is a work in progress.",
-			"de": "Dieser Bereich über mich entsteht gerade."
-		},
-		"textBackground": false,
-		"image": {
-			"src": "/images/heroes/about-light.png",
-			"srcDark": "/images/heroes/about.png",
-			"alt": "",
-			"objectFit": "contain"
+		{
+			"id": "about-contact",
+			"type": "panel",
+			"title": {
+				"de": "Kontakt",
+				"en": "Contact"
+			},
+			"headline": {
+				"de": "Lass uns ins Gespräch kommen.",
+				"en": "Let’s talk."
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "mutedToTransparent",
+				"size": "full"
+			},
+			"tone": "muted",
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Für Vorträge, fachlichen Austausch oder Gespräche über interessante Aufgaben freue ich mich über eine Nachricht.",
+						"en": "I’m happy to discuss talks, exchange ideas or hear about interesting opportunities."
+					}
+				}
+			],
+			"actions": [
+				{
+					"label": {
+						"de": "Kontakt aufnehmen",
+						"en": "Get in touch"
+					},
+					"href": "mailto:info@bergjohann.com",
+					"variant": "primary"
+				}
+			]
 		}
-	},
-	"sections": []
+	]
 }

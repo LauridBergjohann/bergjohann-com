@@ -1,6 +1,6 @@
 import { getPages } from './content';
-import { pathFor, type Locale } from '$lib/i18n/locale';
-import type { SearchResponse } from '$lib/api/search';
+import { pathFor, type Locale } from '#lib/i18n/locale.js';
+import type { SearchResponse } from '#lib/api/search.js';
 function normalize(text: string) {
 	return text
 		.toLowerCase()
@@ -60,7 +60,7 @@ export function searchPages(locale: Locale, query: string): SearchResponse {
 				.map((page) => {
 					const title = normalize(page.title);
 					const description = normalize(page.description);
-					const body = normalize(contentText([page.hero, ...page.sections]));
+					const body = normalize(contentText(page.sections));
 					const score =
 						title === normalized
 							? 100
@@ -76,7 +76,10 @@ export function searchPages(locale: Locale, query: string): SearchResponse {
 						id: page.id,
 						label: page.title,
 						href: pathFor(locale, page.slug),
-						image: page.hero.image?.src ?? '/branding/logo-light.svg',
+						image:
+							page.sections
+								.map((section) => ('image' in section ? section.image?.src : undefined))
+								.find(Boolean) ?? '/branding/logo-light.svg',
 						score
 					};
 				})

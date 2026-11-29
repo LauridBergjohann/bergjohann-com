@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { searchPages } from '$lib/server/search';
-import { apiLocale, contentHeaders } from '$lib/server/api-locale';
+import { searchPages } from '#lib/server/search.js';
+import { apiLocale, contentHeaders } from '#lib/server/api-locale.js';
 import type { RequestHandler } from './$types';
 export const GET: RequestHandler = ({ url }) => {
 	const locale = apiLocale(url);

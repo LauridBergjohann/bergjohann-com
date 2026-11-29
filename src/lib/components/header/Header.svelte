@@ -1,43 +1,45 @@
 <script lang="ts">
-	import { Header as PageHeader } from '@page-sections/svelte';
-	import type { MenuItem } from '@page-sections/core';
+	import { Header as PageHeader, Popup, tooltip } from '@page-sections/svelte';
+	import { resolveNavigation } from '@page-sections/core';
 	import { afterNavigate } from '$app/navigation';
 	import { tick } from 'svelte';
-	import type { NavigationEntry } from '$lib/api/navigation-api';
-	import type { Locale } from '$lib/i18n/locale';
-	import type { Messages } from '$lib/i18n/messages';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import type { NavigationEntry } from '#lib/api/navigation-api.js';
+	import type { Locale } from '#lib/i18n/locale.js';
+	import type { Messages } from '#lib/i18n/messages.js';
+	import Icon from '#lib/components/ui/Icon.svelte';
 	import Searchbox from './Searchbox.svelte';
 	import Logo from './Logo.svelte';
+	import NavigationIcon from './NavigationIcon.svelte';
 	import ThemeSwitch from '../ui/ThemeSwitch.svelte';
 	import LanguageSwitch from '../ui/LanguageSwitch.svelte';
-	const { currentPath, navigation, locale, messages, slugs } = $props<{
+	const {
+		currentPath,
+		navigation,
+		locale,
+		messages,
+		slugs
+	}: {
 		currentPath: string;
 		navigation: NavigationEntry[];
 		locale: Locale;
 		messages: Messages;
 		slugs: Record<Locale, string>;
-	}>();
-	const menuItems = $derived(markCurrent(navigation));
-	function markCurrent(items: MenuItem[]): MenuItem[] {
-		return items.map((item) => ({
-			...item,
-			current: item.href === currentPath,
-			children: item.children ? markCurrent(item.children) : undefined
-		}));
-	}
+	} = $props();
+	const menuItems = $derived(resolveNavigation(navigation, { pathname: currentPath }).items);
 	let navTick = $state(0);
 	let searchPanel = $state<HTMLDivElement>();
-	let searchButton = $state<HTMLButtonElement>();
+	let searchButton = $state<HTMLElement>();
+	let searchOpen = $state(false);
 	function closePanels() {
-		searchPanel?.hidePopover();
+		searchOpen = false;
 	}
 	afterNavigate(() => {
 		closePanels();
 		navTick += 1;
 	});
-	async function onSearchToggle(event: ToggleEvent) {
-		if (event.newState === 'open') {
+	async function openSearch() {
+		searchOpen = !searchOpen;
+		if (searchOpen) {
 			await tick();
 			searchPanel?.querySelector('input')?.focus();
 		}
@@ -49,16 +51,16 @@
 			searchButton?.getClientRects().length
 		) {
 			event.preventDefault();
-			searchPanel?.showPopover();
+			if (!searchOpen) void openSearch();
 		}
 	}
 	function onClick(event: MouseEvent) {
 		if (event.target instanceof Element && event.target.closest('.ps-navigation summary')) {
-			searchPanel?.hidePopover();
+			searchOpen = false;
 		}
 	}
 	function onResize() {
-		if (window.innerWidth >= 1024) searchPanel?.hidePopover();
+		if (window.innerWidth >= 1024) searchOpen = false;
 	}
 </script>
 
@@ -67,27 +69,48 @@
 	<PageHeader
 		items={menuItems}
 		closeKey={currentPath}
-		scrollBehavior="delayed"
+		scrollBehavior="fixed"
 		label={messages.navigation.main}
 		menuLabel={messages.navigation.open}
 		settingsLabel={messages.settings.title}
 	>
 		{#snippet brand()}<Logo {messages} />{/snippet}
+		{#snippet itemIcon(item)}<NavigationIcon name={item.icon} />{/snippet}
 		{#snippet menuIcon()}<Icon id="menu" size={24} />{/snippet}
 		{#snippet tools()}
 			<div class="desktop-search">
 				<Searchbox variant="desktop" closeTick={navTick} {locale} {messages} />
 			</div>
-			<button
-				bind:this={searchButton}
-				type="button"
-				class="site-header-button mobile-search-button"
-				aria-label={messages.search.label}
-				aria-controls="mobile-search"
-				popovertarget="mobile-search"
+			<details
+				class="mobile-search"
+				bind:open={searchOpen}
+				ontoggle={async () => {
+					if (searchOpen) {
+						await tick();
+						searchPanel?.querySelector('input')?.focus();
+					}
+				}}
 			>
-				<Icon id="search" size={18} />
-			</button>
+				<summary
+					bind:this={searchButton}
+					aria-label={messages.search.label}
+					aria-controls="mobile-search"
+					use:tooltip={messages.search.label}
+				>
+					<Icon id="search" size={18} />
+				</summary>
+				<Popup
+					id="mobile-search"
+					class="site-search-popup"
+					disclosure
+					anchor={searchButton}
+					bind:element={searchPanel}
+					onclose={() => (searchOpen = false)}
+					style="width: min(32rem, calc(100vw - 24px)); overflow: visible"
+				>
+					<Searchbox variant="mobile" closeTick={navTick} {locale} {messages} />
+				</Popup>
+			</details>
 		{/snippet}
 		{#snippet left()}
 			<div data-header-language>
@@ -103,18 +126,42 @@
 		{/snippet}
 		{#snippet settingsIcon()}<Icon id="settings" size={18} />{/snippet}
 	</PageHeader>
-	<div
-		bind:this={searchPanel}
-		id="mobile-search"
-		popover="auto"
-		ontoggle={onSearchToggle}
-		class="site-header-panel overflow-visible p-3 lg:hidden"
-	>
-		<Searchbox variant="mobile" closeTick={navTick} {locale} {messages} />
-	</div>
 </div>
 
 <style>
+	/* Let the package's desktop sticky header use the full page as its containing block. */
+	.site-header {
+		display: contents;
+	}
+	.mobile-search {
+		line-height: 1;
+	}
+	.mobile-search summary {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: var(--ps-radius);
+		cursor: pointer;
+		list-style: none;
+		transition: background-color 300ms;
+	}
+	.mobile-search summary::-webkit-details-marker {
+		display: none;
+	}
+	.mobile-search summary:hover,
+	.mobile-search[open] summary {
+		background: var(--ps-selection);
+	}
+	.mobile-search summary:focus-visible {
+		outline: 2px solid var(--ps-accent);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.mobile-search summary {
+			transition: none;
+		}
+	}
+
 	.desktop-search {
 		display: none;
 		width: clamp(14rem, 22vw, 22rem);
@@ -123,22 +170,8 @@
 		.desktop-search {
 			display: block;
 		}
-		.mobile-search-button {
+		.mobile-search {
 			display: none;
 		}
-	}
-	.site-header-panel {
-		position: absolute;
-		position-anchor: --site-header;
-		inset: auto 0;
-		top: anchor(bottom);
-		margin: 0;
-		width: 100%;
-		max-width: none;
-		border: 0;
-		border-top: 1px solid var(--border);
-		color: var(--foreground);
-		background: var(--header-background);
-		box-shadow: 0 12px 32px #0002;
 	}
 </style>

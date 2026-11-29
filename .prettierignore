@@ -7,3 +7,11 @@ bun.lockb
 
 # Miscellaneous
 /static/
+
+.artifacts/
+.npm-cache/
+.svelte-kit/
+.vercel/
+storybook-static/
+test-results/
+playwright-report/

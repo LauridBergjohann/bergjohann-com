@@ -1,21 +1,16 @@
 <script lang="ts">
-	// @ts-expect-error feather-icons does not provide TypeScript declarations
-	import feather from 'feather-icons';
-
-	type Props = {
-		id: string;
-		size?: number;
+	import { Sun, Moon, Menu, Search, Settings, CodeXml, BriefcaseBusiness } from '@lucide/svelte';
+	const icons = {
+		sun: Sun,
+		moon: Moon,
+		menu: Menu,
+		search: Search,
+		settings: Settings,
+		github: CodeXml,
+		linkedin: BriefcaseBusiness
 	};
-
-	let { id, size = 24 }: Props = $props();
-
-	const icon = $derived(
-		feather.icons[id].toSvg({
-			width: size,
-			height: size
-		})
-	);
+	let { id, size = 24 }: { id: keyof typeof icons; size?: number } = $props();
+	const Glyph = $derived(icons[id]);
 </script>
 
-<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-<div>{@html icon}</div>
+<Glyph {size} aria-hidden="true" />

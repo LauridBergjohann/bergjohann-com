@@ -5,59 +5,61 @@
 	min-height: 100vh;
 	background: var(--ps-background);
 }
-/* The host button groups own their outline and corner radius. A second painted
-   satellite surface would show through at the corners. Keep tooltips unclipped. */
 .site-header .ps-navigation > .satellite {
 	background: transparent;
 	box-shadow: none;
 	outline: none;
 }
-.site-header .satellite [role='group'] {
+.site-header .satellite .ps-button-group {
 	background: var(--header-background);
 	box-shadow: var(--ps-navigation-shadow, 0 4px 8px rgb(0 0 0 / 12%));
-}
-.site-header .ps-navigation a[data-button] {
-	color: var(--foreground-soft);
-}
-/* Host search anchoring and preference presentation. */
-.site-header .ps-navigation > .header {
-	anchor-name: --site-header;
-}
-:where(.site-header) .site-header-button {
-	display: inline-flex;
-	flex-shrink: 0;
-	align-items: center;
-	justify-content: center;
-	width: 40px;
-	height: 40px;
-	border-radius: 10px;
-	color: var(--foreground-soft);
-	cursor: pointer;
-}
-:where(.site-header) .site-header-button:hover {
-	background: var(--surface);
-}
-:where(.site-header) .site-header-button:focus-visible {
-	outline: 2px solid var(--link);
-	outline-offset: 2px;
 }
 .site-header .preference-heading {
 	margin: 0 0 0.5rem;
 	font-size: 0.875rem;
 	font-weight: 600;
 }
-.site-header .preference-control {
+.site-header .satellite .preference-heading {
+	display: none;
+}
+.preference-options .ps-button-group {
+	flex-wrap: nowrap;
+	font-size: 0.875rem;
+}
+.preference-options .ps-button-group > :is(a, button) {
+	min-height: 40px;
+}
+.preference-icon-only .ps-button-group > :is(a, button),
+.satellite .preference-responsive .ps-button-group > :is(a, button) {
 	width: 40px;
+	padding: 0;
 }
-.site-header .satellite .preference-heading,
-.site-header .satellite .preference-label {
+/* Keep the full name accessible while the satellites display just an icon/code. */
+.preference-icon-only .ps-button-group > :is(a, button) > span:not(.icon),
+.satellite .preference-responsive .ps-button-group > :is(a, button) > span:not(.icon) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+.settings .language-options .icon {
 	display: none;
 }
-.site-header .settings .preference-compact,
-.site-header .settings .group > span[aria-hidden] {
-	display: none;
+
+/* Restore semantic list markers cleared by Tailwind's preflight. */
+.site-page-sections .ps-prose ul {
+	list-style: disc;
+	padding-inline-start: 1.5rem;
 }
-.site-header .settings .preference-control {
-	width: auto;
-	padding-inline: 0.5rem;
+.site-page-sections .ps-prose ol {
+	list-style: decimal;
+	padding-inline-start: 1.5rem;
+}
+.site-page-sections .ps-prose li + li {
+	margin-block-start: 0.5rem;
 }

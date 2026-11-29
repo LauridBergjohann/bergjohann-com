@@ -1,6 +1,8 @@
-import type { Handle } from '@sveltejs/kit';
-import { isLocale, languageFromHeader, pathFor } from '$lib/i18n/locale';
-import { findPageBySlug } from '$lib/server/content';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { getMessages } from '#lib/server/data/ui.js';
+import { translatePackageHtml } from '#lib/components/content/package-messages.js';
+import { isLocale, languageFromHeader, pathFor } from '#lib/i18n/locale.js';
+import { findPageBySlug } from '#lib/server/content.js';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const { pathname } = event.url;
@@ -34,7 +36,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 		? first
 		: languageFromHeader(event.request.headers.get('accept-language'));
 	const response = await resolve(event, {
-		transformPageChunk: ({ html }) => html.replace('%lang%', locale)
+		transformPageChunk: ({ html }) =>
+			translatePackageHtml(html.replace('%lang%', locale), getMessages(locale).components)
 	});
 	if (localized) {
 		response.headers.set('content-language', locale);

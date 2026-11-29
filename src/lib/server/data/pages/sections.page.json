@@ -1,5 +1,6 @@
 {
 	"id": "sections",
+	"icon": "layout-grid",
 	"slugs": {
 		"en": "sections",
 		"de": "sektionen"
@@ -12,31 +13,31 @@
 		"en": "Examples of the content sections used on this website.",
 		"de": "Beispiele für die Inhaltsabschnitte dieser Website."
 	},
-	"hero": {
-		"id": "my-hero-section",
-		"type": "hero",
-		"title": {
-			"en": "Welcome",
-			"de": "Willkommen"
-		},
-		"headingLevel": 1,
-		"spacing": "none",
-		"image": {
-			"src": "/images/rhein-light.webp",
-			"srcDark": "/images/rhein-dark.webp",
-			"alt": {
-				"en": "Hero image: a view of the Rhine",
-				"de": "Titelbild: Blick auf den Rhein"
-			}
-		},
-		"headline": {
-			"en": "Welcome to My Site",
-			"de": "Willkommen auf meiner Website"
-		},
-		"layout": "full",
-		"size": "s"
-	},
 	"sections": [
+		{
+			"id": "my-hero-section",
+			"type": "hero",
+			"title": {
+				"en": "Welcome",
+				"de": "Willkommen"
+			},
+			"headingLevel": 1,
+			"spacing": "none",
+			"image": {
+				"src": "/images/rhein-light.webp",
+				"srcDark": "/images/rhein-dark.webp",
+				"alt": {
+					"en": "Hero image: a view of the Rhine",
+					"de": "Titelbild: Blick auf den Rhein"
+				}
+			},
+			"headline": {
+				"en": "Welcome to My Site",
+				"de": "Willkommen auf meiner Website"
+			},
+			"layout": "full",
+			"size": "s"
+		},
 		{
 			"id": "my-text-section",
 			"type": "richText",

@@ -1,5 +1,6 @@
 {
 	"id": "imprint",
+	"icon": "file-text",
 	"slugs": {
 		"en": "imprint",
 		"de": "impressum"
@@ -14,43 +15,43 @@
 	},
 	"bodyLayout": "narrow",
 	"bodySpacing": "loose",
-	"hero": {
-		"id": "imprint-hero",
-		"type": "hero",
-		"composition": "artwork",
-		"title": {
-			"en": "Imprint",
-			"de": "Impressum"
-		},
-		"headingLevel": 1,
-		"spacing": "none",
-		"background": {
-			"color": "transparent",
-			"size": "full"
-		},
-		"layout": "full",
-		"size": "s",
-		"headline": {
-			"en": "Imprint",
-			"de": "Impressum"
-		},
-		"introduction": {
-			"en": "Information pursuant to Section 5 of the German Digital Services Act (DDG) and Section 18 (1) of the German Interstate Media Treaty (MStV).",
-			"de": "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und § 18 Abs. 1 Medienstaatsvertrag (MStV)."
-		},
-		"eyebrow": {
-			"en": "Legal information",
-			"de": "Rechtliche Informationen"
-		},
-		"textBackground": false,
-		"image": {
-			"src": "/images/heroes/imprint-light.png",
-			"srcDark": "/images/heroes/imprint.png",
-			"alt": "",
-			"objectFit": "contain"
-		}
-	},
 	"sections": [
+		{
+			"id": "imprint-hero",
+			"type": "hero",
+			"composition": "artwork",
+			"title": {
+				"en": "Imprint",
+				"de": "Impressum"
+			},
+			"headingLevel": 1,
+			"spacing": "none",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"layout": "full",
+			"size": "s",
+			"headline": {
+				"en": "Imprint",
+				"de": "Impressum"
+			},
+			"introduction": {
+				"en": "Information pursuant to Section 5 of the German Digital Services Act (DDG) and Section 18 (1) of the German Interstate Media Treaty (MStV).",
+				"de": "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und § 18 Abs. 1 Medienstaatsvertrag (MStV)."
+			},
+			"eyebrow": {
+				"en": "Legal information",
+				"de": "Rechtliche Informationen"
+			},
+			"textBackground": false,
+			"image": {
+				"src": "/images/heroes/imprint-light.png",
+				"srcDark": "/images/heroes/imprint.png",
+				"alt": "",
+				"objectFit": "contain"
+			}
+		},
 		{
 			"id": "imprint-publisher",
 			"type": "panel",

@@ -1,1 +1,15 @@
-["home", "blog", "projects", "workbench", "about", "privacy", "imprint", "sections"]
+[
+	"home",
+	"blog",
+	"projects",
+	"page-sections",
+	"spatial-elements",
+	"workbench",
+	"about",
+	"career",
+	"publications",
+	"hobbies",
+	"privacy",
+	"imprint",
+	"sections"
+]

@@ -2,8 +2,8 @@
 	import { Footer as PageFooter } from '@page-sections/svelte';
 	import { resolve } from '$app/paths';
 	import type { PathnameWithSearchOrHash } from '$app/types';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import type { Messages } from '$lib/i18n/messages';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import type { Messages } from '#lib/i18n/messages.js';
 	let { messages }: { messages: Messages } = $props();
 	const year = new Date().getFullYear();
 </script>
