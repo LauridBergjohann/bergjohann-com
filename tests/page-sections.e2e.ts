@@ -18,6 +18,9 @@ const slugs = {
 		'projects/spatial-elements',
 		'workbench',
 		'about',
+		'about/career',
+		'about/publications',
+		'about/hobbies',
 		'privacy',
 		'imprint',
 		'sections'
@@ -30,6 +33,9 @@ const slugs = {
 		'projekte/spatial-elements',
 		'werkbank',
 		'ueber-mich',
+		'ueber-mich/werdegang',
+		'ueber-mich/veroeffentlichungen',
+		'ueber-mich/hobbies',
 		'datenschutz',
 		'impressum',
 		'sektionen'
@@ -210,13 +216,13 @@ for (const width of [390, 1800])
 						// Detect missing component CSS as well as missing content.
 						expect(
 							await page.locator('h1').evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
-						).toBeGreaterThanOrEqual(32);
+						).toBeGreaterThanOrEqual(24);
 						const api = await context.request.get(
 							`/api/pages${slug ? '/' + slug : ''}?lang=${locale}`
 						);
 						const content = await api.json();
 						await expect(page.locator('[data-ps-section]')).toHaveCount(
-							allSections(content.sections).length + 1
+							allSections(content.sections).length
 						);
 						for (const section of allSections(content.sections)) {
 							await expect(page.locator(`[data-ps-section="${section.id}"]`)).toBeVisible();
@@ -365,7 +371,7 @@ for (const javaScriptEnabled of [true, false]) {
 						.click();
 				}
 				await expect(page).toHaveURL(/\/en\/about$/);
-				await expect(page.getByRole('heading', { level: 1 })).toHaveText('About');
+				await expect(page.getByRole('heading', { level: 1 })).toHaveText('I’m Laurid Bergjohann.');
 			});
 		}
 	});

@@ -10,5 +10,13 @@ export const mainNav: NavigationItem[] = [
 		]
 	},
 	{ type: 'page', pageId: 'workbench' },
-	{ type: 'page', pageId: 'about' }
+	{
+		type: 'page',
+		pageId: 'about',
+		children: [
+			{ type: 'page', pageId: 'career' },
+			{ type: 'page', pageId: 'publications' },
+			{ type: 'page', pageId: 'hobbies' }
+		]
+	}
 ];

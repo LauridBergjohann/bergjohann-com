@@ -1,5 +1,6 @@
 {
 	"id": "home",
+	"icon": "house",
 	"slugs": {
 		"en": "",
 		"de": ""
@@ -12,61 +13,61 @@
 		"en": "A personal workshop for user experience, user interfaces, software architecture, and model making.",
 		"de": "Eine persönliche Werkstatt für User Experience, Benutzeroberflächen, Softwarearchitektur und Modellbau."
 	},
-	"hero": {
-		"id": "home-hero",
-		"type": "hero",
-		"composition": "artwork",
-		"title": {
-			"en": "Stay curious. Build things.",
-			"de": "Bleib neugierig. Erschaffe Neues."
-		},
-		"headingLevel": 1,
-		"spacing": "none",
-		"background": {
-			"color": "transparentToMuted",
-			"size": "full"
-		},
-		"layout": "full",
-		"size": "l",
-		"headline": {
-			"en": "Stay curious. Build things.",
-			"de": "Bleib neugierig. Erschaffe Neues."
-		},
-		"introduction": {
-			"en": "Exploring user experience, software architecture, and small worlds. A space for ideas, experiments, and things made by hand.",
-			"de": "User Experience, Softwarearchitektur und kleine Welten entdecken. Ein Ort für Ideen, Experimente und Dinge, die von Hand entstehen."
-		},
-		"eyebrow": {
-			"en": "Laurid Bergjohann |  UX · Architecture · Coding",
-			"de": "Laurid Bergjohann | UX · Architektur · Coding"
-		},
-		"textBackground": true,
-		"image": {
-			"src": "/images/heroes/home-light.png",
-			"srcDark": "/images/heroes/home.png",
-			"alt": "",
-			"objectFit": "contain"
-		},
-		"imageSide": "left",
-		"actions": [
-			{
-				"href": "/projects",
-				"label": {
-					"en": "Explore my projects",
-					"de": "Entdecke meine Projekte"
-				},
-				"variant": "primary"
-			},
-			{
-				"href": "/about",
-				"label": {
-					"en": "A little about me",
-					"de": "Ein wenig über mich"
-				}
-			}
-		]
-	},
 	"sections": [
+		{
+			"id": "home-hero",
+			"type": "hero",
+			"composition": "artwork",
+			"title": {
+				"en": "Stay curious. Build things.",
+				"de": "Bleib neugierig. Erschaffe Neues."
+			},
+			"headingLevel": 1,
+			"spacing": "none",
+			"background": {
+				"color": "transparentToMuted",
+				"size": "full"
+			},
+			"layout": "full",
+			"size": "l",
+			"headline": {
+				"en": "Stay curious. Build things.",
+				"de": "Bleib neugierig. Erschaffe Neues."
+			},
+			"introduction": {
+				"en": "Exploring user experience, software architecture, and small worlds. A space for ideas, experiments, and things made by hand.",
+				"de": "User Experience, Softwarearchitektur und kleine Welten entdecken. Ein Ort für Ideen, Experimente und Dinge, die von Hand entstehen."
+			},
+			"eyebrow": {
+				"en": "Laurid Bergjohann |  UX · Architecture · Coding",
+				"de": "Laurid Bergjohann | UX · Architektur · Coding"
+			},
+			"textBackground": true,
+			"image": {
+				"src": "/images/heroes/home-light.png",
+				"srcDark": "/images/heroes/home.png",
+				"alt": "",
+				"objectFit": "contain"
+			},
+			"imageSide": "left",
+			"actions": [
+				{
+					"href": "/projects",
+					"label": {
+						"en": "Explore my projects",
+						"de": "Entdecke meine Projekte"
+					},
+					"variant": "primary"
+				},
+				{
+					"href": "/about",
+					"label": {
+						"en": "A little about me",
+						"de": "Ein wenig über mich"
+					}
+				}
+			]
+		},
 		{
 			"type": "cardGrid",
 			"id": "projects",
@@ -160,8 +161,8 @@
 				{
 					"id": "page-sections",
 					"title": {
-						"en": "made with Page Sections",
-						"de": "erstellt mit Page Sections"
+						"en": "Page Sections",
+						"de": "Page Sections"
 					},
 					"href": "https://page-sections.bergjohann.com/",
 					"icon": "brand:page-sections",
@@ -173,8 +174,8 @@
 				{
 					"id": "spatial-elements",
 					"title": {
-						"en": "obsessed with Spatial Elements",
-						"de": "engagiert in Spatial Elements"
+						"en": "Spatial Elements",
+						"de": "Spatial Elements"
 					},
 					"href": "https://spatial-elements.bergjohann.com/",
 					"icon": "brand:spatial-elements",
@@ -186,8 +187,8 @@
 				{
 					"id": "svelte",
 					"title": {
-						"en": "enabled by SvelteKit",
-						"de": "ermöglicht durch SvelteKit"
+						"en": "SvelteKit",
+						"de": "SvelteKit"
 					},
 					"href": "https://svelte.dev/",
 					"icon": "brand:svelte",
@@ -199,8 +200,8 @@
 				{
 					"id": "threejs",
 					"title": {
-						"en": "Fan of three.js",
-						"de": "Fan von three.js"
+						"en": "three.js",
+						"de": "three.js"
 					},
 					"href": "https://threejs.org/",
 					"icon": "brand:threejs",
@@ -212,8 +213,8 @@
 				{
 					"id": "codex",
 					"title": {
-						"en": "supported by Codex",
-						"de": "unterstützt durch Codex"
+						"en": "Codex",
+						"de": "Codex"
 					},
 					"href": "https://chatgpt.com/codex",
 					"icon": "brand:codex",
@@ -225,8 +226,8 @@
 				{
 					"id": "vercel",
 					"title": {
-						"en": "hosted on Vercel",
-						"de": "bereitgestellt durch Vercel"
+						"en": "Vercel",
+						"de": "Vercel"
 					},
 					"href": "https://vercel.com/",
 					"icon": "brand:vercel",
@@ -238,8 +239,8 @@
 				{
 					"id": "github",
 					"title": {
-						"en": "source on GitHub",
-						"de": "Quellcode auf GitHub"
+						"en": "GitHub",
+						"de": "GitHub"
 					},
 					"href": "https://github.com/LauridBergjohann/bergjohann-com",
 					"icon": "brand:github",

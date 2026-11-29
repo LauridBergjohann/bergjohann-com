@@ -1,5 +1,6 @@
 {
 	"id": "spatial-elements",
+	"icon": "boxes",
 	"slugs": {
 		"en": "projects/spatial-elements",
 		"de": "projekte/spatial-elements"
@@ -22,66 +23,66 @@
 			"label": "Spatial Elements"
 		}
 	],
-	"hero": {
-		"type": "hero",
-		"id": "spatial-elements-hero",
-		"title": "Spatial Elements",
-		"headline": "Spatial Elements",
-		"eyebrow": {
-			"en": "SvelteKit · Interactive 3D",
-			"de": "SvelteKit · Interaktives 3D"
-		},
-		"headingLevel": 1,
-		"composition": "artwork",
-		"imageSide": "left",
-		"size": "l",
-		"spacing": "loose",
-		"layout": "wide",
-		"background": {
-			"color": "transparentToStandard",
-			"size": "full"
-		},
-		"introduction": {
-			"en": "Interactive 3D models alongside real content. Build collections and detail pages with SvelteKit, Page Sections and three.js.",
-			"de": "Interaktive 3D-Modelle neben echten Inhalten. Sammlungen und Detailseiten mit SvelteKit, Page Sections und three.js gestalten."
-		},
-		"image": {
-			"src": "/images/projects/spatial-elements-light.webp",
-			"srcDark": "/images/projects/spatial-elements-dark.webp",
-			"alt": {
-				"en": "A three-dimensional object combined with a website interface",
-				"de": "Ein dreidimensionales Objekt in Verbindung mit einer Website-Oberfläche"
-			},
-			"objectFit": "contain"
-		},
-		"actions": [
-			{
-				"label": {
-					"en": "Explore the website",
-					"de": "Website entdecken"
-				},
-				"href": "https://spatial-elements.bergjohann.com/",
-				"variant": "primary"
-			},
-			{
-				"label": {
-					"en": "Package on npm",
-					"de": "Paket auf npm"
-				},
-				"href": "https://www.npmjs.com/package/@spatial-elements/sveltekit",
-				"variant": "secondary"
-			},
-			{
-				"label": {
-					"en": "Source on GitHub",
-					"de": "Quellcode auf GitHub"
-				},
-				"href": "https://github.com/LauridBergjohann/spatial-elements",
-				"variant": "secondary"
-			}
-		]
-	},
 	"sections": [
+		{
+			"type": "hero",
+			"id": "spatial-elements-hero",
+			"title": "Spatial Elements",
+			"headline": "Spatial Elements",
+			"eyebrow": {
+				"en": "SvelteKit · Interactive 3D",
+				"de": "SvelteKit · Interaktives 3D"
+			},
+			"headingLevel": 1,
+			"composition": "artwork",
+			"imageSide": "left",
+			"size": "l",
+			"spacing": "loose",
+			"layout": "wide",
+			"background": {
+				"color": "transparentToStandard",
+				"size": "full"
+			},
+			"introduction": {
+				"en": "Interactive 3D models alongside real content. Build collections and detail pages with SvelteKit, Page Sections and three.js.",
+				"de": "Interaktive 3D-Modelle neben echten Inhalten. Sammlungen und Detailseiten mit SvelteKit, Page Sections und three.js gestalten."
+			},
+			"image": {
+				"src": "/images/projects/spatial-elements-light.webp",
+				"srcDark": "/images/projects/spatial-elements-dark.webp",
+				"alt": {
+					"en": "A three-dimensional object combined with a website interface",
+					"de": "Ein dreidimensionales Objekt in Verbindung mit einer Website-Oberfläche"
+				},
+				"objectFit": "contain"
+			},
+			"actions": [
+				{
+					"label": {
+						"en": "Explore the website",
+						"de": "Website entdecken"
+					},
+					"href": "https://spatial-elements.bergjohann.com/",
+					"variant": "primary"
+				},
+				{
+					"label": {
+						"en": "Package on npm",
+						"de": "Paket auf npm"
+					},
+					"href": "https://www.npmjs.com/package/@spatial-elements/sveltekit",
+					"variant": "secondary"
+				},
+				{
+					"label": {
+						"en": "Source on GitHub",
+						"de": "Quellcode auf GitHub"
+					},
+					"href": "https://github.com/LauridBergjohann/spatial-elements",
+					"variant": "secondary"
+				}
+			]
+		},
 		{
 			"type": "image",
 			"id": "idea",

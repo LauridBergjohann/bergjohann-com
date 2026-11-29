@@ -1,5 +1,6 @@
 {
 	"id": "projects",
+	"icon": "folder-code",
 	"slugs": {
 		"en": "projects",
 		"de": "projekte"
@@ -12,39 +13,39 @@
 		"en": "Page Sections and Spatial Elements: my libraries for content-driven websites and interactive 3D.",
 		"de": "Page Sections und Spatial Elements: meine Bibliotheken für inhaltsgetriebene Websites und interaktives 3D."
 	},
-	"hero": {
-		"id": "projects-hero",
-		"type": "hero",
-		"composition": "artwork",
-		"title": {
-			"en": "Projects",
-			"de": "Projekte"
-		},
-		"headingLevel": 1,
-		"spacing": "none",
-		"background": {
-			"color": "transparentToMuted",
-			"size": "full"
-		},
-		"layout": "full",
-		"size": "s",
-		"headline": {
-			"en": "Projects",
-			"de": "Projekte"
-		},
-		"introduction": {
-			"en": "I build tools that bring content, design and technology together. These two projects share a foundation: clear interfaces, reusable components and room to experiment.",
-			"de": "Ich entwickle Werkzeuge, die Inhalte, Gestaltung und Technik zusammenbringen. Diese beiden Projekte verbindet eine gemeinsame Grundlage: klare Oberflächen, wiederverwendbare Komponenten und Platz zum Experimentieren."
-		},
-		"textBackground": false,
-		"image": {
-			"src": "/images/heroes/projects-light.png",
-			"srcDark": "/images/heroes/projects.png",
-			"alt": "",
-			"objectFit": "contain"
-		}
-	},
 	"sections": [
+		{
+			"id": "projects-hero",
+			"type": "hero",
+			"composition": "artwork",
+			"title": {
+				"en": "Projects",
+				"de": "Projekte"
+			},
+			"headingLevel": 1,
+			"spacing": "none",
+			"background": {
+				"color": "transparentToMuted",
+				"size": "full"
+			},
+			"layout": "full",
+			"size": "s",
+			"headline": {
+				"en": "Projects",
+				"de": "Projekte"
+			},
+			"introduction": {
+				"en": "I build tools that bring content, design and technology together. These two projects share a foundation: clear interfaces, reusable components and room to experiment.",
+				"de": "Ich entwickle Werkzeuge, die Inhalte, Gestaltung und Technik zusammenbringen. Diese beiden Projekte verbindet eine gemeinsame Grundlage: klare Oberflächen, wiederverwendbare Komponenten und Platz zum Experimentieren."
+			},
+			"textBackground": false,
+			"image": {
+				"src": "/images/heroes/projects-light.png",
+				"srcDark": "/images/heroes/projects.png",
+				"alt": "",
+				"objectFit": "contain"
+			}
+		},
 		{
 			"type": "cardGrid",
 			"id": "project-library",

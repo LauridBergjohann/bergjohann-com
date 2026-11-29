@@ -62,8 +62,11 @@ text on the lighter teal accent in dark mode.
   Bilingual page documents live in `src/lib/server/data/pages/*.page.json`.
   The features renderer delegates layout to FeatureSection and resolves `brand:`
   icon keys to local light/dark technology marks through the package's icon snippet.
-- `ContentPage.svelte` composes the package's `ContentPage`, `HeroSection` and `Sections`.
-  Since 0.8.0, the hero is rendered explicitly as a child of the page.
+- `ContentPage.svelte` composes the package's `ContentPage` and `Sections`.
+  All content is rendered through the ordered `sections` array. A hero is an
+  ordinary section and can be moved, replaced or omitted.
+  All pages except the homepage use the package's breadcrumbs with a home icon
+  and localized parent links derived from the navigation hierarchy.
   Artwork heroes, card grids (topics/projects), nested grids with text
   and panels (about), and structured rich text/panels (privacy/imprint) all use
   built-in renderers. Legal bodies use `bodyLayout: 'narrow'`; addresses and email
@@ -130,9 +133,11 @@ Every public page has an English and German URL. Examples: /en, /de,
 ### Editing JSON page content
 
 Each `*.page.json` file is a complete document for one page, including its stable
-`id`, localized `slugs`, SEO title/description, hero and sections. Translated text
+`id`, a Lucide `icon` name, localized `slugs`, SEO title/description and an ordered `sections` array. Translated text
 uses `{ "en": "English text", "de": "Deutscher Text" }`; shared text stays a string.
 Structural values such as `type`, `layout` and `cardSize` are not translated.
+The page's `icon` is also shared between languages and used in the main menu and
+its submenus. Supported icons are mapped in `NavigationIcon.svelte`.
 Internal content links use the English source slug (for example `/projects`);
 the content service resolves them to the requested language.
 
@@ -198,7 +203,10 @@ The homepage's project teaser and References feature section live in
 and `spatial-elements.page.json`. They are served through the existing page API,
 including nested URLs such as `/api/pages/projekte/page-sections?lang=de`.
 
-Edit the biography and timeline in **`src/lib/server/data/pages/about.page.json`**.
+Edit the biography overview in **`src/lib/server/data/pages/about.page.json`**.
+The subpages live in `career.page.json`, `publications.page.json` and
+`hobbies.page.json`. The career page starts with the timeline;
+the publications page starts with rich text.
 The section with `id: "journey"` contains `categories[].events[]`. Every event
 has a stable ID, a `point` date or `period` start/end, and translated title and
 description. Optional `image`, Lucide `icon`, `tags` and `action` add details.

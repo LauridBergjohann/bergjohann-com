@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PrimaryButton } from '@page-sections/svelte';
+	import { ContentPage as Page, PrimaryButton } from '@page-sections/svelte';
 	import ContentPage from '#lib/components/content/ContentPage.svelte';
 	import Container from '#lib/components/ui/Container.svelte';
 	import Link from '#lib/components/helper/Link.svelte';
@@ -24,9 +24,20 @@
 	{#if data.search}<meta name="robots" content="noindex, follow" />{/if}
 </svelte:head>
 {#if data.content}
-	<ContentPage page={data.content} />
+	<ContentPage
+		page={data.content}
+		navigation={data.navigation}
+		homeLabel={data.messages.navigation.home}
+	/>
 {:else if data.search}
-	<main>
+	<Page
+		page={{ title: data.title, breadcrumbs: [{ label: data.title }] }}
+		lang={data.locale}
+		class="site-content-page"
+		manageDocumentTitle={false}
+		breadcrumbHomeHref={data.messages.links.home}
+		breadcrumbHomeLabel={data.messages.navigation.home}
+	>
 		<Container width="narrow" class="min-h-[60vh] py-12 sm:py-20">
 			<h1 class="text-4xl font-semibold tracking-tight">{data.messages.search.heading}</h1>
 			<!-- Native GET also works without JavaScript. -->
@@ -73,5 +84,5 @@
 				{/if}
 			{/if}
 		</Container>
-	</main>
+	</Page>
 {/if}

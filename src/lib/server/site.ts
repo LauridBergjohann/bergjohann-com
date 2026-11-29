@@ -16,6 +16,7 @@ export function getSite(locale: Locale): SiteDto {
 						{
 							id: page.id,
 							label: page.title,
+							icon: page.icon,
 							href: pathFor(locale, page.slug),
 							...(item.children ? { children: entries(item.children) } : {})
 						}

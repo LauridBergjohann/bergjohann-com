@@ -1,5 +1,6 @@
 {
 	"id": "privacy",
+	"icon": "shield-check",
 	"slugs": {
 		"en": "privacy",
 		"de": "datenschutz"
@@ -14,43 +15,43 @@
 	},
 	"bodyLayout": "narrow",
 	"bodySpacing": "loose",
-	"hero": {
-		"id": "privacy-hero",
-		"type": "hero",
-		"composition": "artwork",
-		"title": {
-			"en": "Privacy Policy",
-			"de": "Datenschutzerklärung"
-		},
-		"headingLevel": 1,
-		"spacing": "none",
-		"background": {
-			"color": "transparent",
-			"size": "full"
-		},
-		"layout": "full",
-		"size": "s",
-		"headline": {
-			"en": "Privacy Policy",
-			"de": "Datenschutzerklärung"
-		},
-		"introduction": {
-			"en": "This privacy policy explains how personal data is processed when you visit bergjohann.com.",
-			"de": "Diese Datenschutzerklärung erläutert, wie personenbezogene Daten verarbeitet werden, wenn du bergjohann.com besuchst."
-		},
-		"eyebrow": {
-			"en": "Legal information",
-			"de": "Rechtliche Informationen"
-		},
-		"textBackground": false,
-		"image": {
-			"src": "/images/heroes/privacy-light.png",
-			"srcDark": "/images/heroes/privacy.png",
-			"alt": "",
-			"objectFit": "contain"
-		}
-	},
 	"sections": [
+		{
+			"id": "privacy-hero",
+			"type": "hero",
+			"composition": "artwork",
+			"title": {
+				"en": "Privacy Policy",
+				"de": "Datenschutzerklärung"
+			},
+			"headingLevel": 1,
+			"spacing": "none",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"layout": "full",
+			"size": "s",
+			"headline": {
+				"en": "Privacy Policy",
+				"de": "Datenschutzerklärung"
+			},
+			"introduction": {
+				"en": "This privacy policy explains how personal data is processed when you visit bergjohann.com.",
+				"de": "Diese Datenschutzerklärung erläutert, wie personenbezogene Daten verarbeitet werden, wenn du bergjohann.com besuchst."
+			},
+			"eyebrow": {
+				"en": "Legal information",
+				"de": "Rechtliche Informationen"
+			},
+			"textBackground": false,
+			"image": {
+				"src": "/images/heroes/privacy-light.png",
+				"srcDark": "/images/heroes/privacy.png",
+				"alt": "",
+				"objectFit": "contain"
+			}
+		},
 		{
 			"id": "privacy-controller",
 			"type": "richText",

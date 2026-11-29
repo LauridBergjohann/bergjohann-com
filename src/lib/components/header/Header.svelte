@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Header as PageHeader, Popup, tooltip } from '@page-sections/svelte';
-	import type { MenuItem } from '@page-sections/core';
+	import { resolveNavigation } from '@page-sections/core';
 	import { afterNavigate } from '$app/navigation';
 	import { tick } from 'svelte';
 	import type { NavigationEntry } from '#lib/api/navigation-api.js';
@@ -9,6 +9,7 @@
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import Searchbox from './Searchbox.svelte';
 	import Logo from './Logo.svelte';
+	import NavigationIcon from './NavigationIcon.svelte';
 	import ThemeSwitch from '../ui/ThemeSwitch.svelte';
 	import LanguageSwitch from '../ui/LanguageSwitch.svelte';
 	const {
@@ -24,14 +25,7 @@
 		messages: Messages;
 		slugs: Record<Locale, string>;
 	} = $props();
-	const menuItems = $derived(markCurrent(navigation));
-	function markCurrent(items: MenuItem[]): MenuItem[] {
-		return items.map((item) => ({
-			...item,
-			current: item.href === currentPath,
-			children: item.children ? markCurrent(item.children) : undefined
-		}));
-	}
+	const menuItems = $derived(resolveNavigation(navigation, { pathname: currentPath }).items);
 	let navTick = $state(0);
 	let searchPanel = $state<HTMLDivElement>();
 	let searchButton = $state<HTMLElement>();
@@ -81,6 +75,7 @@
 		settingsLabel={messages.settings.title}
 	>
 		{#snippet brand()}<Logo {messages} />{/snippet}
+		{#snippet itemIcon(item)}<NavigationIcon name={item.icon} />{/snippet}
 		{#snippet menuIcon()}<Icon id="menu" size={24} />{/snippet}
 		{#snippet tools()}
 			<div class="desktop-search">

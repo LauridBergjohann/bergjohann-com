@@ -11,7 +11,7 @@
 
 <PageSectionsTheme messages={data.messages.components}>
 	<Header
-		currentPath={data.currentPath}
+		currentPath={page.url.pathname}
 		navigation={data.navigation}
 		locale={data.locale}
 		messages={data.messages}

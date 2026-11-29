@@ -1,5 +1,6 @@
 {
 	"id": "page-sections",
+	"icon": "panels-top-left",
 	"slugs": {
 		"en": "projects/page-sections",
 		"de": "projekte/page-sections"
@@ -22,66 +23,66 @@
 			"label": "Page Sections"
 		}
 	],
-	"hero": {
-		"type": "hero",
-		"id": "page-sections-hero",
-		"title": "Page Sections",
-		"headline": "Page Sections",
-		"eyebrow": {
-			"en": "Svelte · Content & layout",
-			"de": "Svelte · Inhalte & Layout"
-		},
-		"headingLevel": 1,
-		"composition": "artwork",
-		"imageSide": "left",
-		"size": "l",
-		"spacing": "loose",
-		"layout": "wide",
-		"background": {
-			"color": "transparentToStandard",
-			"size": "full"
-		},
-		"introduction": {
-			"en": "Reusable sections for content-driven websites. A shared system for layout, navigation and theme – from a simple page to an interactive timeline.",
-			"de": "Wiederverwendbare Sections für inhaltsgetriebene Websites. Ein gemeinsames System für Layout, Navigation und Theme – von der einfachen Seite bis zur interaktiven Timeline."
-		},
-		"image": {
-			"src": "/images/projects/page-sections-light.webp",
-			"srcDark": "/images/projects/page-sections-dark.webp",
-			"alt": {
-				"en": "Layered page layouts with a hero, cards and a shared content grid",
-				"de": "Geschichtete Seitenlayouts mit Hero, Karten und gemeinsamem Inhaltsraster"
-			},
-			"objectFit": "contain"
-		},
-		"actions": [
-			{
-				"label": {
-					"en": "Explore the website",
-					"de": "Website entdecken"
-				},
-				"href": "https://page-sections.bergjohann.com/",
-				"variant": "primary"
-			},
-			{
-				"label": {
-					"en": "Package on npm",
-					"de": "Paket auf npm"
-				},
-				"href": "https://www.npmjs.com/package/@page-sections/svelte",
-				"variant": "secondary"
-			},
-			{
-				"label": {
-					"en": "Source on GitHub",
-					"de": "Quellcode auf GitHub"
-				},
-				"href": "https://github.com/LauridBergjohann/page-sections",
-				"variant": "secondary"
-			}
-		]
-	},
 	"sections": [
+		{
+			"type": "hero",
+			"id": "page-sections-hero",
+			"title": "Page Sections",
+			"headline": "Page Sections",
+			"eyebrow": {
+				"en": "Svelte · Content & layout",
+				"de": "Svelte · Inhalte & Layout"
+			},
+			"headingLevel": 1,
+			"composition": "artwork",
+			"imageSide": "left",
+			"size": "l",
+			"spacing": "loose",
+			"layout": "wide",
+			"background": {
+				"color": "transparentToStandard",
+				"size": "full"
+			},
+			"introduction": {
+				"en": "Reusable sections for content-driven websites. A shared system for layout, navigation and theme – from a simple page to an interactive timeline.",
+				"de": "Wiederverwendbare Sections für inhaltsgetriebene Websites. Ein gemeinsames System für Layout, Navigation und Theme – von der einfachen Seite bis zur interaktiven Timeline."
+			},
+			"image": {
+				"src": "/images/projects/page-sections-light.webp",
+				"srcDark": "/images/projects/page-sections-dark.webp",
+				"alt": {
+					"en": "Layered page layouts with a hero, cards and a shared content grid",
+					"de": "Geschichtete Seitenlayouts mit Hero, Karten und gemeinsamem Inhaltsraster"
+				},
+				"objectFit": "contain"
+			},
+			"actions": [
+				{
+					"label": {
+						"en": "Explore the website",
+						"de": "Website entdecken"
+					},
+					"href": "https://page-sections.bergjohann.com/",
+					"variant": "primary"
+				},
+				{
+					"label": {
+						"en": "Package on npm",
+						"de": "Paket auf npm"
+					},
+					"href": "https://www.npmjs.com/package/@page-sections/svelte",
+					"variant": "secondary"
+				},
+				{
+					"label": {
+						"en": "Source on GitHub",
+						"de": "Quellcode auf GitHub"
+					},
+					"href": "https://github.com/LauridBergjohann/page-sections",
+					"variant": "secondary"
+				}
+			]
+		},
 		{
 			"type": "image",
 			"id": "idea",

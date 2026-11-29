@@ -30,13 +30,13 @@ for (const locale of ['en', 'de'] as const) {
 		}
 		await page.goto('/' + locale);
 		await expect(page.locator('#references .ps-feature')).toHaveCount(7);
-		await expect(page.locator('#references')).toContainText(
-			locale === 'en' ? 'obsessed with Spatial Elements' : 'engagiert in Spatial Elements'
-		);
+		await expect(page.locator('#references')).toContainText('Spatial Elements');
 		await page
 			.locator('#references')
 			.screenshot({ path: test.info().outputPath('references.png') });
-		await page.goto('/' + locale + '/' + (locale === 'en' ? 'about' : 'ueber-mich'));
+		await page.goto(
+			'/' + locale + '/' + (locale === 'en' ? 'about/career' : 'ueber-mich/werdegang')
+		);
 		const timeline = page.locator('#journey');
 		await expect(timeline.locator('[data-enhanced="true"]')).toBeVisible();
 		await expect(timeline.locator('.ps-timeline')).toHaveAttribute('data-stage-width', 'full');

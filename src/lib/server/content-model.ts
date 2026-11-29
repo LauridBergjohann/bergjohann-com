@@ -13,6 +13,7 @@ type Translatable<T> = T extends string
 			: T;
 
 /** One self-contained document per page, independent of its storage backend. */
-export type PageDocument = Translatable<Omit<ContentPage, 'locale' | 'slug' | 'slugs'>> & {
+export type PageDocument = Translatable<Omit<ContentPage, 'locale' | 'slug' | 'slugs' | 'icon'>> & {
+	icon: string;
 	slugs: Record<Locale, string>;
 };
