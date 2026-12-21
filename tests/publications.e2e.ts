@@ -13,7 +13,7 @@ for (const [locale, slug] of [
 		await page.goto(`/${locale}/${slug}`);
 		const rows = page.locator('#publications [data-ps-section^="publication-"]');
 		await expect(rows).toHaveCount(10);
-		await expect(rows.locator('a.ps-document-preview')).toHaveCount(8);
+		await expect(rows.locator('a.ps-document-preview')).toHaveCount(9);
 		for (const row of await rows.all()) {
 			const id = (await row.getAttribute('id'))!.replace(/^publication-/, '');
 			const preview = row.locator('.ps-document-preview');
@@ -27,25 +27,45 @@ for (const [locale, slug] of [
 				.toBeGreaterThan(0);
 
 			const actions = row.locator('.ps-actions a');
-			if (id.startsWith('master-thesis-') || id.startsWith('siggraph-')) {
+			if (id.startsWith('master-thesis-')) {
 				await expect(preview).not.toHaveAttribute('href');
 				await expect(preview.getByRole('img')).toHaveAccessibleName(/.+/);
-				const links = await actions.evaluateAll((items) =>
-					items.map((a) => a.getAttribute('href'))
-				);
-				expect(links).toEqual(
-					id.startsWith('master-thesis-')
-						? []
-						: ['https://doi.org/10.1145/2543651.2543684', 'https://doi.org/10.1145/2543651.2543658']
-				);
+				await expect(actions).toHaveCount(0);
 			} else {
-				await expect(actions).toHaveCount(1);
-				await expect(preview).toHaveAttribute('href', (await actions.getAttribute('href'))!);
+				if (id.startsWith('siggraph-')) {
+					await expect(actions).toHaveCount(2);
+					await expect(actions.first()).toHaveAttribute(
+						'href',
+						'https://doi.org/10.1145/2543651.2543684'
+					);
+					await expect(actions.last()).toHaveAttribute(
+						'href',
+						'https://doi.org/10.1145/2543651.2543658'
+					);
+				} else await expect(actions).toHaveCount(1);
+				await expect(preview).toHaveAttribute(
+					'href',
+					(await actions.first().getAttribute('href'))!
+				);
 				await expect(preview).toHaveAccessibleName(locale === 'de' ? /ansehen$/ : /^View /);
 			}
 		}
 		expect([...images].filter((path) => !path.startsWith('/images/publications/pages/'))).toEqual(
 			[]
 		);
+	});
+
+	test(`mobile publication previews precede their text in ${locale}`, async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto(`/${locale}/${slug}`);
+		const previews = page.locator('#publications .ps-document-preview');
+		await expect(previews).toHaveCount(10);
+		for (const preview of await previews.all()) {
+			const above = await preview.evaluate((element) => {
+				const heading = element.closest('section')!.querySelector('h2')!;
+				return element.getBoundingClientRect().bottom <= heading.getBoundingClientRect().top;
+			});
+			expect(above).toBe(true);
+		}
 	});
 }

@@ -74,8 +74,6 @@
 	padding: var(--ps-grid-gap);
 	gap: 2rem;
 }
-@container ps-content (width < 840px) {
-	#publications .ps-media-text .copy {
-		order: -1;
-	}
+#publications [data-ps-section^='publication-'] {
+	scroll-margin-block-start: var(--ps-nav-height);
 }

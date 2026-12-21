@@ -227,8 +227,8 @@
 				"kind": "document",
 				"document": {
 					"label": {
-						"de": "Titelkarte zu „Mobile virtual archery“ mit dem Logo der SIGGRAPH Asia 2013, dahinter das originale Projektfoto des mobilen Bogenschieß-Simulators.",
-						"en": "Title card for “Mobile virtual archery” with the SIGGRAPH Asia 2013 logo, with the original mobile virtual archery project photograph behind it."
+						"de": "Fachbeitrag „Mobile virtual archery“ ansehen",
+						"en": "View paper “Mobile virtual archery”"
 					},
 					"variant": "auto",
 					"mode": "scroll",
@@ -243,7 +243,8 @@
 							"width": 446,
 							"height": 630
 						}
-					]
+					],
+					"href": "https://doi.org/10.1145/2543651.2543684"
 				}
 			},
 			"actions": [
