@@ -1,6 +1,7 @@
 import type { ContentPage } from '#lib/api/content.js';
 import type { PageDocument } from './content-model';
 import { pageDocuments as sources } from './page-store';
+import { indexPublicationPreviews } from './publication-previews';
 import { pathFor, type Locale } from '#lib/i18n/locale.js';
 
 function localized(value: unknown, locale: Locale, key?: string): unknown {
@@ -19,7 +20,7 @@ function localized(value: unknown, locale: Locale, key?: string): unknown {
 	return value;
 }
 
-function localizePage(source: PageDocument, locale: Locale): ContentPage {
+function localizeDocument(source: PageDocument, locale: Locale): ContentPage {
 	const { slugs, ...content } = source;
 	return {
 		...(localized(content, locale) as Omit<ContentPage, 'locale' | 'slug' | 'slugs'>),
@@ -27,6 +28,28 @@ function localizePage(source: PageDocument, locale: Locale): ContentPage {
 		slug: slugs[locale],
 		slugs: { ...slugs }
 	};
+}
+
+const publications = sources.find((page) => page.id === 'publications');
+if (!publications) throw new Error('Missing publications page');
+const previews = {
+	de: indexPublicationPreviews(localizeDocument(publications, 'de')),
+	en: indexPublicationPreviews(localizeDocument(publications, 'en'))
+};
+
+function localizePage(source: PageDocument, locale: Locale): ContentPage {
+	const page = localizeDocument(source, locale);
+	for (const section of page.sections) {
+		if (section.type !== 'timeline') continue;
+		for (const category of section.categories) {
+			for (const event of category.events) {
+				if (event.image || event.media || !event.action?.href) continue;
+				const preview = previews[locale].get(event.action.href);
+				if (preview) event.media = structuredClone(preview);
+			}
+		}
+	}
+	return page;
 }
 
 export function getPages(locale: Locale): ContentPage[] {

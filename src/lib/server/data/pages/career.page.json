@@ -236,17 +236,6 @@
 									"en": "/en/about/publications/#publication-master-thesis-2014-webgl-automation"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/master-thesis-2014-webgl-automation.webp",
-								"alt": {
-									"de": "Aufgefächerte Seiten meiner Masterarbeit: Titelseite links, dahinter Systemarchitektur, responsive Weboberfläche, 3D-Editor und Fotos der Modellfabrik Fab21.",
-									"en": "Fanned pages of my master’s thesis: the title page on the left, followed by the system architecture, responsive web interface, 3D editor and photographs of the Fab21 model factory."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						}
 					]
@@ -514,17 +503,6 @@
 									"en": "/en/about/publications/#publication-rev-2014-automation-cloud"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/rev-2014-automation-cloud.webp",
-								"alt": {
-									"de": "Aufgefächerte Originalseiten von „Automation Services from the Cloud“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
-									"en": "Original pages of “Automation Services from the Cloud” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -601,17 +579,6 @@
 									"en": "/en/about/publications/#publication-ix-2013-08-leap-motion"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/ix-2013-08-leap-motion.webp",
-								"alt": {
-									"de": "Cover der iX 08/2013 links, dahinter ausgewählte Seiten des Artikels über den Leap Motion Controller in Lesereihenfolge.",
-									"en": "The cover of iX 08/2013 on the left, with selected pages of the Leap Motion Controller article fanned out behind it in reading order."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -935,17 +902,6 @@
 									"en": "/en/about/publications/#publication-master-thesis-2014-webgl-automation"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/master-thesis-2014-webgl-automation.webp",
-								"alt": {
-									"de": "Aufgefächerte Seiten meiner Masterarbeit: Titelseite links, dahinter Systemarchitektur, responsive Weboberfläche, 3D-Editor und Fotos der Modellfabrik Fab21.",
-									"en": "Fanned pages of my master’s thesis: the title page on the left, followed by the system architecture, responsive web interface, 3D editor and photographs of the Fab21 model factory."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1208,17 +1164,6 @@
 									"en": "/en/about/publications/#publication-ace-2013-goin-goblins"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/ace-2013-goin-goblins.webp",
-								"alt": {
-									"de": "Aufgefächerte Originalseiten von „Goin’ Goblins – Iterative Design of an Entertaining Archery Experience“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
-									"en": "Original pages of “Goin’ Goblins – Iterative Design of an Entertaining Archery Experience” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1256,17 +1201,6 @@
 									"en": "/en/about/publications/#publication-cvmp-2013-four-states"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/cvmp-2013-four-states.webp",
-								"alt": {
-									"de": "Aufgefächerte Originalseiten von „Four metamorphosis states in a distributed Virtual (TV) Studio: Human, Cyborg, Avatar, Bot“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
-									"en": "Original pages of “Four metamorphosis states in a distributed Virtual (TV) Studio: Human, Cyborg, Avatar, Bot” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1307,17 +1241,6 @@
 									"en": "/en/about/publications/#publication-master-thesis-2014-webgl-automation"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/master-thesis-2014-webgl-automation.webp",
-								"alt": {
-									"de": "Aufgefächerte Seiten meiner Masterarbeit: Titelseite links, dahinter Systemarchitektur, responsive Weboberfläche, 3D-Editor und Fotos der Modellfabrik Fab21.",
-									"en": "Fanned pages of my master’s thesis: the title page on the left, followed by the system architecture, responsive web interface, 3D editor and photographs of the Fab21 model factory."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1663,17 +1586,6 @@
 									"en": "/en/about/publications/#publication-rev-2012-woas-project"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/rev-2012-woas-project.webp",
-								"alt": {
-									"de": "Titelkarte zu „The WOAS project“ mit dem REV-2012-Logo, dahinter originale Fotos der Universität Deusto in Bilbao.",
-									"en": "Title card for “The WOAS project” with the REV 2012 logo, with original photographs of the University of Deusto in Bilbao behind it."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1707,17 +1619,6 @@
 									"en": "/en/about/publications/#publication-3dui-2013-virtual-archery"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/3dui-2013-virtual-archery.webp",
-								"alt": {
-									"de": "Aufgefächerte Originalseiten von „Virtual Archery with Tangible Interaction“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
-									"en": "Original pages of “Virtual Archery with Tangible Interaction” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1755,17 +1656,6 @@
 									"en": "/en/about/publications/#publication-etfa-2013-web-oriented-automation"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/etfa-2013-web-oriented-automation.webp",
-								"alt": {
-									"de": "Aufgefächerte Originalseiten von „Architecture of a Web-oriented Automation System“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
-									"en": "Original pages of “Architecture of a Web-oriented Automation System” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1799,17 +1689,6 @@
 									"en": "/en/about/publications/#publication-siggraph-asia-2013-mobile-archery"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/siggraph-asia-2013-mobile-archery.webp",
-								"alt": {
-									"de": "Titelkarte zu „Mobile virtual archery“ mit dem Logo der SIGGRAPH Asia 2013, dahinter das originale Projektfoto des mobilen Bogenschieß-Simulators.",
-									"en": "Title card for “Mobile virtual archery” with the SIGGRAPH Asia 2013 logo, with the original mobile virtual archery project photograph behind it."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1843,17 +1722,6 @@
 									"en": "/en/about/publications/#publication-siggraph-asia-2013-mobile-archery"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/siggraph-asia-2013-mobile-archery.webp",
-								"alt": {
-									"de": "Titelkarte zu „Mobile virtual archery“ mit dem Logo der SIGGRAPH Asia 2013, dahinter das originale Projektfoto des mobilen Bogenschieß-Simulators.",
-									"en": "Title card for “Mobile virtual archery” with the SIGGRAPH Asia 2013 logo, with the original mobile virtual archery project photograph behind it."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1888,17 +1756,6 @@
 									"en": "/en/about/publications/#publication-cvmp-2013-four-states"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/cvmp-2013-four-states.webp",
-								"alt": {
-									"de": "Aufgefächerte Originalseiten von „Four metamorphosis states in a distributed Virtual (TV) Studio: Human, Cyborg, Avatar, Bot“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
-									"en": "Original pages of “Four metamorphosis states in a distributed Virtual (TV) Studio: Human, Cyborg, Avatar, Bot” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1936,17 +1793,6 @@
 									"en": "/en/about/publications/#publication-ace-2013-goin-goblins"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/ace-2013-goin-goblins.webp",
-								"alt": {
-									"de": "Aufgefächerte Originalseiten von „Goin’ Goblins – Iterative Design of an Entertaining Archery Experience“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
-									"en": "Original pages of “Goin’ Goblins – Iterative Design of an Entertaining Archery Experience” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						},
 						{
@@ -1981,17 +1827,6 @@
 									"en": "/en/about/publications/#publication-rev-2014-automation-cloud"
 								},
 								"variant": "secondary"
-							},
-							"image": {
-								"src": "/images/publications/rev-2014-automation-cloud.webp",
-								"alt": {
-									"de": "Aufgefächerte Originalseiten von „Automation Services from the Cloud“: Titelseite links im Vordergrund, weitere Seiten rechts dahinter in Lesereihenfolge.",
-									"en": "Original pages of “Automation Services from the Cloud” fanned out, with the title page at the front left and subsequent pages extending to the right in reading order."
-								},
-								"aspect": "16/9",
-								"objectFit": "contain",
-								"width": 1600,
-								"height": 900
 							}
 						}
 					]

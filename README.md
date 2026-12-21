@@ -207,6 +207,18 @@ Edit the biography overview in **`src/lib/server/data/pages/about.page.json`**.
 The subpages live in `career.page.json`, `publications.page.json` and
 `hobbies.page.json`. The career page starts with the timeline;
 the publications page starts with rich text.
+Each publication stores its ordered page images in a `mediaText` section with
+`media.kind` set to `document`. The English and German versions share the same
+page list. Keep the cover first. A preview on the publication page can link to
+the publisher, independently of the visible text links.
+
+To show the same pages in a career timeline popup, point the event's localized
+`action.href` at the publication section (for example
+`/en/about/publications/#publication-ix-2013-08-leap-motion`). The content
+adapter uses this link to look up the publication title and pages. It creates a
+compact preview that opens on entry and links back to the section. Explicit
+event images and media take precedence.
+
 The section with `id: "journey"` contains `categories[].events[]`. Every event
 has a stable ID, a `point` date or `period` start/end, and translated title and
 description. Optional `image`, Lucide `icon`, `tags` and `action` add details.

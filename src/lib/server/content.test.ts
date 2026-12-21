@@ -34,6 +34,45 @@ function media(page: ContentPage): string[] {
 }
 
 describe('localized page content', () => {
+	it('links timeline documents to the matching localized publication and shares only its pages', () => {
+		for (const locale of locales) {
+			const pages = getPages(locale);
+			const publications = pages.find((page) => page.id === 'publications')!;
+			const prefix = pathFor(locale, publications.slug) + '/#';
+			const timeline = pages
+				.find((page) => page.id === 'career')!
+				.sections.find((section) => section.type === 'timeline')!;
+			const events = timeline.categories.flatMap((category) => category.events);
+			const linked = events.filter((event) => event.action?.href.startsWith(prefix));
+			expect(linked).toHaveLength(15);
+			expect(events.filter((event) => event.media?.kind === 'document')).toEqual(linked);
+			for (const event of linked) {
+				const href = event.action!.href;
+				const targets = publications.sections.filter((section) => prefix + section.id === href);
+				expect(targets, event.id).toHaveLength(1);
+				const [target] = targets;
+				if (target.type !== 'mediaText' || target.media.kind !== 'document')
+					throw new Error(`Missing publication document for ${event.id}`);
+				const original = target.media.document;
+				expect(original).toMatchObject({ variant: 'auto', mode: 'scroll' });
+				expect(event.image).toBeUndefined();
+				expect(event.media, event.id).toEqual({
+					kind: 'document',
+					document: {
+						pages: original.pages,
+						label:
+							locale === 'de'
+								? `Zur Veröffentlichung „${target.title}“`
+								: `View publication “${target.title}”`,
+						href,
+						variant: 'compact',
+						mode: 'enter'
+					}
+				});
+			}
+		}
+	});
+
 	it('does not expose mutable cached JSON documents through its responses', () => {
 		const original = getPage('en', '')!;
 		const response = getPage('en', '')!;
