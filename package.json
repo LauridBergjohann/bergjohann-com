@@ -62,8 +62,8 @@
 	},
 	"dependencies": {
 		"@lucide/svelte": "^1.94.0",
-		"@page-sections/core": "0.10.0",
-		"@page-sections/svelte": "0.10.0"
+		"@page-sections/core": "0.11.0",
+		"@page-sections/svelte": "0.11.0"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.ts",

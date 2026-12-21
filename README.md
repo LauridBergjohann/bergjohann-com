@@ -46,7 +46,7 @@ You can preview the production build with `npm run preview`.
 ### Page Sections integration
 
 Content pages use the published `@page-sections/core` and `@page-sections/svelte`
-packages, pinned to 0.10.0. No sibling checkout or workspace alias is needed.
+packages, pinned to 0.11.0. No sibling checkout or workspace alias is needed.
 
 The homepage project cards select `cardTone: "standard"` against a muted section
 background. References use centered features with standard icon circles. Panels use `tone` with the
