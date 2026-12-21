@@ -78,7 +78,11 @@ export function searchPages(locale: Locale, query: string): SearchResponse {
 						href: pathFor(locale, page.slug),
 						image:
 							page.sections
-								.map((section) => ('image' in section ? section.image?.src : undefined))
+								.map((section) => {
+									if (section.type === 'mediaText' && section.media.kind === 'document')
+										return section.media.document.pages[0]?.src;
+									return 'image' in section ? section.image?.src : undefined;
+								})
 								.find(Boolean) ?? '/branding/logo-light.svg',
 						score
 					};

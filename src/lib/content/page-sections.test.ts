@@ -30,7 +30,7 @@ describe('Page Sections content contract', () => {
 				de: 'ueber-mich/veroeffentlichungen',
 				title: { en: 'Publications', de: 'Veröffentlichungen' },
 				firstSection: 'richText',
-				image: '/images/publications/master-thesis-2014-webgl-automation.webp'
+				image: '/images/publications/pages/master-thesis-2014-webgl-automation/page-01.webp'
 			},
 			{
 				id: 'hobbies',
@@ -84,6 +84,7 @@ describe('Page Sections content contract', () => {
 					expect([
 						'heading',
 						'hero',
+						'mediaText',
 						'richText',
 						'panel',
 						'grid',

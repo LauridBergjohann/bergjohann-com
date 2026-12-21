@@ -63,3 +63,19 @@
 .site-page-sections .ps-prose li + li {
 	margin-block-start: 0.5rem;
 }
+
+/* Preserve the publication artwork layout and reading width. */
+#publications .ps-media-text {
+	align-items: center;
+	padding: var(--ps-grid-gap);
+}
+#publications .ps-media-text .copy > .text {
+	max-width: 44rem;
+	padding: var(--ps-grid-gap);
+	gap: 2rem;
+}
+@container ps-content (width < 840px) {
+	#publications .ps-media-text .copy {
+		order: -1;
+	}
+}
