@@ -46,7 +46,7 @@ You can preview the production build with `npm run preview`.
 ### Page Sections integration
 
 Content pages use the published `@page-sections/core` and `@page-sections/svelte`
-packages, pinned to 0.9.3. No sibling checkout or workspace alias is needed.
+packages, pinned to 0.10.0. No sibling checkout or workspace alias is needed.
 
 The homepage project cards select `cardTone: "standard"` against a muted section
 background. References use centered features with standard icon circles. Panels use `tone` with the
@@ -231,10 +231,9 @@ record provenance. No remote image request is required.
 
 ## Package integration and upgrades
 
-Page Sections was updated from npm to 0.9.3 on 2026-11-28. The remaining toolchain is
-SvelteKit 3.4, Svelte 5.59, Vite 8.3, Vitest 5.1 and Playwright 1.65.
-TypeScript stays on the latest compatible 6.0 line: SvelteKit 3.4, svelte-check
-4.7 and typescript-eslint 8.74 do not yet accept TypeScript 7 in their peer ranges.
+The toolchain uses SvelteKit 3.5, Svelte 5.63, Vite 8.4, Storybook 11,
+Vitest 5.1 and Playwright 1.66. TypeScript stays on the 6.0 line because
+`typescript-eslint` 8.77 requires TypeScript below 6.1.
 Node 24 remains the deployment runtime.
 
 SvelteKit 3 uses package subpath imports (`#lib/*`), `$app/tsconfig`,
