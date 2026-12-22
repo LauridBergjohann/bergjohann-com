@@ -13,10 +13,17 @@ const slugs = {
 	en: [
 		'',
 		'blog',
-		'projects',
-		'projects/page-sections',
-		'projects/spatial-elements',
-		'workbench',
+		'software',
+		'software/page-sections',
+		'software/spatial-elements',
+		'software/b-different-games',
+		'model-making',
+		'model-making/brick-design',
+		'model-making/vehicles',
+		'model-making/ships',
+		'model-making/model-world',
+		'workshop',
+		'workshop/vw-t3-california',
 		'about',
 		'about/career',
 		'about/publications',
@@ -28,10 +35,17 @@ const slugs = {
 	de: [
 		'',
 		'blog',
-		'projekte',
-		'projekte/page-sections',
-		'projekte/spatial-elements',
-		'werkbank',
+		'software',
+		'software/page-sections',
+		'software/spatial-elements',
+		'software/b-different-games',
+		'modellbau',
+		'modellbau/brick-design',
+		'modellbau/fahrzeuge',
+		'modellbau/schiffe',
+		'modellbau/modellwelt',
+		'werkstatt',
+		'werkstatt/vw-t3-california',
 		'ueber-mich',
 		'ueber-mich/werdegang',
 		'ueber-mich/veroeffentlichungen',
@@ -320,7 +334,7 @@ for (const javaScriptEnabled of [true, false]) {
 		for (const width of [320, 600, 840, 1024, 1199, 1200, 1280, 1599, 1600, 1809, 1920, 2300]) {
 			test('brand, menu and preferences fit at ' + width + 'px', async ({ page }) => {
 				await page.setViewportSize({ width, height: 1000 });
-				await page.goto('/en/projects');
+				await page.goto('/en/software');
 				if (javaScriptEnabled)
 					await expect(page.locator('[data-header-appearance] button').first()).toBeEnabled();
 				const nav = page.locator('.ps-navigation');
@@ -358,13 +372,13 @@ for (const javaScriptEnabled of [true, false]) {
 				}
 				if (width < 1200) {
 					await page.locator('.mobile-menu > summary').click();
-					await expect(page.locator('.mobile-panel a[aria-current="page"]')).toHaveText('Projects');
+					await expect(page.locator('.mobile-panel a[aria-current="page"]')).toHaveText('Software');
 					await page
 						.locator('.mobile-panel')
 						.getByRole('link', { name: 'About', exact: true })
 						.click();
 				} else {
-					await expect(nav.locator('.desktop-menu a[aria-current="page"]')).toHaveText('Projects');
+					await expect(nav.locator('.desktop-menu a[aria-current="page"]')).toHaveText('Software');
 					await nav
 						.locator('.desktop-menu')
 						.getByRole('link', { name: 'About', exact: true })

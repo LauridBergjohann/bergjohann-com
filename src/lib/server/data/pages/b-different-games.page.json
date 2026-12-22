@@ -1,0 +1,114 @@
+{
+	"id": "b-different-games",
+	"icon": "gamepad-2",
+	"slugs": {
+		"de": "software/b-different-games",
+		"en": "software/b-different-games"
+	},
+	"title": "b-different.games",
+	"description": {
+		"de": "Bei b-different.games entwickeln wir kostenlose Browserspiele für Kinder und Erwachsene. Unser erstes Waldabenteuer kannst du schon mit Birka Bieber spielen.",
+		"en": "At b-different.games we make free browser games for kids and grown-ups. Join Birka Beaver for a first adventure in the forest."
+	},
+	"sections": [
+		{
+			"id": "b-different-games-intro",
+			"title": "b-different.games",
+			"headline": "b-different.games",
+			"eyebrow": {
+				"de": "Spieleentwicklung",
+				"en": "Game development"
+			},
+			"headingLevel": 1,
+			"headingSize": "l",
+			"background": {
+				"color": "transparentToStandard",
+				"size": "full"
+			},
+			"type": "hero",
+			"composition": "artwork",
+			"size": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"textBackground": false,
+			"introduction": {
+				"de": "Ich habe b-different.games mitgegründet, weil ich das frühe Web vermisse. Wer eine Spielidee hatte, stellte das Spiel einfach online, damit andere mitspielen konnten. Diesen Gedanken führen wir als kleines, nicht kommerzielles Studio weiter. Unsere Spiele laufen direkt im Browser und bleiben kostenlos, ohne In-App-Käufe oder Lootboxen.",
+				"en": "I co-founded b-different.games because I miss the early web. If you had an idea for a game, you put it online so others could play it too. We carry that spirit on as a small, non-commercial studio. Our games run in the browser and stay free, with no in-app purchases or loot boxes."
+			},
+			"image": {
+				"src": "/images/projects/b-different-games.webp",
+				"alt": {
+					"de": "Birka Bieber winkt neben einem Controller und dem gelben Logo von b-different.games.",
+					"en": "Birka Beaver waves beside a game controller and the yellow b-different.games logo."
+				},
+				"width": 1536,
+				"height": 1024,
+				"objectFit": "contain"
+			},
+			"actions": [
+				{
+					"label": {
+						"de": "Zu b-different.games",
+						"en": "Visit b-different.games"
+					},
+					"href": {
+						"de": "https://www.b-different.games/de/",
+						"en": "https://www.b-different.games/en/"
+					},
+					"variant": "primary"
+				}
+			]
+		},
+		{
+			"type": "mediaText",
+			"id": "birka-bieber",
+			"title": {
+				"de": "Birka Bieber",
+				"en": "Birka Beaver"
+			},
+			"headline": {
+				"de": "Birka Bieber",
+				"en": "Birka Beaver"
+			},
+			"eyebrow": {
+				"de": "Jump ’n’ Run · In Entwicklung",
+				"en": "Platformer · In development"
+			},
+			"headingLevel": 2,
+			"headingSize": "xl",
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			},
+			"mediaSide": "left",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/projects/birka-bieber.webp",
+					"width": 1168,
+					"height": 760,
+					"alt": {
+						"de": "Birka Bieber vor einem Wasserfall im Wald.",
+						"en": "Birka Beaver beside a waterfall in the forest."
+					}
+				}
+			},
+			"introduction": {
+				"de": "Welcher Weg führt durch den Wald? Spring mit Birka über Hindernisse, erkunde versteckte Pfade und finde heraus, wo dir Birkas besondere Fähigkeiten weiterhelfen. Die aktuelle Version kannst du schon jetzt direkt im Browser spielen.",
+				"en": "Which way through the forest? Jump over obstacles with Birka, explore hidden paths and discover where those special beaver skills come in handy. You can already play the latest version in your browser."
+			},
+			"actions": [
+				{
+					"label": {
+						"de": "Birka Bieber spielen",
+						"en": "Play Birka Beaver"
+					},
+					"href": "https://birka-beaver.b-different.games/",
+					"variant": "primary"
+				}
+			]
+		}
+	]
+}

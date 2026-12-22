@@ -1433,8 +1433,8 @@
 									"en": "Explore Spatial Elements"
 								},
 								"href": {
-									"de": "/de/projekte/spatial-elements/#idea",
-									"en": "/en/projects/spatial-elements/#idea"
+									"de": "/de/software/spatial-elements/#idea",
+									"en": "/en/software/spatial-elements/#idea"
 								},
 								"variant": "primary"
 							},
@@ -1475,8 +1475,8 @@
 									"en": "Explore Page Sections"
 								},
 								"href": {
-									"de": "/de/projekte/page-sections/#idea",
-									"en": "/en/projects/page-sections/#idea"
+									"de": "/de/software/page-sections/#idea",
+									"en": "/en/software/page-sections/#idea"
 								},
 								"variant": "primary"
 							},
@@ -1526,8 +1526,8 @@
 									"en": "Explore the Page Sections components"
 								},
 								"href": {
-									"de": "/de/projekte/page-sections/#building-blocks",
-									"en": "/en/projects/page-sections/#building-blocks"
+									"de": "/de/software/page-sections/#building-blocks",
+									"en": "/en/software/page-sections/#building-blocks"
 								},
 								"variant": "secondary"
 							},
@@ -2164,8 +2164,8 @@
 						"en": "Explore Spatial Elements"
 					},
 					"href": {
-						"de": "/de/projekte/spatial-elements/#idea",
-						"en": "/en/projects/spatial-elements/#idea"
+						"de": "/de/software/spatial-elements/#idea",
+						"en": "/en/software/spatial-elements/#idea"
 					},
 					"variant": "secondary"
 				},
@@ -2175,8 +2175,8 @@
 						"en": "Explore Page Sections"
 					},
 					"href": {
-						"de": "/de/projekte/page-sections/#idea",
-						"en": "/en/projects/page-sections/#idea"
+						"de": "/de/software/page-sections/#idea",
+						"en": "/en/software/page-sections/#idea"
 					},
 					"variant": "text"
 				}

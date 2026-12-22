@@ -1,14 +1,21 @@
-﻿import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 test.use({ viewport: { width: 1800, height: 1000 } });
 
 const pagePairs = [
 	{ en: '', de: '' },
 	{ en: 'blog', de: 'blog' },
-	{ en: 'projects', de: 'projekte' },
-	{ en: 'projects/page-sections', de: 'projekte/page-sections' },
-	{ en: 'projects/spatial-elements', de: 'projekte/spatial-elements' },
-	{ en: 'workbench', de: 'werkbank' },
+	{ en: 'software', de: 'software' },
+	{ en: 'software/page-sections', de: 'software/page-sections' },
+	{ en: 'software/spatial-elements', de: 'software/spatial-elements' },
+	{ en: 'software/b-different-games', de: 'software/b-different-games' },
+	{ en: 'model-making', de: 'modellbau' },
+	{ en: 'model-making/brick-design', de: 'modellbau/brick-design' },
+	{ en: 'model-making/vehicles', de: 'modellbau/fahrzeuge' },
+	{ en: 'model-making/ships', de: 'modellbau/schiffe' },
+	{ en: 'model-making/model-world', de: 'modellbau/modellwelt' },
+	{ en: 'workshop', de: 'werkstatt' },
+	{ en: 'workshop/vw-t3-california', de: 'werkstatt/vw-t3-california' },
 	{ en: 'about', de: 'ueber-mich' },
 	{ en: 'about/career', de: 'ueber-mich/werdegang' },
 	{ en: 'about/publications', de: 'ueber-mich/veroeffentlichungen' },
@@ -145,7 +152,10 @@ for (const slugs of pagePairs) {
 				responses.push(data);
 			}
 			expect(structureOf(responses[0].sections)).toEqual(structureOf(responses[1].sections));
-			if (slugs.en !== 'blog' && !slugs.en.startsWith('projects/'))
+			if (
+				!['blog', 'software', 'workshop/vw-t3-california'].includes(slugs.en) &&
+				!slugs.en.startsWith('software/')
+			)
 				expect(responses[0].title).not.toBe(responses[1].title);
 		} finally {
 			await context.close();
@@ -153,13 +163,28 @@ for (const slugs of pagePairs) {
 	});
 }
 
+test('old project and workbench links keep their language, query and fragment', async ({
+	page
+}) => {
+	await page.goto('/de/projekte/page-sections/?from=old#idea');
+	await expect(page).toHaveURL(/\/de\/software\/page-sections\?from=old#idea$/);
+	await expect(page.locator('#idea')).toBeVisible();
+	await page.goto('/en/workbench');
+	await expect(page).toHaveURL(/\/en\/workshop$/);
+	for (const workshop of ['/de/werkstatt', '/en/workshop']) {
+		await page.goto(workshop + '/vw-t3-westfalia');
+		await expect(page).toHaveURL(workshop + '/vw-t3-california');
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('VW T3 California');
+	}
+});
+
 test('German content includes translated legal information and German site navigation', async ({
 	page
 }) => {
 	await page.goto('/de/datenschutz');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Datenschutz/);
 	await expect(page.locator('main')).toContainText('personenbezogene');
-	await expect(page.getByRole('banner')).toContainText('Projekte');
+	await expect(page.getByRole('banner')).toContainText('Software');
 	await expect(page.locator('footer')).toContainText('Impressum');
 	await page.goto('/de/impressum');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Impressum');
@@ -257,11 +282,11 @@ test('desktop selection reloads the same page, persists on return, and preserves
 	expect(await page.evaluate(() => localStorage.getItem('bergjohann-language'))).toBe('de');
 	await page.goto('/');
 	await expect(page).toHaveURL(/\/de$/);
-	await page.goto('/en/projects');
-	await expect(page).toHaveURL(/\/en\/projects$/);
+	await page.goto('/en/software');
+	await expect(page).toHaveURL(/\/en\/software$/);
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 	await languageLink(page, 'de').click();
-	await expect(page).toHaveURL(/\/de\/projekte$/);
+	await expect(page).toHaveURL(/\/de\/software$/);
 });
 
 test('language detection and selection survive unavailable browser storage', async ({
@@ -304,15 +329,13 @@ test('search and site APIs use the selected language and localized destinations'
 			data.navigation.every((item: { href: string }) => item.href.startsWith(`/${locale}`))
 		).toBe(true);
 		expect(untranslatedObjects(data)).toEqual([]);
-		const search = await request.get(
-			`/api/search?lang=${locale}&q=${locale === 'de' ? 'Projekte' : 'Projects'}`
-		);
+		const search = await request.get(`/api/search?lang=${locale}&q=Software`);
 		expect(search.ok()).toBe(true);
 		const hits = await search.json();
 		expect(hits.pages).toContainEqual(
 			expect.objectContaining({
-				label: locale === 'de' ? 'Projekte' : 'Projects',
-				href: locale === 'de' ? '/de/projekte' : '/en/projects'
+				label: 'Software',
+				href: `/${locale}/software`
 			})
 		);
 	}
@@ -333,21 +356,21 @@ test('mobile navigation and search remain usable without JavaScript', async ({
 		await page.locator('.mobile-menu > summary').click();
 		await page
 			.locator('.mobile-panel')
-			.getByRole('link', { name: 'Projekte', exact: true })
+			.getByRole('link', { name: 'Software', exact: true })
 			.click();
-		await expect(page).toHaveURL(/\/de\/projekte$/);
+		await expect(page).toHaveURL(/\/de\/software$/);
 		await page.locator('.mobile-search > summary').click();
-		await page.locator('#mobile-search input[name="q"]').fill('Projekte');
+		await page.locator('#mobile-search input[name="q"]').fill('Software');
 		await page.locator('#mobile-search button[type="submit"]').click();
-		await expect(page).toHaveURL(/\/de\/suche\?q=Projekte$/);
-		const projectHref = await page
+		await expect(page).toHaveURL(/\/de\/suche\?q=Software$/);
+		const softwareHref = await page
 			.locator('main')
-			.getByRole('link', { name: 'Projekte', exact: true })
+			.getByRole('link', { name: 'Software', exact: true })
 			.getAttribute('href');
-		expect(new URL(projectHref!, page.url()).pathname).toBe('/de/projekte');
+		expect(new URL(softwareHref!, page.url()).pathname).toBe('/de/software');
 		await page.locator('.ps-navigation .settings > summary').click();
 		await languageLink(page, 'en').click();
-		await expect(page).toHaveURL(/\/en\/search\?q=Projekte$/);
+		await expect(page).toHaveURL(/\/en\/search\?q=Software$/);
 	} finally {
 		await context.close();
 	}

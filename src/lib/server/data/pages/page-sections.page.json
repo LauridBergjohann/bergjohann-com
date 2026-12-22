@@ -1,23 +1,20 @@
 {
 	"id": "page-sections",
-	"icon": "panels-top-left",
+	"icon": "layout-panel-top",
 	"slugs": {
-		"en": "projects/page-sections",
-		"de": "projekte/page-sections"
+		"de": "software/page-sections",
+		"en": "software/page-sections"
 	},
 	"title": "Page Sections",
 	"pageTitle": "Page Sections · Laurid Bergjohann",
 	"description": {
-		"en": "Reusable sections for content-driven websites. A shared system for layout, navigation and theme – from a simple page to an interactive timeline.",
-		"de": "Wiederverwendbare Sections für inhaltsgetriebene Websites. Ein gemeinsames System für Layout, Navigation und Theme – von der einfachen Seite bis zur interaktiven Timeline."
+		"de": "Mit Page Sections baue ich Websites aus wiederverwendbaren Abschnitten. Das Layout passt sich an den Bildschirm an, von der einzelnen Textspalte bis zur interaktiven Timeline.",
+		"en": "I use Page Sections to build websites from reusable sections. Layouts adapt to the screen, from a column of text to an interactive timeline."
 	},
 	"breadcrumbs": [
 		{
-			"label": {
-				"en": "Projects",
-				"de": "Projekte"
-			},
-			"href": "/projects"
+			"label": "Software",
+			"href": "/software"
 		},
 		{
 			"label": "Page Sections"
@@ -26,7 +23,7 @@
 	"sections": [
 		{
 			"type": "hero",
-			"id": "page-sections-hero",
+			"id": "idea",
 			"title": "Page Sections",
 			"headline": "Page Sections",
 			"eyebrow": {
@@ -36,24 +33,25 @@
 			"headingLevel": 1,
 			"composition": "artwork",
 			"imageSide": "left",
-			"size": "l",
-			"spacing": "loose",
+			"size": "m",
+			"spacing": "normal",
 			"layout": "wide",
 			"background": {
 				"color": "transparentToStandard",
 				"size": "full"
 			},
 			"introduction": {
-				"en": "Reusable sections for content-driven websites. A shared system for layout, navigation and theme – from a simple page to an interactive timeline.",
-				"de": "Wiederverwendbare Sections für inhaltsgetriebene Websites. Ein gemeinsames System für Layout, Navigation und Theme – von der einfachen Seite bis zur interaktiven Timeline."
+				"de": "Page Sections ist meine Sammlung wiederverwendbarer Seitenabschnitte für Svelte. Auf dieser Website nutze ich sie zum Beispiel für die Zeitachse in meinem Werdegang und die Dokumentvorschau meiner Veröffentlichungen. Alle Abschnitte verwenden dasselbe Raster und passen sich an Bildschirmgröße und Farbschema an.",
+				"en": "Page Sections is my collection of reusable page sections for Svelte. On this site I use it for my career timeline and the document previews on my publications page. All sections share a grid and adapt to the screen size and colour scheme."
 			},
 			"image": {
-				"src": "/images/projects/page-sections-light.webp",
-				"srcDark": "/images/projects/page-sections-dark.webp",
+				"src": "/images/projects/page-sections.webp",
 				"alt": {
-					"en": "Layered page layouts with a hero, cards and a shared content grid",
-					"de": "Geschichtete Seitenlayouts mit Hero, Karten und gemeinsamem Inhaltsraster"
+					"de": "Eine Website aus einzelnen Abschnitten neben dem Logo von Page Sections.",
+					"en": "A modular website with a detachable section and the Page Sections logo."
 				},
+				"width": 1536,
+				"height": 1024,
 				"objectFit": "contain"
 			},
 			"actions": [
@@ -81,78 +79,244 @@
 					"href": "https://github.com/LauridBergjohann/page-sections",
 					"variant": "secondary"
 				}
-			]
+			],
+			"textBackground": false
 		},
 		{
-			"type": "image",
-			"id": "idea",
+			"type": "cardGrid",
+			"id": "building-blocks",
 			"title": {
-				"en": "The idea",
-				"de": "Die Idee"
+				"de": "Alle Sections",
+				"en": "All sections"
 			},
 			"headline": {
-				"en": "From content to a complete page.",
-				"de": "Von Inhalten zur fertigen Seite."
+				"de": "Die 13 Sections im Überblick",
+				"en": "Explore all 13 sections"
 			},
+			"introduction": {
+				"de": "Jede Karte führt zum Beispiel und zur Dokumentation der jeweiligen Section.",
+				"en": "Each card opens an example and the documentation for that section."
+			},
+			"headingLevel": 2,
 			"layout": "wide",
 			"spacing": "spacious",
 			"background": {
-				"color": "standard",
+				"color": "muted",
 				"size": "full"
 			},
-			"imageSide": "right",
-			"image": {
-				"src": "/images/projects/page-layout.svg",
-				"alt": {
-					"en": "A page layout with navigation, content sections and a footer",
-					"de": "Seitenlayout mit Navigation, Inhaltsabschnitten und Footer"
-				},
-				"aspect": "16/9",
-				"objectFit": "contain"
-			},
-			"description": {
-				"en": "I want to concentrate on content without rebuilding the same page structure each time. Page Sections provides heroes, text, images, cards, code and timelines in one responsive layout system. The same components supply navigation, buttons, popups and tooltips – including on this website.",
-				"de": "Ich möchte mich auf Inhalte konzentrieren, ohne die gleiche Seitenstruktur immer wieder neu zu bauen. Page Sections liefert Heroes, Texte, Bilder, Karten, Code und Timelines in einem gemeinsamen responsiven Layoutsystem. Dazu kommen Navigation, Buttons, Popups und Tooltips – auch auf dieser Website."
-			}
-		},
-		{
-			"type": "richText",
-			"id": "building-blocks",
-			"title": {
-				"en": "What it offers",
-				"de": "Was es bietet"
-			},
-			"headline": {
-				"en": "One system, many kinds of content.",
-				"de": "Ein System, viele Arten von Inhalt."
-			},
-			"layout": "narrow",
-			"spacing": "spacious",
-			"background": {
-				"color": "standard",
-				"size": "full"
-			},
-			"blocks": [
+			"cardSize": "m",
+			"cardTone": "standard",
+			"mediaAspect": "3/2",
+			"mediaFit": "contain",
+			"mediaHoverZoom": false,
+			"list": [
 				{
-					"type": "list",
-					"items": [
-						{
-							"en": "Reusable Svelte 5 components with a framework-independent content model in @page-sections/core.",
-							"de": "Wiederverwendbare Svelte-5-Komponenten mit einem frameworkunabhängigen Inhaltsmodell in @page-sections/core."
-						},
-						{
-							"en": "Shared grids, spacing and theme tokens for coherent pages at different screen sizes.",
-							"de": "Gemeinsame Raster, Abstände und Theme-Tokens für stimmige Seiten auf unterschiedlichen Bildschirmgrößen."
-						},
-						{
-							"en": "HTML and server rendering first; interactions enhance the content in the browser.",
-							"de": "HTML und serverseitige Darstellung als Grundlage; Interaktionen ergänzen die Inhalte im Browser."
-						},
-						{
-							"en": "Serializable page data that can come from JSON, an API or a CMS.",
-							"de": "Serialisierbare Seitendaten, die aus JSON, einer API oder einem CMS kommen können."
-						}
-					]
+					"id": "card-grid",
+					"title": "CardGrid",
+					"description": {
+						"de": "Ordne Projekte, Produkte oder Artikel in einem flexiblen Kartenraster an.",
+						"en": "Arrange projects, products or articles in a responsive grid of cards."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/card-grid/",
+					"image": {
+						"src": "/images/projects/sections/card-grid.svg",
+						"alt": "",
+						"width": 580,
+						"height": 290,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "carousel",
+					"title": "Carousel",
+					"description": {
+						"de": "Blättere horizontal durch eine Sammlung von Karten.",
+						"en": "Scroll through a row of cards by touch or with navigation controls."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/carousel/",
+					"image": {
+						"src": "/images/projects/sections/carousel.svg",
+						"alt": "",
+						"width": 590,
+						"height": 274,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "code",
+					"title": "Code",
+					"description": {
+						"de": "Zeige Quellcode mit Syntaxfarben, Zeilennummern und Kopierfunktion.",
+						"en": "Present code with syntax highlighting, line numbers and a copy button."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/code/",
+					"image": {
+						"src": "/images/projects/sections/code.svg",
+						"alt": "",
+						"width": 592,
+						"height": 292,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "comparison",
+					"title": "Comparison",
+					"description": {
+						"de": "Vergleiche zwei Bilder mit einem Schieberegler oder Schalter.",
+						"en": "Use a slider or switch to compare two images."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/comparison/",
+					"image": {
+						"src": "/images/projects/sections/comparison.svg",
+						"alt": "",
+						"width": 600,
+						"height": 300,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "features",
+					"title": "Features",
+					"description": {
+						"de": "Stelle Funktionen mit Symbolen, kurzen Texten und Links vor.",
+						"en": "Introduce features with icons, short explanations and links."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/features/",
+					"image": {
+						"src": "/images/projects/sections/features.svg",
+						"alt": "",
+						"width": 540,
+						"height": 328,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "headings",
+					"title": "Heading",
+					"description": {
+						"de": "Gliedere Seiten und Kapitel mit Überschriften und Einleitungen.",
+						"en": "Introduce a page or chapter with a heading and a short lead."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/headings/",
+					"image": {
+						"src": "/images/projects/sections/headings.svg",
+						"alt": "",
+						"width": 575,
+						"height": 251,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "hero",
+					"title": "Hero",
+					"description": {
+						"de": "Eröffne eine Seite mit einem Bild oder Video, einer Überschrift und einer Aktion.",
+						"en": "Open a page with an image or video, a headline and a call to action."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/hero/",
+					"image": {
+						"src": "/images/projects/sections/hero.svg",
+						"alt": "",
+						"width": 616,
+						"height": 308,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "image",
+					"title": "Image",
+					"description": {
+						"de": "Platziere ein Bild allein oder zusammen mit einer Beschreibung.",
+						"en": "Show a responsive image on its own or with a description."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/image/",
+					"image": {
+						"src": "/images/projects/sections/image.svg",
+						"alt": "",
+						"width": 555,
+						"height": 246,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "media-text",
+					"title": "MediaText",
+					"description": {
+						"de": "Kombiniere Text und Links mit einem Bild, Video oder einer Dokumentvorschau.",
+						"en": "Place text and links beside a photo, video or document preview."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/media-text/",
+					"image": {
+						"src": "/images/projects/sections/media-text.svg",
+						"alt": "",
+						"width": 600,
+						"height": 246,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "panel",
+					"title": "Panel",
+					"description": {
+						"de": "Hebe einen Hinweis oder den nächsten Schritt auf einer eigenen Fläche hervor.",
+						"en": "Draw attention to a note or next step on a distinct surface."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/panel/",
+					"image": {
+						"src": "/images/projects/sections/panel.svg",
+						"alt": "",
+						"width": 572,
+						"height": 278,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "rich-text",
+					"title": "RichText",
+					"description": {
+						"de": "Veröffentliche längere Texte als Markdown, Klartext oder strukturierte Blöcke.",
+						"en": "Write longer articles in Markdown, plain text or structured blocks."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/rich-text/",
+					"image": {
+						"src": "/images/projects/sections/rich-text.svg",
+						"alt": "",
+						"width": 530,
+						"height": 286,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "timeline",
+					"title": "Timeline",
+					"description": {
+						"de": "Erzähle eine Geschichte entlang einer Zeitachse mit parallelen Spuren.",
+						"en": "Trace events and milestones across parallel tracks on a timeline."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/timeline/",
+					"image": {
+						"src": "/images/projects/sections/timeline.svg",
+						"alt": "",
+						"width": 717,
+						"height": 385,
+						"objectFit": "contain"
+					}
+				},
+				{
+					"id": "video",
+					"title": "Video",
+					"description": {
+						"de": "Binde eigene Videos oder YouTube-Filme mit optionalem Begleittext ein.",
+						"en": "Embed a video file or a YouTube player with optional commentary."
+					},
+					"href": "https://page-sections.bergjohann.com/sections/video/",
+					"image": {
+						"src": "/images/projects/sections/video.svg",
+						"alt": "",
+						"width": 596,
+						"height": 292,
+						"objectFit": "contain"
+					}
 				}
 			]
 		},
@@ -164,8 +328,8 @@
 				"de": "Ausprobieren"
 			},
 			"headline": {
-				"en": "See it in action.",
-				"de": "Im Einsatz entdecken."
+				"de": "Deine erste Seite mit Page Sections",
+				"en": "Your first page with Page Sections"
 			},
 			"layout": "wide",
 			"spacing": "spacious",
@@ -178,26 +342,26 @@
 				{
 					"type": "paragraph",
 					"text": {
-						"en": "The project website is built with Page Sections itself. Explore the components, try the examples and find the documentation for your own website.",
-						"de": "Die Projektwebsite ist selbst mit Page Sections gebaut. Entdecke die Komponenten, probiere die Beispiele aus und finde die Dokumentation für deine eigene Website."
+						"de": "Die Anleitung zeigt dir, wie du das Paket installierst und deine ersten Abschnitte kombinierst.",
+						"en": "Follow the guide to install the package and put your first sections together."
 					}
 				}
 			],
 			"actions": [
 				{
 					"label": {
-						"en": "Open the project website",
-						"de": "Projektwebsite öffnen"
+						"de": "Zur Anleitung",
+						"en": "Read the guide"
 					},
-					"href": "https://page-sections.bergjohann.com/",
+					"href": "https://page-sections.bergjohann.com/docs/foundations/first-page/",
 					"variant": "primary"
 				},
 				{
 					"label": {
-						"en": "Explore the other project",
-						"de": "Das andere Projekt entdecken"
+						"de": "Zum Section-Katalog",
+						"en": "View the section catalogue"
 					},
-					"href": "/projects/spatial-elements",
+					"href": "https://page-sections.bergjohann.com/sections/",
 					"variant": "text"
 				}
 			]

@@ -1,4 +1,4 @@
-﻿import { existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { SectionData } from '@page-sections/core';
@@ -92,7 +92,14 @@ describe('localized page content', () => {
 			'projects',
 			'page-sections',
 			'spatial-elements',
+			'b-different-games',
+			'model-making',
+			'brick-design',
+			'vehicles',
+			'ships',
+			'model-world',
 			'workbench',
+			'vw-t3-california',
 			'about',
 			'career',
 			'publications',
@@ -177,9 +184,9 @@ describe('localized page content', () => {
 		}
 		expect(
 			getPage('de', '')?.sections.find((section) => section.type === 'hero')?.actions?.[0].href
-		).toBe('/de/projekte');
+		).toBe('/de/software');
 		expect(
 			getPage('en', '')?.sections.find((section) => section.type === 'hero')?.actions?.[0].href
-		).toBe('/en/projects');
+		).toBe('/en/software');
 	});
 });

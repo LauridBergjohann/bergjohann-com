@@ -1,0 +1,42 @@
+{
+	"id": "vw-t3-california",
+	"icon": "bus",
+	"slugs": {
+		"de": "werkstatt/vw-t3-california",
+		"en": "workshop/vw-t3-california"
+	},
+	"title": "VW T3 California",
+	"description": {
+		"de": "Mein VW T3 California und die Arbeit an meinem Campingbus.",
+		"en": "My VW T3 California and the work I do on my camper van."
+	},
+	"sections": [
+		{
+			"id": "vw-t3-california-intro",
+			"title": "VW T3 California",
+			"headline": "VW T3 California",
+			"eyebrow": {
+				"de": "Aus meiner Werkstatt",
+				"en": "From my workshop"
+			},
+			"headingLevel": 1,
+			"headingSize": "l",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"type": "richText",
+			"layout": "narrow",
+			"spacing": "spacious",
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Hier stelle ich dir meinen VW T3 California vor. Ich zeige, wie der Bus innen ausgebaut ist und welche Details sich unterwegs bewähren. Wenn eine Reparatur ansteht, nehme ich dich mit in die Werkstatt und zeige, wie ich sie angehe.",
+						"en": "Meet my VW T3 California. I’ll show you around the camper and point out the details that make a difference on the road. When something needs fixing, I’ll take you into the workshop and walk you through the repair."
+					}
+				}
+			]
+		}
+	]
+}

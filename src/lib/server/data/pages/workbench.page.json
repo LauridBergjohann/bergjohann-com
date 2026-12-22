@@ -2,16 +2,16 @@
 	"id": "workbench",
 	"icon": "wrench",
 	"slugs": {
-		"en": "workbench",
-		"de": "werkbank"
+		"de": "werkstatt",
+		"en": "workshop"
 	},
 	"title": {
-		"en": "Workbench",
-		"de": "Werkbank"
+		"de": "Werkstatt",
+		"en": "Workshop"
 	},
 	"description": {
-		"en": "Experiments, repairs and ideas from the workbench.",
-		"de": "Experimente, Reparaturen und Ideen von der Werkbank."
+		"de": "Reparaturen und Umbauten in meiner Werkstatt, angefangen mit meinem VW T3 California.",
+		"en": "Repairs and modifications in my workshop, starting with my VW T3 California."
 	},
 	"sections": [
 		{
@@ -19,8 +19,8 @@
 			"type": "hero",
 			"composition": "artwork",
 			"title": {
-				"en": "Workbench",
-				"de": "Werkbank"
+				"de": "Werkstatt",
+				"en": "Workshop"
 			},
 			"headingLevel": 1,
 			"spacing": "none",
@@ -31,12 +31,12 @@
 			"layout": "full",
 			"size": "s",
 			"headline": {
-				"en": "Workbench",
-				"de": "Werkbank"
+				"de": "Werkstatt",
+				"en": "Workshop"
 			},
 			"introduction": {
-				"en": "This workbench section is a work in progress.",
-				"de": "Dieser Werkbankbereich entsteht gerade."
+				"de": "In meiner Werkstatt repariere ich Dinge und passe sie an meinen Alltag an. Hier zeige ich, welche Werkzeuge ich benutze und wie ich bei den einzelnen Arbeiten vorgehe. Den Anfang macht mein VW T3 California.",
+				"en": "My workshop is where I fix things and adapt them to everyday use. I’ll share the tools I use and the steps behind each job, starting with my VW T3 California."
 			},
 			"textBackground": false,
 			"image": {
@@ -44,7 +44,17 @@
 				"srcDark": "/images/heroes/workbench.png",
 				"alt": "",
 				"objectFit": "contain"
-			}
+			},
+			"actions": [
+				{
+					"label": {
+						"de": "Zu meinem VW T3 California",
+						"en": "Meet my VW T3 California"
+					},
+					"href": "/workshop/vw-t3-california",
+					"variant": "primary"
+				}
+			]
 		}
 	]
 }

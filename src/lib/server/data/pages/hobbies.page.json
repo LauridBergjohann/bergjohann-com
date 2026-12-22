@@ -159,8 +159,8 @@
 				"en": "A fascination with flight."
 			},
 			"introduction": {
-				"de": "Luftfahrt begeistert mich, besonders Hubschrauber, aber auch Segelflugzeuge und Wasserflugzeuge. Da die großen Vorbilder mein Budget etwas überschreiten, lebe ich diese Begeisterung lieber im Kleinen aus: Ich baue und fliege ferngesteuerte Flugzeuge und Helikopter. Mehr zu meinen Modellen und der Technik dahinter gibt es in der Werkbank.",
-				"en": "Aviation fascinates me, especially helicopters, but also gliders and seaplanes. Full-size aircraft are a little beyond my budget, so I pursue this interest on a smaller scale: I build and fly radio-controlled planes and helicopters. You can find more about my models and the technology behind them in the Workbench section."
+				"de": "Luftfahrt begeistert mich, besonders Hubschrauber, aber auch Segelflugzeuge und Wasserflugzeuge. Da die großen Vorbilder mein Budget etwas überschreiten, lebe ich diese Begeisterung lieber im Kleinen aus: Ich baue und fliege ferngesteuerte Flugzeuge und Helikopter. Mehr zu meinen Modellen und der Technik dahinter gibt es im Bereich Modellbau.",
+				"en": "Aviation fascinates me, especially helicopters, but also gliders and seaplanes. Full-size aircraft are a little beyond my budget, so I pursue this interest on a smaller scale: I build and fly radio-controlled planes and helicopters. You can find more about my models and the technology behind them in the model making section."
 			},
 			"image": {
 				"src": "/images/hobbies/aviation-helicopter.webp",
@@ -176,12 +176,12 @@
 			"actions": [
 				{
 					"label": {
-						"de": "Zur Werkbank",
-						"en": "Explore the workbench"
+						"de": "Zum Modellbau",
+						"en": "Explore model making"
 					},
 					"href": {
-						"de": "/de/werkbank/",
-						"en": "/en/workbench/"
+						"de": "/de/modellbau/",
+						"en": "/en/model-making/"
 					},
 					"variant": "secondary"
 				}
@@ -203,8 +203,8 @@
 				"en": "Small worlds, working details."
 			},
 			"introduction": {
-				"de": "Zum Modellbau bin ich durch meinen Vater und Großvater gekommen. Besonders mag ich Modelle, die sich bewegen, steuern lassen oder leuchten. Eine meiner kleinen Welten ist Zeewijk, eine fiktive niederländische Stadt im Maßstab H0. Mehr dazu und zu meinen anderen Modellbauprojekten gibt es in meiner Werkbank.",
-				"en": "My father and grandfather introduced me to model making. I especially enjoy models that move, respond to controls or light up. One of my miniature worlds is Zeewijk, a fictional Dutch town in H0 scale. My workbench has more about this and my other model-making projects."
+				"de": "Zum Modellbau bin ich durch meinen Vater und Großvater gekommen. Besonders mag ich Modelle, die sich bewegen, steuern lassen oder leuchten. Eine meiner kleinen Welten ist Zeewijk, eine fiktive niederländische Stadt im Maßstab H0. Mehr dazu und zu meinen anderen Modellbauprojekten gibt es im Bereich Modellbau.",
+				"en": "My father and grandfather introduced me to model making. I especially enjoy models that move, respond to controls or light up. One of my miniature worlds is Zeewijk, a fictional Dutch town in H0 scale. Find out more about Zeewijk and my other projects in the model making section."
 			},
 			"headingLevel": 2,
 			"headingSize": "m",
@@ -318,8 +318,8 @@
 							"id": "hobbies-workbench-link",
 							"type": "richText",
 							"title": {
-								"de": "Zur Werkbank",
-								"en": "Explore the workbench"
+								"de": "Zum Modellbau",
+								"en": "Explore model making"
 							},
 							"layout": "inherit",
 							"spacing": "none",
@@ -334,12 +334,12 @@
 										{
 											"type": "link",
 											"text": {
-												"de": "Zur Werkbank",
-												"en": "Explore the workbench"
+												"de": "Zum Modellbau",
+												"en": "Explore model making"
 											},
 											"href": {
-												"en": "/en/workbench/",
-												"de": "/de/werkbank/"
+												"en": "/en/model-making/",
+												"de": "/de/modellbau/"
 											}
 										}
 									]
@@ -378,20 +378,20 @@
 				{
 					"type": "paragraph",
 					"text": {
-						"de": "Softwareentwicklung ist mein Beruf und ein Hobby. Auch in meiner Freizeit arbeite ich gerne an eigenen Ideen und entwickle Werkzeuge wie Page Sections und Spatial Elements. Im Projektbereich zeige ich, was daraus entsteht.",
-						"en": "Software development is both my job and a hobby. In my free time, I enjoy working on my own ideas and building tools such as Page Sections and Spatial Elements. My projects section shows what comes out of that work."
+						"de": "Softwareentwicklung ist mein Beruf und ein Hobby. Auch in meiner Freizeit arbeite ich gerne an eigenen Ideen und entwickle Werkzeuge wie Page Sections und Spatial Elements. Im Bereich Software zeige ich, was daraus entsteht.",
+						"en": "Software development is both my job and a hobby. In my free time, I enjoy working on my own ideas and building tools such as Page Sections and Spatial Elements. My software section shows what comes out of that work."
 					}
 				}
 			],
 			"actions": [
 				{
 					"label": {
-						"de": "Zu meinen Projekten",
-						"en": "Explore my projects"
+						"de": "Zu meinen Softwareprojekten",
+						"en": "Explore my software"
 					},
 					"href": {
-						"en": "/en/projects/",
-						"de": "/de/projekte/"
+						"en": "/en/software/",
+						"de": "/de/software/"
 					},
 					"variant": "primary"
 				}

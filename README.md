@@ -109,7 +109,7 @@ Vercel deployment build. This distinction lets the browser suite run on Windows
 without requiring permission to create the Vercel adapter's symlinks.
 
 Every public page has an English and German URL. Examples: /en, /de,
-/en/projects, /de/projekte, /en/privacy and /de/datenschutz.
+/en/software, /de/modellbau, /en/privacy and /de/datenschutz.
 
 - Shared page structures, media and translated text leaves live in
   `src/lib/server/data/pages/*.page.json`. Add both slugs and both text translations there;
@@ -138,7 +138,7 @@ uses `{ "en": "English text", "de": "Deutscher Text" }`; shared text stays a str
 Structural values such as `type`, `layout` and `cardSize` are not translated.
 The page's `icon` is also shared between languages and used in the main menu and
 its submenus. Supported icons are mapped in `NavigationIcon.svelte`.
-Internal content links use the English source slug (for example `/projects`);
+Internal content links use the English source slug (for example `/software`);
 the content service resolves them to the requested language.
 
 To add a page, create `<id>.page.json` and add its ID to `pages/index.json`. This
@@ -197,11 +197,11 @@ at / so the existing language detection remains available.
 
 ## Projects and biography content
 
-The homepage's project teaser and References feature section live in
-`src/lib/server/data/pages/home.page.json`. The large overview cards live in
-`projects.page.json`; the two detail documents are `page-sections.page.json`
-and `spatial-elements.page.json`. They are served through the existing page API,
-including nested URLs such as `/api/pages/projekte/page-sections?lang=de`.
+The homepage links to Software and the two libraries. The Software and Workshop
+overviews retain the page IDs `projects` and `workbench` for existing consumers.
+The Model making overview uses a CardGrid in `model-making.page.json` with
+illustrations in `static/images/model-making/`. Nested pages use the same
+page API, for example `/api/pages/software/page-sections?lang=de`.
 
 Edit the biography overview in **`src/lib/server/data/pages/about.page.json`**.
 The subpages live in `career.page.json`, `publications.page.json` and

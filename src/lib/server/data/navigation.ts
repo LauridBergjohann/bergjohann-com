@@ -6,10 +6,25 @@ export const mainNav: NavigationItem[] = [
 		pageId: 'projects',
 		children: [
 			{ type: 'page', pageId: 'page-sections' },
-			{ type: 'page', pageId: 'spatial-elements' }
+			{ type: 'page', pageId: 'spatial-elements' },
+			{ type: 'page', pageId: 'b-different-games' }
 		]
 	},
-	{ type: 'page', pageId: 'workbench' },
+	{
+		type: 'page',
+		pageId: 'model-making',
+		children: [
+			{ type: 'page', pageId: 'brick-design' },
+			{ type: 'page', pageId: 'vehicles' },
+			{ type: 'page', pageId: 'ships' },
+			{ type: 'page', pageId: 'model-world' }
+		]
+	},
+	{
+		type: 'page',
+		pageId: 'workbench',
+		children: [{ type: 'page', pageId: 'vw-t3-california' }]
+	},
 	{
 		type: 'page',
 		pageId: 'about',

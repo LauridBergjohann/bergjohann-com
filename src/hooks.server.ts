@@ -4,6 +4,19 @@ import { translatePackageHtml } from '#lib/components/content/package-messages.j
 import { isLocale, languageFromHeader, pathFor } from '#lib/i18n/locale.js';
 import { findPageBySlug } from '#lib/server/content.js';
 
+const previousSlugs = new Map([
+	['projects', 'software'],
+	['projekte', 'software'],
+	['projects/page-sections', 'software/page-sections'],
+	['projekte/page-sections', 'software/page-sections'],
+	['projects/spatial-elements', 'software/spatial-elements'],
+	['projekte/spatial-elements', 'software/spatial-elements'],
+	['workbench', 'workshop'],
+	['werkbank', 'workshop'],
+	['werkstatt/vw-t3-westfalia', 'workshop/vw-t3-california'],
+	['workshop/vw-t3-westfalia', 'workshop/vw-t3-california']
+]);
+
 export const handle: Handle = async ({ event, resolve }) => {
 	const { pathname } = event.url;
 	const first = pathname.split('/')[1];
@@ -13,10 +26,19 @@ export const handle: Handle = async ({ event, resolve }) => {
 		pathname !== '/api' &&
 		!pathname.startsWith('/_app/') &&
 		!pathname.split('/').at(-1)?.includes('.');
+	const slug = pathname.slice(localized ? first.length + 2 : 1).replace(/\/+$/, '');
+	const replacement = previousSlugs.get(slug);
+	if (localized && replacement && ['GET', 'HEAD'].includes(event.request.method)) {
+		const page = findPageBySlug(replacement);
+		if (page)
+			return new Response(null, {
+				status: 308,
+				headers: { location: pathFor(first, page.slugs[first]) + event.url.search }
+			});
+	}
 	if (!localized && isDocument && ['GET', 'HEAD'].includes(event.request.method)) {
 		const locale = languageFromHeader(event.request.headers.get('accept-language'));
-		const slug = pathname.replace(/^\/+|\/+$/g, '');
-		const knownPage = findPageBySlug(slug);
+		const knownPage = findPageBySlug(replacement ?? slug);
 		const targetSlug =
 			knownPage?.slugs[locale] ??
 			(slug === 'search' || slug === 'suche' ? (locale === 'de' ? 'suche' : 'search') : slug);

@@ -1,0 +1,138 @@
+{
+	"id": "model-world",
+	"icon": "train-front-tunnel",
+	"slugs": {
+		"de": "modellbau/modellwelt",
+		"en": "model-making/model-world"
+	},
+	"title": {
+		"de": "Modellwelt",
+		"en": "Model world"
+	},
+	"description": {
+		"de": "Einblicke in Zeewijk, meine fiktive niederländische Stadt im Maßstab H0.",
+		"en": "A closer look at Zeewijk, my fictional Dutch town in H0 scale."
+	},
+	"sections": [
+		{
+			"id": "model-world-intro",
+			"title": {
+				"de": "Modellwelt",
+				"en": "Model world"
+			},
+			"headline": {
+				"de": "Modellwelt",
+				"en": "Model world"
+			},
+			"eyebrow": {
+				"de": "Zeewijk · Maßstab H0",
+				"en": "Zeewijk · H0 scale"
+			},
+			"headingLevel": 1,
+			"headingSize": "l",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"type": "hero",
+			"composition": "artwork",
+			"size": "s",
+			"layout": "wide",
+			"spacing": "normal",
+			"textBackground": false,
+			"introduction": {
+				"de": "Zeewijk ist eine niederländische Stadt, die es nur auf meiner Modellbahnanlage gibt. Im Maßstab H0 ist hier alles 87-mal kleiner als in der Wirklichkeit. Unser Spaziergang beginnt am Bahnhof. Auf der anderen Seite des Kanals steht die kleine Backsteinkirche mit ihrem Zwiebelturm.",
+				"en": "Zeewijk is a Dutch town that exists only on my model railway. I built it in H0 scale, or 1:87. Our walk begins at the station. Across the canal stands a little brick church with an onion dome."
+			},
+			"image": {
+				"src": "/images/hobbies/zeewijk-bridges.webp",
+				"alt": {
+					"en": "A church, bridges and station building on my Zeewijk model railway.",
+					"de": "Kirche, Brücken und Bahnhofsgebäude auf meiner Modellbahnanlage Zeewijk."
+				},
+				"width": 1600,
+				"height": 1200,
+				"aspect": "4/3",
+				"objectFit": "cover"
+			}
+		},
+		{
+			"type": "mediaText",
+			"id": "rescue-station",
+			"title": {
+				"de": "Die Rettungsstation am Strand",
+				"en": "The beach rescue station"
+			},
+			"headline": {
+				"de": "Die Rettungsstation am Strand",
+				"en": "The beach rescue station"
+			},
+			"introduction": {
+				"de": "Vom Bahnhof sind es nur ein paar Schritte bis zum Strand. Neben der Rettungsstation steht der orangefarbene Geländewagen bereit. Wer im Strandkorb sitzt, kann hinter dem Deich den gelben Zug vorbeifahren sehen.",
+				"en": "The beach is just a short walk from the station. An orange off-road vehicle stands ready beside the lifeguard hut. From the beach chair you can watch the yellow train pass behind the dyke."
+			},
+			"headingLevel": 2,
+			"headingSize": "l",
+			"layout": "wide",
+			"spacing": "loose",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			},
+			"mediaSide": "left",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/hobbies/zeewijk-rescue-station.webp",
+					"alt": {
+						"en": "A model beach rescue station with an orange vehicle, beachgoers and a yellow train in the background.",
+						"de": "Eine Rettungsstation mit orangefarbenem Fahrzeug, Strandgästen und einem gelben Zug im Hintergrund."
+					},
+					"width": 1600,
+					"height": 1200,
+					"aspect": "4/3",
+					"objectFit": "cover"
+				}
+			}
+		},
+		{
+			"type": "mediaText",
+			"id": "beach",
+			"title": {
+				"de": "Ein Nachmittag am Wasser",
+				"en": "An afternoon by the water"
+			},
+			"headline": {
+				"de": "Ein Nachmittag am Wasser",
+				"en": "An afternoon by the water"
+			},
+			"introduction": {
+				"de": "Ein Stück weiter liegen die Surfbretter im Schatten des Unterstands. Zwischen den Strandhütten und dem Wasser gibt es viele kleine Szenen zu entdecken.",
+				"en": "A little further along, surfboards rest in the shade of the shelter. There are little scenes to discover all the way from the beach huts to the water."
+			},
+			"headingLevel": 2,
+			"headingSize": "l",
+			"layout": "wide",
+			"spacing": "loose",
+			"background": {
+				"color": "standard",
+				"size": "full"
+			},
+			"mediaSide": "right",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/hobbies/zeewijk-beach.webp",
+					"alt": {
+						"en": "Miniature figures on Zeewijk’s beach, with a shelter, surfboards and small beach huts.",
+						"de": "Miniaturfiguren am Strand von Zeewijk, mit einem Unterstand, Surfboards und kleinen Strandhütten."
+					},
+					"width": 1440,
+					"height": 1080,
+					"aspect": "4/3",
+					"objectFit": "cover"
+				}
+			}
+		}
+	]
+}

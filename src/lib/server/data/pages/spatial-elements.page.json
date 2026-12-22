@@ -2,22 +2,19 @@
 	"id": "spatial-elements",
 	"icon": "boxes",
 	"slugs": {
-		"en": "projects/spatial-elements",
-		"de": "projekte/spatial-elements"
+		"de": "software/spatial-elements",
+		"en": "software/spatial-elements"
 	},
 	"title": "Spatial Elements",
 	"pageTitle": "Spatial Elements · Laurid Bergjohann",
 	"description": {
-		"en": "Interactive 3D models alongside real content. Build collections and detail pages with SvelteKit, Page Sections and three.js.",
-		"de": "Interaktive 3D-Modelle neben echten Inhalten. Sammlungen und Detailseiten mit SvelteKit, Page Sections und three.js gestalten."
+		"de": "Mit Spatial Elements lassen sich 3D-Modelle direkt auf einer Website erkunden. Du kannst Produkte in einer Übersicht drehen und auf der Detailseite bis ins Innere schauen.",
+		"en": "Spatial Elements lets you explore 3D models right on a website. Rotate products in a collection and look inside them on their detail pages."
 	},
 	"breadcrumbs": [
 		{
-			"label": {
-				"en": "Projects",
-				"de": "Projekte"
-			},
-			"href": "/projects"
+			"label": "Software",
+			"href": "/software"
 		},
 		{
 			"label": "Spatial Elements"
@@ -36,31 +33,22 @@
 			"headingLevel": 1,
 			"composition": "artwork",
 			"imageSide": "left",
-			"size": "l",
-			"spacing": "loose",
+			"size": "m",
+			"spacing": "normal",
 			"layout": "wide",
 			"background": {
 				"color": "transparentToStandard",
 				"size": "full"
 			},
 			"introduction": {
-				"en": "Interactive 3D models alongside real content. Build collections and detail pages with SvelteKit, Page Sections and three.js.",
-				"de": "Interaktive 3D-Modelle neben echten Inhalten. Sammlungen und Detailseiten mit SvelteKit, Page Sections und three.js gestalten."
-			},
-			"image": {
-				"src": "/images/projects/spatial-elements-light.webp",
-				"srcDark": "/images/projects/spatial-elements-dark.webp",
-				"alt": {
-					"en": "A three-dimensional object combined with a website interface",
-					"de": "Ein dreidimensionales Objekt in Verbindung mit einer Website-Oberfläche"
-				},
-				"objectFit": "contain"
+				"de": "Mit Spatial Elements bringe ich interaktive 3D-Modelle in SvelteKit auf die Seite. Besucher können ein Produkt drehen, einzelne Teile auswählen und beim Lesen der Anleitung direkt am Modell mitverfolgen, wie es funktioniert. Das Paket verbindet Page Sections mit three.js.",
+				"en": "I built Spatial Elements to bring interactive 3D models into SvelteKit pages. Readers can turn a product, select a part and see how it works as they read the instructions. The package connects Page Sections with three.js."
 			},
 			"actions": [
 				{
 					"label": {
-						"en": "Explore the website",
-						"de": "Website entdecken"
+						"de": "Zu Spatial Elements",
+						"en": "Visit Spatial Elements"
 					},
 					"href": "https://spatial-elements.bergjohann.com/",
 					"variant": "primary"
@@ -81,78 +69,316 @@
 					"href": "https://github.com/LauridBergjohann/spatial-elements",
 					"variant": "secondary"
 				}
-			]
-		},
-		{
-			"type": "image",
-			"id": "idea",
-			"title": {
-				"en": "The idea",
-				"de": "Die Idee"
-			},
-			"headline": {
-				"en": "Content with another dimension.",
-				"de": "Inhalte mit einer weiteren Dimension."
-			},
-			"layout": "wide",
-			"spacing": "spacious",
-			"background": {
-				"color": "standard",
-				"size": "full"
-			},
-			"imageSide": "right",
-			"image": {
-				"src": "/images/projects/spatial-collections.svg",
-				"alt": {
-					"en": "Spatial collections connect cards, carousels and detail pages",
-					"de": "Räumliche Sammlungen verbinden Karten, Karussells und Detailseiten"
+			],
+			"textBackground": false,
+			"video": {
+				"src": "https://spatial-elements.bergjohann.com/assets/website/spatial-elements-teaser.mp4",
+				"poster": "/images/projects/spatial-elements-teaser.webp",
+				"label": {
+					"de": "Spatial Elements im Einsatz",
+					"en": "Spatial Elements in action"
 				},
-				"aspect": "16/9",
-				"objectFit": "contain"
-			},
-			"description": {
-				"en": "A 3D model becomes more useful when it sits alongside the story behind it. Spatial Elements connects interactive models with ordinary HTML, images and links. Visitors can move from a collection to a detail page while a shared rendering stage keeps the spatial experience connected.",
-				"de": "Ein 3D-Modell wird hilfreicher, wenn die Geschichte dahinter danebensteht. Spatial Elements verbindet interaktive Modelle mit normalem HTML, Bildern und Links. Besucher können von einer Sammlung zur Detailseite wechseln, während eine gemeinsame Rendering-Fläche die räumliche Darstellung zusammenhält."
+				"width": 1280,
+				"height": 720,
+				"provider": "html5",
+				"mode": "loop",
+				"controls": {
+					"play": {
+						"de": "Trailer abspielen",
+						"en": "Play trailer"
+					},
+					"pause": {
+						"de": "Trailer pausieren",
+						"en": "Pause trailer"
+					},
+					"open": {
+						"de": "Trailer öffnen",
+						"en": "Open trailer"
+					},
+					"error": {
+						"de": "Der Trailer konnte nicht geladen werden.",
+						"en": "The trailer could not be loaded."
+					}
+				}
 			}
 		},
 		{
-			"type": "richText",
-			"id": "building-blocks",
+			"type": "heading",
+			"id": "idea",
 			"title": {
-				"en": "What it offers",
-				"de": "Was es bietet"
+				"de": "Funktionen",
+				"en": "Features"
 			},
 			"headline": {
-				"en": "Models and stories belong together.",
-				"de": "Modelle und Geschichten gehören zusammen."
+				"de": "Spatial Elements in drei Videotouren",
+				"en": "Three video tours of Spatial Elements"
 			},
-			"layout": "narrow",
-			"spacing": "spacious",
+			"introduction": {
+				"de": "Starte eine Tour oder spring direkt zu einem Kapitel. Die verlinkten Beispiele kannst du selbst ausprobieren.",
+				"en": "Start a tour or jump to a chapter. Follow the links to try the examples yourself."
+			},
+			"headingLevel": 2,
+			"headingSize": "xl",
+			"headingAlign": "center",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			}
+		},
+		{
+			"type": "videoChapters",
+			"id": "building-blocks",
+			"title": {
+				"de": "Grundlagen",
+				"en": "Foundations"
+			},
+			"eyebrow": {
+				"de": "01 / 03 · Grundlagen",
+				"en": "01 / 03 · Foundations"
+			},
+			"headline": {
+				"de": "Vom Überblick bis ins Detail",
+				"en": "From collection to close-up"
+			},
+			"introduction": {
+				"de": "Wähle ein Produkt aus und folge ihm auf die Detailseite. Die Kamera behält das Modell im Blick, auch wenn sich Layout und Perspektive ändern.",
+				"en": "Pick a product and follow it to its detail page. The camera keeps it in view as the layout and perspective change."
+			},
+			"headingLevel": 3,
+			"headingSize": "l",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			},
+			"video": {
+				"src": "https://spatial-elements.bergjohann.com/assets/features/reel-foundations.mp4",
+				"poster": "/images/projects/reel-foundations.webp",
+				"label": {
+					"de": "Grundlagen",
+					"en": "Foundations"
+				},
+				"width": 1600,
+				"height": 900
+			},
+			"chapters": [
+				{
+					"label": {
+						"de": "Durchgängige 3D-Szenen",
+						"en": "Continuous 3D scenes"
+					},
+					"start": 0
+				},
+				{
+					"label": {
+						"de": "Responsive Layouts",
+						"en": "Responsive layouts"
+					},
+					"start": 26
+				},
+				{
+					"label": {
+						"de": "Helles und dunkles Design",
+						"en": "Light and dark mode"
+					},
+					"start": 52
+				},
+				{
+					"label": {
+						"de": "Maus, Touch und Tastatur",
+						"en": "Multiple inputs"
+					},
+					"start": 68
+				},
+				{
+					"label": {
+						"de": "Feinheiten der Darstellung",
+						"en": "Attention to detail"
+					},
+					"start": 89
+				}
+			],
+			"actions": [
+				{
+					"label": {
+						"de": "Grundlagen entdecken",
+						"en": "Explore foundations"
+					},
+					"href": "https://spatial-elements.bergjohann.com/features/foundations/",
+					"variant": "secondary"
+				}
+			]
+		},
+		{
+			"type": "videoChapters",
+			"id": "content-pages",
+			"title": {
+				"de": "Inhaltsseiten",
+				"en": "Content pages"
+			},
+			"eyebrow": {
+				"de": "02 / 03 · Inhaltsseiten",
+				"en": "02 / 03 · Content pages"
+			},
+			"headline": {
+				"de": "Produkte schon in der Übersicht erkunden",
+				"en": "Explore products right in the collection"
+			},
+			"introduction": {
+				"de": "Schau dich in einer Werkstatt um, vergleiche Arbeitsplätze und drehe ein Bauteil direkt in seiner Karte. Mit SceneCards öffnest du ganze Szenen.",
+				"en": "Look around a workshop, compare workstations and turn a part inside its card. Scene cards let you explore an entire setting."
+			},
+			"headingLevel": 3,
+			"headingSize": "l",
+			"layout": "wide",
+			"spacing": "normal",
 			"background": {
 				"color": "standard",
 				"size": "full"
 			},
-			"blocks": [
+			"video": {
+				"src": "https://spatial-elements.bergjohann.com/assets/features/reel-content-pages.mp4",
+				"poster": "/images/projects/reel-content-pages.webp",
+				"label": {
+					"de": "Inhaltsseiten",
+					"en": "Content pages"
+				},
+				"width": 1600,
+				"height": 900
+			},
+			"chapters": [
 				{
-					"type": "list",
-					"items": [
-						{
-							"en": "Spatial card grids, carousels and detail pages built on Page Sections.",
-							"de": "Räumliche Kartenraster, Karussells und Detailseiten auf Basis von Page Sections."
-						},
-						{
-							"en": "A shared three.js rendering stage with persistent assets and navigation state.",
-							"de": "Eine gemeinsame three.js-Rendering-Fläche mit wiederverwendeten Assets und Navigationszustand."
-						},
-						{
-							"en": "Your own GLB models, HDR environments, materials and interface texts.",
-							"de": "Eigene GLB-Modelle, HDR-Umgebungen, Materialien und Oberflächentexte."
-						},
-						{
-							"en": "Real links, meaningful HTML and supplied poster images keep content available without WebGPU.",
-							"de": "Echte Links, aussagekräftiges HTML und hinterlegte Vorschaubilder halten die Inhalte auch ohne WebGPU zugänglich."
-						}
-					]
+					"label": {
+						"de": "Spatial Hero",
+						"en": "Spatial Hero"
+					},
+					"start": 0
+				},
+				{
+					"label": {
+						"de": "Produkte entdecken",
+						"en": "Product discovery"
+					},
+					"start": 21
+				},
+				{
+					"label": {
+						"de": "Spatial Carousel",
+						"en": "Spatial Carousel"
+					},
+					"start": 37
+				},
+				{
+					"label": {
+						"de": "Produktkarten",
+						"en": "Product cards"
+					},
+					"start": 63
+				},
+				{
+					"label": {
+						"de": "SceneCards",
+						"en": "Scene cards"
+					},
+					"start": 89
+				}
+			],
+			"actions": [
+				{
+					"label": {
+						"de": "Inhaltsseiten entdecken",
+						"en": "Explore content pages"
+					},
+					"href": "https://spatial-elements.bergjohann.com/features/content-pages/",
+					"variant": "secondary"
+				}
+			]
+		},
+		{
+			"type": "videoChapters",
+			"id": "detail-pages",
+			"title": {
+				"de": "Detailseiten",
+				"en": "Detail pages"
+			},
+			"eyebrow": {
+				"de": "03 / 03 · Detailseiten",
+				"en": "03 / 03 · Detail pages"
+			},
+			"headline": {
+				"de": "Wie passt alles zusammen?",
+				"en": "How does it fit together?"
+			},
+			"introduction": {
+				"de": "Verfolge die Montage Schritt für Schritt. Eine Auswahl in der Teileliste zeigt dir am Modell, wo das gesuchte Teil sitzt, selbst wenn andere Bauteile es verdecken.",
+				"en": "Follow an assembly step by step. Select a part in the list to locate it on the model, even when other components hide it from view."
+			},
+			"headingLevel": 3,
+			"headingSize": "l",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			},
+			"video": {
+				"src": "https://spatial-elements.bergjohann.com/assets/features/reel-detail-pages.mp4",
+				"poster": "/images/projects/reel-detail-pages.webp",
+				"label": {
+					"de": "Detailseiten",
+					"en": "Detail pages"
+				},
+				"width": 1600,
+				"height": 900
+			},
+			"chapters": [
+				{
+					"label": {
+						"de": "Produktübersicht",
+						"en": "Product overview"
+					},
+					"start": 0
+				},
+				{
+					"label": {
+						"de": "Zoom und Minikarte",
+						"en": "Zoom and minimap"
+					},
+					"start": 16
+				},
+				{
+					"label": {
+						"de": "Geführte Rundgänge",
+						"en": "Guided features"
+					},
+					"start": 27
+				},
+				{
+					"label": {
+						"de": "Interaktive Montage",
+						"en": "Interactive assembly"
+					},
+					"start": 43
+				},
+				{
+					"label": {
+						"de": "Bauteile untersuchen",
+						"en": "Inspection"
+					},
+					"start": 59
+				}
+			],
+			"actions": [
+				{
+					"label": {
+						"de": "Detailseiten entdecken",
+						"en": "Explore detail pages"
+					},
+					"href": "https://spatial-elements.bergjohann.com/features/detail-pages/",
+					"variant": "secondary"
 				}
 			]
 		},
@@ -164,8 +390,8 @@
 				"de": "Ausprobieren"
 			},
 			"headline": {
-				"en": "See it in action.",
-				"de": "Im Einsatz entdecken."
+				"de": "Selbst ausprobieren",
+				"en": "Try it yourself"
 			},
 			"layout": "wide",
 			"spacing": "spacious",
@@ -178,26 +404,34 @@
 				{
 					"type": "paragraph",
 					"text": {
-						"en": "The showcase demonstrates interactive collections and detail pages. Spatial Elements is available as a beta; the documentation includes setup instructions and examples.",
-						"de": "Die Showcase zeigt interaktive Sammlungen und Detailseiten. Spatial Elements ist als Beta verfügbar; die Dokumentation enthält Hinweise zur Einrichtung und Beispiele."
+						"de": "Im Showcase kannst du die 3D-Szenen selbst steuern. Die Anleitung führt dich von der Installation zum ersten eigenen Modell.",
+						"en": "Interact with the 3D scenes in the showcase or follow the guide from installation to your first model."
 					}
 				}
 			],
 			"actions": [
 				{
 					"label": {
-						"en": "Open the project website",
-						"de": "Projektwebsite öffnen"
+						"de": "Showcase öffnen",
+						"en": "Explore the showcase"
 					},
-					"href": "https://spatial-elements.bergjohann.com/",
+					"href": "https://spatial-elements.bergjohann.com/showcase/",
 					"variant": "primary"
 				},
 				{
 					"label": {
-						"en": "Explore the other project",
-						"de": "Das andere Projekt entdecken"
+						"de": "Erste Schritte",
+						"en": "Get started"
 					},
-					"href": "/projects/page-sections",
+					"href": "https://spatial-elements.bergjohann.com/docs/getting-started/",
+					"variant": "secondary"
+				},
+				{
+					"label": {
+						"de": "Alle Funktionen",
+						"en": "All features"
+					},
+					"href": "https://spatial-elements.bergjohann.com/features/",
 					"variant": "text"
 				}
 			]
