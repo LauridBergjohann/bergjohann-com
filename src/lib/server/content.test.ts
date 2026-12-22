@@ -1,4 +1,4 @@
-﻿import { existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { SectionData } from '@page-sections/core';
@@ -34,6 +34,45 @@ function media(page: ContentPage): string[] {
 }
 
 describe('localized page content', () => {
+	it('links timeline documents to the matching localized publication and shares only its pages', () => {
+		for (const locale of locales) {
+			const pages = getPages(locale);
+			const publications = pages.find((page) => page.id === 'publications')!;
+			const prefix = pathFor(locale, publications.slug) + '/#';
+			const timeline = pages
+				.find((page) => page.id === 'career')!
+				.sections.find((section) => section.type === 'timeline')!;
+			const events = timeline.categories.flatMap((category) => category.events);
+			const linked = events.filter((event) => event.action?.href.startsWith(prefix));
+			expect(linked).toHaveLength(15);
+			expect(events.filter((event) => event.media?.kind === 'document')).toEqual(linked);
+			for (const event of linked) {
+				const href = event.action!.href;
+				const targets = publications.sections.filter((section) => prefix + section.id === href);
+				expect(targets, event.id).toHaveLength(1);
+				const [target] = targets;
+				if (target.type !== 'mediaText' || target.media.kind !== 'document')
+					throw new Error(`Missing publication document for ${event.id}`);
+				const original = target.media.document;
+				expect(original).toMatchObject({ variant: 'auto', mode: 'scroll' });
+				expect(event.image).toBeUndefined();
+				expect(event.media, event.id).toEqual({
+					kind: 'document',
+					document: {
+						pages: original.pages,
+						label:
+							locale === 'de'
+								? `Zur Veröffentlichung „${target.title}“`
+								: `View publication “${target.title}”`,
+						href,
+						variant: 'compact',
+						mode: 'enter'
+					}
+				});
+			}
+		}
+	});
+
 	it('does not expose mutable cached JSON documents through its responses', () => {
 		const original = getPage('en', '')!;
 		const response = getPage('en', '')!;
@@ -53,7 +92,14 @@ describe('localized page content', () => {
 			'projects',
 			'page-sections',
 			'spatial-elements',
+			'b-different-games',
+			'model-making',
+			'brick-design',
+			'vehicles',
+			'ships',
+			'model-world',
 			'workbench',
+			'vw-t3-california',
 			'about',
 			'career',
 			'publications',
@@ -138,9 +184,9 @@ describe('localized page content', () => {
 		}
 		expect(
 			getPage('de', '')?.sections.find((section) => section.type === 'hero')?.actions?.[0].href
-		).toBe('/de/projekte');
+		).toBe('/de/software');
 		expect(
 			getPage('en', '')?.sections.find((section) => section.type === 'hero')?.actions?.[0].href
-		).toBe('/en/projects');
+		).toBe('/en/software');
 	});
 });

@@ -1,27 +1,21 @@
 {
 	"id": "projects",
-	"icon": "folder-code",
+	"icon": "square-code",
 	"slugs": {
-		"en": "projects",
-		"de": "projekte"
+		"de": "software",
+		"en": "software"
 	},
-	"title": {
-		"en": "Projects",
-		"de": "Projekte"
-	},
+	"title": "Software",
 	"description": {
-		"en": "Page Sections and Spatial Elements: my libraries for content-driven websites and interactive 3D.",
-		"de": "Page Sections und Spatial Elements: meine Bibliotheken für inhaltsgetriebene Websites und interaktives 3D."
+		"de": "Meine Softwareprojekte Page Sections und Spatial Elements sowie das Spielestudio b-different.games.",
+		"en": "My software projects Page Sections and Spatial Elements and the game studio b-different.games."
 	},
 	"sections": [
 		{
 			"id": "projects-hero",
 			"type": "hero",
 			"composition": "artwork",
-			"title": {
-				"en": "Projects",
-				"de": "Projekte"
-			},
+			"title": "Software",
 			"headingLevel": 1,
 			"spacing": "none",
 			"background": {
@@ -30,13 +24,10 @@
 			},
 			"layout": "full",
 			"size": "s",
-			"headline": {
-				"en": "Projects",
-				"de": "Projekte"
-			},
+			"headline": "Software",
 			"introduction": {
-				"en": "I build tools that bring content, design and technology together. These two projects share a foundation: clear interfaces, reusable components and room to experiment.",
-				"de": "Ich entwickle Werkzeuge, die Inhalte, Gestaltung und Technik zusammenbringen. Diese beiden Projekte verbindet eine gemeinsame Grundlage: klare Oberflächen, wiederverwendbare Komponenten und Platz zum Experimentieren."
+				"de": "Mit Page Sections und Spatial Elements entwickle ich Werkzeuge für Websites und interaktive 3D-Anwendungen. Bei b-different.games arbeite ich mit meinem Team an Spielen. Hier stelle ich die Projekte und die Ideen dahinter vor.",
+				"en": "I build Page Sections and Spatial Elements for websites and interactive 3D experiences. At b-different.games, I work on games with my team. Here you can explore the projects and the ideas behind them."
 			},
 			"textBackground": false,
 			"image": {
@@ -60,6 +51,12 @@
 				"size": "full"
 			},
 			"cardSize": "l",
+			"itemSpan": {
+				"xs": 4,
+				"s": 6,
+				"m": 4,
+				"l": 4
+			},
 			"cardTone": "standard",
 			"mediaAspect": "3/2",
 			"mediaFit": "contain",
@@ -72,19 +69,20 @@
 						"de": "Svelte · Inhalte & Layout"
 					},
 					"description": {
-						"en": "Reusable sections for content-driven websites. A shared system for layout, navigation and theme – from a simple page to an interactive timeline.",
-						"de": "Wiederverwendbare Sections für inhaltsgetriebene Websites. Ein gemeinsames System für Layout, Navigation und Theme – von der einfachen Seite bis zur interaktiven Timeline."
+						"de": "Mit Page Sections baue ich Websites aus wiederverwendbaren Abschnitten. Das Layout passt sich an den Bildschirm an, von der einzelnen Textspalte bis zur interaktiven Timeline.",
+						"en": "I use Page Sections to build websites from reusable sections. Layouts adapt to the screen, from a column of text to an interactive timeline."
 					},
 					"image": {
-						"src": "/images/projects/page-sections-light.webp",
-						"srcDark": "/images/projects/page-sections-dark.webp",
+						"src": "/images/projects/page-sections.webp",
 						"alt": {
-							"en": "Layered page layouts with a hero, cards and a shared content grid",
-							"de": "Geschichtete Seitenlayouts mit Hero, Karten und gemeinsamem Inhaltsraster"
+							"de": "Eine Website aus einzelnen Abschnitten neben dem Logo von Page Sections.",
+							"en": "A modular website with a detachable section and the Page Sections logo."
 						},
+						"width": 1536,
+						"height": 1024,
 						"objectFit": "contain"
 					},
-					"href": "/projects/page-sections"
+					"href": "/software/page-sections"
 				},
 				{
 					"id": "spatial-elements",
@@ -94,19 +92,43 @@
 						"de": "SvelteKit · Interaktives 3D"
 					},
 					"description": {
-						"en": "Interactive 3D models alongside real content. Build collections and detail pages with SvelteKit, Page Sections and three.js.",
-						"de": "Interaktive 3D-Modelle neben echten Inhalten. Sammlungen und Detailseiten mit SvelteKit, Page Sections und three.js gestalten."
+						"de": "Mit Spatial Elements lassen sich 3D-Modelle direkt auf einer Website erkunden. Du kannst Produkte in einer Übersicht drehen und auf der Detailseite bis ins Innere schauen.",
+						"en": "Spatial Elements lets you explore 3D models right on a website. Rotate products in a collection and look inside them on their detail pages."
 					},
 					"image": {
-						"src": "/images/projects/spatial-elements-light.webp",
-						"srcDark": "/images/projects/spatial-elements-dark.webp",
+						"src": "/images/projects/spatial-elements.webp",
 						"alt": {
-							"en": "A three-dimensional object combined with a website interface",
-							"de": "Ein dreidimensionales Objekt in Verbindung mit einer Website-Oberfläche"
+							"de": "Ein Modellflugzeug ragt aus einer 3D-Ansicht neben dem Logo von Spatial Elements.",
+							"en": "A model plane emerging from a 3D viewer next to the Spatial Elements logo."
 						},
+						"width": 1536,
+						"height": 1024,
 						"objectFit": "contain"
 					},
-					"href": "/projects/spatial-elements"
+					"href": "/software/spatial-elements"
+				},
+				{
+					"id": "b-different-games",
+					"title": "b-different.games",
+					"eyebrow": {
+						"de": "Spielestudio",
+						"en": "Game studio"
+					},
+					"description": {
+						"de": "Bei b-different.games entwickeln wir kostenlose Browserspiele für Kinder und Erwachsene. Unser erstes Waldabenteuer kannst du schon mit Birka Bieber spielen.",
+						"en": "At b-different.games we make free browser games for kids and grown-ups. Join Birka Beaver for a first adventure in the forest."
+					},
+					"image": {
+						"src": "/images/projects/b-different-games.webp",
+						"alt": {
+							"de": "Birka Bieber winkt neben einem Controller und dem gelben Logo von b-different.games.",
+							"en": "Birka Beaver waves beside a game controller and the yellow b-different.games logo."
+						},
+						"width": 1536,
+						"height": 1024,
+						"objectFit": "contain"
+					},
+					"href": "/software/b-different-games"
 				}
 			]
 		}

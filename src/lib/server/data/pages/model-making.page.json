@@ -1,0 +1,175 @@
+{
+	"id": "model-making",
+	"icon": "ship",
+	"slugs": {
+		"de": "modellbau",
+		"en": "model-making"
+	},
+	"title": {
+		"de": "Modellbau",
+		"en": "Model making"
+	},
+	"description": {
+		"de": "Meine Modelle aus LEGO® Steinen, Fahrzeuge, Schiffe und die Modellbahnwelt Zeewijk.",
+		"en": "My LEGO® brick designs, vehicles, ships and the miniature world of Zeewijk."
+	},
+	"sections": [
+		{
+			"id": "model-making-intro",
+			"title": {
+				"de": "Modellbau",
+				"en": "Model making"
+			},
+			"headline": {
+				"de": "Modellbau",
+				"en": "Model making"
+			},
+			"eyebrow": {
+				"de": "Bauen im Kleinen",
+				"en": "Building in miniature"
+			},
+			"headingLevel": 1,
+			"headingSize": "l",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"type": "hero",
+			"composition": "artwork",
+			"size": "s",
+			"layout": "wide",
+			"spacing": "normal",
+			"textBackground": false,
+			"introduction": {
+				"de": "Mein Vater und mein Großvater haben mich zum Modellbau gebracht. Hier stelle ich meine Fahrzeuge und Schiffe vor und nehme dich mit in die kleine Stadt Zeewijk. Für meine eigenen LEGO® Modelle werde ich auch Bauanleitungen veröffentlichen.",
+				"en": "My father and grandfather introduced me to model making. Here I’ll show you my vehicles and ships and take you on a tour of the miniature town of Zeewijk. I’ll also share building instructions for my own LEGO® models."
+			},
+			"image": {
+				"src": "/images/hobbies/zeewijk-bridges.webp",
+				"alt": {
+					"en": "A church, bridges and station building on my Zeewijk model railway.",
+					"de": "Kirche, Brücken und Bahnhofsgebäude auf meiner Modellbahnanlage Zeewijk."
+				},
+				"width": 1600,
+				"height": 1200,
+				"aspect": "4/3",
+				"objectFit": "cover"
+			}
+		},
+		{
+			"type": "cardGrid",
+			"id": "model-topics",
+			"title": {
+				"de": "Modellbauprojekte",
+				"en": "Model making projects"
+			},
+			"layout": "wide",
+			"spacing": "spacious",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			},
+			"cardSize": "m",
+			"itemSpan": {
+				"xs": 4,
+				"s": 3,
+				"m": 4,
+				"l": 3
+			},
+			"cardTone": "standard",
+			"mediaAspect": "3/2",
+			"mediaFit": "contain",
+			"mediaHoverZoom": false,
+			"list": [
+				{
+					"id": "brick-design",
+					"title": {
+						"de": "Brick-Design",
+						"en": "Brick design"
+					},
+					"description": {
+						"de": "Bauanleitungen für meine eigenen Modelle aus LEGO® Steinen.",
+						"en": "Building instructions for my original models made with LEGO® bricks."
+					},
+					"image": {
+						"src": "/images/model-making/brick-design.webp",
+						"alt": {
+							"de": "Orangefarbener Rettungshubschrauber aus Klemmbausteinen.",
+							"en": "An orange rescue helicopter built from interlocking bricks."
+						},
+						"width": 1080,
+						"height": 720,
+						"objectFit": "contain"
+					},
+					"href": "/model-making/brick-design"
+				},
+				{
+					"id": "vehicles",
+					"title": {
+						"de": "Fahrzeuge",
+						"en": "Vehicles"
+					},
+					"description": {
+						"de": "Wie Antrieb, Lenkung und Licht in kleine Modellfahrzeuge passen.",
+						"en": "How I fit motors, steering and lights into miniature vehicles."
+					},
+					"image": {
+						"src": "/images/model-making/vehicles.webp",
+						"alt": {
+							"de": "Orangefarbener Modellgeländewagen mit Rundumleuchte.",
+							"en": "An orange model off-road vehicle with a roof beacon."
+						},
+						"width": 1080,
+						"height": 720,
+						"objectFit": "contain"
+					},
+					"href": "/model-making/vehicles"
+				},
+				{
+					"id": "ships",
+					"title": {
+						"de": "Schiffe",
+						"en": "Ships"
+					},
+					"description": {
+						"de": "Meine Modellschiffe vom Bau des Rumpfs bis zur ersten Fahrt auf dem Wasser.",
+						"en": "My model ships, from building the hull to the first outing on the water."
+					},
+					"image": {
+						"src": "/images/model-making/ships.webp",
+						"alt": {
+							"de": "Modell eines Hafenschleppers mit Reifen als Fendern.",
+							"en": "A model harbour tug with tyres as fenders."
+						},
+						"width": 1080,
+						"height": 720,
+						"objectFit": "contain"
+					},
+					"href": "/model-making/ships"
+				},
+				{
+					"id": "model-world",
+					"title": {
+						"de": "Modellwelt",
+						"en": "Model world"
+					},
+					"description": {
+						"de": "Einblicke in Zeewijk, meine fiktive niederländische Stadt im Maßstab H0.",
+						"en": "A closer look at Zeewijk, my fictional Dutch town in H0 scale."
+					},
+					"image": {
+						"src": "/images/model-making/model-world.webp",
+						"alt": {
+							"de": "Ein gelb-blauer Modellzug fährt über eine Brücke an einer Kirche vorbei.",
+							"en": "A yellow and blue model train crosses a bridge beside a church."
+						},
+						"width": 1080,
+						"height": 720,
+						"objectFit": "contain"
+					},
+					"href": "/model-making/model-world"
+				}
+			]
+		}
+	]
+}

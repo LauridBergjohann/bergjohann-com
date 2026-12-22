@@ -1,15 +1,41 @@
 import { expect, test } from '@playwright/test';
 
 for (const locale of ['en', 'de'] as const) {
+	test('model cards, navigation icons and Zeewijk photos in ' + locale, async ({ page }) => {
+		const de = locale === 'de';
+		const models = de ? '/de/modellbau' : '/en/model-making';
+		const world = models + (de ? '/modellwelt' : '/model-world');
+		const ships = models + (de ? '/schiffe' : '/ships');
+		const camper = (de ? '/de/werkstatt' : '/en/workshop') + '/vw-t3-california';
+		await page.goto(models);
+		for (const [href, icon] of [
+			[models, 'ship'],
+			[ships, 'anchor'],
+			[world, 'train-front-tunnel'],
+			[camper, 'bus']
+		]) {
+			await expect(page.locator(`.desktop-menu a[href="${href}"] svg.lucide-${icon}`)).toHaveCount(
+				1
+			);
+		}
+		const grid = page.locator('#model-topics');
+		await expect(grid.locator('.ps-card')).toHaveCount(4);
+		await expect(grid.locator('img[src^="/images/model-making/"]')).toHaveCount(4);
+		await grid.locator(`a[href="${world}"]`).click();
+		await expect(page).toHaveURL(world);
+		for (const name of ['bridges', 'rescue-station', 'beach']) {
+			await expect(
+				page.locator(`main img[src="/images/hobbies/zeewijk-${name}.webp"]`)
+			).toHaveCount(1);
+		}
+	});
+
 	test('project cards, resources, references and timeline in ' + locale, async ({ page }) => {
-		const projects = locale === 'en' ? 'projects' : 'projekte';
-		await page.goto('/' + locale + '/' + projects);
-		await expect(page.locator('#project-library .ps-card')).toHaveCount(2);
+		const software = '/' + locale + '/software';
+		await page.goto(software);
+		await expect(page.locator('#project-library .ps-card')).toHaveCount(3);
 		for (const id of ['page-sections', 'spatial-elements']) {
-			await page
-				.locator('#project-library a[href="/' + locale + '/' + projects + '/' + id + '"]')
-				.first()
-				.click();
+			await page.locator(`#project-library a[href="${software}/${id}"]`).first().click();
 			await expect(page.getByRole('heading', { level: 1 })).toHaveText(
 				id === 'page-sections' ? 'Page Sections' : 'Spatial Elements'
 			);
@@ -26,8 +52,35 @@ for (const locale of ['en', 'de'] as const) {
 				'href',
 				'https://github.com/LauridBergjohann/' + id
 			);
-			await page.goto('/' + locale + '/' + projects);
+			if (id === 'page-sections') {
+				const catalog = page.locator('#building-blocks .ps-card');
+				await expect(catalog).toHaveCount(13);
+				await expect(
+					page.locator('#building-blocks a[href^="https://page-sections.bergjohann.com/sections/"]')
+				).toHaveCount(13);
+			} else {
+				await expect(page.locator('#spatial-elements-hero video')).toHaveCount(1);
+				await expect(
+					page.locator('video[preload="none"][src*="/assets/features/reel-"]')
+				).toHaveCount(3);
+				await expect(page.locator('ol a[href*=".mp4#t="]')).toHaveCount(15);
+				for (const guide of ['foundations', 'content-pages', 'detail-pages']) {
+					await expect(
+						page.locator(`a[href="https://spatial-elements.bergjohann.com/features/${guide}/"]`)
+					).toBeVisible();
+				}
+			}
+			await page.goto(software);
 		}
+		await page.locator(`#project-library a[href="${software}/b-different-games"]`).first().click();
+		await expect(page.locator('#b-different-games-intro .ps-actions a')).toHaveAttribute(
+			'href',
+			'https://www.b-different.games/' + locale + '/'
+		);
+		await expect(page.locator('#birka-bieber .ps-actions a')).toHaveAttribute(
+			'href',
+			'https://birka-beaver.b-different.games/'
+		);
 		await page.goto('/' + locale);
 		await expect(page.locator('#references .ps-feature')).toHaveCount(7);
 		await expect(page.locator('#references')).toContainText('Spatial Elements');

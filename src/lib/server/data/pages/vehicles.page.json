@@ -1,0 +1,60 @@
+{
+	"id": "vehicles",
+	"icon": "car",
+	"slugs": {
+		"de": "modellbau/fahrzeuge",
+		"en": "model-making/vehicles"
+	},
+	"title": {
+		"de": "Fahrzeuge",
+		"en": "Vehicles"
+	},
+	"description": {
+		"de": "Wie Antrieb, Lenkung und Licht in kleine Modellfahrzeuge passen.",
+		"en": "How I fit motors, steering and lights into miniature vehicles."
+	},
+	"sections": [
+		{
+			"id": "vehicles-intro",
+			"title": {
+				"de": "Fahrzeuge",
+				"en": "Vehicles"
+			},
+			"headline": {
+				"de": "Fahrzeuge",
+				"en": "Vehicles"
+			},
+			"eyebrow": {
+				"de": "Modellbau",
+				"en": "Model making"
+			},
+			"headingLevel": 1,
+			"headingSize": "l",
+			"background": {
+				"color": "transparent",
+				"size": "full"
+			},
+			"type": "hero",
+			"composition": "artwork",
+			"size": "s",
+			"layout": "wide",
+			"spacing": "normal",
+			"textBackground": false,
+			"introduction": {
+				"de": "Je kleiner das Fahrzeug, desto knapper wird der Platz unter der Karosserie. Hier zeige ich, wie ich Antrieb, Lenkung und Beleuchtung in meinen Modellen unterbringe. Bei den ersten Probefahrten zeigt sich dann, wo ich noch nacharbeiten muss.",
+				"en": "The smaller the vehicle, the less room there is under the body. I’ll show how I fit the motor, steering and lights into my models, and what the first test drives tell me about the adjustments they need."
+			},
+			"image": {
+				"src": "/images/hobbies/zeewijk-rescue-station.webp",
+				"alt": {
+					"en": "A model beach rescue station with an orange vehicle, beachgoers and a yellow train in the background.",
+					"de": "Eine Rettungsstation mit orangefarbenem Fahrzeug, Strandgästen und einem gelben Zug im Hintergrund."
+				},
+				"width": 1600,
+				"height": 1200,
+				"aspect": "4/3",
+				"objectFit": "cover"
+			}
+		}
+	]
+}

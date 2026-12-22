@@ -6,6 +6,7 @@
 	import { pathFor } from '#lib/i18n/locale.js';
 	import Features from './Features.svelte';
 	import Timeline from './Timeline.svelte';
+	import VideoChapters from './VideoChapters.svelte';
 	let {
 		page,
 		navigation,
@@ -36,5 +37,8 @@
 	breadcrumbHomeHref={pathFor(page.locale, '')}
 	breadcrumbHomeLabel={homeLabel}
 >
-	<Sections sections={page.sections} renderers={{ features: Features, timeline: Timeline }} />
+	<Sections
+		sections={page.sections}
+		renderers={{ features: Features, timeline: Timeline, videoChapters: VideoChapters }}
+	/>
 </Page>

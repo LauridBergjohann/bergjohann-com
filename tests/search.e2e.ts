@@ -20,7 +20,7 @@ for (const width of [390, 1800]) {
 			await expect(page.getByRole('option', { name: 'Page Sections', exact: true })).toBeVisible();
 			await page.keyboard.press('ArrowDown');
 			await page.keyboard.press('Enter');
-			await expect(page).toHaveURL(/\/de\/projekte\/page-sections$/);
+			await expect(page).toHaveURL(/\/de\/software\/page-sections$/);
 			await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page Sections');
 			await expect(page.getByRole('listbox')).toHaveCount(0);
 			await expect(page.getByRole('navigation', { name: 'Brotkrumennavigation' })).toBeVisible();

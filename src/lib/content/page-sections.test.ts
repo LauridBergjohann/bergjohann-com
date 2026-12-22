@@ -30,7 +30,7 @@ describe('Page Sections content contract', () => {
 				de: 'ueber-mich/veroeffentlichungen',
 				title: { en: 'Publications', de: 'Veröffentlichungen' },
 				firstSection: 'richText',
-				image: '/images/publications/master-thesis-2014-webgl-automation.webp'
+				image: '/images/publications/pages/master-thesis-2014-webgl-automation/page-01.webp'
 			},
 			{
 				id: 'hobbies',
@@ -84,6 +84,7 @@ describe('Page Sections content contract', () => {
 					expect([
 						'heading',
 						'hero',
+						'mediaText',
 						'richText',
 						'panel',
 						'grid',
@@ -93,6 +94,7 @@ describe('Page Sections content contract', () => {
 						'features',
 						'image',
 						'video',
+						'videoChapters',
 						'timeline'
 					]).toContain(section.type);
 					if (section.background) expect(typeof section.background).toBe('object');
@@ -105,12 +107,12 @@ describe('Page Sections content contract', () => {
 			getPage('de', '')
 				?.sections.find((section) => section.type === 'hero')
 				?.actions?.map((action) => action.href)
-		).toEqual(['/de/projekte', '/de/ueber-mich']);
+		).toEqual(['/de/software', '/de/ueber-mich']);
 		const cards = getPage('de', 'sektionen')!.sections.find(
 			(section) => section.type === 'cardGrid'
 		);
 		if (cards?.type !== 'cardGrid') throw new Error('Missing card grid');
-		expect(cards.list.map((card) => card.href)).toEqual(['/de/projekte', '/de/werkbank']);
+		expect(cards.list.map((card) => card.href)).toEqual(['/de/software', '/de/werkstatt']);
 		expect(cards.list[0].subtitle).toBe('Das ist Karte 1');
 		expect(cards.mediaAspect).toBe('3/2');
 		expect(cards.mediaFit).toBe('contain');
@@ -127,6 +129,18 @@ describe('Page Sections content contract', () => {
 	it('serves menu items with stable ids and localized destinations', () => {
 		const english = getSite('en').navigation;
 		const german = getSite('de').navigation;
+		expect(german.map((item) => item.label)).toEqual([
+			'Blog',
+			'Software',
+			'Modellbau',
+			'Werkstatt',
+			'Über mich'
+		]);
+		expect(german.slice(1, 4).map((item) => item.children?.map((child) => child.label))).toEqual([
+			['Page Sections', 'Spatial Elements', 'b-different.games'],
+			['Brick-Design', 'Fahrzeuge', 'Schiffe', 'Modellwelt'],
+			['VW T3 California']
+		]);
 		expect(english.map((item) => item.id)).toEqual(german.map((item) => item.id));
 		expect(new Set(english.map((item) => item.id)).size).toBe(english.length);
 		expect(german.every((item) => item.href?.startsWith('/de/'))).toBe(true);

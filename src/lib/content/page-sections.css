@@ -63,3 +63,35 @@
 .site-page-sections .ps-prose li + li {
 	margin-block-start: 0.5rem;
 }
+
+/* Preserve the publication artwork layout and reading width. */
+#publications .ps-media-text {
+	align-items: center;
+	padding: var(--ps-grid-gap);
+}
+#publications .ps-media-text .copy > .text {
+	max-width: 44rem;
+	padding: var(--ps-grid-gap);
+	gap: 2rem;
+}
+#publications [data-ps-section^='publication-'] {
+	scroll-margin-block-start: var(--ps-nav-height);
+}
+
+/* Give the main website link a row above the developer resources. */
+:is(#spatial-elements, #page-sections) .ps-hero-section .copy {
+	container: project-intro / inline-size;
+}
+:is(#spatial-elements, #page-sections) .ps-hero-section .ps-actions {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: start;
+}
+:is(#spatial-elements, #page-sections) .ps-hero-section [data-action='primary'] {
+	grid-column: 1 / -1;
+}
+@container project-intro (min-width: 28rem) {
+	:is(#spatial-elements, #page-sections) .ps-hero-section .ps-actions {
+		grid-template-columns: repeat(2, max-content);
+	}
+}

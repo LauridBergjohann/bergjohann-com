@@ -46,7 +46,7 @@ You can preview the production build with `npm run preview`.
 ### Page Sections integration
 
 Content pages use the published `@page-sections/core` and `@page-sections/svelte`
-packages, pinned to 0.9.3. No sibling checkout or workspace alias is needed.
+packages, pinned to 0.11.0. No sibling checkout or workspace alias is needed.
 
 The homepage project cards select `cardTone: "standard"` against a muted section
 background. References use centered features with standard icon circles. Panels use `tone` with the
@@ -109,7 +109,7 @@ Vercel deployment build. This distinction lets the browser suite run on Windows
 without requiring permission to create the Vercel adapter's symlinks.
 
 Every public page has an English and German URL. Examples: /en, /de,
-/en/projects, /de/projekte, /en/privacy and /de/datenschutz.
+/en/software, /de/modellbau, /en/privacy and /de/datenschutz.
 
 - Shared page structures, media and translated text leaves live in
   `src/lib/server/data/pages/*.page.json`. Add both slugs and both text translations there;
@@ -138,7 +138,7 @@ uses `{ "en": "English text", "de": "Deutscher Text" }`; shared text stays a str
 Structural values such as `type`, `layout` and `cardSize` are not translated.
 The page's `icon` is also shared between languages and used in the main menu and
 its submenus. Supported icons are mapped in `NavigationIcon.svelte`.
-Internal content links use the English source slug (for example `/projects`);
+Internal content links use the English source slug (for example `/software`);
 the content service resolves them to the requested language.
 
 To add a page, create `<id>.page.json` and add its ID to `pages/index.json`. This
@@ -197,16 +197,28 @@ at / so the existing language detection remains available.
 
 ## Projects and biography content
 
-The homepage's project teaser and References feature section live in
-`src/lib/server/data/pages/home.page.json`. The large overview cards live in
-`projects.page.json`; the two detail documents are `page-sections.page.json`
-and `spatial-elements.page.json`. They are served through the existing page API,
-including nested URLs such as `/api/pages/projekte/page-sections?lang=de`.
+The homepage links to Software and the two libraries. The Software and Workshop
+overviews retain the page IDs `projects` and `workbench` for existing consumers.
+The Model making overview uses a CardGrid in `model-making.page.json` with
+illustrations in `static/images/model-making/`. Nested pages use the same
+page API, for example `/api/pages/software/page-sections?lang=de`.
 
 Edit the biography overview in **`src/lib/server/data/pages/about.page.json`**.
 The subpages live in `career.page.json`, `publications.page.json` and
 `hobbies.page.json`. The career page starts with the timeline;
 the publications page starts with rich text.
+Each publication stores its ordered page images in a `mediaText` section with
+`media.kind` set to `document`. The English and German versions share the same
+page list. Keep the cover first. A preview on the publication page can link to
+the publisher, independently of the visible text links.
+
+To show the same pages in a career timeline popup, point the event's localized
+`action.href` at the publication section (for example
+`/en/about/publications/#publication-ix-2013-08-leap-motion`). The content
+adapter uses this link to look up the publication title and pages. It creates a
+compact preview that opens on entry and links back to the section. Explicit
+event images and media take precedence.
+
 The section with `id: "journey"` contains `categories[].events[]`. Every event
 has a stable ID, a `point` date or `period` start/end, and translated title and
 description. Optional `image`, Lucide `icon`, `tags` and `action` add details.
@@ -231,10 +243,9 @@ record provenance. No remote image request is required.
 
 ## Package integration and upgrades
 
-Page Sections was updated from npm to 0.9.3 on 2026-11-28. The remaining toolchain is
-SvelteKit 3.4, Svelte 5.59, Vite 8.3, Vitest 5.1 and Playwright 1.65.
-TypeScript stays on the latest compatible 6.0 line: SvelteKit 3.4, svelte-check
-4.7 and typescript-eslint 8.74 do not yet accept TypeScript 7 in their peer ranges.
+The toolchain uses SvelteKit 3.5, Svelte 5.63, Vite 8.4, Storybook 11,
+Vitest 5.1 and Playwright 1.66. TypeScript stays on the 6.0 line because
+`typescript-eslint` 8.77 requires TypeScript below 6.1.
 Node 24 remains the deployment runtime.
 
 SvelteKit 3 uses package subpath imports (`#lib/*`), `$app/tsconfig`,
