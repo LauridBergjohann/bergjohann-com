@@ -13,7 +13,7 @@ const environment: SpatialScene['environment'] = {
 		interior: { color: '#ffffff', intensity: 1.17 },
 		dusk: { color: '#ffffff', intensity: 1.32 }
 	},
-	intensity: 0.52,
+	intensity: 0.385,
 	exposure: 1.03,
 	themes: {
 		dark: {
@@ -24,8 +24,8 @@ const environment: SpatialScene['environment'] = {
 			intensity: 0.27,
 			exposure: 0.79,
 			lights: [
-				{ position: [-1.25, 1.9, 0.6], intensity: 0.43, color: '#98bffe' },
-				{ position: [1, 0.6, 0.35], intensity: 0.36, color: '#ffc083' }
+				{ position: [-1.6, 2.25, 0.77], intensity: 0.91, color: '#bdd6ff' },
+				{ position: [1, 0.78, 0.85], intensity: 0.54, color: '#ffe6d2' }
 			]
 		}
 	},
@@ -54,8 +54,8 @@ const environment: SpatialScene['environment'] = {
 		{ resource: deskResource('desk-frame'), position: [0, 0, 0] }
 	],
 	lights: [
-		{ position: [-1.25, 1.9, 0.6], intensity: 1.32, color: '#cadaff' },
-		{ position: [1, 0.6, 0.35], intensity: 0.65, color: '#ffce9d' }
+		{ position: [-1.6, 2.25, 0.77], intensity: 1.95, color: '#e0edff' },
+		{ position: [1, 0.78, 0.85], intensity: 0.96, color: '#fff3e5' }
 	]
 };
 

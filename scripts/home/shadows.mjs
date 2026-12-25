@@ -6,7 +6,8 @@ import { bake } from './project.mjs';
 const width = 448;
 const tiles = {
 	office: [0.99, 0, 0.038, -0.025],
-	california: [8, -0.85],
+	// Match the six-metre contact plane carried through the garage flight.
+	california: [6, -0.85],
 	porsche: [7, 0.91],
 	joker: [0.245, -0.27],
 	gamepad: [0.273, 0.24],

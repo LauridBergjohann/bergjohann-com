@@ -97,13 +97,16 @@ def plant(x,y,z,size):
     def leaf(a,h,r,bend,width):
         def point(u,v):
             across = (u-.5)*width*sin(pi*v)**.68
-            height = h*v - bend*v**3 + abs(across)*.4
-            return (x+size*(r*sin(a)*v+across*cos(a)), y+size*(1.29+height),
-                    z+size*(r*cos(a)*v-across*sin(a)))
-        patch(rng.choice(['395235','607145','708755','354c39','809456']),width*size,h*size,point,2,7,1.15)
+            # Curve the tip outwards, with a folded central vein and a slight twist.
+            height = h*v - bend*v**3 + abs(across)*.31
+            angle = a + .28*v
+            reach = r*(.55*v + .45*v*v) + .21*sin(pi*v)
+            return (x+size*(reach*sin(angle)+across*cos(angle)), y+size*(1.29+height),
+                    z+size*(reach*cos(angle)-across*sin(angle)))
+        patch(rng.choice(['395235','607145','708755','354c39','809456']),width*size,h*size,point,4,11,1.28)
     for j in range(32):
         r=rand(.38,2.1)
-        leaf(j*2.4,rand(2.8,4.6)-.48*r,r,r*rand(.52,1.2),rand(.35,.76))
+        leaf(j*2.4,rand(2.8,4.6)-.48*r,r,r*rand(.62,1.37),rand(.41,.83))
 
 # A single uninterrupted plaster wall, with a window opening on the left.
 wall='998e7c'
@@ -156,13 +159,27 @@ for y in [-.72,-.34,.04,.434,.864,1.257,1.67]:
         light((1.815,y-.024,-.875),(1.815,y-.36,-1.101),'ffcb8c',3.3,1.45,.027)
 
 paper=['2e3e3a','9a5543','bda171','494141','d2c3ad','294148','6b775e','ccb99a','393e4a']
+spines = random.Random(738)
 def books(x,y,n):
     for i in range(n):
         w,h,d=rand(.023,.054),rand(.18,.295),rand(.172,.24)
         z=-1.145+d/2+rand(-.018,.032)
         block(x+w/2,y+h/2,z,w,h,d,rng.choice(paper))
-        for k in range(rng.randrange(1,4)):
-            block(x+w/2,y+h*.81-k*.014,z+d/2,w*.68,.005,.002,'c3ac89')
+        count = rng.randrange(1,4)
+        style = spines.randrange(6)
+        foil = spines.choice(['c3ac89','ae9665','e0d1b3','62503b'])
+        front = z+d/2
+        if style in (1, 2):
+            for k in range(count):
+                block(x+w/2,y+h*(.68+.12*style)-k*.012,front,w*.68,.004,.002,foil)
+        elif style == 3:
+            block(x+w/2,y+h*.68,front,w*.82,h*.26,.002,foil)
+            block(x+w/2,y+.024,front,w,.005,.002,foil)
+        elif style == 4:
+            for t in (.09,.115,.85):
+                block(x+w/2,y+h*t,front,w,.003,.002,foil)
+        elif style == 5:
+            block(x+w/2,y+h*.61,front,.004,h*.43,.002,foil)
         x+=w+.003
 books(1.076,.452,8)
 books(1.455,.058,9)

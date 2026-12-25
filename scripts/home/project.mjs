@@ -68,6 +68,16 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 	// Slopes from the centre of the screen light to each object. Both
 	// the office and the mat share the monitor's local coordinate frame.
 	const pad = id === 'felt';
+	// Sample the contact footprint separately from light blocked by the body.
+	// Heights are in each asset's native units, before the 1:24 placement.
+	const clearance = { california: 0.14, porsche: 0.09, helicopter: 0.009 }[id];
+	const feet = [];
+	if (clearance) {
+		for (let i = 0; i < triangles.length; i += 3) {
+			const indices = triangles.slice(i, i + 3);
+			if (indices.every((j) => points[1 + j * 1.5] - floor <= clearance)) feet.push(...indices);
+		}
+	}
 	const [lampX, lampZ, lampWeight] = {
 		helicopter: [-1.4, -0.09, 2],
 		porsche: [-1.32, 0.53, 2],
@@ -113,8 +123,9 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 				(0.5 + (points[i + 2] + height * (rayX * sin + rayZ * cos) - dx * sin - dz * cos) / size);
 		}
 		mask.fill(0);
-		for (let i = 0; i < triangles.length; i += 3)
-			triangle(width, mask, xy, triangles[i], triangles[i + 1], triangles[i + 2]);
+		const faces = feet.length && !lamp && !window && sample % 10 >= 3 ? feet : triangles;
+		for (let i = 0; i < faces.length; i += 3)
+			triangle(width, mask, xy, faces[i], faces[i + 1], faces[i + 2]);
 		for (let i = 0; i < mask.length; i++) sum[i] += mask[i];
 	}
 	// Keep a tight umbra and add a wider penumbra where light bounces
@@ -122,7 +133,16 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 	const coverage = Buffer.from(sum.map((n) => Math.round((255 * n) / samples)));
 	const raw = { width, height: width, channels: 1 };
 	const softness =
-		{ felt: 0.0025, office: 0.006, bricks: 0.017, joker: 0.014, ix: 0.009 }[id] ?? 0.026;
+		{
+			felt: 0.0025,
+			office: 0.006,
+			bricks: 0.017,
+			joker: 0.004,
+			ix: 0.002,
+			helicopter: 0.012,
+			california: 0.015,
+			porsche: 0.016
+		}[id] ?? 0.026;
 	const diffuse = await sharp(coverage, { raw })
 		.blur(width * softness)
 		.greyscale()
@@ -136,7 +156,9 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 			// Keep the cast shadow lighter than the contact edge on fabric.
 			const light = pad
 				? (1 - 0.84 * (coverage[n] / 255) ** 1.5) * (1 - (0.2 * diffuse[n]) / 255)
-				: (1 - (0.95 * coverage[n]) / 255) ** 1.45 * (1 - (0.65 * diffuse[n]) / 255);
+				: clearance || id === 'ix' || id === 'joker'
+					? (1 - 0.89 * (coverage[n] / 255) ** 1.18) * (1 - (0.35 * diffuse[n]) / 255)
+					: (1 - (0.95 * coverage[n]) / 255) ** 1.45 * (1 - (0.65 * diffuse[n]) / 255);
 			bytes[4 * n + 3] = Math.round(255 * fade * (1 - light));
 		}
 	console.log(id, triangles.length / 3);
