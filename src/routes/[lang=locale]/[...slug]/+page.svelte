@@ -26,6 +26,7 @@
 {#if data.content}
 	<ContentPage
 		page={data.content}
+		scene={data.scene}
 		navigation={data.navigation}
 		homeLabel={data.messages.navigation.home}
 	/>

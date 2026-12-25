@@ -1,83 +1,108 @@
 <script lang="ts">
-	import { HeroSection } from '@page-sections/svelte';
+	import {
+		SpatialHeroSection,
+		spatialHeroFrom,
+		type SpatialScene
+	} from '@spatial-elements/sveltekit';
+	import { portraitCamera } from '#lib/career.js';
 	import type { HeroSectionData } from '@page-sections/core';
 
-	let { section }: { section: HeroSectionData } = $props();
-	const hero = $derived({ ...section, introduction: undefined });
+	let { section, scene }: { section: HeroSectionData; scene: SpatialScene } = $props();
+	let width = $state(390);
 </script>
 
-<svelte:head>
-	{#if section.image}
-		<link rel="preload" as="image" href={section.image.src} fetchpriority="high" />
-	{/if}
-</svelte:head>
+<svelte:window bind:innerWidth={width} />
 
-<HeroSection section={hero}>
-	{#each section.introduction?.split('\n\n') ?? [] as paragraph (paragraph)}
-		<p>
-			{#each paragraph.split('**') as run, index (index)}{#if index % 2}<strong>
-						{run}
-					</strong>{:else}{run}{/if}{/each}
-		</p>
-	{/each}
-</HeroSection>
+<SpatialHeroSection
+	section={{ id: section.id, title: section.title, headingLevel: 1 }}
+	{...spatialHeroFrom(scene)}
+	portraitCamera={portraitCamera(width)}
+	contentAlignment="left"
+	contentVerticalAlignment="center"
+	height="max(27rem, 33.333vw)"
+	showBreadcrumbs
+	overlayTone="light"
+	overlay="none"
+	scrollIndicatorLabel=""
+>
+	{#snippet actions()}
+		<div class="career-intro">
+			{#each section.introduction?.split('\n\n') ?? [] as paragraph (paragraph)}
+				<p>
+					{#each paragraph.split('**') as run, index (index)}{#if index % 2}<strong>
+								{run}
+							</strong>{:else}{run}{/if}{/each}
+				</p>
+			{/each}
+		</div>
+	{/snippet}
+</SpatialHeroSection>
 
 <style>
-	/* The left wall ends at 46% of this 3:1 illustration. Keep the image and copy
-	   on one grid even on a monitor wider than the original artwork. */
-	:global(#vaillant-porsche > .ps-section-content) {
-		padding: 0;
-		max-width: 144rem;
+	:global(.content-page:has(#vaillant-porsche) > .ps-page-frame > .breadcrumbs nav) {
+		color: #393730;
 	}
-	:global(#vaillant-porsche .hero) {
-		--ps-radius: 0;
-		width: min(100vw, 132rem);
-		margin-inline: calc(50% - min(50vw, 66rem));
-		min-height: clamp(25rem, calc(19vw + 9rem), 34rem);
+
+	/* The stage portals the open hero. Scope styles to its content in either location. */
+	:global(.spatial-hero.aligned:has(.career-intro) .copy) {
+		--bottom: 2rem;
+		padding-left: max(var(--ps-grid-gap, 1rem), calc(8vw - var(--hero-inset, 0px)));
 	}
-	:global(#vaillant-porsche .image img) {
-		object-position: 50% 69%;
+	:global(.spatial-hero.aligned:has(.career-intro):not(.compact) .copy) {
+		color: #1e2120;
 	}
-	:global(#vaillant-porsche .copy) {
-		--ps-ink: #171d20;
-		color: #272320;
-		margin: 2rem 0 2rem max(8%, calc(50% - 48rem + var(--ps-grid-gap)));
-		padding: 0;
-		width: min(36%, 34rem);
+	:global(.spatial-hero.aligned:has(.career-intro) .copy .block) {
+		width: min(35vw, 34rem);
 	}
-	p {
+	:global(.spatial-hero.aligned:has(.career-intro) .actions) {
+		width: 100%;
+		margin-top: 1rem;
+	}
+	.career-intro {
 		font-size: clamp(1rem, 1.14vw, 1.17rem);
-		line-height: 1.52;
-		margin: 1.05em 0 0;
+		line-height: 1.5;
 		text-wrap: pretty;
 	}
-	@media (max-width: 73rem) {
-		:global(#vaillant-porsche .hero) {
-			min-height: 0;
+	.career-intro p {
+		margin: 0;
+	}
+	.career-intro p + p {
+		margin-top: 0.9em;
+	}
+	@media (max-width: 48rem) {
+		:global(.spatial-hero.aligned:has(.career-intro) .copy) {
+			min-height: calc(var(--intro-height, 23rem) + 74vw);
+			padding: calc(var(--ps-nav-height, 64px) + 3rem) var(--ps-grid-gap, 1rem) 74vw;
+			justify-content: flex-start;
 		}
-		:global(#vaillant-porsche .copy) {
-			--ps-ink: inherit;
-			color: inherit;
-			grid-row: 1;
-			margin: 1rem auto 1.75rem;
-			padding-inline: var(--ps-grid-gap);
+		:global(.spatial-hero.aligned:has(.career-intro) .block::before) {
+			display: none;
+		}
+		:global(.spatial-hero.aligned:has(.career-intro) .scene::after) {
+			content: '';
+			pointer-events: none;
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				#f4e8dc 0%,
+				#f4e8dc calc(100% - 74vw),
+				transparent calc(100% - 60vw)
+			);
+		}
+		:global(.spatial-hero.aligned:has(.career-intro) .copy .block) {
 			width: 100%;
-			max-width: 50rem;
 		}
-		:global(#vaillant-porsche .image) {
-			position: relative;
-			grid-row: 2;
-			aspect-ratio: 2.25;
-			width: 100%;
-			max-height: 23rem;
-		}
-		:global(#vaillant-porsche .image img) {
-			object-position: right 60%;
+		:global(.spatial-hero.aligned:has(.career-intro) .scene picture img) {
+			object-position: right bottom;
+			height: 72vw;
+			top: auto;
+			bottom: 0;
+			position: absolute;
 		}
 	}
-	@media (max-width: 38rem) {
-		:global(#vaillant-porsche .image) {
-			aspect-ratio: 1.54;
+	@media (max-width: 359px) {
+		:global(.spatial-hero.aligned:has(.career-intro) .copy) {
+			--intro-height: 27rem;
 		}
 	}
 </style>
