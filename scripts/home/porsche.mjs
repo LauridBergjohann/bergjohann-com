@@ -3,14 +3,15 @@ import * as T from 'three';
 import { add, rod, ring, at, pi, texture, save } from '../model-making/geometry.mjs';
 import { badge } from '../workshop/graphics.mjs';
 import { io, sharp, simplifyPrimitive, weldPrimitive } from './assets.mjs';
+// Livery placement follows the Vaillant reception photo. Both scenes use this geometry.
 const { MeshoptSimplifier } = await import(import.meta.resolve('meshoptimizer'));
 await MeshoptSimplifier.ready;
 const car = await io.read(process.argv[2]);
 const root = car.getRoot(),
 	scene = root.listScenes()[0],
 	meshes = root.listMeshes();
-const turquoise = '#006166',
-	gold = '#e2aa4b',
+const turquoise = '#007377',
+	gold = '#df9e32',
 	black = '#161619',
 	silver = '#c7cbcf';
 // Original scene units span 4.883 from bumper to bumper.
@@ -26,7 +27,7 @@ const art = async (key, w, h, body) => {
 		'</svg>';
 	texture(
 		key,
-		await sharp(Buffer.from(s)).jpeg({ quality: 93, chromaSubsampling: '4:4:4' }).toBuffer(),
+		await sharp(Buffer.from(s)).jpeg({ quality: 96, chromaSubsampling: '4:4:4' }).toBuffer(),
 		'image/jpeg'
 	);
 };
@@ -53,7 +54,7 @@ const stripes = (path) =>
 				'" stroke="' +
 				stroke +
 				'" fill="none" stroke-width="' +
-				(53 - 13 * i) +
+				(60 - 19 * i) +
 				'"/>'
 		)
 		.join('');
@@ -78,24 +79,24 @@ for (const s of [-1, 1]) {
 			'<g transform="translate(1280 0) scale(' +
 			s +
 			' 1)">' +
-			stripes('M-570 672H220 Q300 669 304 573 A235 235 0 0 1 761 555') +
+			stripes('M-570 669H173 Q258 666 287 566 A242 242 0 0 1 757 559') +
 			'<path d="M-605 304H495Q725 312 586 245L378 103Q351 81 266 81H-190" fill="none" stroke="#f59b27" stroke-width="24"/><path d="M-605 302H495Q725 312 586 245L378 103Q351 81 266 81H-190" fill="none" stroke="#d92160" stroke-width="15"/></g>' +
-			num(5, X(0.67), 419) +
+			num(5, X(0.68), 389) +
 			type(
-				X(0.31),
-				627,
+				X(0.3),
+				602,
 				'Vaillant',
-				192,
+				157,
 				'white',
-				'stroke="#002932" stroke-width="10" paint-order="stroke"'
+				'stroke="#002932" stroke-width="6" paint-order="stroke"'
 			) +
 			'<g transform="translate(' +
-			(X(0.02) - 57) +
-			' 328) scale(1.38)">' +
+			(X(-0.02) - 54) +
+			' 327) scale(1.23)">' +
 			hare +
 			'</g>' +
-			type(X(1.43), 381, 'Vaillant', 68, 'white', 'font-style="italic"') +
-			type(X(2.16), 464, 'GOODYEAR', 27) +
+			type(X(1.47), 365, 'Vaillant', 75, 'white', 'font-style="italic"') +
+			type(X(2.16), 464, 'GOODYEAR', 25) +
 			type(X(2.23), 654, 'BOSCH', 33, '#1b2b32')
 	);
 }
@@ -104,7 +105,7 @@ await art(
 	800,
 	800,
 	paint +
-		stripes('M98 0L134 682H666L702 0') +
+		stripes('M54 0L93 676H707L746 0') +
 		'<g transform="translate(0 26)">' +
 		num(5, 400, 105) +
 		'</g><rect x="227" y="239" width="346" height="242" fill="#192426"/><circle cx="400" cy="331" r="85" fill="white"/><g transform="translate(350 264) scale(1.15)">' +
@@ -118,7 +119,8 @@ await art(
 	'windscreen',
 	1024,
 	768,
-	'<rect width="100%" height="100%" fill="#14171a"/>' + type(512, 124, 'VAILLANT · KREMER', 95)
+	'<defs><linearGradient id="glass" x2="0.5" y2="1"><stop stop-color="#647782"/><stop offset="1" stop-color="#10191c"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#glass)"/><rect width="1024" height="153" fill="#14171a"/>' +
+		type(512, 124, 'VAILLANT · KREMER', 79)
 );
 await art(
 	'number',
@@ -149,7 +151,7 @@ const finishes = {
 	dark: [black, 'rubber'],
 	rim: [gold, 'alloy'],
 	paint: [turquoise, 'enamel'],
-	glass: ['#273542', 'enamel'],
+	glass: ['#293a44', 'enamel'],
 	rubber: ['#24242a', 'rubber'],
 	trim: ['#393942', 'paint']
 };
@@ -213,7 +215,7 @@ scene.traverse((node) => {
 		if (key === 'paint') {
 			if (z > 1.08 && Math.abs(x) < 0.675 && y > 0.58) {
 				key = 'bonnet';
-				coords = points.map((p) => [0.5 + p.x / 1.35, (p.z - 1.08) / 1.44]);
+				coords = points.map((p) => [0.5 + p.x / 1.35, Math.min(0.995, (p.z - 1.08) / 1.44)]);
 			} else if (Math.abs(x) > 0.64 && y < 1.46) {
 				key = x > 0 ? 'port' : 'starboard';
 				coords = points.map((p) => [
