@@ -8,11 +8,18 @@ import { resolve } from 'node:path';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const tool = createRequire(resolve('package.json'));
 const { Document, NodeIO } = tool('@gltf-transform/core');
-const { EXTTextureWebP, KHRDracoMeshCompression, KHRLightsPunctual, KHRMaterialsSpecular, Light } =
-	tool('@gltf-transform/extensions');
+const {
+	KHRMaterialsUnlit,
+	EXTTextureWebP,
+	KHRDracoMeshCompression,
+	KHRLightsPunctual,
+	KHRMaterialsSpecular,
+	Light
+} = tool('@gltf-transform/extensions');
 const { draco } = tool('@gltf-transform/functions');
 const io = new NodeIO()
 	.registerExtensions([
+		KHRMaterialsUnlit,
 		EXTTextureWebP,
 		KHRDracoMeshCompression,
 		KHRLightsPunctual,
@@ -40,12 +47,13 @@ export function at(p, rotation, fn) {
 export function add(g, c, mat = 'paint', opacity = 1) {
 	const contact = mat === 'contact';
 	const haze = mat === 'haze';
+	const translucent = contact || haze || mat === 'pool';
 	g.applyMatrix4(basis);
 	if (!contact && !haze && !textures.has(mat)) g.deleteAttribute('uv');
 	if (!g.index) g = mergeVertices(g, 0.00001);
 	const n = g.getAttribute('position').count,
 		col = new T.Color(c),
-		rgb = new Uint8Array((contact || haze ? 4 : 3) * n);
+		rgb = new Uint8Array((translucent ? 4 : 3) * n);
 	if (haze) {
 		for (let i = 0; i < n; i++)
 			rgb[4 * i + 3] = Math.round(255 * opacity * g.attributes.uv.getY(i) ** 2);
@@ -61,10 +69,10 @@ export function add(g, c, mat = 'paint', opacity = 1) {
 						1.25
 					)
 			);
-	} else
+	} else if (!translucent)
 		for (let i = 0; i < n; i++)
 			rgb.set([col.r * 255 + 0.5, col.g * 255 + 0.5, col.b * 255 + 0.5], 3 * i);
-	g.setAttribute('color', new T.BufferAttribute(rgb, contact || haze ? 4 : 3, true));
+	g.setAttribute('color', new T.BufferAttribute(rgb, translucent ? 4 : 3, true));
 	if (!groups.has(mat)) groups.set(mat, []);
 	groups.get(mat).push(g);
 }
@@ -124,7 +132,16 @@ export function texture(key, bytes, mime = 'image/png', minFilter) {
 // Assemble in memory when a prop is part of a larger, shared placement.
 export function assemble(
 	name,
-	{ spots = [], gain = 1, credits, emissive = {}, paper = {}, finishes = {} } = {}
+	{
+		spots = [],
+		gain = 1,
+		credits,
+		emissive = {},
+		paper = {},
+		finishes = {},
+		unlit = [],
+		cull = []
+	} = {}
 ) {
 	const doc = new Document(),
 		buffer = doc.createBuffer(),
@@ -183,7 +200,7 @@ export function assemble(
 			.createMaterial(key)
 			.setRoughnessFactor(rough)
 			.setMetallicFactor(metal)
-			.setDoubleSided(true);
+			.setDoubleSided(!cull.includes(key));
 		if (alpha < 1) mat.setAlphaMode('BLEND').setBaseColorFactor([1, 1, 1, alpha]);
 		if (key === 'light') mat.setEmissiveFactor(emissive.light ?? [1, 0.91, 0.72]);
 		else if (key === 'haze') mat.setEmissiveFactor([1, 0.66, 0.28]);
@@ -222,6 +239,19 @@ export function assemble(
 			if (mime === 'image/png') mat.setAlphaMode('MASK').setAlphaCutoff(0.45);
 			primitive.setAttribute('TEXCOORD_0', stream('VEC2', g.attributes.uv.array));
 		}
+		// Vertex alpha already contains the optical density of these layers.
+		if (unlit.includes(key)) {
+			mat.setExtension(
+				'KHR_materials_unlit',
+				doc.createExtension(KHRMaterialsUnlit).setRequired(true).createUnlit()
+			);
+			if (key === 'pool') mat.setAlphaMode('BLEND').setBaseColorFactor([1, 1, 1, 1]);
+			if (key === 'haze') {
+				const colors = g.attributes.color;
+				for (let i = 0; i < colors.count; i++) colors.setXYZ(i, 1, 0.66, 0.28);
+				mat.setBaseColorFactor([1, 1, 1, alpha]).setEmissiveFactor([0, 0, 0]);
+			}
+		}
 		mesh.addPrimitive(primitive);
 		tris += g.index.count / 3;
 	}
@@ -233,6 +263,7 @@ export function assemble(
 export async function save(name, directory = out, options) {
 	mkdirSync(directory, { recursive: true });
 	const { doc, tris } = assemble(name, options);
+	await options?.bake?.(doc);
 	await doc.transform(draco({ quantizePosition: 15, quantizeNormal: 10 }));
 	const glb = await io.writeBinary(doc);
 	writeFileSync(new URL(name + '.glb', directory), glb);

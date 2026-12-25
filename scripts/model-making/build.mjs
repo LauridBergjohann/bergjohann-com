@@ -8,6 +8,8 @@ for (const [id, draw] of Object.entries({ truck, train, boat, studio, lamp })) {
 	await draw();
 	if (id === 'studio' || id === 'lamp') {
 		await save(id, undefined, {
+			unlit: ['contact'],
+			cull: ['paint', 'rubber', 'wood', 'grip', 'label', 'satin', 'metal', 'bottle'],
 			finishes: {
 				cutting: [0, 0.95],
 				satin: [0.78, 0.39],

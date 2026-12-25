@@ -1,6 +1,7 @@
 // A flying model must have the same cache key in both rooms so its decoded
 // geometry (especially the camper) can be shared throughout the transition.
 const extensions: Record<string, string[]> = {
+	garage: ['KHR_materials_unlit', 'KHR_lights_punctual'],
 	sailing: ['KHR_materials_specular'],
 	cycling: ['KHR_materials_specular'],
 	aviation: ['KHR_materials_specular'],
@@ -21,6 +22,6 @@ function model(folder: string, id: string, revision: string) {
 		}
 	};
 }
-export const workshopResource = (id: string) => model('workshop', id, 'garage-6');
+export const workshopResource = (id: string) => model('workshop', id, 'garage-7');
 export const deskResource = (id: string) =>
 	id === 'california' ? workshopResource(id) : model('home', id, 'desk-7');

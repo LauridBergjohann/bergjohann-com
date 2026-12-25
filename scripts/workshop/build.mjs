@@ -1,6 +1,7 @@
 // Run from the spatial-elements checkout with the unzipped, privately held OBJ folder:
 // Include indicator.png, rear.png and westfalia.png beside the OBJ.
 // node ../bergjohann-com/scripts/workshop/build.mjs /path/to/obj-folder
+import { bakePendants } from './pendants.mjs';
 import { reflections } from './reflections.mjs';
 import { floor } from './floor.mjs';
 import { camper } from './camper.mjs';
@@ -30,8 +31,14 @@ if (process.argv[2]) {
 }
 await reflections(out);
 await floor(out);
-const spots = await garage();
-await save('garage', out, { spots, gain: 0.21 });
+const { spots, pendants } = await garage();
+await save('garage', out, {
+	spots,
+	gain: 0.21,
+	bake: bakePendants(pendants),
+	unlit: ['haze', 'contact', 'pool'],
+	cull: ['paint', 'rubber', 'wood', 'alloy', 'enamel', 'lens', 'metal', 'light']
+});
 cart();
 await save('cart', out, {
 	finishes: { enamel: [0, 0.32], metal: [0.77, 0.36], alloy: [0.58, 0.37] }

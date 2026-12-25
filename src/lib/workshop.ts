@@ -72,7 +72,7 @@ export function workshop(locale: Locale, room: ContentPage, bus: ContentPage, sc
 				scale,
 				layer: 'room',
 				castShadow: false,
-				receiveShadow: true
+				receiveShadow: false
 			}
 		],
 		surface: {

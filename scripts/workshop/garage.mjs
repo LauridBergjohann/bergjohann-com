@@ -1,4 +1,5 @@
-import { CylinderGeometry } from 'three';
+import { pools } from './pendants.mjs';
+import { PlaneGeometry, CylinderGeometry } from 'three';
 import {
 	add,
 	box,
@@ -14,7 +15,7 @@ import {
 } from '../model-making/geometry.mjs';
 import { graphite, rubber } from './body.mjs';
 import { spanner, pliers, screwdriver, red, yellow, blue, mint } from './tools.mjs';
-import { badge, graphic } from './graphics.mjs';
+import { graphic } from './graphics.mjs';
 import { byte, clamp, weather } from './floor.mjs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -107,6 +108,11 @@ function shelving() {
 	for (const x of [-704, 704])
 		for (const z of [-250, 250]) box([x, 1040, z], [46, 2080, 46], trim, 4);
 }
+function panel(g, key) {
+	const uv = g.attributes.uv;
+	for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
+	add(g, '#ffffff', key);
+}
 function bench() {
 	const w = 3080;
 	contact(0, 0, 5300, 1470);
@@ -122,7 +128,7 @@ function bench() {
 		for (let i = 0; i < 5; i++) drawer(x, 190 + i * 135, 318, 602, 128, petrol);
 	}
 	box([0, 1607, -326], [2980, 1192, 61], trim, 14);
-	badge('pegboard', 2934, 1142, (x, y) => [x, 1607 + y, -292]);
+	panel(new PlaneGeometry(2934, 1142, 36, 14).translate(0, 1607, -292), 'pegboard');
 	for (let i = 0; i < 10; i++)
 		at([-1360 + i * 83, 2025, -248], [0, 0, 0], () => spanner(168 + i * 30));
 	for (let i = 0; i < 4; i++)
@@ -351,7 +357,8 @@ export async function garage() {
 	};
 	const wall = (gate = false) => {
 		box([0, height / 2, -60], [span + 200, height + 120, 110], pale);
-		badge('masonry', span, height, (x, y) => [x, y + height / 2, 4]);
+		const blocks = new PlaneGeometry(span, height, 96, 60).translate(0, height / 2, 4);
+		panel(blocks, 'masonry');
 		box([0, 124, 0], [span, 248, 65], trim);
 		for (let i = -2; i <= 2; i++) {
 			const x = i * 5100;
@@ -463,13 +470,18 @@ export async function garage() {
 			box([j * 6000, height - 1350, z], [3640, 80, 440], '#fffce9', 0, 'light');
 		}
 	}
-	// Centre service bay and floor beneath the two adjacent ceiling strips.
-	for (const x of [-6000, 0, 6000])
-		spots.push({
-			position: [x, height - 1400, 0],
-			angle: x === 0 ? 0.42 : 0.295,
-			intensity: x === 0 ? 235 : 740,
-			color: '#e2efff'
-		});
-	return spots;
+	const pendants = spots.splice(0);
+	pools(pendants);
+	// Only the centre strip lights the models. The other two only reach the floor.
+	pools(
+		[-6000, 6000].map((x) => ({ position: [x, height - 1400, 0], angle: 0.295, intensity: 740 })),
+		true
+	);
+	spots.push({
+		position: [0, height - 1400, 0],
+		angle: 0.42,
+		intensity: 235,
+		color: '#e2efff'
+	});
+	return { spots, pendants };
 }
