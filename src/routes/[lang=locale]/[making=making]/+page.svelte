@@ -6,6 +6,7 @@
 		spatialHeroFrom
 	} from '@spatial-elements/sveltekit';
 	import type { PageProps } from './$types';
+	import { withDeskBricks } from '#lib/home.js';
 	import { untrack } from 'svelte';
 	let { data: routeData }: PageProps = $props();
 	// During teardown the stage can still read getters after Kit switches the route props.
@@ -44,7 +45,7 @@
 		overlayTone="auto"
 		darkFallbackImage={data.workbench.darkFallbackImage}
 		darkPortraitFallbackImage="/assets/model-making/night-tall.webp"
-		preloadScenes={[data.bricks]}
+		preloadScenes={[withDeskBricks(data.bricks)]}
 		scrollIndicatorLabel={data.grid.title}
 	/>
 	<SpatialCardGridSection

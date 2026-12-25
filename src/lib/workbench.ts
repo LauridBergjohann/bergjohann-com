@@ -1,11 +1,18 @@
 import type { SpatialScene } from '@spatial-elements/sveltekit';
+import { deskResource } from './spatialResources.js';
 import type { CardItem } from '@page-sections/core';
 
 const resource = (id: string) => ({
 	url: '/assets/model-making/' + id + '.glb',
 	format: 'glb' as const,
-	revision: 'bench-2',
-	requirements: { decoders: ['draco'] as const, extensions: ['KHR_draco_mesh_compression'] }
+	revision: 'bench-3',
+	requirements: {
+		decoders: ['draco'] as const,
+		extensions: [
+			'KHR_draco_mesh_compression',
+			...(['studio', 'lamp'].includes(id) ? ['KHR_materials_unlit'] : [])
+		]
+	}
 });
 
 export function workbenchScene(
@@ -15,12 +22,10 @@ export function workbenchScene(
 	bricks: SpatialScene
 ): SpatialScene {
 	const hdr = bricks.environment.hdr!;
-	const pickup = bricks.placements.find((p) => p.id === 'brick-police-maxi')!;
-	const model = (id: string, title: string) => {
-		const file = resource(id);
+	const model = (id: string, title: string, file = resource(id)) => {
 		return { id, title, kind: 'object' as const, hdr, geometry: { low: file, high: file } };
 	};
-	function link(id: string, object: typeof pickup.object) {
+	function link(id: string, object: SpatialScene['placements'][number]['object']) {
 		const topic = topics.find((item) => item.id === id)!;
 		return { id: object.id, object, href: topic.href, label: topic.title };
 	}
@@ -88,10 +93,10 @@ export function workbenchScene(
 				rotation: [0, -0.19, 0]
 			},
 			{
-				...link('brick-design', pickup.object),
-				position: [0.218, 0.235, -0.304],
-				rotation: [0, -0.85, 0],
-				scale: 1.22
+				...link('brick-design', model('bricks', 'Brick Design', deskResource('bricks'))),
+				position: [0.262, 0.0025, 0.071],
+				rotation: [0, -0.27, 0],
+				restOnSurface: true
 			},
 			{
 				...link('vehicles', model('truck', 'Peterbilt 359')),
@@ -103,6 +108,15 @@ export function workbenchScene(
 				position: [0, 0, 0.227],
 				contacts: [],
 				rotation: [0, -0.088, 0]
+			},
+			{
+				id: 'transmitter',
+				object: model('transmitter', title, deskResource('transmitter')),
+				href: null,
+				restOnSurface: true,
+				position: [0.215, 0.235, -0.312],
+				rotation: [0, -0.24, 0],
+				scale: 0.91
 			},
 			{
 				id: 'lamp',

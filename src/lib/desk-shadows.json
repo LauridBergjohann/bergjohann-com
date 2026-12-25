@@ -20,7 +20,7 @@
 	"porsche": {
 		"index": 2,
 		"size": 7,
-		"bakedYaw": 0.91,
+		"bakedYaw": 1.23,
 		"offset": [
 			0,
 			0
@@ -62,10 +62,10 @@
 			0
 		]
 	},
-	"helicopter": {
+	"transmitter": {
 		"index": 7,
-		"size": 0.431,
-		"bakedYaw": -0.33,
+		"size": 0.36,
+		"bakedYaw": 0.32,
 		"offset": [
 			0,
 			0

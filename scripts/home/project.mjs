@@ -70,7 +70,7 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 	const pad = id === 'felt';
 	// Sample the contact footprint separately from light blocked by the body.
 	// Heights are in each asset's native units, before the 1:24 placement.
-	const clearance = { california: 0.14, porsche: 0.09, helicopter: 0.009 }[id];
+	const clearance = { california: 0.14, porsche: 0.09, transmitter: 0.009 }[id];
 	const feet = [];
 	if (clearance) {
 		for (let i = 0; i < triangles.length; i += 3) {
@@ -79,7 +79,7 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 		}
 	}
 	const [lampX, lampZ, lampWeight] = {
-		helicopter: [-1.4, -0.09, 2],
+		transmitter: [-1.4, -0.09, 2],
 		porsche: [-1.32, 0.53, 2],
 		california: [1.33, 0.06, 2],
 		bricks: [0.84, 0.93, 3],
@@ -139,7 +139,7 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 			bricks: 0.017,
 			joker: 0.004,
 			ix: 0.002,
-			helicopter: 0.012,
+			transmitter: 0.012,
 			california: 0.015,
 			porsche: 0.016
 		}[id] ?? 0.026;

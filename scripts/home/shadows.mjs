@@ -8,12 +8,12 @@ const tiles = {
 	office: [0.99, 0, 0.038, -0.025],
 	// Match the six-metre contact plane carried through the garage flight.
 	california: [6, -0.85],
-	porsche: [7, 0.91],
+	porsche: [7, 1.23],
 	joker: [0.245, -0.27],
 	gamepad: [0.273, 0.24],
 	bricks: [0.193, -0.27],
 	ix: [0.407, -0.17],
-	helicopter: [0.431, -0.33]
+	transmitter: [0.36, 0.32]
 };
 
 const metadata = {},

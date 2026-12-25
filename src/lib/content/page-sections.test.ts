@@ -102,12 +102,13 @@ describe('Page Sections content contract', () => {
 				expect(sections.filter((section) => section.headingLevel === 1)).toHaveLength(1);
 			}
 	});
-	it('preserves localized hero actions and card images in the package model', () => {
-		expect(
-			getPage('de', '')
-				?.sections.find((section) => section.type === 'hero')
-				?.actions?.map((action) => action.href)
-		).toEqual(['/de/software', '/de/ueber-mich']);
+	it('preserves the localized desk heading and card images in the package model', () => {
+		expect(getPage('de', '')?.sections[0]).toMatchObject({
+			id: 'desk',
+			type: 'heading',
+			headingLevel: 1,
+			headline: 'Mein Schreibtisch'
+		});
 		const cards = getPage('de', 'sektionen')!.sections.find(
 			(section) => section.type === 'cardGrid'
 		);
@@ -118,9 +119,9 @@ describe('Page Sections content contract', () => {
 		expect(cards.mediaFit).toBe('contain');
 	});
 	it('keeps navigation labels distinct from visible headlines and legal text structured', () => {
-		const section = getPage('en', '')!.sections[1];
+		const section = getPage('en', '')!.sections.find((s) => s.id === 'projects')!;
 		expect(section.title).toBe('Projects');
-		expect(section.headline).toBe('Tools I’m building.');
+		expect(section.headline).toBe('My software projects');
 		const legal = getPage('en', 'privacy')!.sections[1];
 		expect(legal.type).toBe('richText');
 		if (legal.type !== 'richText') throw new Error('Missing legal blocks');

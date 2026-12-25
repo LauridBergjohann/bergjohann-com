@@ -140,14 +140,14 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 			item('california', de ? 'VW T3 · Werkstatt' : 'VW T3 · Workshop', workshop, {
 				position: [0.565, 0, -0.173],
 				rotation: [0, -0.85, 0],
-				scale,
+				scale: scale * 1.15,
 				portrait: { position: [0.383, 0, -0.156], rotation: [0, -0.43, 0] }
 			}),
 			item('porsche', de ? 'Werdegang' : 'Career', about + (de ? 'werdegang' : 'career'), {
 				position: [-0.561, 0, 0.024],
-				rotation: [0, 0.91, 0],
-				scale,
-				portrait: { position: [-0.382, 0, -0.046] }
+				rotation: [0, 1.23, 0],
+				scale: scale * 1.05,
+				portrait: { position: [-0.425, 0, -0.046] }
 			}),
 			item('joker', de ? 'Werkstatt' : 'Workshop', workshop, {
 				position: [0.562, 0, -0.009],
@@ -175,10 +175,10 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 					portrait: { position: [0.322, 0, 0.208], scale: 0.83 }
 				}
 			),
-			item('helicopter', de ? 'Modellbau' : 'Model making', de ? 'modellbau' : 'model-making', {
-				position: [-0.586, 0, -0.232],
-				rotation: [0, -0.33, 0],
-				portrait: { position: [-0.401, 0, -0.267], scale: 0.85 }
+			item('transmitter', de ? 'Modellbau' : 'Model making', de ? 'modellbau' : 'model-making', {
+				position: [-0.562, 0, -0.215],
+				rotation: [0, 0.32, 0],
+				portrait: { position: [-0.448, 0, -0.237], scale: 0.81 }
 			})
 		]
 	};

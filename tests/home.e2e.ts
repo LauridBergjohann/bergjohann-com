@@ -107,15 +107,17 @@ test('the desk links the whole computer, photographs and tabletop models', async
 
 test.describe('portrait desk', () => {
 	test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
-	test('tapping the RC helicopter opens model making in the current language', async ({ page }) => {
+	test('tapping the RC transmitter opens model making in the current language', async ({
+		page
+	}) => {
 		const errors: string[] = [];
 		page.on('pageerror', (error) => errors.push(error.message));
 		await page.goto('/en');
 		const canvas = page.locator('.spatial-hero canvas.loaded');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		await expect(page.locator('a[data-hero-link]').nth(10)).toHaveText('Model making');
-		// Tap the canopy, clear of the Porsche and the framed flying photograph.
-		await page.touchscreen.tap(76, 378);
+		// Tap the transmitter, clear of the Porsche and the framed flying photograph.
+		await page.touchscreen.tap(54, 378);
 		await expect(page).toHaveURL('/en/model-making');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		await page.goBack();
@@ -158,22 +160,24 @@ test('server HTML shows the desk poster without a separate link menu', async ({
 	}
 });
 
-for (const [link, id] of [
-	[4, 'vw-t3-california'],
-	[6, 'joker'],
-	[8, 'bricks']
+for (const [source, link, id] of [
+	['/de', 4, 'vw-t3-california'],
+	['/de', 6, 'joker'],
+	['/de', 8, 'bricks'],
+	['/de', 10, 'transmitter'],
+	['/de/modellbau', 1, 'bricks']
 ] as const) {
-	test('3D journey from the desk and back via ' + id, async ({ page }) => {
+	test('3D journey from ' + source + ' and back via ' + id, async ({ page }) => {
 		const errors: string[] = [];
 		page.on('pageerror', (err) => errors.push(err.message));
 		page.on('console', (msg) => {
 			if (msg.type() === 'error') errors.push(msg.text());
 		});
-		await page.goto('/de');
+		await page.goto(source);
 		const ready = page.locator('.spatial-hero canvas.loaded');
 		await expect(ready).toBeVisible({ timeout: 45000 });
 		// The loaded class is set when the first frame is submitted. Capture its
-		// pixels so the test starts from a presented desk even on a cold GPU.
+		// pixels so the test starts from a presented scene even on a cold GPU.
 		await ready.screenshot();
 		// Record real intermediate and final animation frames, even if a busy
 		// GPU completes the transition between two Playwright polls.
@@ -206,13 +210,13 @@ for (const [link, id] of [
 		await expect(control).toHaveAttribute('data-hero-target', /.+/);
 		await control.focus();
 		await page.keyboard.press('Enter');
-		await expect(page).toHaveURL(targets[link]);
+		await expect(page).toHaveURL(source === '/de' ? targets[link] : '/de/modellbau/brick-design');
 		const out = [id + '/out/middle', id + '/out/end'];
 		await expect.poll(() => journey.evaluate((j) => j.frames)).toEqual(out);
 		await expect(page.locator('[data-hero-journey]')).toHaveCount(0);
 		await expect(ready).toBeVisible();
 		await page.goBack();
-		await expect(page).toHaveURL('/de');
+		await expect(page).toHaveURL(source);
 		await expect
 			.poll(() => journey.evaluate((j) => j.frames))
 			.toEqual([...out, id + '/in/middle', id + '/in/end']);
