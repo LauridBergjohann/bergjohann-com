@@ -4,7 +4,7 @@ import type { CardItem } from '@page-sections/core';
 const resource = (id: string) => ({
 	url: '/assets/model-making/' + id + '.glb',
 	format: 'glb' as const,
-	revision: 'bench-1',
+	revision: 'bench-2',
 	requirements: { decoders: ['draco'] as const, extensions: ['KHR_draco_mesh_compression'] }
 });
 
@@ -50,7 +50,8 @@ export function workbenchScene(
 		environment: {
 			hdr,
 			rotation: Math.PI,
-			intensity: 0.52,
+			taskLights: true,
+			intensity: 0.38,
 			exposure: 0.94,
 			objects: [{ resource: resource('studio'), castShadow: true, receiveShadow: true }],
 			surface: {
@@ -58,11 +59,15 @@ export function workbenchScene(
 				position: [0, 0, 0.237],
 				size: [1.36, 2.8],
 				rotation: Math.PI / 2,
-				textureRepeat: [1.12, 2.2]
+				texture: '/assets/model-making/birch.webp',
+				previewMaps: undefined,
+				normalScale: 0.2,
+				roughness: 0.82,
+				textureRepeat: [1.24, 2.55]
 			},
 			lights: [
-				{ position: [-1, 1.5, 1.25], intensity: 2.5, color: '#fff1df', castShadow: true },
-				{ position: [1, 0.8, 1], intensity: 0.6, color: '#e4efff' }
+				{ position: [-1.45, 2.3, 0.97], intensity: 1.86, color: '#fff8ee', castShadow: true },
+				{ position: [1, 0.8, 1], intensity: 0.44, color: '#e4efff' }
 			],
 			themes: {
 				dark: {
@@ -96,6 +101,7 @@ export function workbenchScene(
 			{
 				...link('model-world', model('train', 'NS VIRM · H0')),
 				position: [0, 0, 0.227],
+				contacts: [],
 				rotation: [0, -0.088, 0]
 			},
 			{
@@ -104,14 +110,14 @@ export function workbenchScene(
 				href: null,
 				contacts: [],
 				position: [-0.611, 0, -0.139],
-				portrait: { position: [-0.605, 0, -0.139], scale: 1.425 },
+				portrait: { position: [-0.605, 0, -0.139], scale: 1.3 },
 				taskLight: {
-					position: [0.23, 0.349, 0],
-					size: [0.019, 0.019, 0.019],
-					direction: [0.96, -1, 0.49],
-					intensity: 2.1,
-					color: '#ffd09a',
-					range: 1.04
+					position: [0.279, 0.402, 0.017],
+					size: [0.001, 0.001, 0.001],
+					direction: [1.65, -1, 0.39],
+					intensity: 1.27,
+					color: '#ffe2b7',
+					range: 1.24
 				}
 			}
 		]

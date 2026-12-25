@@ -122,7 +122,10 @@ export function texture(key, bytes, mime = 'image/png', minFilter) {
 	textures.set(key, { bytes, mime, minFilter });
 }
 // Assemble in memory when a prop is part of a larger, shared placement.
-export function assemble(name, { spots = [], gain = 1, credits, emissive = {}, paper = {} } = {}) {
+export function assemble(
+	name,
+	{ spots = [], gain = 1, credits, emissive = {}, paper = {}, finishes = {} } = {}
+) {
 	const doc = new Document(),
 		buffer = doc.createBuffer(),
 		mesh = doc.createMesh(name);
@@ -157,24 +160,25 @@ export function assemble(name, { spots = [], gain = 1, credits, emissive = {}, p
 	for (const [key, geos] of groups) {
 		const g = mergeGeometries(geos);
 		g.scale(0.001, 0.001, 0.001);
-		const [metal, rough, alpha = 1] = {
-			enamel: [0.18, 0.27],
-			gelcoat: [0.05, 0.36],
-			tint: [0.28, 0.16, 0.79],
-			smoked: [0.18, 0.21, 0.88],
-			clear: [0.12, 0.1, 0.41],
-			alloy: [0.58, 0.28],
-			light: [0, 0.45],
-			contact: [0, 1, 0.97],
-			haze: [0, 1, 0.2],
-			metal: [0.86, 0.24],
-			rubber: [0, 0.8],
-			glass: [0.22, 0.13, 0.42],
-			lacquer: [0.23, 0.22],
-			paint: [0.06, 0.48],
-			wood: [0, 0.69],
-			lens: [0.32, 0.16]
-		}[key] ?? [0.07, 0.42];
+		const [metal, rough, alpha = 1] = finishes[key] ??
+			{
+				enamel: [0.18, 0.27],
+				gelcoat: [0.05, 0.36],
+				tint: [0.28, 0.16, 0.79],
+				smoked: [0.18, 0.21, 0.88],
+				clear: [0.12, 0.1, 0.41],
+				alloy: [0.58, 0.28],
+				light: [0, 0.45],
+				contact: [0, 1, 0.97],
+				haze: [0, 1, 0.2],
+				metal: [0.86, 0.24],
+				rubber: [0, 0.8],
+				glass: [0.22, 0.13, 0.42],
+				lacquer: [0.23, 0.22],
+				paint: [0.06, 0.48],
+				wood: [0, 0.69],
+				lens: [0.32, 0.16]
+			}[key] ?? [0.07, 0.42];
 		const mat = doc
 			.createMaterial(key)
 			.setRoughnessFactor(rough)
