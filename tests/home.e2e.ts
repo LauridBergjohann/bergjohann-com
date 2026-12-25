@@ -108,6 +108,8 @@ test('the desk links the whole computer, photographs and tabletop models', async
 test.describe('portrait desk', () => {
 	test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
 	test('tapping the RC helicopter opens model making in the current language', async ({ page }) => {
+		const errors: string[] = [];
+		page.on('pageerror', (error) => errors.push(error.message));
 		await page.goto('/en');
 		const canvas = page.locator('.spatial-hero canvas.loaded');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
@@ -115,6 +117,12 @@ test.describe('portrait desk', () => {
 		// Tap the canopy, clear of the Porsche and the framed flying photograph.
 		await page.touchscreen.tap(76, 378);
 		await expect(page).toHaveURL('/en/model-making');
+		await expect(canvas).toBeVisible({ timeout: 45000 });
+		await page.goBack();
+		await expect(page).toHaveURL('/en');
+		await expect(page.locator('a[data-hero-link]').nth(10)).toHaveText('Model making');
+		await expect(canvas).toBeVisible({ timeout: 45000 });
+		expect(errors).toEqual([]);
 	});
 });
 

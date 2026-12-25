@@ -9,8 +9,10 @@
 	import { untrack } from 'svelte';
 	let { data: routeData }: PageProps = $props();
 	// During teardown the stage can still read getters after Kit switches the route props.
-	const initial = untrack(() => routeData);
-	const data = $derived(routeData?.workbench ? routeData : initial);
+	let data = $state.raw(untrack(() => routeData));
+	$effect.pre(() => {
+		if (routeData?.workbench) data = routeData;
+	});
 
 	import { pathFor } from '#lib/i18n/locale.js';
 	const origin = 'https://bergjohann.com';
@@ -59,3 +61,15 @@
 		mediaAspect="3/2"
 	/>
 </ContentPage>
+
+<style>
+	/* Keep the title legible without washing the entire upper tool wall in white. */
+	:global(body:has(#model-making-intro) .spatial-hero.withTrail .shade::before) {
+		mask-image: radial-gradient(ellipse 34% 100% at 50% 0, black 8%, transparent);
+	}
+	@media (max-width: 760px) {
+		:global(body:has(#model-making-intro) .spatial-hero.withTrail .shade::before) {
+			mask-image: radial-gradient(ellipse 260px 100% at 50% 0, black 8%, transparent);
+		}
+	}
+</style>
