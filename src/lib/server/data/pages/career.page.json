@@ -15,6 +15,31 @@
 	},
 	"sections": [
 		{
+			"id": "vaillant-porsche",
+			"type": "hero",
+			"title": {
+				"de": "Werdegang",
+				"en": "Career"
+			},
+			"headingLevel": 1,
+			"headingSize": "xl",
+			"layout": "full",
+			"size": "m",
+			"composition": "overlay",
+			"textBackground": false,
+			"image": {
+				"src": "/images/career/werdegang-vaillant-porsche.webp",
+				"width": 2172,
+				"height": 724,
+				"alt": "",
+				"objectFit": "cover"
+			},
+			"introduction": {
+				"de": "Aktuell arbeite ich als **Software Architect bei der Vaillant Group** in Remscheid. Dort gestalte ich die Architektur digitaler Plattformen und Lösungen für vernetzte Heizsysteme mit.\n\nWie ich von der Elektrotechnik über die Softwareentwicklung zur Softwarearchitektur gekommen bin, zeigt mein bisheriger Werdegang.",
+				"en": "I currently work as a **Software Architect at the Vaillant Group** in Remscheid, where I help shape the architecture of digital platforms and solutions for connected heating systems.\n\nThe timeline below traces my path from electrical engineering through software development to software architecture."
+			}
+		},
+		{
 			"type": "timeline",
 			"id": "journey",
 			"title": {
@@ -49,7 +74,7 @@
 			},
 			"direction": "descending",
 			"start": "1996",
-			"headingLevel": 1,
+			"headingLevel": 2,
 			"axisPosition": "top",
 			"stageWidth": "full",
 			"initialScale": 0.2,

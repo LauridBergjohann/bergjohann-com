@@ -21,8 +21,8 @@ describe('Page Sections content contract', () => {
 				en: 'about/career',
 				de: 'ueber-mich/werdegang',
 				title: { en: 'Career', de: 'Werdegang' },
-				firstSection: 'timeline',
-				image: '/images/career/journey-first-websites-placeholder.webp'
+				firstSection: 'hero',
+				image: '/images/career/werdegang-vaillant-porsche.webp'
 			},
 			{
 				id: 'publications',
