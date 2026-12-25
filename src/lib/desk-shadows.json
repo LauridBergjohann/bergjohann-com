@@ -1,0 +1,83 @@
+{
+	"office": {
+		"index": 0,
+		"size": 0.99,
+		"bakedYaw": 0,
+		"offset": [
+			0.038,
+			-0.025
+		]
+	},
+	"california": {
+		"index": 1,
+		"size": 8,
+		"bakedYaw": -0.85,
+		"offset": [
+			0,
+			0
+		]
+	},
+	"porsche": {
+		"index": 2,
+		"size": 7,
+		"bakedYaw": 0.91,
+		"offset": [
+			0,
+			0
+		]
+	},
+	"joker": {
+		"index": 3,
+		"size": 0.245,
+		"bakedYaw": -0.27,
+		"offset": [
+			0,
+			0
+		]
+	},
+	"gamepad": {
+		"index": 4,
+		"size": 0.273,
+		"bakedYaw": 0.24,
+		"offset": [
+			0,
+			0
+		]
+	},
+	"bricks": {
+		"index": 5,
+		"size": 0.193,
+		"bakedYaw": -0.27,
+		"offset": [
+			0,
+			0
+		]
+	},
+	"ix": {
+		"index": 6,
+		"size": 0.407,
+		"bakedYaw": -0.17,
+		"offset": [
+			0,
+			0
+		]
+	},
+	"helicopter": {
+		"index": 7,
+		"size": 0.431,
+		"bakedYaw": -0.33,
+		"offset": [
+			0,
+			0
+		]
+	},
+	"frame": {
+		"index": 8,
+		"size": 0.7,
+		"bakedYaw": 0,
+		"offset": [
+			0,
+			0
+		]
+	}
+}
