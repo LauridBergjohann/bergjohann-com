@@ -21,6 +21,6 @@ function model(folder: string, id: string, revision: string) {
 		}
 	};
 }
-export const workshopResource = (id: string) => model('workshop', id, 'garage-5');
+export const workshopResource = (id: string) => model('workshop', id, 'garage-6');
 export const deskResource = (id: string) =>
-	id === 'california' ? workshopResource(id) : model('home', id, 'desk-6');
+	id === 'california' ? workshopResource(id) : model('home', id, 'desk-7');

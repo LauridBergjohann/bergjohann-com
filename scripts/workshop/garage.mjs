@@ -38,7 +38,7 @@ export function cart() {
 				box([0, 47, 0], [68, 102, 40], trim, 8);
 				rod([-37, 0, 0], [37, 0, 0], 13, silver, 'metal');
 			});
-			contact(x, z, 245, 233);
+			contact(x, z, 158, 129);
 		}
 	contact(0, 0, 1550, 1000);
 	box([0, 502, 0], [760, 724, 497], trim, 18, 'enamel');

@@ -6,7 +6,7 @@ import { pathFor } from '#lib/i18n/locale.js';
 
 import { deskResource, workshopResource } from './spatialResources.js';
 const assets = '/assets/workshop/';
-const hdr = '/assets/playground/brick-studio.hdr';
+const hdr = assets + 'bay.loghdr.webp';
 function model(file: string, title: string, id = file): SpatialObject {
 	const source = workshopResource(file);
 	return { id, title, kind: 'object', hdr, geometry: { low: source, high: source } };
@@ -62,8 +62,8 @@ export function workshop(locale: Locale, room: ContentPage, bus: ContentPage, sc
 	const floorSize = Math.max(36.21, 21.3 * scale);
 	const environment: SpatialScene['environment'] = {
 		hdr,
-		rotation: Math.PI,
-		intensity: 0.34,
+		rotation: 0,
+		intensity: 0.245,
 		exposure: 0.91,
 		// Keep floor and furniture in the same depth pass at shallow viewing angles.
 		objects: [
@@ -79,24 +79,24 @@ export function workshop(locale: Locale, room: ContentPage, bus: ContentPage, sc
 			kind: 'floor',
 			// Keep the concrete and tyre prints at vehicle scale across the wider portrait room.
 			size: [floorSize, floorSize],
-			color: '#7a8089',
+			color: '#6b727b',
 			roughness: 0.92,
 			texture: assets + 'concrete.webp',
 			roughnessMap: assets + 'wear.webp',
 			shadowAtlas: { texture: assets + 'shade.webp', columns: 1 }
 		},
 		lights: [
-			{ position: [-4, 6, 3], intensity: 2.26, color: '#ffe9d0', castShadow: true },
-			{ position: [3, 3, 4], intensity: 0.8, color: '#c2daee' }
+			{ position: [-3, 6, 2.2], intensity: 2.12, color: '#fffafd', castShadow: true },
+			{ position: [4, 2.6, 4], intensity: 0.72, color: '#dae8fd' }
 		],
 		themes: {
 			dark: {
 				taskLights: true,
-				intensity: 0.18,
+				intensity: 0.156,
 				exposure: 0.87,
 				lights: [
 					{ position: [-3, 5, 1.6], intensity: 1.55, color: '#aecbff', castShadow: true },
-					{ position: [3.1, 2.1, 2], intensity: 0.65, color: '#ffdbac' }
+					{ position: [3.1, 2.1, 2], intensity: 0.65, color: '#f9eee1' }
 				]
 			}
 		}

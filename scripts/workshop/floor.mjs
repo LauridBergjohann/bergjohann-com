@@ -14,12 +14,12 @@ export async function floor(out) {
 		// Diffuse underside occlusion combined with the four tyre contact patches.
 		const d = Math.hypot(Math.max(0, Math.abs(x) - 0.54), Math.max(0, Math.abs(z) - 1.75));
 		const ground = Math.hypot(
-			Math.abs(x) - 0.763,
+			Math.max(0, Math.abs(Math.abs(x) - 0.763) - 0.07),
 			Math.min(Math.abs(z - 1.103), Math.abs(z + 1.355))
 		);
 		pixels[i * 4 + 3] = Math.min(
 			245,
-			168 * Math.exp(-5 * d * d) + 114 * Math.exp(-62 * ground * ground)
+			168 * Math.exp(-5 * d * d) + 150 * Math.exp(-204 * ground * ground)
 		);
 	}
 	await sharp(pixels, { raw: { width: size, height: size, channels: 4 } })
@@ -146,7 +146,7 @@ async function concrete(out) {
 		stone[3 * k] = byte(base + paint * 49 + stain * 6);
 		stone[3 * k + 1] = byte(base * 0.99 + paint * 13);
 		stone[3 * k + 2] = byte(base * 0.96 - paint * 38 - stain * 7);
-		rough[k] = byte(221 + mid * 27 + grit * 32 - 155 * stain);
+		rough[k] = byte(221 + mid * 27 + grit * 32 - 73 * stain);
 	}
 	const save = (data, channels, name, quality) =>
 		sharp(data, { raw: { width: n, height: n, channels } })

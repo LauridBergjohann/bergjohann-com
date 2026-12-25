@@ -125,12 +125,12 @@ export async function body(folder) {
 		const id = parseInt(args[0], 10);
 		const skirt = skirts[group];
 		if (skirt && id >= skirt[0] && id <= skirt[1]) {
-			face(points, graphite, 'enamel');
+			face(points, graphite, 'trim');
 			continue;
 		}
 		if (group === 'body' || group === 'int_roof') points = clip(points, roof, false);
 		if (group === 'bump_front' || group === 'bump_rear' || group === 'spoiler')
-			face(points, graphite, 'enamel');
+			face(points, graphite, 'trim');
 		else if (material === 'body') {
 			face(clip(points, belt, true), white, 'enamel');
 			face(clip(points, belt, false), green, 'enamel');

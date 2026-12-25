@@ -1,6 +1,7 @@
 // Run from the spatial-elements checkout with the unzipped, privately held OBJ folder:
 // Include indicator.png, rear.png and westfalia.png beside the OBJ.
 // node ../bergjohann-com/scripts/workshop/build.mjs /path/to/obj-folder
+import { reflections } from './reflections.mjs';
 import { floor } from './floor.mjs';
 import { camper } from './camper.mjs';
 import { garage, cart } from './garage.mjs';
@@ -15,13 +16,26 @@ if (process.argv[2]) {
 	await camper();
 	await roof(process.argv[2]);
 	await exterior();
-	await save('california', out);
+	// Same enamel, seals and glass on the desktop miniature and in the bay.
+	await save('california', out, {
+		finishes: {
+			enamel: [0, 0.185],
+			gelcoat: [0, 0.39],
+			trim: [0, 0.53],
+			rubber: [0, 0.79],
+			clear: [0, 0.095, 0.41],
+			smoked: [0, 0.125, 0.88]
+		}
+	});
 }
+await reflections(out);
 await floor(out);
 const spots = await garage();
 await save('garage', out, { spots, gain: 0.21 });
 cart();
-await save('cart', out);
+await save('cart', out, {
+	finishes: { enamel: [0, 0.32], metal: [0.77, 0.36], alloy: [0.58, 0.37] }
+});
 await chestGraphics();
 chest();
 await save('toolbox', out);
