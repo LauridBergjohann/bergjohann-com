@@ -22,23 +22,25 @@ const environment: SpatialScene['environment'] = {
 				AM: off,
 				PM: day,
 				ceiling: { color: '#0b1421' },
-				led: { color: '#ffbc6c', intensity: 1.55 }
+				led: { color: '#ffc365', intensity: 3.6 }
 			},
-			intensity: 0.32,
+			intensity: 0.147,
 			exposure: 0.93,
 			taskLights: true,
 			surface: {
 				color: '#79788c',
 				reflectionIntensity: 0.1,
-				bakedLight: { lightColor: '#ffc17a', overlayColor: '#6e6a78' }
+				bakedLight: { lightColor: '#fcb374', overlayColor: '#6e6a78' }
 			},
 			lights: [
-				{ position: [1.6, 2.4, -0.17], intensity: 1, color: '#8aaaff' },
-				{ position: [-0.35, 1, 1.3], intensity: 1.1, color: '#ffce94' }
+				{ position: [2, 1.45, -1.05], intensity: 0.86, color: '#90b9ff' },
+				{ position: [-0.44, 2, 0.62], intensity: 1.26, color: '#ffd9a8' }
 			]
 		}
 	},
 	surface: {
+		// Use the room's eye-level visibility rule for the entire fixed set.
+		kind: 'floor',
 		size: [1.64, 0.8],
 		position: [0.06, 0, 0],
 		texture: assets + 'task.webp',
@@ -108,7 +110,9 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 		darkFallbackImage: assets + 'night.webp',
 		camera: {
 			position: [0.37, 0.52, 1.98],
-			target: [0.005, 0.31, 0],
+			// Pivot 70% down the same optical ray. The lens, eye and neutral
+			// framing stay fixed; even at -10° the eye clears the room fade.
+			target: [0.1145, 0.373, 0.594],
 			fov: 29.4,
 			minAspect: 2,
 			parallax: 0.35,
@@ -132,7 +136,7 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 					position: [0.052, 0.435, -0.198],
 					size: [0.436, 0.006, 0.003],
 					color: '#ffc16d',
-					intensity: 1.45,
+					intensity: 2.4,
 					range: 1.25,
 					direction: [0, -1, 0.71]
 				}

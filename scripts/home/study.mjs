@@ -71,8 +71,8 @@ const boardX = 743,
 box([boardX, boardY, -434], [466, 480, 23], steel, 9, 'steel');
 const panel = plane(462, 476, boardX, boardY, -421.7);
 await lighting('grid', panel, board);
-box([851, 671, -288], [382, 5, 11], white, 1, 'led');
-box([730, 331, -246], [364, 4, 14], white, 1, 'led');
+box([851, 670, -259], [382, 6, 11], white, 1, 'led');
+box([730, 330, -238], [364, 5, 14], white, 1, 'led');
 
 box([1970, 2760, -652], [2060, 2330, 30], white, 0, 'ceiling');
 await save('study', new URL('../../static/assets/home/', import.meta.url), {

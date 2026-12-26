@@ -46,7 +46,7 @@ async function render(w, h, body, quality = 94) {
 export async function landscape(night) {
 	seed = 93;
 	const palette = night
-		? ['#1a457a', '#123465', '#102953', '#102653', '#0d2044', '#0a1a39']
+		? ['#294979', '#203d69', '#1e355c', '#162c50', '#12243d', '#0e1c32']
 		: ['#e89b88', '#cd817e', '#a36270', '#704f67', '#384461', '#192f42'];
 	const ridges = palette
 		.map((colour, i) => {
@@ -67,7 +67,7 @@ export async function landscape(night) {
 		})
 		.join('');
 	const sky = night
-		? ['#030b21', '#0f2852', '#3775b6', '#789bce']
+		? ['#0b1428', '#172d50', '#496da0', '#789bce']
 		: ['#685577', '#f4b8aa', '#ffd6ab', '#f37e74'];
 	return render(
 		1600,
@@ -75,7 +75,7 @@ export async function landscape(night) {
 		fill('sky', sky) +
 			rect(0, 0, 1600, 666, 'url(#sky)') +
 			(night
-				? many(95, () => glow(random() * 1600, random() * 270, 2, 2, 'sun'))
+				? many(64, () => glow(random() * 1600, random() * 270, 1.65, 1.65, 'sun'))
 				: glow(1070, 207, 146, 153, 'sun')) +
 			'<circle fill="#fff9dc" cx="1070" cy="197" r="' +
 			(night ? 36 : 62) +
@@ -95,12 +95,27 @@ export async function wall(night) {
 				: ['#e3d8cd', '#e4cfc0', '#ebd8c8', '#b19680']
 		) + rect(0, 0, 3820, 2650, 'url(#wall)');
 	const shadow = (x, y, w, h) => soft(rect(x - 15, y + 17, w, h, '#120907', 7), 12);
-	if (night)
+	if (night) {
+		// Millimetres on the plaster. Round the spill around the screen, then
+		// feather the edges away from the pictures and the introductory copy.
+		const wash = (w, h, c, opacity) =>
+			soft(
+				'<g opacity="' + opacity + '">' + rect(2800 - w / 2, 1545 - h / 2, w, h, c, 64) + '</g>',
+				25
+			);
 		bg +=
-			glow(2800, 1490, 877, 513, 'warm') +
-			glow(2800, 1500, 650, 350, 'warm') +
-			glow(3600, 1230, 456, 321, 'warm');
-	else {
+			fill('rim', ['#ffebc1', '#ffbc78.82', '#e99754.36', '#d876360'], true) +
+			glow(2800, 1510, 794, 400, 'rim').replace('<ellipse', '<ellipse opacity=".47"') +
+			wash(1020, 536, '#e59052', 0.24) +
+			wash(878, 408, '#ffa64c', 0.67) +
+			wash(784, 359, '#ffdb98', 0.78) +
+			glow(2800, 1380, 496, 120, 'rim') +
+			glow(2820, 1748, 430, 116, 'rim') +
+			glow(2770, 1192, 675, 185, 'rim').replace('<ellipse', '<ellipse opacity=".14"') +
+			fill('ledge', ['#ffbf6a.91', '#eb9049.56', '#db88470']) +
+			soft(rect(3440, 1128, 405, 219, 'url(#ledge)', 22), 25) +
+			soft(rect(3442, 1127, 378, 30, '#ffbe61', 10), 12);
+	} else {
 		bg += glow(3440, 1350, 1460, 860, 'sun') + glow(1780, 1730, 500, 700, 'sun');
 		const patch = many(172, () => {
 			const x = random() * 1050,
@@ -140,11 +155,16 @@ export async function board(night) {
 		fill(
 			'steel',
 			night
-				? ['#765436', '#49372d', '#414041', '#303440']
+				? ['#574235', '#373338', '#34343a', '#252832']
 				: ['#4f676d', '#48666c', '#3d515a', '#486167']
 		) + rect(0, 0, 924, 952, 'url(#steel)');
-	if (night) panel += glow(490, -25, 740, 241, 'warm') + glow(435, 340, 520, 210, 'warm');
-	else panel += glow(1010, 470, 299, 910, 'sun').replace('<ellipse', '<ellipse opacity=".31"');
+	if (night) {
+		panel +=
+			fill('strip', ['#ffc26b.86', '#e58b39.54', '#d879280']) +
+			soft(rect(52, 0, 792, 175, 'url(#strip)', 25), 25) +
+			soft(rect(41, 354, 813, 221, 'url(#strip)', 50), 25) +
+			soft(rect(105, 367, 682, 12, '#ffc471', 5), 12);
+	} else panel += glow(1010, 470, 299, 910, 'sun').replace('<ellipse', '<ellipse opacity=".31"');
 	panel +=
 		glow(395, 347, 550, 93, 'ao') + glow(226, 739, 228, 200, 'ao') + glow(659, 687, 222, 159, 'ao');
 	const edge = night ? '#896546' : '#a0b7bc';
@@ -263,9 +283,9 @@ export async function desktop(path) {
 				(1 - 0.42 * gauss(x + 556, z + 197, 143, 48)) *
 				(1 - 0.45 * Math.exp(-(z + 400) / 56));
 			const lamp =
-				0.94 * gauss(x + 12, z + 106, 389, 254) +
-				0.9 * gauss(x - 589, z + 188, 228, 147) +
-				0.82 * gauss(x + 515, z - 142, 142, 119) +
+				1.01 * gauss(x + 12, z + 56, 491, 343) +
+				0.74 * gauss(x - 589, z + 160, 320, 213) +
+				0.65 * gauss(x + 475, z - 138, 202, 177) +
 				0.22 * gauss(x - 235, z - 134, 433, 192);
 			const t = z + x * 0.27 + Math.sin(x * 0.025) * 1.1;
 			const slats = smooth((Math.sin(t * 0.046) + 0.37) * 3);
