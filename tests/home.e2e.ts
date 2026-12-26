@@ -142,6 +142,24 @@ test('English desk has an accessible portrait poster without WebGPU', async ({ p
 	await expect(page.getByRole('heading', { name: 'Hi, I’m Laurid.' })).toBeAttached();
 });
 
+test('the evening poster follows the system before hydration', async ({ browser, baseURL }) => {
+	const page = await browser.newPage({
+		baseURL,
+		javaScriptEnabled: false,
+		colorScheme: 'dark',
+		viewport: { width: 390, height: 844 }
+	});
+	try {
+		await page.goto('/de');
+		const poster = page.locator('.spatial-hero .poster');
+		await expect(poster).toHaveCSS('background-image', /night-tall\.webp/);
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await expect(poster).toHaveCSS('background-image', /night\.webp/);
+	} finally {
+		await page.close();
+	}
+});
+
 test('server HTML shows the desk poster without a separate link menu', async ({
 	browser,
 	baseURL
@@ -225,6 +243,18 @@ for (const [source, link, id] of [
 		await expect(page.locator('[data-hero-journey]')).toHaveCount(0);
 		await expect(ready).toBeVisible();
 		await journey.evaluate((j) => j.observer.disconnect());
+		if (id === 'transmitter' && source === '/de') {
+			const choices = page.locator('.preference-options:visible button');
+			const next = (await choices.first().getAttribute('aria-pressed')) === 'true' ? 1 : 0;
+			const scene = await ready.elementHandle();
+			await choices.nth(next).click();
+			await expect(page.locator('html')).toHaveAttribute(
+				'data-theme',
+				next === 1 ? 'dark' : 'light'
+			);
+			await expect(ready).toBeVisible();
+			expect(await ready.evaluate((canvas, prev) => canvas === prev, scene)).toBe(true);
+		}
 		expect(errors).toEqual([]);
 	});
 }

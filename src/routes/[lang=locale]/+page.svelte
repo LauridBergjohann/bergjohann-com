@@ -135,8 +135,22 @@
 	:global(.spatial-hero.aligned:has(#welcome)) {
 		--desk-ink: #191a1c;
 	}
+	/* The shell resolves the theme after hydration. The page bootstrap
+	   already knows the saved preference when the browser requests a poster. */
+	:global(html[data-theme='dark'] .spatial-hero:has(#welcome)),
 	:global([data-ps-theme='dark'] .spatial-hero:has(#welcome)) {
 		--desk-ink: #fff;
+	}
+	:global(html[data-theme='dark'] .spatial-hero:has(#welcome) .poster) {
+		--spatial-hero-poster: var(--poster-dark);
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(html:not([data-theme]) .spatial-hero:has(#welcome)) {
+			--desk-ink: #fff;
+		}
+		:global(html:not([data-theme]) .spatial-hero:has(#welcome) .poster) {
+			--spatial-hero-poster: var(--poster-dark);
+		}
 	}
 	:global(.spatial-hero.aligned:has(#welcome) .copy) {
 		margin-inline: 0;
