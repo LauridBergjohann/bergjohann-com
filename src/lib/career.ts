@@ -24,9 +24,9 @@ export function careerScene(page: ContentPage): SpatialScene {
 			objects: [{ resource: deskResource('atrium'), castShadow: false, receiveShadow: false }]
 		},
 		camera: {
-			position: [0, 2.52, 16],
-			target: [0, 1.08, 0],
-			fov: 15.05,
+			position: [0, 1.96, 20],
+			target: [0, 1.22, 0],
+			fov: 12.06,
 			minAspect: 3,
 			orbit: false,
 			parallax: 0.32
@@ -37,7 +37,7 @@ export function careerScene(page: ContentPage): SpatialScene {
 				id: 'porsche',
 				href: null,
 				position: [3.11, 0, 0],
-				rotation: [0, -0.87, 0],
+				rotation: [0, -0.965, 0],
 				scale: 1.09,
 				restOnSurface: true,
 				contacts: [],

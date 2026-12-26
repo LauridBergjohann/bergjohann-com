@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { add, at, box, save, texture } from '../model-making/geometry.mjs';
 import { sharp } from './assets.mjs';
 
-const yaw = -0.87;
+const yaw = -0.965;
 const x = 3110;
 const stone = 2830;
 const depth = 2080;
@@ -12,8 +12,8 @@ const depth = 2080;
 // Leave overscan on every edge for parallax. Never remap it as an HDR.
 texture('lobby', await readFile(process.argv[2]), 'image/webp');
 const wall = new T.PlaneGeometry(19350, (19350 * 941) / 1672)
-	.rotateX(-0.09)
-	.translate(0, 950, -7000);
+	.rotateX(-0.037)
+	.translate(0, 1170, -8750);
 const wallUV = wall.attributes.uv;
 for (let i = 0; i < wallUV.count; i++) wallUV.setY(i, 1 - wallUV.getY(i));
 add(wall, 0xffffff, 'lobby');
@@ -36,19 +36,34 @@ for (let j = 0; j < height; j++)
 			Math.max(0, Math.abs(Math.abs(a) - 780) - 80),
 			Math.min(Math.abs(b - 1227), Math.abs(b + 1044))
 		);
-		const shade = Math.exp(-((gap / 365) ** 2)) * 0.67 + Math.exp(-((tyre / 105) ** 2)) * 0.48;
+		const shade = Math.exp(-((gap / 325) ** 2)) * 0.82 + Math.exp(-((tyre / 135) ** 2)) * 0.48;
 		const grain =
-			noise() * 18 +
+			noise() * 34 +
 			Math.sin(0.004 * u + Math.sin(v * 0.017)) * 3 +
-			3 * Math.sin((u + 2 * v) / 90) +
-			noise() ** 8 * 4000;
-		for (const [k, c] of [233, 213, 192].entries())
+			3 * Math.sin((u + 2 * v) / 90) -
+			Math.max(0, noise() - 0.45) * 1140;
+		for (const [k, c] of [230, 207, 183].entries())
 			rgb[(j * width + i) * 3 + k] = Math.min(255, (c + grain) * Math.max(0.085, 1 - shade));
 	}
 texture(
 	'limestone',
 	await sharp(rgb, { raw: { width, height, channels: 3 } })
 		.jpeg({ quality: 86 })
+		.toBuffer(),
+	'image/jpeg'
+);
+const returnWidth = 1536,
+	returnHeight = 48;
+const cutStone = Buffer.alloc(returnWidth * returnHeight * 3);
+for (let i = 0; i < returnWidth * returnHeight; i++) {
+	const y = Math.floor(i / returnWidth);
+	const grain = 19 * noise() - Math.max(0, noise() - 0.466) * 1400 - 15 * Math.exp(-y / 3);
+	for (const [k, c] of [188, 163, 137].entries()) cutStone[i * 3 + k] = c + grain;
+}
+texture(
+	'cutStone',
+	await sharp(cutStone, { raw: { width: returnWidth, height: returnHeight, channels: 3 } })
+		.jpeg({ quality: 87 })
 		.toBuffer(),
 	'image/jpeg'
 );
@@ -69,14 +84,15 @@ at([x, 0, 0], [0, 0, 0], () => {
 		].map(([r, y]) => new T.Vector2(r, y)),
 		128
 	).scale(stone, 1, depth);
-	add(edge, 0xd1b699, 'edge');
+	// A tile of its own keeps tyre shadows off the vertical return.
+	add(edge, 0xffffff, 'cutStone');
 	const shadow = new T.RingGeometry(0.9, 1.19, 128, 14).rotateX(-Math.PI / 2);
 	const radii = Array.from(shadow.attributes.position.array)
 		.filter((_, i) => i % 3 === 0)
 		.map((u, i) => Math.hypot(u, shadow.attributes.position.getZ(i)));
 	add(shadow.scale(stone, 1, depth).translate(0, -235, 0), 0, 'contact');
 	radii.forEach((r, i) =>
-		shadow.attributes.color.setW(i, 0.58 * Math.exp(-Math.max(0, r - 1) * 25))
+		shadow.attributes.color.setW(i, 0.79 * Math.exp(-Math.max(0, r - 1) * 21))
 	);
 	at([705, 24, 1730], [-0.55, -0.15, 0], () => {
 		box([0, 31, 0], [285, 124, 14], 0x725743, 4, 'edge');
@@ -87,6 +103,6 @@ at([x, 0, 0], [0, 0, 0], () => {
 });
 await save('atrium', new URL('../../static/assets/home/', import.meta.url), {
 	unlit: ['lobby', 'contact'],
-	finishes: { limestone: [0, 0.68], edge: [0, 0.61] },
-	cull: ['lobby', 'edge', 'limestone']
+	finishes: { limestone: [0, 0.68], cutStone: [0, 0.65], edge: [0, 0.61] },
+	cull: ['lobby', 'edge', 'limestone', 'cutStone']
 });
