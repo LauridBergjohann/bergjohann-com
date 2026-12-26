@@ -13,7 +13,18 @@ const translations: Record<Locale, TextMessages> = {
 			breadcrumb: 'Breadcrumb',
 			mobilePages: 'Mobile pages',
 			tags: 'Tags',
-			showPagesIn: 'Show pages in {title}'
+			showPagesIn: 'Show pages in {title}',
+			assembly: {
+				previous: 'Previous',
+				next: 'Next',
+				backLabel: 'Previous building step',
+				nextLabel: 'Next building step',
+				step: 'Building step',
+				steps: 'Building steps',
+				overview: 'Assembly overview',
+				value: 'Step {step} of {total}',
+				hint: 'The building controls become available with the interactive 3D view.'
+			}
 		},
 		error: {
 			notFound: 'Page not found',
@@ -79,7 +90,18 @@ const translations: Record<Locale, TextMessages> = {
 			breadcrumb: 'Brotkrumennavigation',
 			mobilePages: 'Mobile Seitennavigation',
 			tags: 'Schlagwörter',
-			showPagesIn: 'Seiten in {title} anzeigen'
+			showPagesIn: 'Seiten in {title} anzeigen',
+			assembly: {
+				previous: 'Zurück',
+				next: 'Weiter',
+				backLabel: 'Vorheriger Bauschritt',
+				nextLabel: 'Nächster Bauschritt',
+				step: 'Bauschritt',
+				steps: 'Bauschritte',
+				overview: 'Bauübersicht',
+				value: 'Schritt {step} von {total}',
+				hint: 'Die Bauschritte lassen sich in der interaktiven 3D-Ansicht steuern.'
+			}
 		},
 		error: {
 			notFound: 'Seite nicht gefunden',

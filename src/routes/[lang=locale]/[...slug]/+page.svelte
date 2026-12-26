@@ -26,6 +26,7 @@
 {#if data.content}
 	<ContentPage
 		page={data.content}
+		scene={data.scene}
 		navigation={data.navigation}
 		homeLabel={data.messages.navigation.home}
 	/>
@@ -54,9 +55,9 @@
 				<p class="mt-8 text-muted">{data.messages.search.emptyQuery}</p>
 			{:else}
 				<p class="mt-8 text-muted">{data.messages.search.resultsFor} “{data.search.query}”</p>
-				{#if data.search.pages.length}
+				{#if data.search.pages.length || data.search.models.length}
 					<ul class="mt-6 divide-y divide-border">
-						{#each data.search.pages as hit (hit.id)}
+						{#each [...data.search.models, ...data.search.pages] as hit (hit.id)}
 							<li class="py-5">
 								<Link href={hit.href} class="text-xl text-link underline-offset-4 hover:underline">
 									{hit.label}

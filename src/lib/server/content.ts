@@ -1,3 +1,4 @@
+import { modelGrid } from './data/models.js';
 import type { ContentPage } from '#lib/api/content.js';
 import type { PageDocument } from './content-model';
 import { pageDocuments as sources } from './page-store';
@@ -39,6 +40,19 @@ const previews = {
 
 function localizePage(source: PageDocument, locale: Locale): ContentPage {
 	const page = localizeDocument(source, locale);
+	if (page.id === 'brick-design') {
+		page.sections.unshift(
+			{
+				id: 'page-heading',
+				type: 'heading',
+				title: page.title,
+				headline: page.title,
+				introduction: page.description,
+				headingLevel: 1
+			},
+			modelGrid(locale)
+		);
+	}
 	for (const section of page.sections) {
 		if (section.type !== 'timeline') continue;
 		for (const category of section.categories) {

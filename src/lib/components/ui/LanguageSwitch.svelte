@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import type { PathnameWithSearchOrHash } from '$app/types';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import { page } from '$app/state';
@@ -57,17 +58,18 @@
 				}
 		};
 		node.addEventListener('click', remember);
-		return { destroy: () => node.removeEventListener('click', remember) };
+		return () => node.removeEventListener('click', remember);
 	}
 </script>
 
 <div
-	class="preference-options language-options"
-	class:preference-responsive={labelled === 'responsive'}
-	class:preference-icon-only={!labelled}
+	class={[
+		'preference-options language-options',
+		{ 'preference-responsive': labelled === 'responsive', 'preference-icon-only': !labelled }
+	]}
 	data-sveltekit-reload
-	use:describeControls={descriptions}
-	use:rememberLanguage
+	{@attach fromAction(describeControls, () => descriptions)}
+	{@attach rememberLanguage}
 >
 	<ButtonGroup label={messages.settings.language} items={options}>
 		{#snippet icon(item)}<span class="preference-compact">{item.id}</span>{/snippet}

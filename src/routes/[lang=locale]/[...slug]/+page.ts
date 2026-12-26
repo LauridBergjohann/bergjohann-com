@@ -1,3 +1,4 @@
+import { careerScene } from '#lib/career.js';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import type { ContentPage } from '#lib/api/content.js';
@@ -36,6 +37,7 @@ export const load: PageLoad = async ({ params, url, fetch, parent }) => {
 	const content: ContentPage = await response.json();
 	return {
 		content,
+		scene: content.id === 'career' ? careerScene(content) : undefined,
 		search: null,
 		slugs: content.slugs,
 		title: content.title,

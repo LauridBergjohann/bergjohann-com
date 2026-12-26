@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { onMount, type Snippet } from 'svelte';
 	import { localizePackage, type PackageMessages } from './package-messages';
 	import { PageShell } from '@page-sections/svelte';
@@ -14,7 +15,7 @@
 	);
 </script>
 
-<div class="site-page-sections" use:localizePackage={messages}>
+<div class="site-page-sections" {@attach fromAction(localizePackage, () => messages)}>
 	<PageShell
 		{mode}
 		theme={{

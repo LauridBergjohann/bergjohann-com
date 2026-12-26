@@ -1,0 +1,79 @@
+{
+	"Helicopters for the landing pad": {
+		"title": {
+			"de": "Hubschrauber für den Landeplatz",
+			"en": "Helicopters for the landing pad"
+		},
+		"introduction": {
+			"de": "Diese Hubschrauber aus anderen LEGO City Sets können vom Dach der Wache aus zum Einsatz starten.",
+			"en": "The large landing pad on the roof has room for a rescue helicopter. Here are a few that can land there."
+		},
+		"cardSize": "m"
+	},
+	"Vehicles for the garages": {
+		"title": {
+			"de": "Fahrzeuge für die Halle",
+			"en": "Vehicles for the garages"
+		},
+		"introduction": {
+			"de": "Mit diesen LEGO City Fahrzeugen kannst du die beiden Garagen der Wache ausstatten.",
+			"en": "Fill the two empty bays with vehicles from these sets so the crew is ready for its next call."
+		},
+		"cardSize": "m"
+	},
+	"The inspiration": {
+		"title": {
+			"de": "Das Vorbild",
+			"en": "The inspiration"
+		},
+		"introduction": {
+			"de": "Diese LEGO City Feuerwache hat uns zu unserem Entwurf inspiriert.",
+			"en": "We took inspiration from this LEGO City fire station and built our own version with four walls and a roof that opens."
+		},
+		"cardSize": "m"
+	},
+	"Need backup?": {
+		"title": {
+			"de": "Verstärkung nötig?",
+			"en": "Need backup?"
+		},
+		"introduction": {
+			"de": "Kombiniere diesen Pickup mit einem der folgenden LEGO City Sets und schick eine zweite Streife oder ein Rettungsteam zum Einsatzort.",
+			"en": "Pair this pickup with one of these LEGO City sets to send another patrol or a rescue crew to the scene."
+		},
+		"cardSize": "m"
+	},
+	"Meet the expedition crew": {
+		"title": {
+			"de": "Das Expeditionsteam",
+			"en": "Meet the expedition crew"
+		},
+		"introduction": {
+			"de": "Wer untersucht die Gesteinsproben und wer sammelt sie ein? Diese Figuren kannst du auf bricklink.com finden.",
+			"en": "Choose a scientist to study the rocks or a field crew to collect them. (available on bricklink.com)"
+		},
+		"cardSize": "s"
+	},
+	"Expand the expedition": {
+		"title": {
+			"de": "Verstärkung für die Expedition",
+			"en": "Expand the expedition"
+		},
+		"introduction": {
+			"de": "Mit diesen LEGO City Sets kannst du deine Vulkanexpedition erweitern und weiter nach Kristallen suchen.",
+			"en": "Combine this build with one of these LEGO City Volcano Explorer sets to take the search for crystals further."
+		},
+		"cardSize": "m"
+	},
+	"Optional sticker sheets": {
+		"title": {
+			"de": "Passende Aufkleber",
+			"en": "Optional sticker sheets"
+		},
+		"introduction": {
+			"de": "Auch ohne Aufkleber ist der Lkw ein echter Hingucker. Mit diesen Aufklebern kannst du ihm weitere Details geben. Die Bögen findest du auf bricklink.com.",
+			"en": "Even though the set is a real eye-catcher even without stickers, you can spice it up a bit with the following stickers. (available on bricklink.com)"
+		},
+		"cardSize": "m"
+	}
+}

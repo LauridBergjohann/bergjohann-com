@@ -1,28 +1,17 @@
 import type { Locale } from '#lib/i18n/locale.js';
 import type {
-	ContentAction,
+	RichTextContentData,
 	PageData,
 	SectionData,
-	SectionDefinition,
-	VideoSource
+	VideoChaptersSectionData
 } from '@page-sections/core';
-
-export interface VideoChaptersData extends SectionDefinition {
-	type: 'videoChapters';
-	video: VideoSource;
-	chapters: { label: string; start: number }[];
-	actions?: ContentAction[];
-}
-
-declare module '@page-sections/core' {
-	interface SectionTypeMap {
-		videoChapters: VideoChaptersData;
-	}
-}
-
-export type ContentSection = SectionData;
+export type VideoChaptersData = VideoChaptersSectionData;
+// Page Sections headings only accept plain strings. Keep linked lead
+// paragraphs as its structured inline runs so the API can localise each href.
+export type ContentSection = SectionData & { lead?: RichTextContentData };
 /** Public Page Sections models with the site's routing and SEO metadata. */
-export type ContentPage = PageData & {
+export type ContentPage = Omit<PageData, 'sections'> & {
+	sections: ContentSection[];
 	id: string;
 	icon: string;
 	locale: Locale;

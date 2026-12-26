@@ -1,0 +1,234 @@
+{
+	"home": {
+		"atrium": {
+			"url": "/assets/home/atrium.glb",
+			"format": "glb",
+			"revision": "3f3315629127bbe7bc2fc81b9f4a22f9a5f845a59af533c520d319526687956c",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression", "KHR_materials_unlit"],
+				"decoders": ["draco"]
+			}
+		},
+		"aviation": {
+			"url": "/assets/home/aviation.glb",
+			"format": "glb",
+			"revision": "362a9f7de086b00f9518badc21a0f0a23980a48d80c5d424dd26dc8458791d06",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression", "KHR_materials_specular"],
+				"decoders": ["draco"]
+			}
+		},
+		"bricks": {
+			"url": "/assets/home/bricks.glb",
+			"format": "glb",
+			"revision": "b3716eebd0670ec6c5b5d45342051bf96d92e4f07df42eaa5ae422e8650fa9ab",
+			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
+		},
+		"cycling": {
+			"url": "/assets/home/cycling.glb",
+			"format": "glb",
+			"revision": "b9bc51a05037c49d96c1925c67b6bd721abc7cb674246dbe06892a1dcdabce01",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression", "KHR_materials_specular"],
+				"decoders": ["draco"]
+			}
+		},
+		"desk-frame": {
+			"url": "/assets/home/desk-frame.glb",
+			"format": "glb",
+			"revision": "233b2befc90ae9e6cf0f92215b907e4eb1d62ce64852c6afe8d278d2aaed2b61",
+			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
+		},
+		"dusk": {
+			"url": "/assets/home/dusk.glb",
+			"format": "glb",
+			"revision": "0e651e333a6031bf1e97ad157f8d9d1f19f7cf4f42b52c9c2bfa606897934c46",
+			"requirements": {
+				"extensions": ["KHR_draco_mesh_compression", "KHR_materials_unlit"],
+				"decoders": ["draco"]
+			}
+		},
+		"gamepad": {
+			"url": "/assets/home/gamepad.glb",
+			"format": "glb",
+			"revision": "5112746395f2843213214bf07712b60ec12769184c014bc37bfa2caab4aa0d6e",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression", "KHR_materials_unlit"],
+				"decoders": ["draco"]
+			}
+		},
+		"interior": {
+			"url": "/assets/home/interior.glb",
+			"format": "glb",
+			"revision": "0f802ab608870cf318b75ffd3c53091d29049813c0d72c46f5851298f2d2774f",
+			"requirements": {
+				"extensions": ["KHR_draco_mesh_compression", "KHR_materials_unlit"],
+				"decoders": ["draco"]
+			}
+		},
+		"ix": {
+			"url": "/assets/home/ix.glb",
+			"format": "glb",
+			"revision": "6b3a8da5932b659c07dc3aa2292209cc2efa85c4a367271a35bd58a8f609d8d8",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression", "KHR_materials_specular"],
+				"decoders": ["draco"]
+			}
+		},
+		"joinery": {
+			"url": "/assets/home/joinery.glb",
+			"format": "glb",
+			"revision": "282cf0ea73e2400915701aa255a81c7bec39a49cc9084f4c9693453f87a857ea",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
+				"decoders": ["draco"]
+			}
+		},
+		"joker": {
+			"url": "/assets/home/joker.glb",
+			"format": "glb",
+			"revision": "74bbc6d74d20349ea22e542be896f0003db4058c4994a2af1c616f15800ce7ab",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
+				"decoders": ["draco"]
+			}
+		},
+		"office": {
+			"url": "/assets/home/office.glb",
+			"format": "glb",
+			"revision": "68639625e48a03466b69cb08a659f1942788931fc111c18cac85d05918f23bfc",
+			"requirements": {
+				"extensions": [
+					"EXT_texture_webp",
+					"KHR_draco_mesh_compression",
+					"KHR_lights_punctual",
+					"KHR_materials_specular"
+				],
+				"decoders": ["draco"]
+			}
+		},
+		"porsche": {
+			"url": "/assets/home/porsche.glb",
+			"format": "glb",
+			"revision": "05c4f94913addf080b704d9c3446b37366a56cf16ccc42fe3858629c46a80e01",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
+				"decoders": ["draco"]
+			}
+		},
+		"sailing": {
+			"url": "/assets/home/sailing.glb",
+			"format": "glb",
+			"revision": "6ff9b279a446666a77ab23363ef7fb50846ff96f2e93bc50781e36c22622bd49",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression", "KHR_materials_specular"],
+				"decoders": ["draco"]
+			}
+		},
+		"study": {
+			"url": "/assets/home/study.glb",
+			"format": "glb",
+			"revision": "39ea262cfb821f906a9fd7c16e3ce825d34d94b4973426c71a15c2e5c26ce5cb",
+			"requirements": {
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
+				"decoders": ["draco"]
+			}
+		},
+		"transmitter": {
+			"url": "/assets/home/transmitter.glb",
+			"format": "glb",
+			"revision": "e350d410c919ff560b9dd993c9a00dd964d8211388d073611c459375a803bc0c",
+			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
+		},
+		"workstation": {
+			"url": "/assets/home/workstation.glb",
+			"format": "glb",
+			"revision": "ac0c27e07edc4ead03b45122112e8846091ee1995cc3f695139acf2f50445a57",
+			"requirements": {
+				"extensions": [
+					"EXT_texture_webp",
+					"KHR_draco_mesh_compression",
+					"KHR_lights_punctual",
+					"KHR_materials_specular"
+				],
+				"decoders": ["draco"]
+			}
+		}
+	},
+	"workshop": {
+		"california": {
+			"url": "/assets/workshop/california.glb",
+			"format": "glb",
+			"revision": "f2c9c9bfd80ceebb986bdbf89e9b45252057749c663fae2779664eaa840946ed",
+			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] },
+			"bounds": {
+				"min": [-1.135615348815918, -0.07099706679582596, -2.6207942962646484],
+				"max": [1.135615348815918, 2.545248508453369, 2.320676803588867]
+			}
+		},
+		"cart": {
+			"url": "/assets/workshop/cart.glb",
+			"format": "glb",
+			"revision": "774efd964da5f65a5d5a8987cf5e91f25fd012dc76579fe8b7c5326a163e94bf",
+			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
+		},
+		"garage": {
+			"url": "/assets/workshop/garage.glb",
+			"format": "glb",
+			"revision": "15af8b7d240bc60308f3e01069e7224e2dca873af2a48c6284d5e9cf441bfbfe",
+			"requirements": {
+				"extensions": [
+					"EXT_texture_webp",
+					"KHR_draco_mesh_compression",
+					"KHR_lights_punctual",
+					"KHR_materials_unlit"
+				],
+				"decoders": ["draco"]
+			}
+		},
+		"toolbox": {
+			"url": "/assets/workshop/toolbox.glb",
+			"format": "glb",
+			"revision": "884a815b9eed33b85ce5686f1f1dfceac780320066e3e0aec5e9de1b8acf1046",
+			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
+		}
+	},
+	"model-making": {
+		"boat": {
+			"url": "/assets/model-making/boat.glb",
+			"format": "glb",
+			"revision": "a97ffe00115bc52ff2b065e750ee45b393404a0c1643550f3eb6954c26357e68",
+			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
+		},
+		"lamp": {
+			"url": "/assets/model-making/lamp.glb",
+			"format": "glb",
+			"revision": "e661613e0d49bbca14b8b9835919cdfcdbe3bd98b40c9bd447d3fb078922fd2a",
+			"requirements": {
+				"extensions": ["KHR_draco_mesh_compression", "KHR_materials_unlit"],
+				"decoders": ["draco"]
+			}
+		},
+		"studio": {
+			"url": "/assets/model-making/studio.glb",
+			"format": "glb",
+			"revision": "cc047c87632992e02ce3027e7681b0ade4574a9b93e76b2ff8d78e3bc93c8887",
+			"requirements": {
+				"extensions": ["KHR_draco_mesh_compression", "KHR_materials_unlit"],
+				"decoders": ["draco"]
+			}
+		},
+		"train": {
+			"url": "/assets/model-making/train.glb",
+			"format": "glb",
+			"revision": "e62018e979dc1797528935b7926b9ff5dca874ad27052f7f85435c6bd047f321",
+			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
+		},
+		"truck": {
+			"url": "/assets/model-making/truck.glb",
+			"format": "glb",
+			"revision": "4ed5913f874ee0c965510e77afb8c30343ecf845ff5f1520084b15f1127ebbee",
+			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
+		}
+	}
+}

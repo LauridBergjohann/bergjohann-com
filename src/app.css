@@ -29,18 +29,18 @@
 	color-scheme: light dark;
 	--page-background: light-dark(#e7ebe9, hsl(220, 10%, 12%));
 	--section-background: light-dark(#ffffff, hsl(225, 8%, 20%));
-	--surface: light-dark(#f2f2f2, hsl(220, 8%, 28%));
+	--surface: light-dark(#f2f2f2, #24262a);
 	--selection-background: light-dark(#eeeeee, rgba(72, 77, 83, 0.5));
 	--foreground: light-dark(#141414, hsl(220, 2%, 90%));
-	--muted: light-dark(#666666, #ffffff);
+	--muted: light-dark(#666666, #d9dbde);
 	--subtle: light-dark(#767676, hsl(220, 5%, 65%));
 	--border: light-dark(#d1d1d1, hsl(219, 10%, 34%));
 	--control-border: light-dark(#808080, hsl(220, 5%, 65%));
 	--primary: light-dark(#007b5e, #2bc093);
 	--on-primary: light-dark(#ffffff, hsl(220, 10%, 12%));
-	--footer-background: light-dark(#007b5e, rgb(53, 58, 65));
+	--footer-background: light-dark(#007b5e, #292b30);
 	--footer-foreground: light-dark(#ffffff, hsl(216, 10%, 80%));
-	--footer-bar-background: light-dark(#bdbdbd, hsl(230, 7%, 16%));
+	--footer-bar-background: light-dark(#bdbdbd, #1c1e22);
 	--footer-bar-foreground: light-dark(#333333, hsl(220, 5%, 65%));
 
 	/* Semantic aliases keep the site's controls and package components consistent. */

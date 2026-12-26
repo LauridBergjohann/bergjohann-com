@@ -1,0 +1,191 @@
+<script lang="ts">
+	import { RichTextContent, Sections } from '@page-sections/svelte';
+	import { ContentPage, SpatialHeroSection, spatialHeroFrom } from '@spatial-elements/sveltekit';
+	import Features from '#lib/components/content/Features.svelte';
+	import { pathFor } from '#lib/i18n/locale.js';
+	import type { PageProps } from './$types';
+	import { spatialPage } from '#lib/spatialPage.svelte.js';
+	let { data: routeData }: PageProps = $props();
+	const readPage = spatialPage(() => routeData, 'content');
+	const data = $derived(readPage());
+
+	const origin = 'https://bergjohann.com';
+	const de = $derived(data.locale === 'de');
+	const [heading, welcome] = $derived(data.content.sections);
+	const scene = $derived(data.scene);
+	const sections = $derived(data.content.sections.slice(2));
+</script>
+
+<svelte:head>
+	<title>{data.title}</title>
+	<meta name="description" content={data.description} />
+	<link rel="canonical" href={origin + data.canonical} />
+	<link rel="alternate" hreflang="en" href={origin + pathFor('en', data.slugs.en)} />
+	<link rel="alternate" hreflang="de" href={origin + pathFor('de', data.slugs.de)} />
+	<link rel="alternate" hreflang="x-default" href={origin + pathFor('en', data.slugs.en)} />
+	<meta property="og:title" content={data.title} />
+	<meta property="og:description" content={data.description} />
+	<meta property="og:url" content={origin + data.canonical} />
+	<meta property="og:locale" content={data.locale === 'de' ? 'de_DE' : 'en_GB'} />
+	<meta property="og:locale:alternate" content={data.locale === 'de' ? 'en_GB' : 'de_DE'} />
+</svelte:head>
+
+<ContentPage page={{ title: data.title, breadcrumbs: [] }} hdr={scene.environment.hdr!}>
+	<SpatialHeroSection
+		section={{ id: heading.id, title: welcome.headline ?? scene.title, headingLevel: 1 }}
+		{...spatialHeroFrom(scene)}
+		height={{ viewportFraction: 0.96, maxPx: 1100 }}
+		contentAlignment="left"
+		contentVerticalAlignment="center"
+		highlight
+		overlayTone="auto"
+		overlay="none"
+		darkFallbackImage={scene.darkFallbackImage}
+		darkPortraitFallbackImage="/assets/home/night-tall.webp"
+		scrollIndicatorLabel={de ? 'Weitere Projekte' : 'More projects'}
+	>
+		{#snippet actions()}
+			<div id="welcome" class="desk-intro">
+				{#if welcome.lead}<RichTextContent content={welcome.lead} />{/if}
+			</div>
+		{/snippet}
+	</SpatialHeroSection>
+	<Sections {sections} renderers={{ features: Features }} />
+</ContentPage>
+
+<style>
+	/* The transition copy keeps classes but drops IDs to avoid duplicate anchors. */
+	/* Before the stage takes over, the hero is still inside the centred page frame. */
+	:global(.ps-page-frame .spatial-hero.aligned:has(.desk-intro)) {
+		margin-inline: min(0px, 50% - 50vw);
+	}
+
+	/* Cover even ultrawide screens with the 23:10 or 5:8 still. Within the
+	   overscan, match the camera's minimum aspect and field of view. */
+	:global(.spatial-hero:has(.desk-intro) .scene) {
+		container-type: size;
+	}
+	:global(.spatial-hero:has(.desk-intro) .poster) {
+		background-size: max(100cqw, 230cqh, min(140cqw, 280cqh)) auto;
+	}
+	@media (orientation: portrait), (max-width: 719px) {
+		:global(.spatial-hero:has(.desk-intro) .poster) {
+			--poster-light: var(--poster-day-tall);
+			--poster-dark: var(--poster-night-tall);
+			background-size: max(100cqw, 62.5cqh, min(146.14cqw, 108cqh)) auto;
+		}
+	}
+	/* The stage portals the hero out of the page grid when it docks. */
+	:global(.spatial-hero.aligned:has(.desk-intro)) {
+		--desk-ink: #191a1c;
+	}
+	/* The shell resolves the theme after hydration. The page bootstrap
+	   already knows the saved preference when the browser requests a poster. */
+	:global(html[data-theme='dark'] .spatial-hero:has(.desk-intro)),
+	:global([data-ps-theme='dark'] .spatial-hero:has(.desk-intro)) {
+		--desk-ink: #fff;
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(html:not([data-theme]) .spatial-hero:has(.desk-intro)) {
+			--desk-ink: #fff;
+		}
+	}
+	:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
+		margin-inline: 0;
+		width: 100%;
+		padding-inline: 3.5vw;
+		min-height: min(50vw, var(--hero-open-height));
+		padding-bottom: clamp(74px, 10vw, 190px);
+		color: var(--desk-ink);
+		pointer-events: none;
+	}
+	:global(.spatial-hero.aligned:has(.desk-intro) .block) {
+		width: 24.6vw;
+	}
+	:global(.spatial-hero.aligned:has(.desk-intro) .block::before) {
+		display: none;
+	}
+	:global(.spatial-hero.aligned:has(.desk-intro) .copy h1) {
+		margin-left: 0;
+		translate: calc(var(--hero-inset, 0px) * var(--hero-progress)) 0;
+	}
+	:global(.spatial-hero.aligned:has(.desk-intro) .title) {
+		font-size: min(2.83vw, 62px);
+	}
+	:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
+		font-size: clamp(13px, 1.19vw, 26px);
+		line-height: 1.5;
+		font-weight: 460;
+		margin: 1.3vw 0 0;
+		text-wrap: pretty;
+		color: inherit;
+	}
+	:global(.spatial-hero.aligned:has(.desk-intro) .actions) {
+		display: block;
+		margin: 0;
+		pointer-events: none;
+	}
+	.desk-intro,
+	.desk-intro :global(.ps-prose) {
+		text-align: left;
+		color: inherit;
+		pointer-events: none;
+	}
+	.desk-intro :global(a) {
+		pointer-events: auto;
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.16em;
+	}
+	.desk-intro :global(a:is(:hover, :focus-visible)) {
+		text-decoration-thickness: 2px;
+	}
+	@media (orientation: landscape) and (max-width: 1100px) {
+		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
+			padding: 68px 3.5vw 74px;
+			min-height: max(53vw, 420px);
+		}
+		:global(.spatial-hero.aligned:has(.desk-intro) .title) {
+			font-size: 2.69vw;
+		}
+		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
+			width: 23.9vw;
+		}
+		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
+			font-size: clamp(12px, 1.35vw, 15px);
+			line-height: 1.35;
+		}
+	}
+	@media (orientation: landscape) and (min-width: 1101px) and (min-aspect-ratio: 21/10) {
+		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
+			padding-left: max(3.5vw, calc(50vw - 95svh));
+		}
+		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
+			width: min(25.8vw, 52svh);
+		}
+		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
+			font-size: clamp(13px, 2.4svh, 25px);
+		}
+		:global(.spatial-hero.aligned:has(.desk-intro) .title) {
+			font-size: min(2.83vw, 5.75svh);
+		}
+	}
+	@media (orientation: portrait), (max-width: 719px) {
+		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
+			padding: calc(var(--ps-nav-height, 64px) + 22px) 5vw 0;
+			justify-content: flex-start;
+			min-height: max(82svh, 101vw, 620px);
+		}
+		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
+			width: min(87vw, max(80vw, 400px));
+		}
+		:global(.spatial-hero.aligned:has(.desk-intro) .title) {
+			font-size: clamp(28px, 6vw, 48px);
+		}
+		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
+			margin-top: 12px;
+			font-size: clamp(16px, 3vw, 23px);
+		}
+	}
+</style>

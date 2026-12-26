@@ -61,8 +61,9 @@ for (const width of [390, 1920]) {
 		page
 	}) => {
 		await page.setViewportSize({ width, height: 1000 });
-		await page.goto('/en');
+		await page.goto('/en/software/b-different-games');
 		for (const mode of ['light', 'dark'] as const) {
+			await expect(page.locator('[data-header-appearance] button').first()).toBeEnabled();
 			if (width < 1600) await page.locator('.settings > summary').click();
 			const preferences = page.locator(width < 1600 ? '.settings-panel' : '.satellite.right');
 			await preferences
@@ -80,11 +81,11 @@ for (const width of [390, 1920]) {
 			);
 			await expect(page.locator('.ps-footer-main')).toHaveCSS(
 				'background-color',
-				mode === 'light' ? 'rgb(0, 123, 94)' : 'rgb(53, 58, 65)'
+				mode === 'light' ? 'rgb(0, 123, 94)' : 'rgb(41, 43, 48)'
 			);
 			await expect(page.locator('.ps-footer-bar')).toHaveCSS(
 				'background-color',
-				mode === 'light' ? 'rgb(189, 189, 189)' : 'rgb(38, 39, 44)'
+				mode === 'light' ? 'rgb(189, 189, 189)' : 'rgb(28, 30, 34)'
 			);
 			await expect(page.locator('.ps-navigation .header')).not.toHaveCSS('box-shadow', 'none');
 			if (width >= 1600) {
@@ -99,6 +100,7 @@ for (const width of [390, 1920]) {
 				mode === 'light' ? 'rgb(0, 123, 94)' : 'rgb(43, 192, 147)'
 			);
 			const hero = page.locator('.ps-hero-section');
+			await expect(hero).toContainText('In 2026 I co-founded');
 			await expect(hero.locator('.eyebrow')).toHaveCSS(
 				'color',
 				mode === 'light' ? 'rgb(0, 123, 94)' : 'rgb(43, 192, 147)'
@@ -110,6 +112,9 @@ for (const width of [390, 1920]) {
 				'color',
 				mode === 'light' ? 'rgb(255, 255, 255)' : 'rgb(28, 30, 34)'
 			);
+			await page.goto('/en');
+			await expect(page.locator('.spatial-hero h1')).toHaveText('Hi, I’m Laurid.');
+			await expect(page.locator('#projects .ps-card')).toHaveCount(3);
 			for (const id of ['projects']) {
 				const surfaces = page.locator(`#${id} [data-ps-card-part="surface"]`);
 				for (const surface of await surfaces.all()) {
@@ -127,9 +132,9 @@ for (const width of [390, 1920]) {
 			await page.goto('/en/imprint');
 			await expect(page.locator('#imprint-publisher .ps-panel')).toHaveCSS(
 				'background-color',
-				mode === 'light' ? 'rgb(242, 242, 242)' : 'rgb(66, 69, 77)'
+				mode === 'light' ? 'rgb(242, 242, 242)' : 'rgb(36, 38, 42)'
 			);
-			await page.goto('/en');
+			await page.goto('/en/software/b-different-games');
 		}
 	});
 }
@@ -140,14 +145,22 @@ for (const width of [390, 1920]) {
 	}) => {
 		await page.setViewportSize({ width, height: 1000 });
 		await page.goto('/de');
-		await page.locator('.ps-hero-section img').evaluate(async (image: HTMLImageElement) => {
-			await image.decode();
-			await document.fonts.ready;
-		});
-		const artwork = (await page.locator('.ps-hero-section img').boundingBox())!;
+		await page
+			.locator('#projects img')
+			.first()
+			.evaluate(async (image: HTMLImageElement) => {
+				await image.decode();
+				await document.fonts.ready;
+			});
+		const artwork = (await page.locator('#projects img').first().boundingBox())!;
 		expect(artwork.width).toBeGreaterThan(100);
 		expect(artwork.height).toBeGreaterThan(100);
-		await expect(page.locator('#projects h2')).toHaveText('Werkzeuge, die ich entwickle.');
+		await expect(page.locator('#projects h2')).toHaveText('Meine Softwareprojekte');
+		await expect(
+			page.locator('#projects a[href="/de/software/b-different-games"]').first()
+		).toBeVisible();
+		await expect(page.locator('.spatial-hero h1')).toHaveText('Hallo, ich bin Laurid.');
+		await expect(page.locator('.ps-hero-section')).toHaveCount(0);
 		for (const id of ['projects']) {
 			const cards = page.locator(`#${id} .ps-card`);
 			const heights = await cards.evaluateAll((elements) =>
@@ -224,7 +237,9 @@ for (const width of [390, 1800])
 						const response = await page.goto(path);
 						expect(response?.status()).toBe(200);
 						await expect(page.locator('main')).toHaveCount(1);
-						await expect(page.locator('main.ps-page')).toHaveAttribute('lang', locale);
+						await expect(
+							page.locator('main.ps-page, main[data-spatial-element-root]')
+						).toHaveAttribute('lang', locale);
 						await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
 						await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 						// Detect missing component CSS as well as missing content.
@@ -235,10 +250,26 @@ for (const width of [390, 1800])
 							`/api/pages${slug ? '/' + slug : ''}?lang=${locale}`
 						);
 						const content = await api.json();
-						await expect(page.locator('[data-ps-section]')).toHaveCount(
-							allSections(content.sections).length
-						);
+						await expect(
+							page.locator('[data-ps-section], main[data-spatial-element-root]#overview')
+						).toHaveCount(allSections(content.sections).length);
 						for (const section of allSections(content.sections)) {
+							if (content.id === 'vw-t3-california' && section.id === 'overview') {
+								await expect(page.locator('main#overview h1')).toHaveText(section.headline!);
+								continue;
+							}
+							// SpatialHeroSection keeps its anchor in the page and portals its heading into the stage.
+							if (
+								section === content.sections[0] &&
+								section.type === 'heading' &&
+								['home', 'model-making', 'brick-design', 'workbench'].includes(content.id)
+							) {
+								await expect(
+									page.locator(`[data-spatial-hero-placeholder][id="${section.id}"]`)
+								).toBeVisible();
+								await expect(page.locator('[data-spatial-hero] h1')).toHaveText(section.headline!);
+								continue;
+							}
 							await expect(page.locator(`[data-ps-section="${section.id}"]`)).toBeVisible();
 							if (section.headline)
 								await expect(page.locator(`[data-ps-section="${section.id}"]`)).toContainText(
@@ -322,7 +353,7 @@ test('package images honor the system dark theme without JavaScript', async ({
 			'background-color',
 			'rgb(47, 49, 55)'
 		);
-		await expect(page.locator('.ps-footer-main')).toHaveCSS('background-color', 'rgb(53, 58, 65)');
+		await expect(page.locator('.ps-footer-main')).toHaveCSS('background-color', 'rgb(41, 43, 48)');
 	} finally {
 		await context.close();
 	}
@@ -404,11 +435,10 @@ test('compact settings support keyboard dismissal, theme changes and resizing', 
 	await expect(panel).toBeVisible();
 	await panel.getByRole('button', { name: 'Dark', exact: true }).click();
 	await expect(page.locator('.ps-shell')).toHaveAttribute('data-ps-theme', 'dark');
-	await expect
-		.poll(() =>
-			page.locator('.ps-hero-section img').evaluate((el: HTMLImageElement) => el.currentSrc)
-		)
-		.toContain('/images/heroes/home.png');
+	await expect(page.locator('.spatial-hero .poster')).toHaveCSS(
+		'background-image',
+		/night-tall\.webp/
+	);
 	await expect(panel).toBeHidden();
 	await expect(settings).toBeFocused();
 	await page.keyboard.press('Enter');
@@ -417,7 +447,8 @@ test('compact settings support keyboard dismissal, theme changes and resizing', 
 	await expect(panel).toBeHidden();
 	await expect(settings).toBeFocused();
 	await settings.click();
-	await page.getByRole('heading', { level: 1 }).click({ position: { x: 2, y: 2 } });
+	// The new desk heading is behind the open settings popover. Click the empty floor below it.
+	await page.mouse.click(180, 700);
 	await expect(panel).toBeHidden();
 	await settings.click();
 	await page.setViewportSize({ width: 1800, height: 1000 });

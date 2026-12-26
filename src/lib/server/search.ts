@@ -1,3 +1,4 @@
+import { modelSummaries } from './data/models.js';
 import { getPages } from './content';
 import { pathFor, type Locale } from '#lib/i18n/locale.js';
 import type { SearchResponse } from '#lib/api/search.js';
@@ -90,8 +91,25 @@ export function searchPages(locale: Locale, query: string): SearchResponse {
 				.filter((hit) => hit.score > 0)
 				.sort((a, b) => b.score - a.score)
 		: [];
+	const models = normalized
+		? modelSummaries(locale)
+				.map(({ id, name, description, image, href }) => {
+					const title = normalize(name);
+					const score =
+						title === normalized
+							? 100
+							: title.includes(normalized)
+								? 80
+								: normalize(description).includes(normalized)
+									? 60
+									: 0;
+					return { type: 'model' as const, id, label: name, image, href, score };
+				})
+				.filter((hit) => hit.score > 0)
+				.sort((a, b) => b.score - a.score)
+		: [];
 	const suggestions =
-		normalized.length >= 3 && !hits.length
+		normalized.length >= 3 && !hits.length && !models.length
 			? pages
 					.map((page) => ({
 						title: page.title,
@@ -104,7 +122,7 @@ export function searchPages(locale: Locale, query: string): SearchResponse {
 			: [];
 	return {
 		query: q,
-		models: [],
+		models,
 		pages: hits,
 		...(suggestions.length ? { didYouMean: suggestions } : {})
 	};

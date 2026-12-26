@@ -41,6 +41,28 @@ You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
 
+## Spatial scenes
+
+The home, workshop, model-making and brick-design routes return a `scene`
+from their page load. The shared stage resolves these destinations on demand
+with SvelteKit's `preloadData`. Keep shared object IDs and resources identical
+across routes. After replacing GLBs, run `npm run generate:spatial` and include
+the generated metadata. `npm run check:content` detects stale revisions.
+
+Open a scene with `?diagnostics=1` to inspect the stage and transitions.
+For repeatable frame measurements, run one or two production previews on
+different ports, then use a machine with Chrome and WebGPU.
+
+```sh
+npm run benchmark:spatial -- http://127.0.0.1:5197 http://127.0.0.1:5198
+```
+
+The benchmark alternates the order across three runs and writes screenshots
+and raw JSON to `.artifacts/spatial-performance/`. Set `SCENES` to a comma-separated
+subset of `desk,garage,bench,bricks,camper,pickup`, `ROUNDS` to the run count and
+`BENCH_OUT` to change the output directory. Frame intervals include browser
+scheduling and display synchronisation. They are not GPU timestamps.
+
 ## Languages and content
 
 ### Page Sections integration

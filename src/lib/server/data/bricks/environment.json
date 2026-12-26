@@ -1,0 +1,57 @@
+{
+	"hdr": "/assets/playground/brick-studio.hdr",
+	"objects": [
+		{
+			"layer": "room",
+			"rotation": [0, 0.095, 0],
+			"resource": {
+				"url": "/assets/showcase/hero/living-room.glb",
+				"format": "glb",
+				"revision": "237cb857f00ed660fbd99479fc5eff1f93963786820ed6bff65e995118be8956",
+				"requirements": {
+					"extensions": ["KHR_draco_mesh_compression", "KHR_materials_unlit"],
+					"decoders": ["draco"]
+				}
+			},
+			"baked": true
+		},
+		{
+			"resource": {
+				"url": "/assets/showcase/hero/oak-frame.glb",
+				"format": "glb",
+				"revision": "d684b17112ece50d5643efb04673bd37ef5ceb43d6a96b8e3d59e2ed17cbf820",
+				"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
+			},
+			"position": [0, -0.001, 0],
+			"rotation": [0, 0.08, 0]
+		}
+	],
+	"rotation": 3.141592653589793,
+	"intensity": 0.46,
+	"exposure": 0.86,
+	"depthOfField": { "near": 1.4, "far": 2.4, "radius": 0.0125 },
+	"darkLightIntensity": 0.81,
+	"darkBackgroundIntensity": 0.38,
+	"surface": {
+		"size": [1.2, 2.8],
+		"rotation": 1.6507963267948966,
+		"color": "#e6dfdb",
+		"texture": "/assets/playground/hero/wood.webp",
+		"previewMaps": {
+			"texture": "/assets/showcase/hero/cards/wood.webp",
+			"normalMap": "/assets/showcase/hero/cards/wood-normal.webp",
+			"roughnessMap": "/assets/showcase/hero/cards/wood-roughness.webp"
+		},
+		"textureRepeat": [0.94, 2.193],
+		"normalMap": "/assets/playground/hero/wood-normal.webp",
+		"normalScale": 0.55,
+		"roughnessMap": "/assets/playground/hero/wood-roughness.webp",
+		"roughness": 0.61,
+		"thickness": 0.036,
+		"bevel": 0.003
+	},
+	"lights": [
+		{ "position": [-1, 1.15, 0.65], "intensity": 3.15, "color": "#e5efff", "castShadow": true },
+		{ "position": [1, 0.7, -0.5], "intensity": 0.85, "color": "#e3eeff" }
+	]
+}

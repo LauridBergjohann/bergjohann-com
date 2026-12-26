@@ -15,58 +15,138 @@
 	},
 	"sections": [
 		{
-			"id": "home-hero",
-			"type": "hero",
-			"composition": "artwork",
+			"id": "desk",
+			"type": "heading",
 			"title": {
-				"en": "Stay curious. Build things.",
-				"de": "Bleib neugierig. Erschaffe Neues."
+				"de": "Mein Schreibtisch",
+				"en": "My desk"
 			},
-			"headingLevel": 1,
-			"spacing": "none",
+			"headline": {
+				"de": "Mein Schreibtisch",
+				"en": "My desk"
+			},
+			"headingLevel": 1
+		},
+		{
+			"id": "welcome",
+			"type": "heading",
+			"title": {
+				"de": "Willkommen",
+				"en": "Welcome"
+			},
+			"headline": {
+				"de": "Hallo, ich bin Laurid.",
+				"en": "Hi, I’m Laurid."
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"headingAlign": "center",
+			"layout": "narrow",
+			"spacing": "normal",
 			"background": {
-				"color": "transparentToMuted",
+				"color": "standard",
 				"size": "full"
 			},
-			"layout": "full",
-			"size": "l",
-			"headline": {
-				"en": "Stay curious. Build things.",
-				"de": "Bleib neugierig. Erschaffe Neues."
-			},
-			"introduction": {
-				"en": "Exploring user experience, software architecture, and small worlds. A space for ideas, experiments, and things made by hand.",
-				"de": "User Experience, Softwarearchitektur und kleine Welten entdecken. Ein Ort für Ideen, Experimente und Dinge, die von Hand entstehen."
-			},
-			"eyebrow": {
-				"en": "Laurid Bergjohann |  UX · Architecture · Coding",
-				"de": "Laurid Bergjohann | UX · Architektur · Coding"
-			},
-			"textBackground": true,
-			"image": {
-				"src": "/images/heroes/home-light.png",
-				"srcDark": "/images/heroes/home.png",
-				"alt": "",
-				"objectFit": "contain"
-			},
-			"imageSide": "left",
-			"actions": [
-				{
-					"href": "/software",
-					"label": {
-						"en": "Explore my software",
-						"de": "Zu meinen Softwareprojekten"
-					},
-					"variant": "primary"
-				},
-				{
-					"href": "/about",
-					"label": {
-						"en": "A little about me",
-						"de": "Ein wenig über mich"
+			"lead": {
+				"blocks": [
+					{
+						"type": "paragraph",
+						"text": [
+							{
+								"type": "text",
+								"text": {
+									"de": "Ich begeistere mich für ",
+									"en": "I’m passionate about "
+								}
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "Softwarearchitektur",
+									"en": "software architecture"
+								},
+								"href": "/software"
+							},
+							{
+								"type": "text",
+								"text": ", "
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "User Experience",
+									"en": "user experience"
+								},
+								"href": "/software"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " und ",
+									"en": " and "
+								}
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "Modellbau",
+									"en": "model making"
+								},
+								"href": "/model-making"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": ". Hier stelle ich ",
+									"en": ". Here I share "
+								}
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "meine Projekte",
+									"en": "my projects"
+								},
+								"href": "/software"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " vor, gebe ",
+									"en": ", give you "
+								}
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "Einblicke in meine Werkstatt",
+									"en": "a look inside my workshop"
+								},
+								"href": "/workshop"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " und teile in ",
+									"en": " and write about "
+								}
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "meinem Blog Erfahrungen, Ideen und Erkenntnisse",
+									"en": "my experiences, ideas and insights on my blog"
+								},
+								"href": "/blog"
+							},
+							{
+								"type": "text",
+								"text": "."
+							}
+						]
 					}
-				}
-			]
+				]
+			}
 		},
 		{
 			"type": "cardGrid",
@@ -76,12 +156,12 @@
 				"de": "Projekte"
 			},
 			"headline": {
-				"en": "Tools I’m building.",
-				"de": "Werkzeuge, die ich entwickle."
+				"de": "Meine Softwareprojekte",
+				"en": "My software projects"
 			},
 			"introduction": {
-				"en": "I’m working on two libraries that belong together: Page Sections gives content a structure. Spatial Elements adds an interactive dimension.",
-				"de": "Ich arbeite an zwei Bibliotheken, die zusammengehören: Page Sections gibt Inhalten eine Struktur. Spatial Elements ergänzt eine interaktive Dimension."
+				"de": "Diese Website habe ich mit Page Sections und Spatial Elements gebaut. Bei b-different.games entwickeln wir gemeinsam Spiele für den Browser.",
+				"en": "I built this site with Page Sections and Spatial Elements. At b-different.games, I work with a small team to make games for the browser."
 			},
 			"layout": "wide",
 			"spacing": "normal",
@@ -139,6 +219,29 @@
 						"objectFit": "contain"
 					},
 					"href": "/software/spatial-elements"
+				},
+				{
+					"id": "b-different-games",
+					"title": "b-different.games",
+					"eyebrow": {
+						"de": "Spielestudio",
+						"en": "Game studio"
+					},
+					"description": {
+						"de": "Bei b-different.games entwickeln wir kostenlose Browserspiele für Kinder und Erwachsene. Unser erstes Waldabenteuer kannst du schon mit Birka Bieber spielen.",
+						"en": "At b-different.games we make free browser games for kids and grown-ups. Join Birka Beaver for a first adventure in the forest."
+					},
+					"image": {
+						"src": "/images/projects/b-different-games.webp",
+						"alt": {
+							"de": "Birka Bieber winkt neben einem Controller und dem gelben Logo von b-different.games.",
+							"en": "Birka Beaver waves beside a game controller and the yellow b-different.games logo."
+						},
+						"width": 1536,
+						"height": 1024,
+						"objectFit": "contain"
+					},
+					"href": "/software/b-different-games"
 				}
 			]
 		},

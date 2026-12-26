@@ -368,8 +368,7 @@
 
 					<ul class="pb-3">
 						{#each pagesLimited as r, j (r.href)}
-							{@const base = modelsLimited.length}
-							{@const idx = base + j}
+							{const idx = $derived(modelsLimited.length + j)}
 							<li>
 								<a
 									id={`search-item-${variant}-${idx}`}

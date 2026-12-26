@@ -1,0 +1,234 @@
+{
+	"60010": {
+		"title": {
+			"de": "Löschhubschrauber",
+			"en": "Fire Helicopter"
+		},
+		"src": "/assets/playground/references/60010.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60010-2"
+	},
+	"60108": {
+		"title": {
+			"de": "Feuerwehr-Einsatzeinheit",
+			"en": "Fire Response Unit"
+		},
+		"src": "/assets/playground/references/60108.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60108-1"
+	},
+	"60121": {
+		"title": {
+			"de": "Vulkan-Forschungstruck",
+			"en": "Volcano Exploration Truck"
+		},
+		"src": "/assets/playground/references/60121.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60121-1"
+	},
+	"60122": {
+		"title": {
+			"de": "Vulkan-Raupenfahrzeug",
+			"en": "Volcano Crawler"
+		},
+		"src": "/assets/playground/references/60122.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60122-1"
+	},
+	"60124": {
+		"title": {
+			"de": "Vulkan-Forschungsstation",
+			"en": "Volcano Exploration Base"
+		},
+		"src": "/assets/playground/references/60124.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60124-1"
+	},
+	"60125": {
+		"title": {
+			"de": "Vulkan-Schwerlasthubschrauber",
+			"en": "Volcano Heavy-lift Helicopter"
+		},
+		"src": "/assets/playground/references/60125.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60125-1"
+	},
+	"60161": {
+		"title": {
+			"de": "Dschungel-Forschungsstation",
+			"en": "Jungle Exploration Site"
+		},
+		"src": "/assets/playground/references/60161.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60161-1"
+	},
+	"60281": {
+		"title": {
+			"de": "Feuerwehr-Rettungshubschrauber",
+			"en": "Fire Rescue Helicopter"
+		},
+		"src": "/assets/playground/references/60281.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60281-1"
+	},
+	"60318": {
+		"title": {
+			"de": "Feuerwehr-Rettungshubschrauber",
+			"en": "Fire Rescue Helicopter"
+		},
+		"src": "/assets/playground/references/60318.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60318-1"
+	},
+	"60319": {
+		"title": {
+			"de": "Feuerwehreinsatz und Verfolgungsjagd",
+			"en": "Fire Rescue & Police Chase"
+		},
+		"src": "/assets/playground/references/60319.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60319-1"
+	},
+	"60374": {
+		"title": {
+			"de": "Einsatzleitwagen der Feuerwehr",
+			"en": "Fire Command Truck"
+		},
+		"src": "/assets/playground/references/60374.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60374-1"
+	},
+	"60393": {
+		"title": {
+			"de": "Feuerwehr-Geländewagen",
+			"en": "4x4 Fire Truck Rescue"
+		},
+		"src": "/assets/playground/references/60393.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60393-1"
+	},
+	"60411": {
+		"title": {
+			"de": "Feuerwehr-Rettungshubschrauber",
+			"en": "Fire Rescue Helicopter"
+		},
+		"src": "/assets/playground/references/60411.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60411-1"
+	},
+	"60412": {
+		"title": {
+			"de": "Feuerwehr-Geländewagen mit Rettungsboot",
+			"en": "4x4 Fire Truck with Rescue Boat"
+		},
+		"src": "/assets/playground/references/60412.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60412-1"
+	},
+	"60414": {
+		"title": {
+			"de": "Feuerwache mit Löschfahrzeug",
+			"en": "Fire Station with Fire Truck"
+		},
+		"src": "/assets/playground/references/60414.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60414-1"
+	},
+	"60479": {
+		"title": {
+			"de": "Gefangenentransporter",
+			"en": "Police Prisoner Transport Van"
+		},
+		"src": "/assets/playground/references/60479.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60479-1"
+	},
+	"60532": {
+		"title": {
+			"de": "Verfolgungsjagd mit dem Polizeiauto",
+			"en": "Police Car Chase"
+		},
+		"src": "/assets/playground/references/60532.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60532-1"
+	},
+	"60534": {
+		"title": {
+			"de": "Polizeitruck und Zivilstreifenwagen",
+			"en": "Police Truck & Undercover Police Car"
+		},
+		"src": "/assets/playground/references/60534.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60534-1"
+	},
+	"60535": {
+		"title": {
+			"de": "Modulare Polizeistation mit Streifenwagen",
+			"en": "Modular Police Station with Police Car"
+		},
+		"src": "/assets/playground/references/60535.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=60535-1"
+	},
+	"cty0693": {
+		"title": {
+			"de": "Wissenschaftlerin mit weißem Schutzhelm",
+			"en": "Female Scientist, White Construction Helmet"
+		},
+		"src": "/assets/playground/references/cty0693.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=cty0693"
+	},
+	"cty0681": {
+		"title": {
+			"de": "Arbeiterin mit Sicherheitsgurt, Schutzhelm und Atemgerät",
+			"en": "Female Worker, Suit with Harness, Construction Helmet, Breathing Neck Gear"
+		},
+		"src": "/assets/playground/references/cty0681.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=cty0681"
+	},
+	"cty0690": {
+		"title": {
+			"de": "Wissenschaftler im Hitzeschutzanzug",
+			"en": "Male Scientist with Heatsuit, Sweat Drops"
+		},
+		"src": "/assets/playground/references/cty0690.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=cty0690"
+	},
+	"cty0685": {
+		"title": {
+			"de": "Arbeiter mit Sicherheitsgurt, Schutzhelm und Atemgerät",
+			"en": "Male Worker, Suit with Harness, Construction Helmet, Breathing Neck Gear"
+		},
+		"src": "/assets/playground/references/cty0685.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=cty0685"
+	},
+	"cty0695": {
+		"title": {
+			"de": "Mann mit Gürtel, Funkgerät und beigefarbener Kappe",
+			"en": "Male, Shirt with Belt and Radio, Dark Tan Cap"
+		},
+		"src": "/assets/playground/references/cty0695.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=cty0695"
+	},
+	"cty0694": {
+		"title": {
+			"de": "Mann mit Gürtel und Funkgerät",
+			"en": "Male, Shirt with Belt and Radio"
+		},
+		"src": "/assets/playground/references/cty0694.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?M=cty0694"
+	},
+	"60124stk01b": {
+		"title": {
+			"de": "Aufkleberbogen für Set 60124",
+			"en": "Sticker Sheet for Set 60124"
+		},
+		"src": "/assets/playground/references/60124stk01b.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=60124stk01b"
+	},
+	"60122stk01": {
+		"title": {
+			"de": "Aufkleberbogen für Set 60122",
+			"en": "Sticker Sheet for Set 60122"
+		},
+		"src": "/assets/playground/references/60122stk01.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=60122stk01"
+	},
+	"60125stk01": {
+		"title": {
+			"de": "Aufkleberbogen für Set 60125",
+			"en": "Sticker Sheet for Set 60125"
+		},
+		"src": "/assets/playground/references/60125stk01.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=60125stk01"
+	},
+	"60121stk01": {
+		"title": {
+			"de": "Aufkleberbogen für Set 60121",
+			"en": "Sticker Sheet for Set 60121"
+		},
+		"src": "/assets/playground/references/60121stk01.webp",
+		"href": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=60121stk01"
+	}
+}
