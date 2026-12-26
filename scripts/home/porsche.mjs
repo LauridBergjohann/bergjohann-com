@@ -1,4 +1,5 @@
 // Run from the spatial-elements checkout with the supplied Sketchfab GLB.
+import { letteringOn } from './lettering.mjs';
 import * as T from 'three';
 import { add, box, rod, ring, at, pi, texture, save } from '../model-making/geometry.mjs';
 import { turquoise, racingGraphics } from './porsche-livery.mjs';
@@ -26,6 +27,7 @@ const surfaces = new Map();
 function face(key, vertices, normals, uv) {
 	if (!surfaces.has(key)) surfaces.set(key, { positions: [], normals: [], uv: [] });
 	const g = surfaces.get(key);
+	if (key === 'banner' || key === 'bonnet') letteringOn(key, vertices, normals, uv, face);
 	for (const [i, p] of vertices.entries()) {
 		g.positions.push(p.x * mm, (p.y - 0.095) * mm, (p.z - 0.2065) * mm);
 		g.normals.push(...normals[i].toArray());
@@ -33,6 +35,7 @@ function face(key, vertices, normals, uv) {
 	}
 }
 const finishes = {
+	letter: ['#ffffff', 'paint'],
 	metal: [silver, 'alloy'],
 	dark: [black, 'rubber'],
 	rim: [gold, 'alloy'],
@@ -98,6 +101,24 @@ scene.traverse((node) => {
 			y < 0.865
 		)
 			continue;
+		// Paint the recessed headlight surrounds and the sill return with the body.
+		if (
+			z > 2.12 &&
+			y > 0.72 &&
+			Math.abs(x) > 0.6 &&
+			Math.abs(x) < 0.87 &&
+			[26, 28, 56, 69].includes(index)
+		)
+			key = 'paint';
+		if (
+			y < 0.36 &&
+			y > 0.234 &&
+			Math.abs(x) > 0.82 &&
+			z > -0.96 &&
+			z < 1.03 &&
+			[28, 56].includes(index)
+		)
+			key = 'paint';
 		if (key === 'lamps') coords = ids.map((j) => uv.getElement(j, []));
 		// Carry the sill graphics around the stone guard as far as the rear flare.
 		if (index === 56 && Math.abs(x) > 0.83 && z > -0.6 && z < 0.22 && y < 0.38) key = 'paint';
@@ -106,9 +127,9 @@ scene.traverse((node) => {
 				key = 'bonnet';
 				coords = points.map((p) => {
 					const v = T.MathUtils.clamp((p.z - 1.08) / 1.44, 0.001, 0.999);
-					return [(0.5 + p.x / 1.35 + 1.2 * (1 - v)) / 2.2, v];
+					return [0.5 + p.x / 1.39, v];
 				});
-			} else if (Math.abs(x) > 0.64 && y < 1.46 && z < 2.49) {
+			} else if (Math.abs(x) > 0.64 && !(z < -0.93 && y > 1.015) && y < 1.46 && z < 2.49) {
 				key = x > 0 ? 'port' : 'starboard';
 				coords = points.map((p) => [
 					(1280 - Math.sign(x) * p.z * 500) / 2560,
@@ -119,7 +140,7 @@ scene.traverse((node) => {
 		if (index === 24) {
 			// Split triangles at the sunstrip. An opaque banner must not tint
 			// the transparent area below it or bleed into the windscreen.
-			const corners = points.map((p, i) => ({ p, n: ns[i], h: p.y + 0.07 * p.x * p.x - 1.369 }));
+			const corners = points.map((p, i) => ({ p, n: ns[i], h: p.y + 0.07 * p.x * p.x - 1.366 }));
 			for (const side of [1, -1]) {
 				const cut = [];
 				for (const [i, a] of corners.entries()) {
@@ -140,7 +161,7 @@ scene.traverse((node) => {
 						side > 0
 							? vertices.map((p) => [
 									0.5 + p.x / 1.5,
-									T.MathUtils.clamp((1.479 - p.y - 0.07 * p.x * p.x) / 0.11, 0.01, 0.99)
+									T.MathUtils.clamp((1.486 - p.y - 0.07 * p.x * p.x) / 0.12, 0.01, 0.99)
 								])
 							: undefined
 					);
@@ -329,8 +350,8 @@ function airDam() {
 function headlamps() {
 	for (const s of [-1, 1])
 		at([s * 0.726 * mm, 0.717 * mm, 2.119 * mm], [-0.32, s * 0.075, 0], () => {
-			rod([0, 0, -56], [0, 0, 0], 101, turquoise, 'enamel', 48);
-			ring([0, 0, -3], 98, 8, turquoise, 'enamel');
+			rod([0, 0, -84], [0, 0, 0], 105, turquoise, 'enamel', 48);
+			ring([0, 0, -3], 100, 8, turquoise, 'enamel');
 			ring([0, 0, 2], 95, 5, silver, 'metal');
 			ring([0, 0, 3], 89, 3, black, 'rubber');
 			const lens = new T.SphereGeometry(88, 40, 16, 0, 2 * pi, 0, pi / 2)
@@ -344,6 +365,10 @@ function headlamps() {
 }
 
 cockpit();
+for (const side of [-1, 1]) {
+	// Underseal meets the rocker stripe at the bottom of the door.
+	box([side * 763, 141, -142], [76, 38, 1514], black, 7, 'rubber');
+}
 airDam();
 headlamps();
 for (const s of [-1, 1]) {
@@ -409,7 +434,7 @@ await save('porsche', new URL('../../static/assets/home/', import.meta.url), {
 		bonnet: [0, 0.26],
 		enamel: [0, 0.24],
 		glass: [0.12, 0.08, 0.26],
-		banner: [0, 0.34],
+		banner: [0, 0.59],
 		headlamp: [0.06, 0.18],
 		bumper: [0.03, 0.47],
 		sponsors: [0, 0.24]

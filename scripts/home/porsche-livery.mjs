@@ -1,5 +1,4 @@
-// Artwork is in panel coordinates. Compensate for foreshortening by
-// sampling the bonnet more densely across than along the car.
+// Shared panel coordinates for both viewing directions.
 import { texture } from '../model-making/geometry.mjs';
 import { sharp } from './assets.mjs';
 
@@ -58,8 +57,8 @@ export async function racingGraphics() {
 				(
 					color,
 					i
-				) => `<path d="M-530 ${683 - i * 17}H186Q260 ${683 - i * 17} ${299 - i * 17} 520 C350 ${260 - i * 17} 656 ${248 - i * 17} ${733 + i * 17} 532" fill="none" stroke="${color}" stroke-width="18"/>
- <path d="M-529 ${303 - i * 6}H492Q681 ${303 - i * 6} 565 220L359 98Q333 80 261 80H-215" fill="none" stroke="${color}" stroke-width="8"/>`
+				) => `<path d="M-530 ${678 - i * 17}H186Q260 ${678 - i * 17} ${299 - i * 17} 520 C382 ${291 - i * 17} 656 ${274 - i * 17} ${733 + i * 17} 532" fill="none" stroke="${color}" stroke-width="18"/>
+ <path d="M-529 ${303 - i * 6}H418Q460 ${303 - i * 6} 457 ${288 - i * 6}L427 250" fill="none" stroke="${color}" stroke-width="8"/>`
 			)
 			.join('');
 		await art(
@@ -78,14 +77,13 @@ export async function racingGraphics() {
 			896
 		);
 	}
-	// Shear the atlas along the bonnet's receding axis. At the display
-	// angle this keeps a single mip level usable for both axes.
+	// Keep the bonnet square so it works from either side.
 	await art(
 		'bonnet',
-		1760,
+		800,
 		800,
 		paint +
-			'<g transform="matrix(1 0 -1.2 1 960 0)">' +
+			'<g>' +
 			bands
 				.map(
 					(color, i) =>
@@ -96,23 +94,12 @@ export async function racingGraphics() {
 			`<rect x="202" y="238" width="396" height="293" rx="5" fill="#0b171b"/>
  <g transform="translate(285 242) scale(1.15)">${logo}</g>` +
 			word(396, 445, 337, 72) +
-			'<rect x="176" y="551" width="448" height="96" fill="#b92319"/>' +
-			text(400, 627, 'KREMER', 82, 'white', 'font-style="italic"') +
+			'<rect x="158" y="525" width="484" height="130" fill="#b92319"/>' +
 			'<path d="M379 712H421Q421 750 400 758Q379 750 379 712" fill="#f9b034" stroke="black" stroke-width="4"/><path d="M383 722H417M385 735H415" stroke="#b10b18" stroke-width="7"/></g>',
-		1328,
-		272
+		2048,
+		608
 	);
-	await art(
-		'banner',
-		1200,
-		154,
-		'<rect width="1200" height="154" fill="#10151b"/>' +
-			'<g transform="translate(0 -11) scale(1 1.16)">' +
-			text(600, 112, 'VAILLANT · KREMER', 88) +
-			'</g>',
-		1264,
-		120
-	);
+	await art('banner', 8, 8, '<rect width="8" height="8" fill="#10151b"/>');
 	await art(
 		'number',
 		720,
