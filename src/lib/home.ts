@@ -5,57 +5,57 @@ import { pathFor, type Locale } from '#lib/i18n/locale.js';
 
 const assets = '/assets/home/';
 const hdr = assets + 'poly_haven_studio.loghdr.webp';
+const day = { color: '#ffffff', intensity: 2 },
+	off = { color: '#000000' };
 const environment: SpatialScene['environment'] = {
 	hdr,
-	rotation: 0.48,
-	// Interior lighting is baked in Cycles. The window and the desk have separate exposure controls.
-	roomMaterials: {
-		interior: { color: '#ffffff', intensity: 1.17 },
-		dusk: { color: '#ffffff', intensity: 1.32 }
-	},
-	intensity: 0.385,
-	exposure: 1.03,
+	rotation: 0.75,
+	intensity: 0.54,
+	exposure: 1,
 	themes: {
+		light: {
+			roomMaterials: { AM: day, PM: off, ceiling: { color: '#e3d8cd' }, led: { color: '#ccccbf' } },
+			taskLights: false
+		},
 		dark: {
 			roomMaterials: {
-				interior: { color: '#ded6d1', intensity: 0.67 },
-				dusk: { color: '#9cbbf1', intensity: 0.38 }
+				AM: off,
+				PM: day,
+				ceiling: { color: '#0b1421' },
+				led: { color: '#ffbc6c', intensity: 1.55 }
 			},
-			intensity: 0.27,
-			exposure: 0.79,
+			intensity: 0.32,
+			exposure: 0.93,
+			taskLights: true,
+			surface: {
+				color: '#79788c',
+				reflectionIntensity: 0.1,
+				bakedLight: { lightColor: '#ffc17a', overlayColor: '#6e6a78' }
+			},
 			lights: [
-				{ position: [-1.6, 2.25, 0.77], intensity: 0.91, color: '#bdd6ff' },
-				{ position: [1, 0.78, 0.85], intensity: 0.54, color: '#ffe6d2' }
+				{ position: [1.6, 2.4, -0.17], intensity: 1, color: '#8aaaff' },
+				{ position: [-0.35, 1, 1.3], intensity: 1.1, color: '#ffce94' }
 			]
 		}
 	},
 	surface: {
-		size: [1.6, 0.8],
-		position: [0, 0, 0],
-		thickness: 0.028,
-		bevel: 0.004,
-		color: '#cab099',
-		shadowAtlas: { texture: assets + 'shadows.webp', columns: Object.keys(shadows).length },
-		texture: assets + 'black_walnut_veneer_01-diff.webp',
-		normalMap: assets + 'black_walnut_veneer_01-nor_gl.webp',
-		roughnessMap: assets + 'black_walnut_veneer_01-rough.webp',
-		normalScale: 0.32,
-		roughness: 0.79,
-		textureRepeat: [0.92, 0.46]
+		size: [1.64, 0.8],
+		position: [0.06, 0, 0],
+		texture: assets + 'task.webp',
+		bakedLight: { lightColor: '#000000', overlayColor: '#fff9f0' },
+		thickness: 0.004,
+		bevel: 0.0015,
+		color: '#f9eddf',
+		roughness: 0.82,
+		shadowAtlas: { texture: assets + 'shadows.webp', columns: Object.keys(shadows).length }
 	},
 	objects: [
-		{
-			resource: deskResource('interior'),
-			layer: 'room',
-			castShadow: false,
-			receiveShadow: false
-		},
-		{ resource: deskResource('dusk'), layer: 'room', castShadow: false, receiveShadow: false },
-		{ resource: deskResource('desk-frame'), position: [0, 0, 0] }
+		{ resource: deskResource('study'), layer: 'room', baked: true },
+		{ resource: deskResource('joinery'), castShadow: false }
 	],
 	lights: [
-		{ position: [-1.6, 2.25, 0.77], intensity: 1.95, color: '#e0edff' },
-		{ position: [1, 0.78, 0.85], intensity: 0.96, color: '#fff3e5' }
+		{ position: [2, 2.3, 0.14], intensity: 1.9, color: '#fff1df' },
+		{ position: [-1, 1.75, 2], intensity: 0.95, color: '#fff7ed' }
 	]
 };
 
@@ -70,7 +70,7 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 		slug: string,
 		pose: Omit<Placement, 'object' | 'id'>
 	): Placement {
-		const source = deskResource(id);
+		const source = deskResource(id === 'office' ? 'workstation' : id);
 		const tile = shadows[id as keyof typeof shadows];
 		return {
 			id,
@@ -88,16 +88,15 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 			...pose
 		};
 	}
-	function photo(id: string, label: string, x: number) {
+	function photo(id: 'sailing' | 'cycling' | 'aviation', label: string, x: number) {
 		return item(id, label, about + 'hobbies#hobbies-' + id, {
-			position: [x, 0.605, -1.203],
+			position: [x, 0.617, -0.428],
 			rotation: [Math.PI / 2, 0, 0],
+			scale: 0.55,
 			restOnSurface: false,
-			shadowTile: { ...shadows.frame, offset: [0, 0] },
-			portrait: { position: [x * 0.85, 0.633, -1.206], scale: 0.85 }
+			contacts: []
 		});
 	}
-	const scale = 1 / 24;
 	return {
 		kind: 'scene',
 		id: 'home',
@@ -108,78 +107,79 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 		portraitFallbackImage: assets + 'day-tall.webp',
 		darkFallbackImage: assets + 'night.webp',
 		camera: {
-			position: [0, 0.72, 1.52],
-			target: [0, 0.359, 0],
-			fov: 40,
-			minAspect: 1.66,
-			parallax: 0.36,
-			orbit: { yaw: 20, pitch: 14, maxZoom: 3, pan: 0.18 }
+			position: [0.37, 0.52, 1.98],
+			target: [0.005, 0.31, 0],
+			fov: 29.4,
+			minAspect: 2,
+			parallax: 0.35,
+			orbit: { yaw: 15, pitch: 10, maxZoom: 3, pan: 0.15 }
 		},
 		portraitCamera: {
-			position: [0, 0.96, 1.57],
-			target: [0, 0.26, 0],
-			fov: 49,
-			minAspect: 0.685,
+			position: [0.29, 1.04, 1.99],
+			target: [0.076, 0.838, 0],
+			fov: 61,
+			minAspect: 0.739,
 			parallax: 0.24
 		},
 		placements: [
+			photo('sailing', de ? 'Segeln' : 'Sailing', -0.34),
+			photo('cycling', de ? 'Radfahren' : 'Cycling', 0),
+			photo('aviation', de ? 'Hubschrauberfliegen' : 'Flying helicopters', 0.34),
 			item('office', 'Software', 'software', {
 				position: [-0.052, 0, 0],
 				restOnSurface: false,
-				contacts: [
-					[0.052, -0.24, 0.15],
-					[-0.268, 0.15, 0.046],
-					[0, 0.14, 0.118],
-					[0.177, 0.14, 0.118]
-				],
-				portrait: { scale: 0.8, position: [-0.039, 0, -0.04] }
+				taskLight: {
+					position: [0.052, 0.435, -0.198],
+					size: [0.436, 0.006, 0.003],
+					color: '#ffc16d',
+					intensity: 1.45,
+					range: 1.25,
+					direction: [0, -1, 0.71]
+				}
 			}),
-			photo('sailing', de ? 'Segeln' : 'Sailing', -0.61),
-			photo('cycling', de ? 'Radfahren' : 'Cycling', 0),
-			photo('aviation', de ? 'Hubschrauberfliegen' : 'Flying helicopters', 0.61),
 			item('california', de ? 'VW T3 · Werkstatt' : 'VW T3 · Workshop', workshop, {
-				position: [0.565, 0, -0.173],
-				rotation: [0, -0.85, 0],
-				scale: scale * 1.15,
-				portrait: { position: [0.383, 0, -0.156], rotation: [0, -0.43, 0] }
+				position: [0.7, 0.348, -0.329],
+				rotation: [0, -0.8, 0],
+				scale: 0.046
 			}),
-			item('porsche', de ? 'Werdegang' : 'Career', about + (de ? 'werdegang' : 'career'), {
-				position: [-0.561, 0, 0.024],
-				rotation: [0, 1.23, 0],
-				scale: scale * 1.05,
-				portrait: { position: [-0.425, 0, -0.046] }
-			}),
-			item('joker', de ? 'Werkstatt' : 'Workshop', workshop, {
-				position: [0.562, 0, -0.009],
-				rotation: [0, -0.27, 0],
-				scale: 1.24,
-				portrait: { position: [0.341, 0, 0.017], rotation: [0, -0.19, 0], scale: 1 }
+			item('transmitter', de ? 'Modellbau' : 'Model making', de ? 'modellbau' : 'model-making', {
+				position: [0.637, 0.105, -0.364],
+				scale: 0.79
 			}),
 			item('gamepad', 'B Different Games', 'software/b-different-games', {
-				position: [-0.56, 0, 0.257],
-				rotation: [0, 0.24, 0],
-				portrait: { position: [-0.247, 0, 0.309] }
+				position: [0.85, 0.188, -0.377],
+				rotation: [Math.PI / 2, 0, 0],
+				restOnSurface: false,
+				contacts: [],
+				shadowTile: undefined
+			}),
+			item('porsche', de ? 'Werdegang' : 'Career', about + (de ? 'werdegang' : 'career'), {
+				position: [-0.552, 0, 0.173],
+				rotation: [0, 1.23, 0],
+				scale: 0.056,
+				portrait: { position: [-0.544, 0, 0.198], scale: 0.059 }
+			}),
+			item('joker', de ? 'Werkstatt' : 'Workshop', workshop, {
+				position: [0.594, 0, -0.132],
+				rotation: [0, 0.235, 0],
+				scale: 1.42
 			}),
 			item('bricks', 'Brick Design', de ? 'modellbau/brick-design' : 'model-making/brick-design', {
-				position: [0.355, 0, 0.199],
+				position: [0.397, 0, 0.147],
 				rotation: [0, -0.27, 0],
-				portrait: { position: [0.038, 0, 0.28] }
+				scale: 1.1
 			}),
 			item(
 				'ix',
 				de ? 'Veröffentlichungen' : 'Publications',
 				about + (de ? 'veroeffentlichungen' : 'publications'),
 				{
-					position: [0.565, 0, 0.203],
-					rotation: [0, -0.17, 0],
-					portrait: { position: [0.322, 0, 0.208], scale: 0.83 }
+					position: [0.643, 0, 0.146],
+					rotation: [0, -0.14, 0],
+					scale: 1.01,
+					portrait: { position: [0.607, 0, 0.15], scale: 0.91 }
 				}
-			),
-			item('transmitter', de ? 'Modellbau' : 'Model making', de ? 'modellbau' : 'model-making', {
-				position: [-0.562, 0, -0.215],
-				rotation: [0, 0.32, 0],
-				portrait: { position: [-0.448, 0, -0.237], scale: 0.81 }
-			})
+			)
 		]
 	};
 }

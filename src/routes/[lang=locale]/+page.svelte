@@ -20,9 +20,9 @@
 
 	const origin = 'https://bergjohann.com';
 	const de = $derived(data.locale === 'de');
-	const heading = $derived(data.content.sections[0]);
+	const [heading, welcome] = $derived(data.content.sections);
 	const scene = $derived(deskScene(data.locale, heading.headline ?? data.title));
-	const sections = $derived(data.content.sections.slice(1));
+	const sections = $derived(data.content.sections.slice(2));
 	// Resolve the route descriptors without blocking the desk. Spatial Hero then
 	// prepares the corresponding GPU assets on pointer hover or keyboard focus.
 	let making = $state.raw<MakingData>();
@@ -86,16 +86,22 @@
 
 <ContentPage page={{ title: data.title, breadcrumbs: [] }} hdr={scene.environment.hdr!}>
 	<SpatialHeroSection
-		section={{ id: heading.id, title: scene.title, headingLevel: 1 }}
+		section={{ id: heading.id, title: welcome.headline ?? scene.title, headingLevel: 1 }}
 		{...spatialHeroFrom(scene)}
 		preloadScenes={destinations}
-		height={{ viewportFraction: 0.82, maxPx: 1024 }}
+		height={{ viewportFraction: 0.96, maxPx: 1100 }}
+		contentAlignment="left"
+		contentVerticalAlignment="center"
+		description={welcome.introduction}
 		highlight
-		overlayTone="dark"
+		overlayTone="auto"
+		overlay="none"
 		darkFallbackImage={scene.darkFallbackImage}
 		darkPortraitFallbackImage="/assets/home/night-tall.webp"
 		scrollIndicatorLabel={de ? 'Weitere Projekte' : 'More projects'}
-	/>
+	>
+		{#snippet actions()}<span id="welcome" aria-hidden="true"></span>{/snippet}
+	</SpatialHeroSection>
 	<Sections {sections} renderers={{ features: Features }} />
 	<p class="credit">
 		<a
@@ -110,18 +116,110 @@
 </ContentPage>
 
 <style>
-	/* The stage moves the visual outside main. Keep the heading accessible
-	   in the expanded scene and visible in the collapsed scroll header. */
-	:global(body:has(main[data-brand-id='home']) .spatial-hero .shade::before) {
+	/* The neutral renders include bleed. Match the camera's minimum aspect
+    before cropping to the same field of view as the live canvas. */
+	:global(.spatial-hero:has(#welcome) .scene) {
+		container-type: size;
+	}
+	:global(.spatial-hero:has(#welcome) .poster) {
+		background-size: min(140cqw, 280cqh) auto;
+	}
+	@media (orientation: portrait), (max-width: 719px) {
+		:global(.spatial-hero:has(#welcome) .poster) {
+			--poster-light: var(--poster-day-tall);
+			--poster-dark: var(--poster-night-tall);
+			background-size: min(146.14cqw, 108cqh) auto;
+		}
+	}
+	/* The stage portals the hero out of the page grid when it docks. */
+	:global(.spatial-hero.aligned:has(#welcome)) {
+		--desk-ink: #191a1c;
+	}
+	:global([data-ps-theme='dark'] .spatial-hero:has(#welcome)) {
+		--desk-ink: #fff;
+	}
+	:global(.spatial-hero.aligned:has(#welcome) .copy) {
+		margin-inline: 0;
+		width: 100%;
+		padding-inline: 3.5vw;
+		min-height: min(50vw, var(--hero-open-height));
+		padding-bottom: clamp(74px, 10vw, 190px);
+		color: var(--desk-ink);
+		pointer-events: none;
+	}
+	:global(.spatial-hero.aligned:has(#welcome) .block) {
+		width: 24.6vw;
+	}
+	:global(.spatial-hero.aligned:has(#welcome) .block::before) {
 		display: none;
 	}
-	:global(body:has(main[data-brand-id='home']) .spatial-hero:not(.returning) .copy h1) {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		clip-path: inset(50%);
-		overflow: hidden;
+	:global(.spatial-hero.aligned:has(#welcome) .copy h1) {
+		margin-left: 0;
+		translate: calc(var(--hero-inset, 0px) * var(--hero-progress)) 0;
 	}
+	:global(.spatial-hero.aligned:has(#welcome) .title) {
+		font-size: min(2.83vw, 62px);
+	}
+	:global(.spatial-hero.aligned:has(#welcome) .support p) {
+		font-size: clamp(13px, 1.19vw, 26px);
+		line-height: 1.5;
+		font-weight: 460;
+		margin-top: 1.3vw;
+	}
+	:global(.spatial-hero.aligned:has(#welcome) .actions) {
+		position: absolute;
+		top: 0;
+		height: 0;
+		margin: 0;
+	}
+	@media (orientation: landscape) and (max-width: 1100px) {
+		:global(.spatial-hero.aligned:has(#welcome) .copy) {
+			padding: 68px 3.5vw 74px;
+			min-height: max(53vw, 420px);
+		}
+		:global(.spatial-hero.aligned:has(#welcome) .title) {
+			font-size: 2.69vw;
+		}
+		:global(.spatial-hero.aligned:has(#welcome) .block) {
+			width: 23.9vw;
+		}
+		:global(.spatial-hero.aligned:has(#welcome) .support p) {
+			font-size: clamp(12px, 1.35vw, 15px);
+			line-height: 1.35;
+		}
+	}
+	@media (orientation: landscape) and (min-width: 1101px) and (min-aspect-ratio: 21/10) {
+		:global(.spatial-hero.aligned:has(#welcome) .copy) {
+			padding-left: max(3.5vw, calc(50vw - 95svh));
+		}
+		:global(.spatial-hero.aligned:has(#welcome) .block) {
+			width: min(25.8vw, 52svh);
+		}
+		:global(.spatial-hero.aligned:has(#welcome) .support p) {
+			font-size: clamp(13px, 2.4svh, 25px);
+		}
+		:global(.spatial-hero.aligned:has(#welcome) .title) {
+			font-size: min(2.83vw, 5.75svh);
+		}
+	}
+	@media (orientation: portrait), (max-width: 719px) {
+		:global(.spatial-hero.aligned:has(#welcome) .copy) {
+			padding: calc(var(--ps-nav-height, 64px) + 22px) 5vw 0;
+			justify-content: flex-start;
+			min-height: max(82svh, 101vw, 620px);
+		}
+		:global(.spatial-hero.aligned:has(#welcome) .block) {
+			width: min(87vw, max(80vw, 400px));
+		}
+		:global(.spatial-hero.aligned:has(#welcome) .title) {
+			font-size: clamp(28px, 6vw, 48px);
+		}
+		:global(.spatial-hero.aligned:has(#welcome) .support p) {
+			margin-top: 12px;
+			font-size: clamp(16px, 3vw, 23px);
+		}
+	}
+
 	.credit {
 		text-align: center;
 		font-size: 0.8rem;

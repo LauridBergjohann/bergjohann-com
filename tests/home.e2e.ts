@@ -1,23 +1,23 @@
 import { expect, test } from '@playwright/test';
 
 const targets = [
-	'/de/software',
 	'/de/ueber-mich/hobbies#hobbies-sailing',
 	'/de/ueber-mich/hobbies#hobbies-cycling',
 	'/de/ueber-mich/hobbies#hobbies-aviation',
+	'/de/software',
 	'/de/werkstatt',
+	'/de/modellbau',
+	'/de/software/b-different-games',
 	'/de/ueber-mich/werdegang',
 	'/de/werkstatt',
-	'/de/software/b-different-games',
 	'/de/modellbau/brick-design',
-	'/de/ueber-mich/veroeffentlichungen',
-	'/de/modellbau'
+	'/de/ueber-mich/veroeffentlichungen'
 ];
 
 test('the desk links the whole computer, photographs and tabletop models', async ({ page }) => {
 	const errors: string[] = [];
 	page.on('pageerror', (error) => errors.push(error.message));
-	await page.setViewportSize({ width: 1920, height: 940 });
+	await page.setViewportSize({ width: 1774, height: 887 });
 	await page.route('https://www.youtube-nocookie.com/**', (r) =>
 		r.fulfill({ body: '<html></html>' })
 	);
@@ -29,12 +29,12 @@ test('the desk links the whole computer, photographs and tabletop models', async
 		targets
 	);
 	await expect(page.getByText('Links auf dem Schreibtisch', { exact: true })).toHaveCount(0);
-	await expect(links.nth(5)).toHaveText('Werdegang');
-	await expect(links.nth(6)).toHaveText('Werkstatt');
-	await expect(links.nth(9)).toHaveText('Veröffentlichungen');
-	await expect(links.nth(10)).toHaveText('Modellbau');
+	await expect(links.nth(7)).toHaveText('Werdegang');
+	await expect(links.nth(8)).toHaveText('Werkstatt');
+	await expect(links.nth(10)).toHaveText('Veröffentlichungen');
+	await expect(links.nth(5)).toHaveText('Modellbau');
 	const stage = await canvas.boundingBox();
-	expect(stage!.height).toBeLessThan(940);
+	expect(stage!.height).toBeLessThan(887);
 	// Hit the screen, webcam, light bar, keyboard and mouse, then the remaining objects.
 	const hits = await page.evaluate(() => {
 		const picked: string[] = [];
@@ -49,21 +49,21 @@ test('the desk links the whole computer, photographs and tabletop models', async
 		document.addEventListener('click', capture, true);
 		const canvas = document.querySelector('.spatial-hero canvas.loaded')!;
 		for (const [x, y] of [
-			[960, 400],
-			[960, 274],
-			[872, 309],
-			[987, 642],
-			[735, 651],
-			[714, 176],
-			[960, 176],
-			[1204, 176],
-			[1297, 546],
-			[583, 606],
-			[1324, 604],
-			[535, 688],
-			[1208, 663],
-			[1370, 670],
-			[635, 532]
+			[910, 431],
+			[911, 279],
+			[810, 315],
+			[894, 688],
+			[600, 677],
+			[707, 192],
+			[935, 190],
+			[1175, 187],
+			[1430, 347],
+			[402, 665],
+			[1350, 662],
+			[1540, 497],
+			[1202, 709],
+			[1430, 730],
+			[1375, 515]
 		]) {
 			const point = { clientX: x, clientY: y, bubbles: true };
 			canvas.dispatchEvent(new PointerEvent('pointerdown', point));
@@ -74,30 +74,32 @@ test('the desk links the whole computer, photographs and tabletop models', async
 		return picked;
 	});
 	expect(hits).toEqual([
-		'0',
-		'0',
-		'0',
-		'0',
+		'3',
+		'3',
+		'3',
+		'3',
+		'3',
 		'0',
 		'1',
 		'2',
-		'3',
 		'4',
-		'5',
-		'6',
 		'7',
 		'8',
+		'6',
 		'9',
-		'10'
+		'10',
+		'5'
 	]);
-	await page.mouse.click(960, 186);
-	await expect(page).toHaveURL(targets[2]);
+	await expect(page.locator('h1')).toHaveText('Hallo, ich bin Laurid.');
+	await expect(page.getByText(/Ich interessiere mich für User Experience/)).toHaveCount(1);
+	await page.mouse.click(935, 190);
+	await expect(page).toHaveURL(targets[1]);
 	await expect(page.locator('#hobbies-cycling')).toBeInViewport();
 	await page.goBack();
 	await expect(canvas).toBeVisible({ timeout: 45000 });
-	await links.nth(5).focus();
+	await links.nth(7).focus();
 	await page.keyboard.press('Enter');
-	await expect(page).toHaveURL(targets[5]);
+	await expect(page).toHaveURL(targets[7]);
 	const intro = page.locator('#vaillant-porsche');
 	await expect(intro).toContainText('Software Architect bei der Vaillant Group');
 	await expect(intro.locator('img')).toHaveAttribute('src', /vaillant-porsche\.webp/);
@@ -115,14 +117,14 @@ test.describe('portrait desk', () => {
 		await page.goto('/en');
 		const canvas = page.locator('.spatial-hero canvas.loaded');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
-		await expect(page.locator('a[data-hero-link]').nth(10)).toHaveText('Model making');
+		await expect(page.locator('a[data-hero-link]').nth(5)).toHaveText('Model making');
 		// Tap the transmitter, clear of the Porsche and the framed flying photograph.
-		await page.touchscreen.tap(54, 378);
+		await page.touchscreen.tap(310, 476);
 		await expect(page).toHaveURL('/en/model-making');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		await page.goBack();
 		await expect(page).toHaveURL('/en');
-		await expect(page.locator('a[data-hero-link]').nth(10)).toHaveText('Model making');
+		await expect(page.locator('a[data-hero-link]').nth(5)).toHaveText('Model making');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		expect(errors).toEqual([]);
 	});
@@ -162,9 +164,9 @@ test('server HTML shows the desk poster without a separate link menu', async ({
 
 for (const [source, link, id] of [
 	['/de', 4, 'vw-t3-california'],
-	['/de', 6, 'joker'],
-	['/de', 8, 'bricks'],
-	['/de', 10, 'transmitter'],
+	['/de', 8, 'joker'],
+	['/de', 9, 'bricks'],
+	['/de', 5, 'transmitter'],
 	['/de/modellbau', 1, 'bricks']
 ] as const) {
 	test('3D journey from ' + source + ' and back via ' + id, async ({ page }) => {

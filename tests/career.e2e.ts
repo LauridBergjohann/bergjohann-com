@@ -10,7 +10,7 @@ test('the Porsche opens one localized introduction immediately before the timeli
 	const canvas = page.locator('.spatial-hero canvas.loaded');
 	await expect(canvas).toBeVisible({ timeout: 45000 });
 	await canvas.screenshot();
-	await page.mouse.click(591, 582);
+	await page.mouse.click(465, 681);
 	await expect(page).toHaveURL(de);
 	const hero = page.locator('[data-spatial-hero]');
 	for (const [title, job] of [
