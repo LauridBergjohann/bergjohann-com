@@ -1,0 +1,2317 @@
+[
+	{
+		"id": "brick-police-micro",
+		"name": {
+			"de": "Kleiner Polizei-Pickup",
+			"en": "Small Police Pickup Truck"
+		},
+		"description": {
+			"de": "Der kleinste Streifenwagen kommt auf seinen breiten Reifen auch durch schmale Felspassagen.",
+			"en": "A nimble one-seat pickup for narrow streets and rocky shortcuts."
+		},
+		"series": null,
+		"designer": "Louis Bergjohann",
+		"age": 4,
+		"bricks": 114,
+		"steps": 22,
+		"base": {
+			"id": "brick-police-micro",
+			"geometry": {
+				"low": {
+					"url": "/assets/playground/brick-police-micro-low.glb",
+					"format": "glb",
+					"revision": "22dea1c7e1fe95a3e450be225352bb242b13e550fab710026338a2b5308f1e1d",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "22dea1c7e1fe95a3e450be225352bb242b13e550fab710026338a2b5308f1e1d",
+						"transferBytes": 460844,
+						"triangleCount": 88228,
+						"vertexCount": 101597,
+						"drawCalls": 57,
+						"materialCount": 20,
+						"decodedGeometryBytes": 3780472,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.024189427495002747, 0.000018999999156221747, -0.05647357180714607],
+							"max": [0.024189580231904984, 0.06676417589187622, 0.05595800280570984]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"high": {
+					"url": "/assets/playground/brick-police-micro-high.glb",
+					"format": "glb",
+					"revision": "66a53e4645148c4f78ccbbf3a7644a71543d2415e44faa6451f665d29fc34bee",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "66a53e4645148c4f78ccbbf3a7644a71543d2415e44faa6451f665d29fc34bee",
+						"transferBytes": 998212,
+						"triangleCount": 219992,
+						"vertexCount": 211315,
+						"drawCalls": 57,
+						"materialCount": 20,
+						"decodedGeometryBytes": 8082032,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.024189427495002747, 0.000018999999156221747, -0.05647357180714607],
+							"max": [0.024189580231904984, 0.06676417589187622, 0.05595800280570984]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"bounds": {
+					"min": [-0.024200000000000017, 0, -0.056493555429695655],
+					"max": [0.024200000000000017, 0.06678404762939452, 0.056493555429695655]
+				},
+				"revision": "c3e706995adfbf46128d71aa78890d2eea03b92ab44b286b1850fa6909b543f5",
+				"status": "provisional-shared-frame"
+			},
+			"modelSequence": {
+				"steps": 22
+			},
+			"hdr": "/assets/playground/brick-studio.hdr",
+			"environmentOptions": {
+				"placement": {
+					"position": [-0.355, 0, 0.205],
+					"rotation": [0, 0.49, 0],
+					"portrait": {
+						"position": [-0.17, 0, 0.052]
+					}
+				},
+				"surfaceVisibility": "auto",
+				"softBackgroundBelow": true,
+				"splitSections": "keep"
+			},
+			"camera": {
+				"azimuth": 35,
+				"elevation": 25
+			},
+			"carouselView": {
+				"azimuth": 35,
+				"elevation": 0
+			},
+			"fallbackImage": "/assets/playground/brick-police-micro-poster.webp",
+			"fallbackImageSize": [1024, 1024]
+		},
+		"assemblyView": {
+			"azimuth": 45,
+			"elevation": 30
+		},
+		"downloads": {
+			"pdf": "/assets/assembly/police-car-micro.pdf",
+			"csv": "/assets/assembly/brick-police-micro.csv",
+			"xml": "/assets/assembly/brick-police-micro.xml"
+		},
+		"media": [
+			{
+				"id": "brick-police-micro-studio",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-micro/small-police-pickup-truck.webp",
+				"thumbnail": "/assets/playground/brick-police-micro-photo-studio-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Studioansicht",
+					"en": "Studio view"
+				},
+				"alt": {
+					"de": "Kleiner Polizei-Pickup · Studioansicht",
+					"en": "Small police pickup with a side-mounted radio."
+				}
+			},
+			{
+				"id": "brick-police-micro-front",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-micro/small-police-pickup-front.webp",
+				"thumbnail": "/assets/playground/brick-police-micro-photo-front-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Vorderansicht",
+					"en": "Front view"
+				},
+				"alt": {
+					"de": "Kleiner Polizei-Pickup · Vorderansicht",
+					"en": "Front of the compact police pickup with four round lights."
+				}
+			},
+			{
+				"id": "brick-police-micro-side",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-micro/small-police-pickup-side.webp",
+				"thumbnail": "/assets/playground/brick-police-micro-photo-side-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Seitenansicht",
+					"en": "Side view"
+				},
+				"alt": {
+					"de": "Kleiner Polizei-Pickup · Seitenansicht",
+					"en": "Rear view of the small pickup with the white box in the bed, handcuffs on the side and a tow hitch."
+				}
+			},
+			{
+				"id": "brick-police-micro-utensils",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-micro/small-police-pickup-utensils.webp",
+				"thumbnail": "/assets/playground/brick-police-micro-photo-utensils-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Ausrüstung und Zubehör",
+					"en": "Equipment and accessories"
+				},
+				"alt": {
+					"de": "Kleiner Polizei-Pickup · Ausrüstung und Zubehör",
+					"en": "Small pickup with its roof removed, an open white box, a pink doughnut, a radio and handcuffs."
+				}
+			},
+			{
+				"id": "brick-police-micro-street",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-micro/small-police-pickup-truck_street.webp",
+				"thumbnail": "/assets/playground/brick-police-micro-photo-street-thumb.webp",
+				"fit": "cover",
+				"label": {
+					"de": "Auf der Straße",
+					"en": "On the street"
+				},
+				"alt": {
+					"de": "Kleiner Polizei-Pickup · Auf der Straße",
+					"en": "Small pickup and a figure on a brick-built street."
+				}
+			},
+			{
+				"id": "brick-police-micro-mountains",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-micro/small-police-pickup-truck_mountains.webp",
+				"thumbnail": "/assets/playground/brick-police-micro-photo-mountains-thumb.webp",
+				"fit": "cover",
+				"label": {
+					"de": "In den Bergen",
+					"en": "In the mountains"
+				},
+				"alt": {
+					"de": "Kleiner Polizei-Pickup · In den Bergen",
+					"en": "Small pickup and a figure on a brick-built mountain track."
+				}
+			}
+		],
+		"editorial": {
+			"headline": {
+				"de": "Auf schmaler Spur",
+				"en": "A narrow trail to follow"
+			},
+			"articles": [
+				{
+					"id": "trail",
+					"headline": {
+						"de": "Zwischen den Felsen",
+						"en": "Between the boulders"
+					},
+					"image": {
+						"src": "/assets/playground/brick-police-micro/forest-trail.webp",
+						"alt": {
+							"de": "Kleiner Polizei-Pickup zwischen Felsen auf einem Waldweg",
+							"en": "Small police pickup between rocks on a sunlit woodland trail, with tree reflections in the windscreen."
+						},
+						"width": 1448,
+						"height": 1086
+					},
+					"text": {
+						"de": "Die Spur führt von der Straße auf einen schmalen Weg zwischen zwei Felsbrocken. Lenk den kleinsten Pickup durch die Lücke. Mit den breiten Reifen kommt er über das lose Geröll.",
+						"en": "The trail leaves the road and narrows between two boulders. Steer the smallest pickup through the gap and let its chunky tyres climb over the loose stones."
+					}
+				},
+				{
+					"id": "bed",
+					"headline": {
+						"de": "Eine Kiste, ein Donut",
+						"en": "One box, one doughnut"
+					},
+					"image": {
+						"src": "/assets/playground/brick-police-micro/small-police-pickup-side.webp",
+						"alt": {
+							"de": "Offener Pickup mit Funkgerät, Handschellen und einer Kiste auf der Ladefläche",
+							"en": "Rear view of the small pickup with the white box in the bed, handcuffs on the side and a tow hitch."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Nimm das Dach ab und setz den Polizisten hinters Steuer. Befestige das Funkgerät und die Handschellen an den Seiten und stell die kleine weiße Kiste hinten hinein. Wer bekommt den Donut?",
+						"en": "Lift the roof to put the officer behind the wheel. Clip the radio and handcuffs to the sides, then tuck the little white box into the back. Who gets the doughnut?"
+					}
+				}
+			],
+			"included": {
+				"image": {
+					"src": "/assets/playground/brick-police-micro/small-police-pickup-utensils.webp",
+					"alt": {
+						"de": "Kleiner Polizei-Pickup mit Zubehör",
+						"en": "Small pickup with its roof removed, an open white box, a pink doughnut, a radio and handcuffs."
+					},
+					"width": 1600,
+					"height": 1200
+				},
+				"items": [
+					{
+						"id": "pickup",
+						"quantity": 1,
+						"title": {
+							"de": "Kleiner Polizei-Pickup mit abnehmbarem Dach",
+							"en": "Small police pickup with removable roof"
+						}
+					},
+					{
+						"id": "radio",
+						"quantity": 1,
+						"title": {
+							"de": "Funkgerät",
+							"en": "Radio"
+						}
+					},
+					{
+						"id": "cuffs",
+						"quantity": 1,
+						"title": {
+							"de": "Paar Handschellen",
+							"en": "Pair of handcuffs"
+						}
+					},
+					{
+						"id": "box",
+						"quantity": 1,
+						"title": {
+							"de": "Kiste",
+							"en": "Storage box"
+						}
+					},
+					{
+						"id": "doughnut",
+						"quantity": 1,
+						"title": {
+							"de": "Donut",
+							"en": "Doughnut"
+						}
+					}
+				]
+			}
+		},
+		"related": ["brick-police-medi", "brick-police-maxi", "brick-volcano-atv"],
+		"collections": [
+			{
+				"id": "Need backup?",
+				"refs": ["60535", "60534", "60532", "60479", "60412", "60319", "60393"]
+			}
+		]
+	},
+	{
+		"id": "brick-police-medi",
+		"name": {
+			"de": "Polizei-Pickup",
+			"en": "Police Pickup Truck"
+		},
+		"description": {
+			"de": "Ein Streifenwagen fürs Gelände mit aufklappbaren Türen, Heckklappe und Reserverad.",
+			"en": "An off-road patrol truck with opening doors, a folding tailgate and a spare wheel."
+		},
+		"series": null,
+		"designer": "Louis Bergjohann",
+		"age": 5,
+		"bricks": 164,
+		"steps": 38,
+		"base": {
+			"id": "brick-police-medi",
+			"geometry": {
+				"low": {
+					"url": "/assets/playground/brick-police-medi-low.glb",
+					"format": "glb",
+					"revision": "02faaba9cf2ddb3dc14cdbcfd3762f7f73d315153e484ab3917890e37db8448b",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "02faaba9cf2ddb3dc14cdbcfd3762f7f73d315153e484ab3917890e37db8448b",
+						"transferBytes": 639024,
+						"triangleCount": 124444,
+						"vertexCount": 144757,
+						"drawCalls": 75,
+						"materialCount": 23,
+						"decodedGeometryBytes": 5378888,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.024189481511712074, 0.000018999999156221747, -0.06797999888658524],
+							"max": [0.024180172011256218, 0.07483711838722229, 0.06797999888658524]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"high": {
+					"url": "/assets/playground/brick-police-medi-high.glb",
+					"format": "glb",
+					"revision": "1417417fd4d24d5b46d683e737bb946ea4a133336ca71b11cd722cdcbc82fad2",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "1417417fd4d24d5b46d683e737bb946ea4a133336ca71b11cd722cdcbc82fad2",
+						"transferBytes": 1371200,
+						"triangleCount": 300907,
+						"vertexCount": 302534,
+						"drawCalls": 75,
+						"materialCount": 23,
+						"decodedGeometryBytes": 11486530,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.024189481511712074, 0.000018999999156221747, -0.06797999888658524],
+							"max": [0.024180172011256218, 0.07483711838722229, 0.06797999888658524]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"bounds": {
+					"min": [-0.02420012000000002, 0, -0.068000158400004],
+					"max": [0.02420012000000002, 0.07485694362941453, 0.068000158400004]
+				},
+				"revision": "5e349d9c4ad88774502513d5f3e42757782b54392308fbb8e5d3be50aadb3ece",
+				"status": "provisional-shared-frame"
+			},
+			"modelSequence": {
+				"steps": 38
+			},
+			"hdr": "/assets/playground/brick-studio.hdr",
+			"environmentOptions": {
+				"placement": {
+					"position": [-0.153, 0, 0.23],
+					"rotation": [0, 0.57, 0],
+					"portrait": {
+						"position": [-0.006, 0, 0.106],
+						"rotation": [0, -0.42, 0]
+					}
+				},
+				"surfaceVisibility": "auto",
+				"softBackgroundBelow": true,
+				"splitSections": "keep"
+			},
+			"camera": {
+				"azimuth": 35,
+				"elevation": 25
+			},
+			"carouselView": {
+				"azimuth": 35,
+				"elevation": 0
+			},
+			"fallbackImage": "/assets/playground/brick-police-medi-poster.webp",
+			"fallbackImageSize": [1024, 1024]
+		},
+		"assemblyView": {
+			"azimuth": 45,
+			"elevation": 30
+		},
+		"downloads": {
+			"pdf": "/assets/assembly/police-car-medi.pdf",
+			"csv": "/assets/assembly/brick-police-medi.csv",
+			"xml": "/assets/assembly/brick-police-medi.xml"
+		},
+		"media": [
+			{
+				"id": "brick-police-medi-studio",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-medi/police-pickup-truck.webp",
+				"thumbnail": "/assets/playground/brick-police-medi-photo-studio-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Studioansicht",
+					"en": "Studio view"
+				},
+				"alt": {
+					"de": "Polizei-Pickup · Studioansicht",
+					"en": "Police pickup with a spare wheel behind the single seat."
+				}
+			},
+			{
+				"id": "brick-police-medi-front",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-medi/police-pickup-front.webp",
+				"thumbnail": "/assets/playground/brick-police-medi-photo-front-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Vorderansicht",
+					"en": "Front view"
+				},
+				"alt": {
+					"de": "Polizei-Pickup · Vorderansicht",
+					"en": "Front of the single-seat police pickup with a protective grille."
+				}
+			},
+			{
+				"id": "brick-police-medi-side",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-medi/police-pickup-side.webp",
+				"thumbnail": "/assets/playground/brick-police-medi-photo-side-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Seitenansicht",
+					"en": "Side view"
+				},
+				"alt": {
+					"de": "Polizei-Pickup · Seitenansicht",
+					"en": "Police pickup with the cab door open, a spare wheel behind the seat and a white box in the back."
+				}
+			},
+			{
+				"id": "brick-police-medi-utensils",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-medi/police-pickup-utensils.webp",
+				"thumbnail": "/assets/playground/brick-police-medi-photo-utensils-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Ausrüstung und Zubehör",
+					"en": "Equipment and accessories"
+				},
+				"alt": {
+					"de": "Polizei-Pickup · Ausrüstung und Zubehör",
+					"en": "Pickup with the roof and spare wheel removed, an open box with a silver key, newspaper, radio and handcuffs."
+				}
+			},
+			{
+				"id": "brick-police-medi-street",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-medi/police-pickup-truck_street.webp",
+				"thumbnail": "/assets/playground/brick-police-medi-photo-street-thumb.webp",
+				"fit": "cover",
+				"label": {
+					"de": "Auf der Straße",
+					"en": "On the street"
+				},
+				"alt": {
+					"de": "Polizei-Pickup · Auf der Straße",
+					"en": "Police pickup and a figure on a brick-built street."
+				}
+			},
+			{
+				"id": "brick-police-medi-mountains",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-medi/police-pickup-truck_mountains.webp",
+				"thumbnail": "/assets/playground/brick-police-medi-photo-mountains-thumb.webp",
+				"fit": "cover",
+				"label": {
+					"de": "In den Bergen",
+					"en": "In the mountains"
+				},
+				"alt": {
+					"de": "Polizei-Pickup · In den Bergen",
+					"en": "Police pickup and a figure on a brick-built mountain road."
+				}
+			}
+		],
+		"editorial": {
+			"headline": {
+				"de": "Die verschwundenen Donuts",
+				"en": "The missing doughnuts"
+			},
+			"articles": [
+				{
+					"id": "bakery",
+					"headline": {
+						"de": "Eine Spur zur Bäckerei",
+						"en": "A lead at the bakery"
+					},
+					"image": {
+						"src": "/assets/playground/brick-police-medi/bakery-patrol.webp",
+						"alt": {
+							"de": "Polizei-Pickup mit einem Polizisten und einem Donut am Straßenrand",
+							"en": "Dark blue police pickup on wet asphalt outside a bakery, with warm reflections and a pink doughnut sign."
+						},
+						"width": 1448,
+						"height": 1086
+					},
+					"text": {
+						"de": "In der Zeitung steht, dass ein Donutdieb sein Unwesen treibt. Nimm das Dach ab, setz den Polizisten ans Steuer und gib der Wache per Funk Bescheid. Der erste Halt ist die Bäckerei.",
+						"en": "The newspaper reports a doughnut thief on the loose. Lift off the roof, put the officer in the cab and radio the station. The bakery is the first stop."
+					}
+				},
+				{
+					"id": "evidence",
+					"headline": {
+						"de": "Beweise sichern",
+						"en": "Secure the evidence"
+					},
+					"image": {
+						"src": "/assets/playground/brick-police-medi/police-pickup-side.webp",
+						"alt": {
+							"de": "Heckansicht des Pickups mit Reserverad und weißer Kiste",
+							"en": "Police pickup with the cab door open, a spare wheel behind the seat and a white box in the back."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Klapp die Heckklappe herunter und lade die weiße Kiste ein. Das Reserverad sitzt hinter der Kabine. So bleibt Platz für die Beweisstücke und zwei Donuts. Ist der silberne Schlüssel auch dabei?",
+						"en": "Lower the tailgate to load the white box. The spare wheel rides behind the cab, leaving space for the evidence and two doughnuts. Check the silver key before you head back."
+					}
+				}
+			],
+			"included": {
+				"image": {
+					"src": "/assets/playground/brick-police-medi/police-pickup-utensils.webp",
+					"alt": {
+						"de": "Polizei-Pickup mit Zubehör",
+						"en": "Pickup with the roof and spare wheel removed, an open box with a silver key, newspaper, radio and handcuffs."
+					},
+					"width": 1600,
+					"height": 1200
+				},
+				"items": [
+					{
+						"id": "pickup",
+						"quantity": 1,
+						"title": {
+							"de": "Polizei-Pickup",
+							"en": "Police pickup"
+						},
+						"description": {
+							"de": "Mit abnehmbarem Dach und Reserverad",
+							"en": "With removable roof and spare wheel"
+						}
+					},
+					{
+						"id": "radio",
+						"quantity": 1,
+						"title": {
+							"de": "Funkgerät",
+							"en": "Radio"
+						}
+					},
+					{
+						"id": "cuffs",
+						"quantity": 1,
+						"title": {
+							"de": "Paar Handschellen",
+							"en": "Pair of handcuffs"
+						}
+					},
+					{
+						"id": "box",
+						"quantity": 1,
+						"title": {
+							"de": "Kiste mit silbernem Schlüssel",
+							"en": "Storage box with silver key"
+						}
+					},
+					{
+						"id": "paper",
+						"quantity": 1,
+						"title": {
+							"de": "Zeitung",
+							"en": "Newspaper"
+						}
+					},
+					{
+						"id": "doughnuts",
+						"quantity": 2,
+						"title": {
+							"de": "Donuts",
+							"en": "Doughnuts"
+						}
+					},
+					{
+						"id": "drink",
+						"quantity": 1,
+						"title": {
+							"de": "Getränk",
+							"en": "Drink"
+						}
+					}
+				]
+			}
+		},
+		"related": ["brick-police-micro", "brick-police-maxi", "brick-volcano-atv"],
+		"collections": [
+			{
+				"id": "Need backup?",
+				"refs": ["60535", "60534", "60532", "60479", "60412", "60319", "60393"]
+			}
+		]
+	},
+	{
+		"id": "brick-police-maxi",
+		"name": {
+			"de": "Großer Polizei-Pickup",
+			"en": "Big Police Pickup Truck"
+		},
+		"description": {
+			"de": "Zwei Plätze, ein Reserverad und auf der Ladefläche eine Kiste für Beweisstücke.",
+			"en": "A two-officer patrol truck with room for equipment, a spare wheel and a little evidence."
+		},
+		"series": null,
+		"designer": "Laurid Bergjohann",
+		"age": 6,
+		"bricks": 254,
+		"steps": 45,
+		"base": {
+			"id": "brick-police-maxi",
+			"geometry": {
+				"low": {
+					"url": "/assets/playground/brick-police-maxi-low.glb",
+					"format": "glb",
+					"revision": "9c839df4e17c99d1ae972ef94a5fee898f7f1e5edd6289c0104be564e87658ab",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "9c839df4e17c99d1ae972ef94a5fee898f7f1e5edd6289c0104be564e87658ab",
+						"transferBytes": 962632,
+						"triangleCount": 200107,
+						"vertexCount": 234965,
+						"drawCalls": 102,
+						"materialCount": 23,
+						"decodedGeometryBytes": 8719522,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.03181999921798706, 0.000019999999494757503, -0.0847800001502037],
+							"max": [0.031819574534893036, 0.08531907200813293, 0.0847800001502037]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"high": {
+					"url": "/assets/playground/brick-police-maxi-high.glb",
+					"format": "glb",
+					"revision": "6404a720355eb3590ba7b8385c1f263da8e40f4aa252d54f21587222f6577f9d",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "6404a720355eb3590ba7b8385c1f263da8e40f4aa252d54f21587222f6577f9d",
+						"transferBytes": 2053964,
+						"triangleCount": 445136,
+						"vertexCount": 502960,
+						"drawCalls": 102,
+						"materialCount": 23,
+						"decodedGeometryBytes": 18765536,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.03181999921798706, 0.000019999999494757503, -0.0847800001502037],
+							"max": [0.031819574534893036, 0.08531907200813293, 0.0847800001502037]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"bounds": {
+					"min": [-0.031839753752586374, 0, -0.084799992],
+					"max": [0.031839753752586374, 0.08533926720002341, 0.084799992]
+				},
+				"revision": "b1a4a56969d75a29c2e13047f213e6f6feea6e9cbe665b24d0f9fdfb2c0771dd",
+				"status": "provisional-shared-frame"
+			},
+			"modelSequence": {
+				"steps": 45
+			},
+			"hdr": "/assets/playground/brick-studio.hdr",
+			"environmentOptions": {
+				"placement": {
+					"position": [0.084, 0, 0.219],
+					"rotation": [0, -0.57, 0],
+					"portrait": {
+						"position": [-0.145, 0, 0.243],
+						"rotation": [0, 0.58, 0]
+					}
+				},
+				"surfaceVisibility": "auto",
+				"softBackgroundBelow": true,
+				"splitSections": "keep"
+			},
+			"camera": {
+				"azimuth": 35,
+				"elevation": 25
+			},
+			"carouselView": {
+				"azimuth": 35,
+				"elevation": 0
+			},
+			"fallbackImage": "/assets/playground/brick-police-maxi-poster.webp",
+			"fallbackImageSize": [1024, 1024]
+		},
+		"assemblyView": {
+			"azimuth": 45,
+			"elevation": 30
+		},
+		"downloads": {
+			"pdf": "/assets/assembly/police-car-maxi.pdf",
+			"csv": "/assets/assembly/brick-police-maxi.csv",
+			"xml": "/assets/assembly/brick-police-maxi.xml"
+		},
+		"media": [
+			{
+				"id": "brick-police-maxi-studio",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-maxi/big-police-pickup-truck.webp",
+				"thumbnail": "/assets/playground/brick-police-maxi-photo-studio-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Studioansicht",
+					"en": "Studio view"
+				},
+				"alt": {
+					"de": "Großer Polizei-Pickup · Studioansicht",
+					"en": "Large police pickup with wide cab, roof spotlights and a spare wheel."
+				}
+			},
+			{
+				"id": "brick-police-maxi-front",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-maxi/big-police-pickup-front.webp",
+				"thumbnail": "/assets/playground/brick-police-maxi-photo-front-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Vorderansicht",
+					"en": "Front view"
+				},
+				"alt": {
+					"de": "Großer Polizei-Pickup · Vorderansicht",
+					"en": "Wide front of the pickup with four round roof lights, a blue and red light bar and a protective grille."
+				}
+			},
+			{
+				"id": "brick-police-maxi-side",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-maxi/big-police-pickup-side.webp",
+				"thumbnail": "/assets/playground/brick-police-maxi-photo-side-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Seitenansicht",
+					"en": "Side view"
+				},
+				"alt": {
+					"de": "Großer Polizei-Pickup · Seitenansicht",
+					"en": "Rear three-quarter view showing the load bed, white storage box and upright spare wheel."
+				}
+			},
+			{
+				"id": "brick-police-maxi-utensils",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-maxi/big-police-pickup-utensils.webp",
+				"thumbnail": "/assets/playground/brick-police-maxi-photo-utensils-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Ausrüstung und Zubehör",
+					"en": "Equipment and accessories"
+				},
+				"alt": {
+					"de": "Großer Polizei-Pickup · Ausrüstung und Zubehör",
+					"en": "Two-seat pickup with detached roof and spare wheel, two radios, handcuffs, newspaper and a box with a golden key."
+				}
+			},
+			{
+				"id": "brick-police-maxi-street",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-maxi/big-police-pickup-truck_street.webp",
+				"thumbnail": "/assets/playground/brick-police-maxi-photo-street-thumb.webp",
+				"fit": "cover",
+				"label": {
+					"de": "Auf der Straße",
+					"en": "On the street"
+				},
+				"alt": {
+					"de": "Großer Polizei-Pickup · Auf der Straße",
+					"en": "Large police pickup and two figures on a brick-built street."
+				}
+			},
+			{
+				"id": "brick-police-maxi-driving",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-maxi/big-police-pickup-truck_driving.webp",
+				"thumbnail": "/assets/playground/brick-police-maxi-photo-driving-thumb.webp",
+				"fit": "cover",
+				"label": {
+					"de": "Auf Streife",
+					"en": "On patrol"
+				},
+				"alt": {
+					"de": "Großer Polizei-Pickup · Auf Streife",
+					"en": "Large police pickup with a driver on a brick-built road."
+				}
+			},
+			{
+				"id": "brick-police-maxi-mountains",
+				"kind": "image",
+				"src": "/assets/playground/brick-police-maxi/big-police-pickup-truck_mountains.webp",
+				"thumbnail": "/assets/playground/brick-police-maxi-photo-mountains-thumb.webp",
+				"fit": "cover",
+				"label": {
+					"de": "In den Bergen",
+					"en": "In the mountains"
+				},
+				"alt": {
+					"de": "Großer Polizei-Pickup · In den Bergen",
+					"en": "Two figures beside the large pickup on a brick-built mountain road."
+				}
+			}
+		],
+		"editorial": {
+			"headline": {
+				"de": "Zu zweit auf der Passstraße",
+				"en": "Two officers on the mountain pass"
+			},
+			"paragraphs": {
+				"de": [
+					"Die letzte Spur führt auf eine Bergstraße. Ein Polizist sitzt am Steuer, seine Kollegin informiert die nächste Streife per Funk. Hinter der Kurve können die beiden das ganze Tal überblicken.",
+					"Hinter dem Aussichtspunkt wird der Weg holprig. Das Reserverad steckt direkt hinter der Kabine. Falls die Streife einen Anhänger mit zurückbringen muss, ist am Heck eine Kupplung."
+				],
+				"en": [
+					"The last sighting came from a mountain road. One officer takes the wheel while the other radios ahead. From the next bend they can see right across the valley.",
+					"The trail turns rough beyond the lookout. There’s a spare wheel behind the cab and a tow hitch at the back in case the crew needs to bring a trailer home."
+				]
+			},
+			"panorama": {
+				"src": "/assets/playground/brick-police-maxi/alpine-pass.webp",
+				"alt": {
+					"de": "Großer blauer Polizei-Pickup auf einer Bergstraße",
+					"en": "Large two-seat police pickup on a sunlit gravel pass above an alpine valley."
+				},
+				"width": 1962,
+				"height": 801
+			},
+			"articles": [
+				{
+					"id": "cab",
+					"headline": {
+						"de": "Seite an Seite",
+						"en": "Side by side"
+					},
+					"image": {
+						"src": "/assets/playground/brick-police-maxi/big-police-pickup-front.webp",
+						"alt": {
+							"de": "Offene Doppelkabine mit zwei Sitzplätzen hinter der Windschutzscheibe",
+							"en": "Wide front of the pickup with four round roof lights, a blue and red light bar and a protective grille."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Nimm das Dach ab und setz die beiden nebeneinander hinter die breite Frontscheibe. Über dem blau-roten Lichtbalken sitzen vier Zusatzscheinwerfer.",
+						"en": "Lift off the roof and seat both officers behind the wide windscreen. Four spotlights sit above the blue and red light bar."
+					}
+				},
+				{
+					"id": "key",
+					"headline": {
+						"de": "Den Schlüssel sicher verstauen",
+						"en": "Keep the key safe"
+					},
+					"image": {
+						"src": "/assets/playground/brick-police-maxi/big-police-pickup-side.webp",
+						"alt": {
+							"de": "Ladefläche mit weißer Kiste, goldenem Schlüssel und Reserverad",
+							"en": "Rear three-quarter view showing the load bed, white storage box and upright spare wheel."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Klapp die Heckklappe herunter und schieb die weiße Kiste auf die Ladefläche. Der goldene Schlüssel kommt in die Kiste. Das Reserverad bleibt hinter der Kabine griffbereit.",
+						"en": "Lower the tailgate and slide the white box into the load bed. The golden key goes inside, while the spare wheel stays within reach behind the cab."
+					}
+				}
+			],
+			"included": {
+				"image": {
+					"src": "/assets/playground/brick-police-maxi/big-police-pickup-utensils.webp",
+					"alt": {
+						"de": "Großer Polizei-Pickup mit Zubehör",
+						"en": "Two-seat pickup with detached roof and spare wheel, two radios, handcuffs, newspaper and a box with a golden key."
+					},
+					"width": 1600,
+					"height": 1200
+				},
+				"items": [
+					{
+						"id": "pickup",
+						"quantity": 1,
+						"title": {
+							"de": "Zweisitziger Polizei-Pickup",
+							"en": "Two-seat police pickup"
+						},
+						"description": {
+							"de": "Mit abnehmbarem Dach und Reserverad",
+							"en": "With removable roof and spare wheel"
+						}
+					},
+					{
+						"id": "radio",
+						"quantity": 2,
+						"title": {
+							"de": "Funkgeräte",
+							"en": "Radios"
+						}
+					},
+					{
+						"id": "cuffs",
+						"quantity": 1,
+						"title": {
+							"de": "Paar Handschellen",
+							"en": "Pair of handcuffs"
+						}
+					},
+					{
+						"id": "box",
+						"quantity": 1,
+						"title": {
+							"de": "Kiste mit goldenem Schlüssel",
+							"en": "Storage box with golden key"
+						}
+					},
+					{
+						"id": "paper",
+						"quantity": 1,
+						"title": {
+							"de": "Zeitung",
+							"en": "Newspaper"
+						}
+					},
+					{
+						"id": "doughnuts",
+						"quantity": 2,
+						"title": {
+							"de": "Donuts",
+							"en": "Doughnuts"
+						}
+					},
+					{
+						"id": "drink",
+						"quantity": 1,
+						"title": {
+							"de": "Getränk",
+							"en": "Drink"
+						}
+					}
+				]
+			}
+		},
+		"related": ["brick-police-micro", "brick-police-medi", "brick-volcano-atv"],
+		"collections": [
+			{
+				"id": "Need backup?",
+				"refs": ["60535", "60534", "60532", "60479", "60412", "60319", "60374"]
+			}
+		]
+	},
+	{
+		"id": "brick-volcano-atv",
+		"name": {
+			"de": "Geländewagen",
+			"en": "All Terrain Vehicle"
+		},
+		"description": {
+			"de": "Zweisitziger Erkundungswagen mit Funkantenne und Platz für vulkanische Gesteinsproben.",
+			"en": "A two-seat scout with a long-range radio and space for volcanic rock samples."
+		},
+		"series": "Volcano Explorer",
+		"designer": "Laurid Bergjohann",
+		"age": 4,
+		"bricks": 74,
+		"steps": 16,
+		"base": {
+			"id": "brick-volcano-atv",
+			"geometry": {
+				"low": {
+					"url": "/assets/playground/brick-volcano-atv-low.glb",
+					"format": "glb",
+					"revision": "1e5b60c4da2b72277a8d1ec5979b6e3397bb8cac68ef877456866369cdf704f4",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "1e5b60c4da2b72277a8d1ec5979b6e3397bb8cac68ef877456866369cdf704f4",
+						"transferBytes": 401580,
+						"triangleCount": 77967,
+						"vertexCount": 89380,
+						"drawCalls": 37,
+						"materialCount": 17,
+						"decodedGeometryBytes": 3327962,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.02418939769268036, 0.000018999999156221747, -0.05234440043568611],
+							"max": [0.024189531803131104, 0.09397999197244644, 0.05238020420074463]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"high": {
+					"url": "/assets/playground/brick-volcano-atv-high.glb",
+					"format": "glb",
+					"revision": "b9e44da24a5b8b49f895619011d039a44b768f6f8639a23b021258f4e100c9ac",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "b9e44da24a5b8b49f895619011d039a44b768f6f8639a23b021258f4e100c9ac",
+						"transferBytes": 849264,
+						"triangleCount": 188673,
+						"vertexCount": 180190,
+						"drawCalls": 37,
+						"materialCount": 17,
+						"decodedGeometryBytes": 6898118,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.024189399555325508, 0.000018999999156221747, -0.05235639959573746],
+							"max": [0.024189479649066925, 0.09397996962070465, 0.05238020047545433]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"bounds": {
+					"min": [-0.0242, 0, -0.05240025440000001],
+					"max": [0.0242, 0.09400000762939453, 0.05240025440000001]
+				},
+				"revision": "2bfeba0c1dd33526b0b11429aa3a6d1325096591736807bb61ac95e7e8c79195",
+				"status": "provisional-shared-frame"
+			},
+			"modelSequence": {
+				"steps": 16
+			},
+			"hdr": "/assets/playground/brick-studio.hdr",
+			"environmentOptions": {
+				"placement": {
+					"position": [0.324, 0, 0.163],
+					"rotation": [0, -0.64, 0],
+					"portrait": {
+						"position": [-0.055, 0, 0.42],
+						"rotation": [0, -0.45, 0]
+					}
+				},
+				"surfaceVisibility": "auto",
+				"softBackgroundBelow": true,
+				"splitSections": "keep"
+			},
+			"camera": {
+				"azimuth": 35,
+				"elevation": 25
+			},
+			"carouselView": {
+				"azimuth": 35,
+				"elevation": 0
+			},
+			"fallbackImage": "/assets/playground/brick-volcano-atv-poster.webp",
+			"fallbackImageSize": [1024, 1024]
+		},
+		"assemblyView": {
+			"azimuth": 45,
+			"elevation": 30
+		},
+		"downloads": {
+			"pdf": "/assets/assembly/brick-volcano-atv.pdf",
+			"csv": "/assets/assembly/brick-volcano-atv.csv",
+			"xml": "/assets/assembly/brick-volcano-atv.xml"
+		},
+		"media": [
+			{
+				"id": "brick-volcano-atv-studio",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-atv/volcano-all-terrain-vehicle.webp",
+				"thumbnail": "/assets/playground/brick-volcano-atv-photo-studio-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Studioansicht",
+					"en": "Studio view"
+				},
+				"alt": {
+					"de": "Geländewagen · Studioansicht",
+					"en": "Lime-green ATV with two seats, an antenna and a grey load bed."
+				}
+			},
+			{
+				"id": "brick-volcano-atv-front",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-atv/volcano-all-terrain-vehicle-front.webp",
+				"thumbnail": "/assets/playground/brick-volcano-atv-photo-front-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Vorderansicht",
+					"en": "Front view"
+				},
+				"alt": {
+					"de": "Geländewagen · Vorderansicht",
+					"en": "Front of the two-seat ATV with its tall antenna and four lights."
+				}
+			},
+			{
+				"id": "brick-volcano-atv-side",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-atv/volcano-all-terrain-vehicle-side.webp",
+				"thumbnail": "/assets/playground/brick-volcano-atv-photo-side-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Seitenansicht",
+					"en": "Side view"
+				},
+				"alt": {
+					"de": "Geländewagen · Seitenansicht",
+					"en": "Rear view of the ATV with an empty load bed and two seats."
+				}
+			},
+			{
+				"id": "brick-volcano-atv-utensils",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-atv/volcano-all-terrain-vehicle-utensils.webp",
+				"thumbnail": "/assets/playground/brick-volcano-atv-photo-utensils-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Ausrüstung und Zubehör",
+					"en": "Equipment and accessories"
+				},
+				"alt": {
+					"de": "Geländewagen · Ausrüstung und Zubehör",
+					"en": "Two-seat ATV with its antenna behind the seats and a grey shovel alongside."
+				}
+			},
+			{
+				"id": "brick-volcano-atv-street",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-atv/volcano-all-terrain-vehicle_street.webp",
+				"thumbnail": "/assets/playground/brick-volcano-atv-photo-street-thumb.webp",
+				"fit": "cover",
+				"label": {
+					"de": "Auf der Straße",
+					"en": "On the street"
+				},
+				"alt": {
+					"de": "Geländewagen · Auf der Straße",
+					"en": "All-terrain vehicle on a brick-built road."
+				}
+			}
+		],
+		"editorial": {
+			"headline": {
+				"de": "Quer über das Aschefeld",
+				"en": "Across the ash field"
+			},
+			"paragraphs": {
+				"de": [
+					"Hier endet der Weg. Fahr mit zwei Forschern über das Aschefeld. Schalte im Dunst die Scheinwerfer ein und melde dem mobilen Labor über die lange Antenne eure Position.",
+					"An einem frischen Felssturz haltet ihr an. Während einer die Proben auf die offene Ladefläche schaufelt, sucht der andere einen Rückweg durch das Geröll."
+				],
+				"en": [
+					"The track ends here. Take two explorers out across the ash field, switch on the spotlights in the haze and use the tall antenna to radio your position back to the mobile lab.",
+					"Stop at a fresh rockfall. One explorer can shovel samples into the open bed while the other picks a route back over the rocks."
+				]
+			},
+			"panorama": {
+				"src": "/assets/playground/brick-volcano-atv/ash-field.webp",
+				"alt": {
+					"de": "Hellgrüner Geländewagen auf einem Felsgrat über einem glühenden Lavastrom",
+					"en": "Lime-green ATV on a ridge of volcanic rock, with glowing lava in the valley beyond."
+				},
+				"width": 1962,
+				"height": 801
+			},
+			"articles": [],
+			"included": {
+				"image": {
+					"src": "/assets/playground/brick-volcano-atv/volcano-all-terrain-vehicle-utensils.webp",
+					"alt": {
+						"de": "Geländewagen mit Zubehör",
+						"en": "Two-seat ATV with its antenna behind the seats and a grey shovel alongside."
+					},
+					"width": 1600,
+					"height": 1200
+				},
+				"items": [
+					{
+						"id": "vehicle",
+						"quantity": 1,
+						"title": {
+							"de": "Zweisitziger Geländewagen",
+							"en": "Two-seat all-terrain vehicle"
+						}
+					},
+					{
+						"id": "radio",
+						"quantity": 1,
+						"title": {
+							"de": "Funkgerät mit langer Stabantenne",
+							"en": "Long-range radio with whip antenna"
+						}
+					},
+					{
+						"id": "shovel",
+						"quantity": 1,
+						"title": {
+							"de": "Schaufel",
+							"en": "Shovel"
+						}
+					}
+				]
+			}
+		},
+		"related": ["brick-volcano-truck", "brick-police-medi", "brick-police-maxi"],
+		"collections": [
+			{
+				"id": "Meet the expedition crew",
+				"refs": ["cty0693", "cty0681", "cty0690", "cty0685", "cty0695", "cty0694"]
+			},
+			{
+				"id": "Expand the expedition",
+				"refs": ["60124", "60121", "60125", "60122", "60161"]
+			}
+		]
+	},
+	{
+		"id": "brick-firestation",
+		"name": {
+			"de": "Feuerwache mit Hubschrauberlandeplatz",
+			"en": "Fire Station with Heliport"
+		},
+		"description": {
+			"de": "Zwei Garagentore, eine Rutschstange und eine Leitstelle unter dem abnehmbaren Dach.",
+			"en": "A fully enclosed fire station with a working fire pole, opening garages and a rooftop landing pad."
+		},
+		"series": null,
+		"designer": "Laurid Bergjohann",
+		"age": 6,
+		"bricks": 1087,
+		"steps": 117,
+		"base": {
+			"id": "brick-firestation",
+			"geometry": {
+				"low": {
+					"url": "/assets/playground/brick-firestation-low.glb",
+					"format": "glb",
+					"revision": "90ed87ce9debf63b0e127496cd0278efc22f3d948980bb5ee9e75b39f179ef3d",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "90ed87ce9debf63b0e127496cd0278efc22f3d948980bb5ee9e75b39f179ef3d",
+						"transferBytes": 5454872,
+						"triangleCount": 1417717,
+						"vertexCount": 1630931,
+						"drawCalls": 234,
+						"materialCount": 23,
+						"decodedGeometryBytes": 62985844,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.19570200145244598, 0.000019999999494757503, -0.19570299983024597],
+							"max": [0.19568149745464325, 0.2799793481826782, 0.19568198919296265]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"high": {
+					"url": "/assets/playground/brick-firestation-high.glb",
+					"format": "glb",
+					"revision": "ab2d17f803855de014c2025dbd85b6ebba3dcf477669b2e3410d38b4203d4ed6",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "ab2d17f803855de014c2025dbd85b6ebba3dcf477669b2e3410d38b4203d4ed6",
+						"transferBytes": 12161640,
+						"triangleCount": 3162916,
+						"vertexCount": 3639497,
+						"drawCalls": 234,
+						"materialCount": 23,
+						"decodedGeometryBytes": 142364950,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.19570200145244598, 0.000019999999494757503, -0.19570299983024597],
+							"max": [0.19568149745464325, 0.2799793481826782, 0.19568198919296265]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"bounds": {
+					"min": [-0.19572223171848147, 0, -0.19572261488478393],
+					"max": [0.19572223171848147, 0.28, 0.19572261488478393]
+				},
+				"revision": "332c1c626366c6b23c197452f5e2280f9c4a17f61d6e86e9ebc5e44181c03c1f",
+				"status": "provisional-shared-frame"
+			},
+			"modelSequence": {
+				"steps": 117
+			},
+			"hdr": "/assets/playground/brick-studio.hdr",
+			"environmentOptions": {
+				"placement": {
+					"position": [-0.317, 0, -0.184],
+					"rotation": [0, -2.39, 0],
+					"portrait": {
+						"position": [-0.046, 0, -0.31],
+						"rotation": [0, -2.55, 0]
+					}
+				},
+				"surfaceVisibility": "auto",
+				"softBackgroundBelow": true,
+				"splitSections": "keep"
+			},
+			"camera": {
+				"azimuth": 125,
+				"elevation": 25
+			},
+			"carouselView": {
+				"azimuth": 125,
+				"elevation": 0
+			},
+			"fallbackImage": "/assets/playground/brick-firestation-poster.webp",
+			"fallbackImageSize": [1024, 1024]
+		},
+		"assemblyView": {
+			"azimuth": 135,
+			"elevation": 30
+		},
+		"downloads": {
+			"pdf": "/assets/assembly/brick-firestation.pdf",
+			"csv": "/assets/assembly/brick-firestation.csv",
+			"xml": "/assets/assembly/brick-firestation.xml"
+		},
+		"media": [
+			{
+				"id": "brick-firestation-studio",
+				"kind": "image",
+				"src": "/assets/playground/brick-firestation/fire-station-with-heliport.webp",
+				"thumbnail": "/assets/playground/brick-firestation-photo-studio-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Studioansicht",
+					"en": "Studio view"
+				},
+				"alt": {
+					"de": "Feuerwache mit Hubschrauberlandeplatz · Studioansicht",
+					"en": "Complete four-sided station with its base, roller doors, upstairs control room and rooftop landing pad."
+				}
+			},
+			{
+				"id": "brick-firestation-open-gates",
+				"kind": "image",
+				"src": "/assets/playground/brick-firestation/fire-station-open-gates.webp",
+				"thumbnail": "/assets/playground/brick-firestation-photo-open-gates-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Geöffnete Garagentore",
+					"en": "Garage doors open"
+				},
+				"alt": {
+					"de": "Feuerwache mit Hubschrauberlandeplatz · Geöffnete Garagentore",
+					"en": "The two open garage bays beneath the upper floor and its tilted solar panels."
+				}
+			},
+			{
+				"id": "brick-firestation-open-slide",
+				"kind": "image",
+				"src": "/assets/playground/brick-firestation/fire-station-open-slide.webp",
+				"thumbnail": "/assets/playground/brick-firestation-photo-open-slide-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Rutschstange und Klappwand",
+					"en": "Fire pole and hinged wall"
+				},
+				"alt": {
+					"de": "Feuerwache mit Hubschrauberlandeplatz · Rutschstange und Klappwand",
+					"en": "Station opened at the side to reveal the vertical fire pole and sliding grip."
+				}
+			},
+			{
+				"id": "brick-firestation-heliport",
+				"kind": "image",
+				"src": "/assets/playground/brick-firestation/fire-station-heliport.webp",
+				"thumbnail": "/assets/playground/brick-firestation-photo-heliport-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Landeplatz auf dem Dach",
+					"en": "Rooftop heliport"
+				},
+				"alt": {
+					"de": "Feuerwache mit Hubschrauberlandeplatz · Landeplatz auf dem Dach",
+					"en": "Roof seen from above with a white H, roof panels, an antenna and a dish."
+				}
+			},
+			{
+				"id": "brick-firestation-command-center",
+				"kind": "image",
+				"src": "/assets/playground/brick-firestation/fire-station-command-center.webp",
+				"thumbnail": "/assets/playground/brick-firestation-photo-command-center-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Leitstelle",
+					"en": "Command centre"
+				},
+				"alt": {
+					"de": "Feuerwache mit Hubschrauberlandeplatz · Leitstelle",
+					"en": "Overhead view of the corner desk with screens, a keyboard and a blue chair."
+				}
+			},
+			{
+				"id": "brick-firestation-desk",
+				"kind": "image",
+				"src": "/assets/playground/brick-firestation/fire-station-desk.webp",
+				"thumbnail": "/assets/playground/brick-firestation-photo-desk-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Einsatzleitplatz",
+					"en": "Dispatch desk"
+				},
+				"alt": {
+					"de": "Feuerwache mit Hubschrauberlandeplatz · Einsatzleitplatz",
+					"en": "The corner desk, chair and monitors inside the station."
+				}
+			}
+		],
+		"editorial": {
+			"headline": {
+				"de": "Von der Leitstelle auf die Straße",
+				"en": "From the control room to the street"
+			},
+			"paragraphs": {
+				"de": [
+					"Oben in der Leitstelle geht ein Notruf ein. Wirf einen Blick auf die Monitore und schick die Mannschaft die Stange hinunter. Sobald beide Rolltore oben sind, können zwei Fahrzeuge gleichzeitig ausrücken.",
+					"Vorbild für die Wache war das LEGO City Set 60414. Unser Entwurf hat vier Wände und kommt ohne Aufkleber aus. Klapp die Seitenwand auf, um die Mannschaft zu begleiten, oder nimm das Dach ab, um an die Leitstelle zu kommen."
+				],
+				"en": [
+					"A call comes in upstairs. Check the screens, send the crew down the pole and roll up the garage doors. There’s room for two vehicles to head out together.",
+					"Inspired by LEGO City set 60414, this station has four walls and uses no stickers. Swing the wall open to follow the crew inside, or lift the roof to reach the controls."
+				]
+			},
+			"panorama": {
+				"src": "/assets/playground/brick-firestation/city-station.webp",
+				"alt": {
+					"de": "Feuerwache mit zwei Einfahrten und Landeplatz auf dem Dach",
+					"en": "Red and grey fire station on its green base in dappled sunlight, with two closed garage doors beside a city street."
+				},
+				"width": 1962,
+				"height": 801
+			},
+			"articles": [
+				{
+					"id": "dispatch",
+					"headline": {
+						"de": "Notruf annehmen",
+						"en": "Take the call"
+					},
+					"image": {
+						"src": "/assets/playground/brick-firestation/fire-station-command-center.webp",
+						"alt": {
+							"de": "Blauer Drehstuhl vor den Monitoren am Eckschreibtisch",
+							"en": "Overhead view of the corner desk with screens, a keyboard and a blue chair."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Unter dem Dach steht ein Eckschreibtisch. Dreh den blauen Stuhl zu den Bildschirmen und entscheide, wer zum Einsatz fährt.",
+						"en": "Lift the roof to reach the corner desk. Turn the blue chair towards the screens and decide which crew to send."
+					}
+				},
+				{
+					"id": "pole",
+					"headline": {
+						"de": "Ab in die Fahrzeughalle",
+						"en": "Slide down the pole"
+					},
+					"image": {
+						"src": "/assets/playground/brick-firestation/fire-station-open-slide.webp",
+						"alt": {
+							"de": "Aufgeklappte Seitenwand mit Rutschstange und Haltegriff",
+							"en": "Station opened at the side to reveal the vertical fire pole and sliding grip."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Klapp die Wand zur Seite. Die Stange bleibt stehen. Häng eine Feuerwehrfigur an den beweglichen Griff und lass sie bis in die Halle rutschen.",
+						"en": "Swing the wall aside. The pole stays upright, so you can clip a firefighter to the sliding grip and send them down to the garage."
+					}
+				},
+				{
+					"id": "gates",
+					"headline": {
+						"de": "Beide Tore auf",
+						"en": "Open both bays"
+					},
+					"image": {
+						"src": "/assets/playground/brick-firestation/fire-station-open-gates.webp",
+						"alt": {
+							"de": "Die beiden geöffneten Rolltore der Feuerwache",
+							"en": "The two open garage bays beneath the upper floor and its tilted solar panels."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Roll die Tore hoch, damit die Fahrzeuge ausrücken können. Nach dem Einsatz parkst du sie nebeneinander und schließt die Wache für die Nacht.",
+						"en": "Roll up the two doors to clear the way. When the crew returns, park the vehicles side by side and close the station for the night."
+					}
+				},
+				{
+					"id": "roof",
+					"headline": {
+						"de": "Landefläche frei",
+						"en": "Clear the landing pad"
+					},
+					"image": {
+						"src": "/assets/playground/brick-firestation/fire-station-heliport.webp",
+						"alt": {
+							"de": "Weißes H auf dem Dach neben der Leitstelle",
+							"en": "Roof seen from above with a white H, roof panels, an antenna and a dish."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Setz das Dach wieder auf, um die Landefläche zu vervollständigen. Das große weiße H zeigt dem Piloten, wo er neben der Leitstelle aufsetzen kann.",
+						"en": "Put the roof back in place to complete the landing pad. The large white H gives a pilot a clear target beside the control room."
+					}
+				}
+			],
+			"included": {
+				"image": {
+					"src": "/assets/playground/brick-firestation/fire-station-with-heliport.webp",
+					"alt": {
+						"de": "Feuerwache mit Hubschrauberlandeplatz mit Zubehör",
+						"en": "Complete four-sided station with its base, roller doors, upstairs control room and rooftop landing pad."
+					},
+					"width": 1600,
+					"height": 1200
+				},
+				"items": [
+					{
+						"id": "building",
+						"quantity": 1,
+						"title": {
+							"de": "Feuerwache mit Landeplatz auf dem Dach",
+							"en": "Fire station with rooftop landing pad"
+						},
+						"description": {
+							"de": "Mit Leitstelle, zwei Stellplätzen und einer Rutschstange mit beweglichem Griff.",
+							"en": "Includes the control room, two garage bays and a fire pole with sliding grip."
+						}
+					}
+				]
+			}
+		},
+		"related": ["brick-police-micro", "brick-police-medi", "brick-police-maxi"],
+		"collections": [
+			{
+				"id": "Helicopters for the landing pad",
+				"refs": ["60411", "60318", "60108", "60281", "60010"]
+			},
+			{
+				"id": "Vehicles for the garages",
+				"refs": ["60412", "60319", "60374", "60393"]
+			},
+			{
+				"id": "The inspiration",
+				"refs": ["60414"]
+			}
+		]
+	},
+	{
+		"id": "brick-volcano-truck",
+		"name": {
+			"de": "Mobile Einsatzzentrale",
+			"en": "Mobile Operations Center"
+		},
+		"description": {
+			"de": "Mit Labor, Ladekran und kleinem Kipper geht es bis an den Rand des Vulkans.",
+			"en": "Take a mobile laboratory, a crane and a miniature tipper right to the edge of a volcano."
+		},
+		"series": "Volcano Explorer",
+		"designer": "Laurid Bergjohann",
+		"age": 8,
+		"bricks": 1493,
+		"steps": 244,
+		"base": {
+			"id": "brick-volcano-truck",
+			"geometry": {
+				"low": {
+					"url": "/assets/playground/brick-volcano-truck-low.glb",
+					"format": "glb",
+					"revision": "14f4b801e026490d72712f8e660c6b7e077941d43089963766fb6baceb74fa93",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "14f4b801e026490d72712f8e660c6b7e077941d43089963766fb6baceb74fa93",
+						"transferBytes": 5203528,
+						"triangleCount": 1249031,
+						"vertexCount": 1477489,
+						"drawCalls": 450,
+						"materialCount": 29,
+						"decodedGeometryBytes": 55153802,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.03713199868798256, -0.000004999999873689376, -0.2952750027179718],
+							"max": [0.03533608838915825, 0.199982151389122, 0.2946939766407013]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"high": {
+					"url": "/assets/playground/brick-volcano-truck-high.glb",
+					"format": "glb",
+					"revision": "626dd7f5b348bde60f33d1f8d4a6a2d9bd240a9f994f8d811e57495b52763eed",
+					"requirements": {
+						"decoders": ["draco"],
+						"extensions": ["KHR_draco_mesh_compression"]
+					},
+					"costs": {
+						"sha256": "626dd7f5b348bde60f33d1f8d4a6a2d9bd240a9f994f8d811e57495b52763eed",
+						"transferBytes": 11298180,
+						"triangleCount": 2822714,
+						"vertexCount": 3247802,
+						"drawCalls": 450,
+						"materialCount": 29,
+						"decodedGeometryBytes": 121934284,
+						"estimatedTextureBytes": 1366,
+						"textures": [
+							{
+								"width": 256,
+								"height": 1,
+								"bytes": 858,
+								"mimeType": "image/png",
+								"slots": ["occlusionTexture"],
+								"estimatedGpuBytes": 1366
+							}
+						],
+						"bounds": {
+							"min": [-0.03713199868798256, -0.000004999999873689376, -0.2952750027179718],
+							"max": [0.03533608838915825, 0.199982151389122, 0.2946939766407013]
+						},
+						"extensions": [
+							"KHR_draco_mesh_compression",
+							"KHR_materials_ior",
+							"KHR_materials_transmission",
+							"KHR_materials_volume"
+						],
+						"method": "Scene triangles, vertices and draw calls include instances. Texture GPU bytes estimate RGBA8 plus mipmaps; they are not device measurements."
+					}
+				},
+				"bounds": {
+					"min": [-0.03715249266898277, 0, -0.29529516755096585],
+					"max": [0.03715249266898277, 0.20000106000000004, 0.29529516755096585]
+				},
+				"revision": "daaba5f6915811f17aa39758c103898a9757fa9bce3a6f8065a3863d8dfd030b",
+				"status": "provisional-shared-frame"
+			},
+			"modelSequence": {
+				"steps": 244
+			},
+			"hdr": "/assets/playground/brick-studio.hdr",
+			"environmentOptions": {
+				"placement": {
+					"position": [0.287, 0, -0.12],
+					"rotation": [0, -1.24, 0],
+					"portrait": {
+						"position": [0.163, 0, 0.205],
+						"rotation": [0, -0.29, 0]
+					}
+				},
+				"surfaceVisibility": "auto",
+				"softBackgroundBelow": true,
+				"splitSections": "keep"
+			},
+			"camera": {
+				"azimuth": 65,
+				"elevation": 25
+			},
+			"carouselView": {
+				"azimuth": 65,
+				"elevation": 0
+			},
+			"fallbackImage": "/assets/playground/brick-volcano-truck-poster.webp",
+			"fallbackImageSize": [1024, 1024]
+		},
+		"assemblyView": {
+			"azimuth": 75,
+			"elevation": 30
+		},
+		"downloads": {
+			"pdf": "/assets/assembly/brick-volcano-truck.pdf",
+			"csv": "/assets/assembly/brick-volcano-truck.csv",
+			"xml": "/assets/assembly/brick-volcano-truck.xml"
+		},
+		"media": [
+			{
+				"id": "brick-volcano-truck-studio",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-studio-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Studioansicht",
+					"en": "Studio view"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Studioansicht",
+					"en": "Side view of the complete tractor and laboratory trailer."
+				}
+			},
+			{
+				"id": "brick-volcano-truck-utensils",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-utensils.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-utensils-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Ausrüstung und Zubehör",
+					"en": "Equipment and accessories"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Ausrüstung und Zubehör",
+					"en": "Tractor, trailer, open laboratory, cargo and small research vehicle arranged side by side."
+				}
+			},
+			{
+				"id": "brick-volcano-truck-truck",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-truck.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-truck-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Zugmaschine",
+					"en": "Tractor unit"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Zugmaschine",
+					"en": "The six-wheel tractor lifting a crate of cylinders with its yellow crane."
+				}
+			},
+			{
+				"id": "brick-volcano-truck-cockpit",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-cockpit.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-cockpit-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Blick ins Fahrerhaus",
+					"en": "Cab interior"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Blick ins Fahrerhaus",
+					"en": "View down into the tractor cab with the roof removed and two blue seats."
+				}
+			},
+			{
+				"id": "brick-volcano-truck-trailer",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-trailer.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-trailer-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Dreiachsiger Auflieger",
+					"en": "Three-axle trailer"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Dreiachsiger Auflieger",
+					"en": "Empty three-axle trailer beside its cargo, including cylinders and an orange rock."
+				}
+			},
+			{
+				"id": "brick-volcano-truck-container1",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-container1.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-container1-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Im mobilen Labor",
+					"en": "Inside the mobile laboratory"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Im mobilen Labor",
+					"en": "Open side of the lab with two yellow chairs, two desks and six screens."
+				}
+			},
+			{
+				"id": "brick-volcano-truck-container2",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-container2.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-container2-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Forschungsmodul",
+					"en": "Research module"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Forschungsmodul",
+					"en": "Detached laboratory module with the rear ramp lowered and the side wall closed."
+				}
+			},
+			{
+				"id": "brick-volcano-truck-beds",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-beds.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-beds-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Schlafkojen",
+					"en": "Sleeping quarters"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Schlafkojen",
+					"en": "View through the roof above the sleeping area of the laboratory."
+				}
+			},
+			{
+				"id": "brick-volcano-truck-garage",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-garage.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-garage-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Heckgarage",
+					"en": "Rear garage"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Heckgarage",
+					"en": "The open rear garage with the small research vehicle ready to drive down the ramp."
+				}
+			},
+			{
+				"id": "brick-volcano-truck-car",
+				"kind": "image",
+				"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-car.webp",
+				"thumbnail": "/assets/playground/brick-volcano-truck-photo-car-thumb.webp",
+				"fit": "contain",
+				"label": {
+					"de": "Kipper",
+					"en": "Tipper vehicle"
+				},
+				"alt": {
+					"de": "Mobile Einsatzzentrale · Kipper",
+					"en": "Small research vehicle carrying a translucent orange volcanic boulder in its grey tipping bed."
+				}
+			}
+		],
+		"editorial": {
+			"headline": {
+				"de": "Mit dem Labor zum Vulkan",
+				"en": "A field lab on the move"
+			},
+			"paragraphs": {
+				"de": [
+					"Über Nacht hat sich eine neue Erdspalte geöffnet. Fahr das Labor bis an den Rand des Aschefelds, lade die Vorräte ab und such einen Platz für das Lager.",
+					"Das Labor kann auf dem Auflieger bleiben oder frei stehen. Öffne die Seitenwand, um an die Instrumente zu kommen. Durch die Heckklappe fährt der kleine Kipper zur ersten Probenentnahme."
+				],
+				"en": [
+					"A new fissure has opened overnight. Take the laboratory to the edge of the ash field, unload the supplies and decide where to set up camp.",
+					"The lab can stay on the trailer or stand on its own. Open the side to reach the instruments, then send the little tipper out through the back to collect a sample."
+				]
+			},
+			"panorama": {
+				"src": "/assets/playground/brick-volcano-truck/field-base.webp",
+				"alt": {
+					"de": "Langer grüner Sattelzug mit Forschungslabor am Vulkan",
+					"en": "Lime-green tractor and mobile laboratory trailer on volcanic gravel with a distant eruption to the left."
+				},
+				"width": 1962,
+				"height": 801
+			},
+			"articles": [
+				{
+					"id": "crane",
+					"headline": {
+						"de": "Mit dem Kran abladen",
+						"en": "Unload with the crane"
+					},
+					"image": {
+						"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-truck.webp",
+						"alt": {
+							"de": "Ausgeschwenkter gelber Ladekran hinter dem Fahrerhaus",
+							"en": "The six-wheel tractor lifting a crate of cylinders with its yellow crane."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Schwenk den Kran hinter der Kabine hervor und setz die Gasflaschen neben dem Lkw ab. Unter dem abnehmbaren Dach ist Platz für zwei Fahrer. Direkt dahinter liegt die Schlafkabine.",
+						"en": "Swing the crane out from behind the cab and lower the cylinders beside the truck. Lift the roof to seat two drivers, with a sleeper cab just behind them."
+					}
+				},
+				{
+					"id": "trailer",
+					"headline": {
+						"de": "Den Auflieger beladen",
+						"en": "Pack the trailer"
+					},
+					"image": {
+						"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-trailer.webp",
+						"alt": {
+							"de": "Dreiachsiger Auflieger mit Ladung auf der erhöhten Plattform",
+							"en": "Empty three-axle trailer beside its cargo, including cylinders and an orange rock."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Der dreiachsige Auflieger trägt das Labor. Verteile die drei Ladungen so auf dem erhöhten Deck, dass die Mannschaft zuerst an Gasflaschen und Vorräte kommt.",
+						"en": "The three-axle trailer carries the laboratory. Arrange the three loads on the raised deck so the crew can reach the cylinders and supplies first."
+					}
+				},
+				{
+					"id": "module",
+					"headline": {
+						"de": "Das Lager aufschlagen",
+						"en": "Set up camp"
+					},
+					"image": {
+						"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-container2.webp",
+						"alt": {
+							"de": "Abgesetztes Labor neben der Zugmaschine",
+							"en": "Detached laboratory module with the rear ramp lowered and the side wall closed."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Noppen halten das Labor auf dem Auflieger. Heb das Modul herunter und lass es als Forschungsstation stehen, während die Zugmaschine Nachschub holt.",
+						"en": "The lab locks onto the trailer with studs. Lift the module off to leave a field station behind while the tractor heads back for supplies."
+					}
+				},
+				{
+					"id": "control",
+					"headline": {
+						"de": "Das Labor öffnen",
+						"en": "Open the lab"
+					},
+					"image": {
+						"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-container1.webp",
+						"alt": {
+							"de": "Geöffnetes Labormodul mit zwei Arbeitsplätzen und Schlafkojen",
+							"en": "Open side of the lab with two yellow chairs, two desks and six screens."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Klapp die lange Seitenwand nach oben, um an beide Arbeitsplätze zu kommen. Behalte Erdstöße und Temperatur im Blick, während die nächste Schicht in den beiden Kojen vorne schläft.",
+						"en": "Fold the long wall up and over to reach both workstations. Watch the seismic readings and temperature while the next shift rests in the two bunks at the front."
+					}
+				},
+				{
+					"id": "garage",
+					"headline": {
+						"de": "Die Rampe herunterklappen",
+						"en": "Lower the ramp"
+					},
+					"image": {
+						"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-garage.webp",
+						"alt": {
+							"de": "Geöffnete Heckgarage mit ausgeklappter Rampe",
+							"en": "The open rear garage with the small research vehicle ready to drive down the ramp."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Die Heckklappe dient als Rampe. Der kleine Forschungswagen kann sowohl vom Auflieger als auch aus dem abgestellten Labor herausfahren.",
+						"en": "Drop the rear door to make a ramp. The research vehicle can roll out whether the laboratory is on the trailer or standing on the ground."
+					}
+				},
+				{
+					"id": "sample",
+					"headline": {
+						"de": "Die Probe auskippen",
+						"en": "Tip out the sample"
+					},
+					"image": {
+						"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-car.webp",
+						"alt": {
+							"de": "Kleines Forschungsfahrzeug mit angehobener Kippmulde",
+							"en": "Small research vehicle carrying a translucent orange volcanic boulder in its grey tipping bed."
+						},
+						"width": 1600,
+						"height": 1200
+					},
+					"text": {
+						"de": "Mit dem kleinen Kipper kommst du zwischen Felsen, wo der Lkw nicht mehr durchpasst. Lade einen Vulkanbrocken auf, fahr zum Labor zurück und kipp die Mulde zum Abladen an.",
+						"en": "Take the small vehicle between the rocks where the truck cannot follow. Load a volcanic boulder, drive back to the lab and tip the bed to unload it."
+					}
+				}
+			],
+			"included": {
+				"image": {
+					"src": "/assets/playground/brick-volcano-truck/volcano-explorer-truck-utensils.webp",
+					"alt": {
+						"de": "Mobile Einsatzzentrale mit Zubehör",
+						"en": "Tractor, trailer, open laboratory, cargo and small research vehicle arranged side by side."
+					},
+					"width": 1600,
+					"height": 1200
+				},
+				"items": [
+					{
+						"id": "tractor",
+						"quantity": 1,
+						"title": {
+							"de": "6×6-Zugmaschine",
+							"en": "6×6 tractor"
+						},
+						"description": {
+							"de": "Mit Ladekran und Schlafkabine",
+							"en": "With a crane and sleeper cab"
+						}
+					},
+					{
+						"id": "trailer",
+						"quantity": 1,
+						"title": {
+							"de": "Dreiachsiger Auflieger",
+							"en": "Three-axle trailer"
+						}
+					},
+					{
+						"id": "lab",
+						"quantity": 1,
+						"title": {
+							"de": "Abnehmbares Labor",
+							"en": "Detachable laboratory"
+						},
+						"description": {
+							"de": "Mit zwei Schlafkojen und Heckgarage",
+							"en": "With two bunks and a rear garage"
+						}
+					},
+					{
+						"id": "tipper",
+						"quantity": 1,
+						"title": {
+							"de": "Forschungsfahrzeug mit Kippmulde",
+							"en": "Research vehicle with tipping bed"
+						}
+					},
+					{
+						"id": "cargo",
+						"quantity": 3,
+						"title": {
+							"de": "Ladungseinheiten",
+							"en": "Cargo units"
+						},
+						"description": {
+							"de": "Gasflaschen, Vorräte und Vulkangestein",
+							"en": "Cylinders, supplies and a volcanic rock"
+						}
+					},
+					{
+						"id": "radios",
+						"quantity": 3,
+						"title": {
+							"de": "Funkgeräte",
+							"en": "Radios"
+						}
+					},
+					{
+						"id": "tools",
+						"title": {
+							"de": "Metalldetektor, Presslufthammer und Handwerkzeuge",
+							"en": "Metal detector, jackhammer and hand tools"
+						}
+					}
+				]
+			}
+		},
+		"related": ["brick-volcano-atv", "brick-police-maxi", "brick-firestation"],
+		"collections": [
+			{
+				"id": "Meet the expedition crew",
+				"refs": ["cty0693", "cty0681", "cty0690", "cty0685", "cty0695", "cty0694"]
+			},
+			{
+				"id": "Optional sticker sheets",
+				"refs": ["60124stk01b", "60122stk01", "60125stk01", "60121stk01"]
+			},
+			{
+				"id": "Expand the expedition",
+				"refs": ["60124", "60121", "60125", "60122", "60161"]
+			}
+		]
+	}
+]

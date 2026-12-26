@@ -11,7 +11,7 @@
 	"california": {
 		"index": 1,
 		"size": 6,
-		"bakedYaw": -0.85,
+		"bakedYaw": -1.12,
 		"offset": [
 			0,
 			0
@@ -20,7 +20,7 @@
 	"porsche": {
 		"index": 2,
 		"size": 7,
-		"bakedYaw": 1.23,
+		"bakedYaw": 1.01,
 		"offset": [
 			0,
 			0
@@ -29,7 +29,7 @@
 	"joker": {
 		"index": 3,
 		"size": 0.245,
-		"bakedYaw": -0.27,
+		"bakedYaw": 0.13,
 		"offset": [
 			0,
 			0
@@ -56,7 +56,7 @@
 	"ix": {
 		"index": 6,
 		"size": 0.407,
-		"bakedYaw": -0.17,
+		"bakedYaw": -0.14,
 		"offset": [
 			0,
 			0
@@ -65,7 +65,7 @@
 	"transmitter": {
 		"index": 7,
 		"size": 0.36,
-		"bakedYaw": 0.32,
+		"bakedYaw": 0,
 		"offset": [
 			0,
 			0

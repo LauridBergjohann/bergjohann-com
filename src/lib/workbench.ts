@@ -1,19 +1,6 @@
 import type { SpatialScene } from '@spatial-elements/sveltekit';
-import { deskResource } from './spatialResources.js';
+import { benchResource, deskResource } from './spatialResources.js';
 import type { CardItem } from '@page-sections/core';
-
-const resource = (id: string) => ({
-	url: '/assets/model-making/' + id + '.glb',
-	format: 'glb' as const,
-	revision: 'bench-3',
-	requirements: {
-		decoders: ['draco'] as const,
-		extensions: [
-			'KHR_draco_mesh_compression',
-			...(['studio', 'lamp'].includes(id) ? ['KHR_materials_unlit'] : [])
-		]
-	}
-});
 
 export function workbenchScene(
 	title: string,
@@ -22,7 +9,11 @@ export function workbenchScene(
 	bricks: SpatialScene
 ): SpatialScene {
 	const hdr = bricks.environment.hdr!;
-	const model = (id: string, title: string, file = resource(id)) => {
+	const model = (
+		id: Parameters<typeof benchResource>[0] | 'transmitter' | 'bricks',
+		title: string
+	) => {
+		const file = id === 'transmitter' || id === 'bricks' ? deskResource(id) : benchResource(id);
 		return { id, title, kind: 'object' as const, hdr, geometry: { low: file, high: file } };
 	};
 	function link(id: string, object: SpatialScene['placements'][number]['object']) {
@@ -58,7 +49,7 @@ export function workbenchScene(
 			taskLights: true,
 			intensity: 0.38,
 			exposure: 0.94,
-			objects: [{ resource: resource('studio'), castShadow: true, receiveShadow: true }],
+			objects: [{ resource: benchResource('studio') }],
 			surface: {
 				...bricks.environment.surface,
 				position: [0, 0, 0.237],
@@ -93,7 +84,7 @@ export function workbenchScene(
 				rotation: [0, -0.19, 0]
 			},
 			{
-				...link('brick-design', model('bricks', 'Brick Design', deskResource('bricks'))),
+				...link('brick-design', model('bricks', 'Brick Design')),
 				position: [0.262, 0.0025, 0.071],
 				rotation: [0, -0.27, 0],
 				restOnSurface: true
@@ -111,12 +102,13 @@ export function workbenchScene(
 			},
 			{
 				id: 'transmitter',
-				object: model('transmitter', title, deskResource('transmitter')),
+				object: model('transmitter', title),
 				href: null,
 				restOnSurface: true,
-				position: [0.215, 0.235, -0.312],
+				position: [0.241, 0.235, -0.312],
 				rotation: [0, -0.24, 0],
-				scale: 0.91
+				scale: 0.72,
+				portrait: { position: [0.215, 0.235, -0.312], scale: 0.91 }
 			},
 			{
 				id: 'lamp',

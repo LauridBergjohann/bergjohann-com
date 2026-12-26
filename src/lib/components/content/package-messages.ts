@@ -19,6 +19,30 @@ export function translatePackageHtml(html: string, messages: PackageMessages) {
 			'aria-label="' + source + '"',
 			'aria-label="' + escapeAttribute(messages[key]) + '"'
 		);
+	if (html.includes('data-spatial-assembly-controls')) {
+		const a = messages.assembly;
+		html = html
+			.replaceAll(
+				'aria-label="Previous building step"',
+				'aria-label="' + escapeAttribute(a.backLabel) + '"'
+			)
+			.replaceAll(
+				'aria-label="Next building step"',
+				'aria-label="' + escapeAttribute(a.nextLabel) + '"'
+			)
+			.replaceAll('aria-label="Building step"', 'aria-label="' + escapeAttribute(a.step) + '"')
+			.replaceAll(
+				'aria-valuetext="Assembly overview"',
+				'aria-valuetext="' + escapeAttribute(a.overview) + '"'
+			)
+			.replaceAll(': building steps"', ' · ' + escapeAttribute(a.steps) + '"')
+			.replaceAll('>Previous</span>', '>' + escapeAttribute(a.previous) + '</span>')
+			.replaceAll('>Next</span>', '>' + escapeAttribute(a.next) + '</span>')
+			.replaceAll(
+				'The building controls become available with the interactive 3D view.',
+				escapeAttribute(a.hint)
+			);
+	}
 	return html.replace(
 		/aria-label="Show pages in ([^"]*)"/g,
 		(_, title: string) =>

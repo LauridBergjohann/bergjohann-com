@@ -6,14 +6,10 @@
 		spatialHeroFrom
 	} from '@spatial-elements/sveltekit';
 	import type { PageProps } from './$types';
-	import { withDeskBricks } from '#lib/home.js';
-	import { untrack } from 'svelte';
+	import { spatialPage } from '#lib/spatialPage.svelte.js';
 	let { data: routeData }: PageProps = $props();
-	// During teardown the stage can still read getters after Kit switches the route props.
-	let data = $state.raw(untrack(() => routeData));
-	$effect.pre(() => {
-		if (routeData?.workbench) data = routeData;
-	});
+	const readPage = spatialPage(() => routeData, 'grid');
+	const data = $derived(readPage());
 
 	import { pathFor } from '#lib/i18n/locale.js';
 	const origin = 'https://bergjohann.com';
@@ -34,18 +30,19 @@
 <ContentPage
 	breadcrumbHomeHref={data.messages.links.home}
 	breadcrumbHomeLabel={data.messages.navigation.home}
-	hdr={data.workbench.environment.hdr!}
+	hdr={data.scene.environment.hdr!}
 	page={{ title: data.title, breadcrumbs: [{ label: data.title }] }}
 >
 	<SpatialHeroSection
 		section={{ id: 'model-making-intro', title: data.title, headingLevel: 1 }}
-		{...spatialHeroFrom(data.workbench)}
+		{...spatialHeroFrom(data.scene)}
+		height={{ viewportFraction: 0.82, maxPx: 1024 }}
 		showBreadcrumbs
 		highlight
 		overlayTone="auto"
-		darkFallbackImage={data.workbench.darkFallbackImage}
+		overlay="none"
+		darkFallbackImage={data.scene.darkFallbackImage}
 		darkPortraitFallbackImage="/assets/model-making/night-tall.webp"
-		preloadScenes={[withDeskBricks(data.bricks)]}
 		scrollIndicatorLabel={data.grid.title}
 	/>
 	<SpatialCardGridSection
@@ -62,15 +59,3 @@
 		mediaAspect="3/2"
 	/>
 </ContentPage>
-
-<style>
-	/* Keep the title legible without washing the entire upper tool wall in white. */
-	:global(body:has(#model-making-intro) .spatial-hero.withTrail .shade::before) {
-		mask-image: radial-gradient(ellipse 34% 100% at 50% 0, black 8%, transparent);
-	}
-	@media (max-width: 760px) {
-		:global(body:has(#model-making-intro) .spatial-hero.withTrail .shade::before) {
-			mask-image: radial-gradient(ellipse 260px 100% at 50% 0, black 8%, transparent);
-		}
-	}
-</style>

@@ -91,7 +91,7 @@ export async function wall(night) {
 		fill(
 			'wall',
 			night
-				? ['#0b1421', '#142438', '#253654', '#111c2c']
+				? ['#212225', '#313339', '#44464b', '#292c30']
 				: ['#e3d8cd', '#e4cfc0', '#ebd8c8', '#b19680']
 		) + rect(0, 0, 3820, 2650, 'url(#wall)');
 	const shadow = (x, y, w, h) => soft(rect(x - 15, y + 17, w, h, '#120907', 7), 12);
@@ -142,7 +142,7 @@ export async function wall(night) {
 		'<g opacity=".43">' +
 		shadow(3312, 1280, 461, 476) +
 		shadow(3430, 1100, 400, 55) +
-		[-0.34, 0, 0.34].map((x) => shadow(2640 + 1000 * x, 1083, 319, 200)).join('') +
+		[-348, 0, 348].map((x) => shadow(2603 + x, 1123, 324, 203)).join('') +
 		'</g>';
 	bg +=
 		glow(2650, 1800, 1270, 160, 'ao') +

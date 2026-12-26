@@ -40,10 +40,6 @@
 				"color": "transparentToStandard",
 				"size": "full"
 			},
-			"introduction": {
-				"de": "Mit Spatial Elements bringe ich interaktive 3D-Modelle in SvelteKit auf die Seite. Besucher können ein Produkt drehen, einzelne Teile auswählen und beim Lesen der Anleitung direkt am Modell mitverfolgen, wie es funktioniert. Das Paket verbindet Page Sections mit three.js.",
-				"en": "I built Spatial Elements to bring interactive 3D models into SvelteKit pages. Readers can turn a product, select a part and see how it works as they read the instructions. The package connects Page Sections with three.js."
-			},
 			"actions": [
 				{
 					"label": {
@@ -100,6 +96,106 @@
 						"en": "The trailer could not be loaded."
 					}
 				}
+			},
+			"lead": {
+				"blocks": [
+					{
+						"type": "paragraph",
+						"text": [
+							{
+								"type": "text",
+								"text": {
+									"de": "Mit ",
+									"en": "I use "
+								}
+							},
+							{
+								"type": "link",
+								"text": "Spatial Elements",
+								"href": "https://spatial-elements.bergjohann.com/"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " entwickle ich interaktive 3D-Erlebnisse für ",
+									"en": " to build interactive 3D experiences for "
+								}
+							},
+							{
+								"type": "link",
+								"text": "SvelteKit",
+								"href": "https://svelte.dev/"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": ". Ob Produktpräsentationen, virtuelle Rundgänge oder Schritt-für-Schritt-Bauanleitungen – das Framework verbindet klassische Webinhalte mit interaktiven 3D-Szenen auf Basis von ",
+									"en": ". From product showcases and virtual tours to step-by-step building instructions, the framework combines traditional web content with interactive 3D scenes built on "
+								}
+							},
+							{
+								"type": "link",
+								"text": "Page Sections",
+								"href": "https://page-sections.bergjohann.com/"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " und ",
+									"en": " and "
+								}
+							},
+							{
+								"type": "link",
+								"text": "Three.js",
+								"href": "https://threejs.org/"
+							},
+							{
+								"type": "text",
+								"text": "."
+							}
+						]
+					},
+					{
+						"type": "paragraph",
+						"text": [
+							{
+								"type": "text",
+								"text": {
+									"de": "Auf dieser Website nutze ich das Paket z. B. für die ",
+									"en": "On this site, I use the package for the "
+								}
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "Szene in der Werkstatt",
+									"en": "workshop scene"
+								},
+								"href": "/workshop"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " und die ",
+									"en": " and the "
+								}
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "Detailseiten der Brick-Designs",
+									"en": "detail pages for my brick designs"
+								},
+								"href": "/model-making/brick-design"
+							},
+							{
+								"type": "text",
+								"text": "."
+							}
+						]
+					}
+				]
 			}
 		},
 		{

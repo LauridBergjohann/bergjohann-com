@@ -55,9 +55,9 @@
 				"de": "Hier findest du meine beruflichen Stationen, Projekte, Veröffentlichungen und Ausbildung. Über die Kategorien kannst du auswählen, was dich interessiert. Die einzelnen Einträge erzählen mehr über die Aufgaben und Erfahrungen dahinter."
 			},
 			"layout": "wide",
-			"spacing": "tight",
+			"spacing": "normal",
 			"background": {
-				"color": "transparentToMuted",
+				"color": "muted",
 				"size": "full"
 			},
 			"locale": {

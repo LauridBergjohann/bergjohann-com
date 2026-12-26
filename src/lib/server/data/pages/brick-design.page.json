@@ -17,22 +17,18 @@
 		{
 			"id": "brick-design-intro",
 			"title": {
-				"de": "Brick-Design",
-				"en": "Brick design"
+				"de": "Schritt für Schritt",
+				"en": "One step at a time"
 			},
 			"headline": {
-				"de": "Brick-Design",
-				"en": "Brick design"
+				"de": "Schritt für Schritt",
+				"en": "One step at a time"
 			},
-			"eyebrow": {
-				"de": "Modellbau mit LEGO® Steinen",
-				"en": "Model making with LEGO® bricks"
-			},
-			"headingLevel": 1,
+			"headingLevel": 2,
 			"headingSize": "l",
 			"background": {
-				"color": "transparent",
-				"size": "full"
+				"color": "muted",
+				"size": "standard"
 			},
 			"type": "richText",
 			"layout": "narrow",
@@ -41,8 +37,8 @@
 				{
 					"type": "paragraph",
 					"text": {
-						"de": "Wie lässt sich eine runde Form mit eckigen Steinen nachbauen? Hier zeige ich meine eigenen Entwürfe aus LEGO® Steinen und die Bautechniken, die ich dafür verwende. Mit den Schritt-für-Schritt-Anleitungen kannst du die Modelle selbst nachbauen.",
-						"en": "How do you build a curve out of rectangular bricks? Here I’ll share my own LEGO® brick designs and the techniques behind them. Step-by-step instructions will help you build the models yourself."
+						"de": "Wähle ein Modell, dreh es in alle Richtungen und bau es Schritt für Schritt nach. In der Teileliste siehst du, wo jeder Stein verbaut ist. Die Bauanleitung gibt es auch als PDF.",
+						"en": "Pick a model, turn it around and build along one step at a time. The parts list shows exactly where each piece goes. You can also download the instructions as a PDF."
 					}
 				}
 			]

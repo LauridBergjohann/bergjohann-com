@@ -40,10 +40,6 @@
 				"color": "transparentToStandard",
 				"size": "full"
 			},
-			"introduction": {
-				"de": "Page Sections ist meine Sammlung wiederverwendbarer Seitenabschnitte für Svelte. Auf dieser Website nutze ich sie zum Beispiel für die Zeitachse in meinem Werdegang und die Dokumentvorschau meiner Veröffentlichungen. Alle Abschnitte verwenden dasselbe Raster und passen sich an Bildschirmgröße und Farbschema an.",
-				"en": "Page Sections is my collection of reusable page sections for Svelte. On this site I use it for my career timeline and the document previews on my publications page. All sections share a grid and adapt to the screen size and colour scheme."
-			},
 			"image": {
 				"src": "/images/projects/page-sections.webp",
 				"alt": {
@@ -80,7 +76,70 @@
 					"variant": "secondary"
 				}
 			],
-			"textBackground": false
+			"textBackground": false,
+			"lead": {
+				"blocks": [
+					{
+						"type": "paragraph",
+						"text": [
+							{
+								"type": "link",
+								"text": "Page Sections",
+								"href": "https://page-sections.bergjohann.com/"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " ist meine Sammlung wiederverwendbarer Seitenabschnitte für ",
+									"en": " is my collection of reusable page sections for "
+								}
+							},
+							{
+								"type": "link",
+								"text": "Svelte",
+								"href": "https://svelte.dev/"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": ". Auf dieser Website nutze ich sie zum Beispiel für die Zeitachse in meinem ",
+									"en": ". On this site, for example, I use them for my "
+								}
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "Werdegang",
+									"en": "career timeline"
+								},
+								"href": "/about/career"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " und die Dokumentvorschau meiner ",
+									"en": " and the document previews on my "
+								}
+							},
+							{
+								"type": "link",
+								"text": {
+									"de": "Veröffentlichungen",
+									"en": "publications page"
+								},
+								"href": "/about/publications"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": ". Alle Abschnitte verwenden dasselbe Raster und passen sich an Bildschirmgröße und Farbschema an.",
+									"en": ". All sections share the same grid and adapt to the screen size and colour scheme."
+								}
+							}
+						]
+					}
+				]
+			}
 		},
 		{
 			"type": "cardGrid",

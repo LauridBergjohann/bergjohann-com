@@ -58,8 +58,18 @@ export const handle: Handle = async ({ event, resolve }) => {
 		? first
 		: languageFromHeader(event.request.headers.get('accept-language'));
 	const response = await resolve(event, {
-		transformPageChunk: ({ html }) =>
-			translatePackageHtml(html.replace('%lang%', locale), getMessages(locale).components)
+		transformPageChunk: ({ html }) => {
+			// Spatial Elements uses the base path for the detail breadcrumb.
+			if (
+				event.route.id?.includes('/[making=making]') ||
+				event.route.id?.includes('/[workshop=workshop]')
+			) {
+				html = html
+					.replace('<main ', '<main lang="' + locale + '" ')
+					.replace(/(<li class="home[^"]*"><a href=")(?:\.\.\/)+(")/g, '$1/' + locale + '$2');
+			}
+			return translatePackageHtml(html.replace('%lang%', locale), getMessages(locale).components);
+		}
 	});
 	if (localized) {
 		response.headers.set('content-language', locale);

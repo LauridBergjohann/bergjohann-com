@@ -10,7 +10,7 @@ test('the Porsche opens one localized introduction immediately before the timeli
 	const canvas = page.locator('.spatial-hero canvas.loaded');
 	await expect(canvas).toBeVisible({ timeout: 45000 });
 	await canvas.screenshot();
-	await page.mouse.click(465, 681);
+	await page.mouse.click(510, 657);
 	await expect(page).toHaveURL(de);
 	const hero = page.locator('[data-spatial-hero]');
 	for (const [title, job] of [
@@ -59,7 +59,21 @@ test('spatial posters never expose substitute navigation', async ({ browser, bas
 			await page.goto(route);
 			const hero = page.locator('[data-spatial-hero]');
 			await expect(hero).toHaveCount(1);
-			await expect(hero.locator('a')).toHaveCount(0);
+			// The desk introduction contains ordinary editorial links in both modes.
+			await expect(hero.locator('a:not(#welcome a)')).toHaveCount(0);
+			if (route === '/de') {
+				const links = hero.locator('#welcome a');
+				expect(
+					await links.evaluateAll((items) => items.map((a) => a.getAttribute('href')))
+				).toEqual([
+					'/de/software',
+					'/de/software',
+					'/de/modellbau',
+					'/de/software',
+					'/de/werkstatt',
+					'/de/blog'
+				]);
+			}
 			await expect(hero.locator('.poster,picture')).toBeVisible();
 		}
 		await expect(page.locator('h1')).toHaveText('Werdegang');

@@ -7,19 +7,32 @@
 	},
 	"title": "VW T3 California",
 	"description": {
-		"de": "Mein VW T3 California und die Arbeit an meinem Campingbus.",
-		"en": "My VW T3 California and the work I do on my camper van."
+		"de": "Mein grün-weißer VW T3 California von 1989 mit Westfalia-Hochdach, Küchenzeile und zwei Schlafebenen.",
+		"en": "My green and white 1989 VW T3 California with a Westfalia high roof, a kitchenette and two sleeping levels."
 	},
 	"sections": [
 		{
-			"id": "vw-t3-california-intro",
+			"type": "heading",
+			"id": "overview",
 			"title": "VW T3 California",
 			"headline": "VW T3 California",
+			"headingLevel": 1
+		},
+		{
+			"id": "vw-t3-california-intro",
+			"title": {
+				"de": "Ein Blick in den Bus",
+				"en": "Inside the camper"
+			},
+			"headline": {
+				"de": "Ein Blick in den Bus",
+				"en": "Inside the camper"
+			},
 			"eyebrow": {
 				"de": "Aus meiner Werkstatt",
 				"en": "From my workshop"
 			},
-			"headingLevel": 1,
+			"headingLevel": 2,
 			"headingSize": "l",
 			"background": {
 				"color": "transparent",
@@ -32,8 +45,8 @@
 				{
 					"type": "paragraph",
 					"text": {
-						"de": "Hier stelle ich dir meinen VW T3 California vor. Ich zeige, wie der Bus innen ausgebaut ist und welche Details sich unterwegs bewähren. Wenn eine Reparatur ansteht, nehme ich dich mit in die Werkstatt und zeige, wie ich sie angehe.",
-						"en": "Meet my VW T3 California. I’ll show you around the camper and point out the details that make a difference on the road. When something needs fixing, I’ll take you into the workshop and walk you through the repair."
+						"de": "Durch die Schiebetür blickst du direkt auf die Küchenzeile. Unter der dunklen Arbeitsplatte sitzt der Kühlschrank. Dahinter, neben der Rückbank, reicht der Schrank bis unters Dach.",
+						"en": "The sliding door opens onto the kitchenette. The fridge sits under the dark worktop. Behind it, beside the rear bench, a tall cupboard reaches up to the roof."
 					}
 				}
 			]

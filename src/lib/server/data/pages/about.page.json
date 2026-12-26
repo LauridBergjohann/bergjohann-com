@@ -168,19 +168,99 @@
 		},
 		{
 			"id": "about-approach",
-			"type": "features",
+			"type": "richText",
 			"title": {
 				"de": "Mein Blick auf Software",
 				"en": "My approach to software"
 			},
 			"headline": {
-				"de": "Wie ich an Software herangehe.",
-				"en": "How I approach software."
+				"de": "Was mich an Software begeistert.",
+				"en": "What excites me about software."
 			},
 			"headingLevel": 2,
 			"headingSize": "m",
 			"layout": "wide",
 			"spacing": "normal",
+			"background": {
+				"color": "muted",
+				"size": "full"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": [
+						{
+							"type": "text",
+							"text": {
+								"de": "Ob beim ",
+								"en": "Whether I’m "
+							}
+						},
+						{
+							"type": "link",
+							"text": {
+								"de": "Entwickeln einer Anwendung",
+								"en": "developing an application"
+							},
+							"href": "/software"
+						},
+						{
+							"type": "text",
+							"text": {
+								"de": ", beim ",
+								"en": ", "
+							}
+						},
+						{
+							"type": "link",
+							"text": {
+								"de": "Konstruieren eines Modells",
+								"en": "designing a model"
+							},
+							"href": "/model-making"
+						},
+						{
+							"type": "text",
+							"text": {
+								"de": " oder beim ",
+								"en": " or "
+							}
+						},
+						{
+							"type": "link",
+							"text": {
+								"de": "Schrauben an meinem alten VW-Bus",
+								"en": "tinkering with my old VW camper"
+							},
+							"href": "/workshop"
+						},
+						{
+							"type": "text",
+							"text": {
+								"de": " – am Anfang steht meist die Neugier, wie etwas funktioniert und ob es sich noch ein bisschen besser machen lässt.",
+								"en": ", I usually start out wondering how something works and whether I can make it work a little better."
+							}
+						}
+					]
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "An der Softwareentwicklung begeistert mich besonders, dass sie technisches Verständnis, Kreativität und die Zusammenarbeit mit Menschen verbindet.",
+						"en": "What I particularly love about software development is how it brings together technical knowledge, creativity and working with other people."
+					}
+				}
+			]
+		},
+		{
+			"id": "about-focus",
+			"type": "features",
+			"title": {
+				"de": "Mein Blick auf Software",
+				"en": "My approach to software"
+			},
+			"layout": "wide",
+			"spacing": "tight",
 			"background": {
 				"color": "muted",
 				"size": "full"
@@ -196,8 +276,8 @@
 						"en": "UX and interactive 3D"
 					},
 					"description": {
-						"de": "In Konfiguratoren und Konstruktionswerkzeugen geht es mir um direkte Interaktion, klare Rückmeldungen und verständliche Abläufe.",
-						"en": "In configurators and engineering tools, I focus on direct interaction, clear feedback and understandable workflows."
+						"de": "Warum eine komplizierte Anleitung lesen, wenn sich die Funktionsweise direkt am Modell entdecken lässt? Mich fasziniert, wie räumliche Interaktionen komplexe Zusammenhänge verständlich machen können.",
+						"en": "Why read a complicated manual when you can explore the model itself to see how it works? I’m fascinated by how interacting with objects in 3D can make complex relationships easier to understand."
 					}
 				},
 				{
@@ -208,8 +288,8 @@
 						"en": "Platforms and architecture"
 					},
 					"description": {
-						"de": "Ich achte auf klare fachliche Zuständigkeiten, passende Schnittstellen und gemeinsame Abläufe zwischen den Anwendungen.",
-						"en": "I look for clear domain boundaries, suitable interfaces and shared workflows across applications."
+						"de": "Gute Architektur zeigt sich für mich besonders dann, wenn sich Anforderungen ändern. Wie leicht lässt sich eine neue Idee umsetzen? Und wie gut finden sich andere in einer bestehenden Lösung zurecht?",
+						"en": "For me, the real test of good architecture comes when requirements change. How easy is it to put a new idea into practice? How quickly can someone else find their way around an existing solution?"
 					}
 				},
 				{
@@ -220,15 +300,11 @@
 						"en": "Building together"
 					},
 					"description": {
-						"de": "Ich bespreche technische Entscheidungen mit den Teams und lasse Erfahrungen aus der Umsetzung in die Weiterentwicklung einfließen.",
-						"en": "I discuss technical decisions with the teams involved and use lessons from implementation to guide further development."
+						"de": "Am liebsten entstehen Lösungen im Austausch mit anderen. Unterschiedliche Perspektiven, ein gemeinsam entwickelter Prototyp oder eine kritische Rückfrage führen oft zu Ideen, auf die man alleine nie gekommen wäre.",
+						"en": "I love working through problems with other people. A different perspective, a prototype we build together or a challenging question often sparks ideas I’d never have come up with on my own."
 					}
 				}
-			],
-			"introduction": {
-				"de": "Mein Hintergrund reicht von der Elektrotechnik über die Forschung an interaktiven Anwendungen bis zur Entwicklung industrieller Software. Ich habe selbst entwickelt, Teams geleitet und digitale Plattformen mit aufgebaut. Dabei interessiert mich das Zusammenspiel: wie Menschen ein Produkt bedienen, wie die Systeme dahinter zusammenarbeiten und wie Teams es weiterentwickeln.",
-				"en": "My background spans electrical engineering, research into interactive applications and industrial software development. I have worked as a developer, led teams and helped build digital platforms. I’m interested in how it all fits together: how people use a product, how the systems behind it work together and how teams develop it further."
-			}
+			]
 		},
 		{
 			"id": "about-contact",

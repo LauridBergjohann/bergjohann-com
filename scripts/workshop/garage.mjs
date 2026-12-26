@@ -1,29 +1,50 @@
 import { pools } from './pendants.mjs';
-import { PlaneGeometry, CylinderGeometry } from 'three';
-import {
-	add,
-	box,
-	rod,
-	wire,
-	ring,
-	at,
-	pi,
-	silver,
-	steel,
-	contact,
-	texture
-} from '../model-making/geometry.mjs';
+import { plaster, glazing } from './plaster.mjs';
+import { lift } from './lift.mjs';
+import { PlaneGeometry, LatheGeometry, Vector2, TorusGeometry } from 'three';
+import { add, box, rod, wire, at, pi, silver, steel, contact } from '../model-making/geometry.mjs';
 import { graphite, rubber } from './body.mjs';
 import { spanner, pliers, screwdriver, red, yellow, blue, mint } from './tools.mjs';
-import { graphic } from './graphics.mjs';
-import { byte, clamp, weather } from './floor.mjs';
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
-const sharp = createRequire(resolve('package.json'))('sharp');
+import { opaqueGraphic } from './graphics.mjs';
 const oak = '#785239',
 	pale = '#a39d8b',
 	trim = '#32383b',
 	petrol = '#304044';
+
+// A metal pull can span less than one pixel in the focus buffer. Put all
+// five drawers on one continuous, mipmapped front so the seams and highlights
+// are filtered together. The foreground cart keeps its separate hardware.
+async function cabinetTexture() {
+	const bank = (x, paint) =>
+		Array.from(
+			{ length: 5 },
+			(_, i) =>
+				`<g transform="translate(${x},${i * 100})">
+			<rect width="512" height="96" rx="5" fill="${paint}"/>
+			<rect x="14" y="6" width="484" height="36" rx="5" fill="url(#pull)"/>
+			<rect x="15" y="43" width="482" height="7" rx="3" fill="#141b20" opacity=".48"/>
+		</g>`
+		).join('');
+	await opaqueGraphic(
+		'drawers',
+		1024,
+		500,
+		`<defs><linearGradient id="pull" x2="0" y2="1">
+			<stop stop-color="#39454a"/><stop offset=".38" stop-color="#888d8f"/>
+			<stop offset=".62" stop-color="#787e81"/><stop offset="1" stop-color="#30373a"/>
+		</linearGradient></defs>
+		<rect width="1024" height="500" fill="#1b2022"/>
+		${bank(0, petrol)}${bank(512, '#852f23')}`
+	);
+}
+
+function cabinetFront(x, y, z, w, h, redBank = false) {
+	box([x, y, z], [w, h, 40], redBank ? '#852f23' : petrol, 6, 'enamel');
+	const face = new PlaneGeometry(w - 6, h - 6, 2, 6).translate(x, y, z + 24);
+	const uv = face.attributes.uv;
+	for (let i = 0; i < uv.count; i++) uv.setX(i, (redBank ? 0.5 : 0) + uv.getX(i) * 0.5);
+	panel(face, 'drawers');
+}
 
 function drawer(x, y, z, w, h, color) {
 	box([x, y, z], [w, h, 40], color, 6, 'enamel');
@@ -39,9 +60,7 @@ export function cart() {
 				box([0, 47, 0], [68, 102, 40], trim, 8);
 				rod([-37, 0, 0], [37, 0, 0], 13, silver, 'metal');
 			});
-			contact(x, z, 158, 129);
 		}
-	contact(0, 0, 1550, 1000);
 	box([0, 502, 0], [760, 724, 497], trim, 18, 'enamel');
 	box([0, 507, 245], [681, 700, 17], rubber);
 	for (const [h, y] of [
@@ -117,7 +136,6 @@ function bench() {
 	const w = 3080;
 	contact(0, 0, 5300, 1470);
 	box([0, 889, 0], [w, 85, 782], oak, 9, 'wood');
-	for (let i = 0; i < 7; i++) box([0, 860 + i * 9, 391], [w - 12, 2, 2], '#966037');
 	for (const x of [-1460, -765, 765, 1460]) {
 		for (const z of [-319, 319]) box([x, 435, z], [69, 850, 69], trim, 4);
 		box([x, 105, 0], [67, 52, 663], trim);
@@ -125,7 +143,7 @@ function bench() {
 	box([0, 796, 290], [3010, 92, 80], petrol);
 	for (const x of [-1110, 1110]) {
 		box([x, 466, 0], [654, 715, 632], trim, 8);
-		for (let i = 0; i < 5; i++) drawer(x, 190 + i * 135, 318, 602, 128, petrol);
+		cabinetFront(x, 460, 318, 602, 668);
 	}
 	box([0, 1607, -326], [2980, 1192, 61], trim, 14);
 	panel(new PlaneGeometry(2934, 1142, 36, 14).translate(0, 1607, -292), 'pegboard');
@@ -148,7 +166,11 @@ function bench() {
 		rod([-470 + i * 58, 1310, -220], [-470 + i * 58, 1391 + i * 3, -220], 14 + i, silver, 'alloy');
 	box([-92, 1303, -209], [861, 40, 105], rubber, 4);
 	for (let j = 0; j < 5; j++)
-		ring([1130 + j * 4, 1367, -205 + j * 17], 172 + j * 3, 11, '#cc5d28', 'rubber');
+		add(
+			new TorusGeometry(172 + j * 3, 11, 5, 20).translate(1130 + j * 4, 1367, -205 + j * 17),
+			'#cc5d28',
+			'rubber'
+		);
 	wire(
 		[
 			[963, 1367, -151],
@@ -189,20 +211,20 @@ function bench() {
 	box([0, 2175, -22], [2868, 21, 111], '#fff4d8', 7, 'light');
 }
 function clock() {
-	rod([0, 0, 0], [0, 0, 90], 426, graphite, 'enamel', 64);
-	rod([0, 0, 90], [0, 0, 94], 390, '#c6bda8', 'paint', 64);
+	rod([0, 0, 0], [0, 0, 54], 255.6, graphite, 'enamel', 64);
+	rod([0, 0, 54], [0, 0, 56.4], 234, '#dce4e4', 'paint', 48);
 	for (let i = 0; i < 12; i++)
-		at([0, 0, 95], [0, 0, (i * pi) / 6], () => box([0, 327, 2], [22, 76, 6], trim));
-	rod([0, 0, 104], [-198, 117, 104], 21, graphite);
-	rod([0, 0, 111], [185, 247, 111], 13, graphite);
-	rod([-30, 64, 129], [117, -283, 129], 7, red);
-	rod([0, 0, 119], [0, 0, 140], 24, red);
+		at([0, 0, 57], [0, 0, (i * pi) / 6], () => box([0, 196.2, 1.2], [13.2, 45.6, 3.6], trim));
+	rod([0, 0, 62.4], [-118.8, 70.2, 62.4], 12.6, graphite);
+	rod([0, 0, 66.6], [111, 148.2, 66.6], 7.8, graphite);
+	rod([-18, 38.4, 77.4], [70.2, -169.8, 77.4], 4.2, red);
+	rod([0, 0, 71.4], [0, 0, 84], 14.4, red);
 }
 function pendant() {
 	rod([0, 2430, 0], [0, 225, 0], 9, rubber);
 	rod([0, 2420, 0], [0, 2420, -1040], 27, trim);
 	rod([0, 143, 0], [0, 290, 0], 76, petrol, 'enamel', 24);
-	rod([0, 0, 0], [0, 185, 0], 325, petrol, 'enamel', 36, 92);
+	rod([0, 0, 0], [0, 185, 0], 325, steel, 'alloy', 36, 92);
 	rod([0, -19, 0], [0, 0, 0], 326, '#d58a45', 'alloy', 36);
 	rod([0, -29, 0], [0, -19, 0], 307, '#ffe9b9', 'light', 36);
 	rod([0, 2380, 0], [0, 2490, 0], 33, trim);
@@ -210,92 +232,52 @@ function pendant() {
 function tyreRack() {
 	contact(0, 0, 3100, 1060);
 	for (const y of [120, 878]) {
-		for (const z of [-260, 260]) box([0, y, z], [2430, 68, 60], oak, 5, 'wood');
+		for (const z of [-260, 260]) box([0, y, z], [2430, 68, 60], steel);
 		for (let i = 0; i < 8; i++) {
 			const x = (i - 3.5) * 288;
-			rod([x - 119, y + 271, 0], [x + 119, y + 271, 0], 320, '#303034', 'rubber', 32);
-			for (const d of [-81, -28, 28, 81])
-				rod([x + d - 22, y + 271, 0], [x + d + 22, y + 271, 0], 327, graphite, 'rubber', 32);
+			// A single open tyre profile instead of five interpenetrating cylinders.
+			const profile = [
+				[195, -92],
+				[257, -118],
+				[308, -109],
+				[328, -83],
+				[328, 83],
+				[308, 109],
+				[257, 118],
+				[195, 92],
+				[195, -92]
+			];
+			const tyre = new LatheGeometry(
+				profile.map((p) => new Vector2(...p)),
+				20
+			);
+			add(tyre.rotateZ(pi / 2).translate(x, y + 271, 0), '#25272b', 'rubber');
 		}
 	}
 	for (const x of [-1192, 1192])
 		for (const z of [-260, 260]) box([x, 783, z], [51, 1566, 51], trim, 4);
-	box([0, 1580, 0], [2450, 62, 611], oak, 4, 'wood');
+	box([0, 1580, 0], [2450, 62, 611], trim);
 }
 function toolCabinet() {
 	contact(0, 0, 1920, 1050);
 	box([0, 554, 0], [1390, 1010, 658], '#932d21', 16, 'enamel');
 	box([0, 1066, 0], [1440, 63, 701], oak, 6, 'wood');
-	for (let i = 0; i < 5; i++) drawer(0, 191 + i * 187, 331, 1310, 175, '#852f23');
+	cabinetFront(0, 565, 331, 1310, 923, true);
 	for (const x of [-485, -225, 35]) {
 		box([x, 1265, 8], [235, 330, 180], x === 35 ? yellow : petrol, 19);
 		rod([x - 61, 1415, 8], [x - 61, 1466, 8], 32, rubber);
 		box([x, 1277, 100], [180, 132, 7], pale);
 	}
 }
-// Painted blockwork, soot under the beams and old runs down the render.
-async function masonry() {
-	const width = 2048,
-		height = 1130,
-		data = Buffer.alloc(width * height * 3);
-	const { random, noise } = weather(156);
-	for (let i = 0; i < width * height; i++) {
-		const x = ((i % width) * 21.3) / width,
-			y = 11.75 * (1 - Math.floor(i / width) / height);
-		const a = noise(x * 1.1, y * 1.1),
-			b = noise(x * 5, y * 5),
-			c = noise(x * 21, y * 21),
-			grain = random() - 0.5;
-		const row = Math.floor(y / 0.26);
-		const joint =
-			Math.abs((y % 0.26) - 0.13) > 0.122 || Math.abs(((x + row * 0.315) % 0.63) - 0.315) > 0.307;
-		const drip = clamp(noise(x * 36, y * 0.98) + 0.4 * noise(x * 101, y * 0.4) + a - 0.07);
-		const column = Math.abs(((x + 2.1) % 5.1) - 2.55);
-		const light =
-			(1 - 0.6 * clamp((1.3 - y) / 1.3)) *
-			(1 - 0.39 * clamp(1 - column * 2.7)) *
-			(1 - 0.51 * clamp((y - 4.95) / 0.9));
-		const fleck = a * 21 + b * 17 + c * 22 + grain * 30;
-		const lower = y < 2.1 + 0.018 * c;
-		const stripe = y > 2.018 && y < 2.116 && b + c + grain > -0.43;
-		const base =
-			(stripe ? 134 : lower ? 56 : 116) +
-			fleck -
-			53 * drip -
-			(joint ? 23 : 0) +
-			noise(Math.floor((x + row * 0.315) / 0.63), row) * 13;
-		data[3 * i] = byte((base + (lower && !stripe ? -8 : 4)) * light);
-		data[3 * i + 1] = byte((base + (stripe ? -46 : lower ? 5 : 0)) * light);
-		data[3 * i + 2] = byte((base + (stripe ? -97 : lower ? 8 : -9) - 14 * drip) * light);
+function louvres() {
+	// Flush air return with angled aluminium vanes and a recessed black grille.
+	box([0, 0, 20], [1280, 502, 64], trim);
+	for (const s of [-1, 1]) {
+		box([0, s * 244, 76], [1294, 32, 78], steel, 0, 'alloy');
+		box([s * 630, 0, 76], [32, 495, 78], steel, 0, 'alloy');
 	}
-	texture(
-		'masonry',
-		await sharp(data, { raw: { width, height, channels: 3 } })
-			.jpeg({ quality: 79 })
-			.toBuffer(),
-		'image/jpeg'
-	);
-}
-function extractor() {
-	box([0, 0, 45], [1660, 1660, 103], trim, 20);
-	rod([0, 0, 94], [0, 0, 107], 759, '#141619', 'rubber', 48);
-	for (let j = 0; j < 6; j++)
-		at([0, 0, 111], [0, 0, (j * pi) / 3], () => {
-			box([85, 407, 58], [273, 577, 45], '#525553', 20, 'alloy');
-			rod([0, 0, 166], [0, 765, 166], 15, graphite);
-		});
-	for (const r of [212, 335, 463, 595, 737]) ring([0, 0, 255], r, 12, graphite);
-	rod([0, 0, 105], [0, 0, 290], 170, trim, 'enamel', 36);
-	rod([0, 0, 290], [0, 0, 295], 94, '#706c61', 'alloy', 24);
-	wire(
-		[
-			[776, -340, 114],
-			[1080, -340, 107],
-			[1080, 1490, 104]
-		],
-		24,
-		trim
-	);
+	for (let i = -3; i <= 3; i++)
+		at([0, 63 * i, 96], [0.44, 0, 0], () => box([0, 0, 0], [1220, 16, 75], steel));
 }
 function oilDrum(color) {
 	contact(0, 0, 1150, 1150);
@@ -308,8 +290,11 @@ function oilDrum(color) {
 	for (const y of [399, 428, 457]) box([0, y, 296], [122, 8, 4], '#a79672');
 }
 export async function garage() {
-	await masonry();
-	await graphic(
+	await plaster();
+	await glazing();
+	await cabinetTexture();
+	await lift();
+	await opaqueGraphic(
 		'pegboard',
 		3000,
 		1200,
@@ -319,17 +304,8 @@ export async function garage() {
 	// Keep the lowest hanging lights at the perimeter of the camera orbit.
 	const spots = [];
 	const hang = (position, rotation, benchLight = false) => {
-		at(position, rotation, () => {
-			pendant();
-			// A soft falloff of scattered light in the air beneath each shade.
-			const length = benchLight ? 1890 : 2960;
-			for (const width of [0.24, 0.31, 0.38, 0.44, 0.49, 0.54, 0.59, 0.64]) {
-				const shell = new CylinderGeometry(215, 215 + length * width, length, 24, 8, true);
-				shell.translate(0, -length / 2 - 34, 0);
-				if (benchLight) shell.rotateX(0.21);
-				add(shell, 0, 'haze', 0.055 * (1 - width));
-			}
-		});
+		// The depth pass composites the lit surfaces directly.
+		at(position, rotation, pendant);
 		const [x, y, z] = position;
 		spots.push({
 			position: [x, y - 50, z],
@@ -343,26 +319,44 @@ export async function garage() {
 		height = 11750,
 		span = radius * 2;
 	const windowBay = () => {
-		box([0, 0, 0], [4490, 2400, 120], trim);
-		for (let i = -3; i <= 3; i++)
-			for (let j = -1; j <= 1; j++)
-				box(
-					[i * 625, j * 780, 65],
-					[582, 736, 24],
-					['#455965', '#697880', '#85959e'][j + 1],
-					0,
-					'lens'
-				);
-		box([0, -1210, 60], [4600, 94, 320], pale);
+		// Insulated aluminium frames with a shallow opening light at the top.
+		box([0, 0, 0], [4490, 2400, 105], trim);
+		panel(new PlaneGeometry(4400, 2324).translate(0, 0, 62), 'glazing');
+		for (let i = -2; i <= 2; i++) {
+			const x = i * 886;
+			box([x, 580, 97], [854, 6, 12], steel);
+			box([x, 606, 88], [862, 32, 46], trim);
+			if (i < 2) {
+				box([x + 443, 0, 74], [41, 2340, 58], trim);
+				box([x + 460, 0, 104], [5, 2320, 7], steel);
+			}
+			box([x, -1154, 84], [849, 10, 26], steel);
+		}
+		box([0, -1210, 60], [4600, 78, 324], '#a4abb0');
+		box([0, -1258, 33], [4520, 32, 205], trim);
 	};
 	const wall = (gate = false) => {
-		box([0, height / 2, -60], [span + 200, height + 120, 110], pale);
-		const blocks = new PlaneGeometry(span, height, 96, 60).translate(0, height / 2, 4);
-		panel(blocks, 'masonry');
-		box([0, 124, 0], [span, 248, 65], trim);
+		// The inward facing plaster spans the bay, including the corner overlaps.
+		// Only the lower wall catches the pendant lights. Keep a single span
+		// above it and across the unlit wall behind the shutter.
+		const blocks = new PlaneGeometry(span + 20, height, gate ? 1 : 80, gate ? 1 : 16).translate(
+			0,
+			height / 2,
+			4
+		);
+		if (!gate) {
+			const { position, uv } = blocks.attributes;
+			for (let i = 0; i < position.count; i++) {
+				const y = uv.getY(i) === 1 ? height : uv.getY(i) * 3840;
+				position.setY(i, y);
+				uv.setY(i, y / height);
+			}
+		}
+		panel(blocks, 'plaster');
+		box([0, 73, 0], [span, 146, 65], trim);
 		for (let i = -2; i <= 2; i++) {
 			const x = i * 5100;
-			box([x, height / 2, 36], [152, height, 156], '#524e49');
+			box([x, height / 2, 36], [152, height, 156], '#72797c');
 			box([x, height / 2, 120], [260, height, 48], trim);
 			if (i === 2) continue;
 			if (gate ? i === 1 || i === -2 : i !== 0 && i !== -2)
@@ -372,7 +366,10 @@ export async function garage() {
 			box([x + 2550, 6100, 396], [3680, 138, 334], trim);
 			box([x + 2550, 6075, 566], [3470, 97, 32], '#ffffee', 0, 'light');
 		}
-		for (const y of [5170, 5310]) rod([-radius, y, 180], [radius, y, 180], 27, steel, 'alloy');
+		// Closed conduit above the lintels.
+		box([0, 5750, 155], [span, 96, 109], '#727c83');
+		box([0, 5700, 187], [span, 16, 69], trim);
+		for (const x of [-7620, -2520, 2520, 7620]) box([x, 5750, 158], [57, 115, 127], steel);
 	};
 	at([0, 0, -radius], [0, 0, 0], wall);
 	for (const s of [-1, 1]) at([s * radius, 0, 0], [0, (-s * pi) / 2, 0], wall);
@@ -427,11 +424,10 @@ export async function garage() {
 		at([s * (radius - 645), 0, -2120], rot, () => oilDrum('#733222'));
 		at([s * (radius - 880), 0, -2750], rot, () => oilDrum(petrol));
 	}
-	at([1980, 2920, -radius + 268], [0, 0, 0], clock);
+	at([-7570, 3290, -radius + 88], [0, 0, 0], clock);
 	for (const x of [3060, 4690, -3250, -9060]) hang([x, 3240, -radius + 1130], [0, 0, 0], x > 0);
-	at([-7550, 3680, -radius + 210], [0, 0, 0], extractor);
-	for (const s of [-1, 1])
-		at([s * (radius - 210), 3510, -s * 7470], [0, (-s * pi) / 2, 0], extractor);
+	at([-7580, 4500, -radius + 44], [0, 0, 0], louvres);
+	for (const s of [-1, 1]) at([s * (radius - 44), 4070, -7470], [0, (-s * pi) / 2, 0], louvres);
 	at([3770, 0, -radius + 3530], [0, 0, 0], () => {
 		// Service lines and a coiled pneumatic hose
 		for (const x of [1530, 1612]) {
@@ -443,7 +439,11 @@ export async function garage() {
 		box([4620, 1438, -3270], [117, 150, 510], trim, 8);
 		rod([4620, 1438, -3210], [4620, 1438, -2930], 245, petrol);
 		for (let i = 0; i < 6; i++)
-			ring([4620, 1438, -3084 + i * 21], 267 + i * 5, 14, rubber, 'rubber');
+			add(
+				new TorusGeometry(267 + i * 5, 14, 5, 24).translate(4620, 1438, -3084 + i * 21),
+				rubber,
+				'rubber'
+			);
 		wire(
 			[
 				[4908, 1438, -2955],
@@ -480,7 +480,7 @@ export async function garage() {
 	spots.push({
 		position: [0, height - 1400, 0],
 		angle: 0.42,
-		intensity: 235,
+		intensity: 134,
 		color: '#e2efff'
 	});
 	return { spots, pendants };

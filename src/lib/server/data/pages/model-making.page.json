@@ -15,6 +15,7 @@
 	},
 	"sections": [
 		{
+			"type": "heading",
 			"id": "model-making-intro",
 			"title": {
 				"de": "Modellbau",
@@ -24,37 +25,7 @@
 				"de": "Modellbau",
 				"en": "Model making"
 			},
-			"eyebrow": {
-				"de": "Bauen im Kleinen",
-				"en": "Building in miniature"
-			},
-			"headingLevel": 1,
-			"headingSize": "l",
-			"background": {
-				"color": "transparent",
-				"size": "full"
-			},
-			"type": "hero",
-			"composition": "artwork",
-			"size": "s",
-			"layout": "wide",
-			"spacing": "normal",
-			"textBackground": false,
-			"introduction": {
-				"de": "Mein Vater und mein Großvater haben mich zum Modellbau gebracht. Hier stelle ich meine Fahrzeuge und Schiffe vor und nehme dich mit in die kleine Stadt Zeewijk. Für meine eigenen LEGO® Modelle werde ich auch Bauanleitungen veröffentlichen.",
-				"en": "My father and grandfather introduced me to model making. Here I’ll show you my vehicles and ships and take you on a tour of the miniature town of Zeewijk. I’ll also share building instructions for my own LEGO® models."
-			},
-			"image": {
-				"src": "/images/hobbies/zeewijk-bridges.webp",
-				"alt": {
-					"en": "A church, bridges and station building on my Zeewijk model railway.",
-					"de": "Kirche, Brücken und Bahnhofsgebäude auf meiner Modellbahnanlage Zeewijk."
-				},
-				"width": 1600,
-				"height": 1200,
-				"aspect": "4/3",
-				"objectFit": "cover"
-			}
+			"headingLevel": 1
 		},
 		{
 			"type": "cardGrid",
@@ -169,7 +140,11 @@
 					},
 					"href": "/model-making/model-world"
 				}
-			]
+			],
+			"introduction": {
+				"de": "Mein Vater und mein Großvater haben mich zum Modellbau gebracht. Heute baue ich Fahrzeuge, Schiffe und die kleine Stadt Zeewijk. Für die LEGO® Modelle von Louis und mir findest du hier Bauanleitungen.",
+				"en": "My father and grandfather introduced me to model making. Today I build vehicles, ships and the miniature town of Zeewijk. You’ll also find instructions for the LEGO® models Louis and I designed."
+			}
 		}
 	]
 }

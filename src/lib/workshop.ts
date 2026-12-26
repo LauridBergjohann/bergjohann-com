@@ -1,15 +1,28 @@
-import { innerWidth, innerHeight } from 'svelte/reactivity/window';
 import type { SpatialScene, SpatialObject } from '@spatial-elements/sveltekit';
 import type { ContentPage } from '#lib/api/content.js';
 import type { Locale } from '#lib/i18n/locale.js';
 import { pathFor } from '#lib/i18n/locale.js';
 
-import { deskResource, workshopResource } from './spatialResources.js';
+import { californiaBounds, deskResource, workshopResource } from './spatialResources.js';
 const assets = '/assets/workshop/';
 const hdr = assets + 'bay.loghdr.webp';
-function model(file: string, title: string, id = file): SpatialObject {
+function model(
+	file: Parameters<typeof workshopResource>[0],
+	title: string,
+	id: string = file
+): SpatialObject {
 	const source = workshopResource(file);
-	return { id, title, kind: 'object', hdr, geometry: { low: source, high: source } };
+	return {
+		id,
+		title,
+		kind: 'object',
+		hdr,
+		geometry: {
+			low: source,
+			high: source,
+			bounds: file === 'california' ? californiaBounds : undefined
+		}
+	};
 }
 const photos = [
 	['vineyard', 'Unterwegs zwischen Weinbergen', 'Among the vineyards'],
@@ -31,24 +44,13 @@ const photos = [
 	['chest', 'Die rote Werkzeugkiste mit den drei Aufklebern', 'Red tool chest with three stickers'],
 	['tools', 'Werkzeuge in den geöffneten Schubladen', 'Tools in the open drawers']
 ];
-// The detail camera fits the whole camper into the available media rectangle.
-// Its radius grows from ~7.6 m on desktop to ~15 m in portrait. Resize only
-// the background, in steps so browser chrome changes don't rebuild it every frame.
-export function garageScale() {
-	const aspect = (innerWidth.current ?? 1600) / (innerHeight.current ?? 900);
-	if (aspect >= 1.48) return 1;
-	if (aspect >= 1.25) return 1.15;
-	if (aspect >= 1) return 1.43;
-	if (aspect >= 0.72) return 1.25;
-	if (aspect >= 0.56) return 1.47;
-	return Math.max(1.7, Math.ceil(7.5 / aspect) / 10);
-}
-export function workshop(locale: Locale, room: ContentPage, bus: ContentPage, scale = 1) {
+export function workshop(locale: Locale, room: ContentPage, bus: ContentPage) {
 	const de = locale === 'de';
 	const href = pathFor(locale, room.slug);
 	const placement = {
 		restOnSurface: true,
-		shadowTile: { index: 0, size: 6, offset: [0, 0] },
+		// Static key-light projection and contact occlusion travel with the model.
+		shadowTile: { index: 0, size: 8, offset: [0, 0] },
 		position: [-0.74, 0, 0],
 		rotation: [0, -0.85, 0],
 		portrait: { position: [-0.24, 0, 0], rotation: [0, -0.43, 0] },
@@ -59,17 +61,27 @@ export function workshop(locale: Locale, room: ContentPage, bus: ContentPage, sc
 			[0.763, -1.355, 0.38]
 		]
 	} as const;
-	const floorSize = Math.max(36.21, 21.3 * scale);
 	const environment: SpatialScene['environment'] = {
 		hdr,
 		rotation: 0,
-		intensity: 0.245,
+		fit: 'camera-orbit',
+		// The walls are 10.65 m from the origin. Leave space for the lift and its lowered arms.
+		roomRadius: 8.15,
+		depthOfField: { near: 9.5, far: 15, radius: 0.0048 },
+		padding: 0.15,
+		intensity: 0.33,
 		exposure: 0.91,
+		// The daylight reaches the architecture without bleaching the camper.
+		roomMaterials: {
+			plaster: { color: '#fffcf8', intensity: 2.12 },
+			fixtures: { color: '#ffffff', intensity: 1.04 },
+			glazing: { color: '#e1effa', intensity: 5.45 },
+			lens: { color: '#e4f4ff', intensity: 5.65 }
+		},
 		// Keep floor and furniture in the same depth pass at shallow viewing angles.
 		objects: [
 			{
 				resource: workshopResource('garage'),
-				scale,
 				layer: 'room',
 				castShadow: false,
 				receiveShadow: false
@@ -78,24 +90,30 @@ export function workshop(locale: Locale, room: ContentPage, bus: ContentPage, sc
 		surface: {
 			kind: 'floor',
 			// Keep the concrete and tyre prints at vehicle scale across the wider portrait room.
-			size: [floorSize, floorSize],
+			size: [36.21, 36.21],
 			color: '#6b727b',
 			roughness: 0.92,
 			texture: assets + 'concrete.webp',
 			roughnessMap: assets + 'wear.webp',
-			shadowAtlas: { texture: assets + 'shade.webp', columns: 1 }
+			shadowAtlas: { texture: assets + 'shade.webp', columns: 2 }
 		},
 		lights: [
-			{ position: [-3, 6, 2.2], intensity: 2.12, color: '#fffafd', castShadow: true },
-			{ position: [4, 2.6, 4], intensity: 0.72, color: '#dae8fd' }
+			{ position: [-3, 6, 2.2], intensity: 1.46, color: '#fff0d9' },
+			{ position: [4, 2.6, 4], intensity: 0.49, color: '#d2e3ff' }
 		],
 		themes: {
 			dark: {
 				taskLights: true,
 				intensity: 0.156,
 				exposure: 0.87,
+				roomMaterials: {
+					plaster: { color: '#d8e6ff', intensity: 0.52 },
+					fixtures: { color: '#edf3ff', intensity: 0.54 },
+					glazing: { color: '#abcafa', intensity: 0.48 },
+					lens: { color: '#d3e2f2', intensity: 1.65 }
+				},
 				lights: [
-					{ position: [-3, 5, 1.6], intensity: 1.55, color: '#aecbff', castShadow: true },
+					{ position: [-3, 5, 1.6], intensity: 1.55, color: '#aecbff' },
 					{ position: [3.1, 2.1, 2], intensity: 0.65, color: '#f9eee1' }
 				]
 			}
@@ -170,8 +188,7 @@ export function workshop(locale: Locale, room: ContentPage, bus: ContentPage, sc
 			target: [0, 1.46, 0],
 			fov: 33,
 			minAspect: 1.64,
-			parallax: 0.55,
-			orbit: { pitch: 7, maxZoom: 2.6, pan: 0.18 }
+			parallax: 0.55
 		},
 		portraitCamera: {
 			position: [0, 1.85, 7.8],
@@ -185,6 +202,7 @@ export function workshop(locale: Locale, room: ContentPage, bus: ContentPage, sc
 			{ ...placement, id: element.id, object: element, href: element.href },
 			{
 				...cart,
+				shadowTile: { index: 1, size: 2.4, offset: [0, 0] },
 				id: 'cart',
 				object: model('cart', de ? 'Werkzeugwagen' : 'Tool trolley'),
 				href: null
@@ -209,11 +227,18 @@ export function workshop(locale: Locale, room: ContentPage, bus: ContentPage, sc
 					geometry: { low: wrench, high: wrench }
 				},
 				href: null,
-				position: [2.019, 0.91, 1.408],
-				rotation: [0, -0.36, 0],
-				portrait: { position: [1.399, 0.91, 1.478] },
-				restOnSurface: false,
-				contacts: []
+				position: [1.24, 0, 1.52],
+				rotation: [0, -0.48, 0],
+				portrait: { position: [0.79, 0, 1.84] },
+				restOnSurface: true,
+				scale: 1.88,
+				contacts: [
+					[-0.078, 0, 0.048],
+					[-0.037, 0, 0.04],
+					[0, 0, 0.04],
+					[0.037, 0, 0.04],
+					[0.079, 0, 0.05]
+				]
 			}
 		]
 	};

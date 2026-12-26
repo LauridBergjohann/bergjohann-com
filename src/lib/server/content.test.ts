@@ -1,3 +1,4 @@
+import { modelSummaries } from './data/models.js';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -76,14 +77,16 @@ describe('localized page content', () => {
 	it('does not expose mutable cached JSON documents through its responses', () => {
 		const original = getPage('en', '')!;
 		const response = getPage('en', '')!;
-		const hero = response.sections[0];
-		if (hero.type !== 'hero') throw new Error('Missing home hero');
-		hero.headline = 'Changed by a consumer';
-		hero.actions![0].href = '/changed';
+		const projects = response.sections.find((section) => section.type === 'cardGrid');
+		if (!projects) throw new Error('Missing home projects');
+		projects.headline = 'Changed by a consumer';
+		projects.list[0].href = '/changed';
 		response.slugs.de = 'changed';
 		response.sections.length = 0;
 		expect(getPage('en', '')).toEqual(original);
-		expect(getPage('de', '')?.sections[0].headline).toBe('Bleib neugierig. Erschaffe Neues.');
+		expect(getPage('de', '')?.sections.find((section) => section.id === 'welcome')?.headline).toBe(
+			'Hallo, ich bin Laurid.'
+		);
 	});
 	it('resolves each translated slug to the same page identity', () => {
 		const expectedIds = [
@@ -156,6 +159,7 @@ describe('localized page content', () => {
 	it('links only to existing pages in the active language or valid external destinations', () => {
 		for (const locale of locales) {
 			const pages = getPages(locale);
+			const models = new Set(modelSummaries(locale).map((m) => m.href));
 			const targets = new Map(pages.map((page) => [pathFor(locale, page.slug), page]));
 			function anchors(page: ContentPage) {
 				const sectionIds = new Set<string>();
@@ -174,6 +178,7 @@ describe('localized page content', () => {
 					if (path.at(-1) !== 'href' || typeof value !== 'string') return;
 					if (value.startsWith('#') || value.startsWith('/')) {
 						const url = new URL(value, `https://bergjohann.com${pathFor(locale, page.slug)}`);
+						if (!url.hash && models.has(url.pathname)) return;
 						const target = targets.get(url.pathname.replace(/\/+$/, ''));
 						expect(target, value).toBeDefined();
 						if (target && url.hash)
@@ -182,11 +187,13 @@ describe('localized page content', () => {
 				});
 			}
 		}
-		expect(
-			getPage('de', '')?.sections.find((section) => section.type === 'hero')?.actions?.[0].href
-		).toBe('/de/software');
-		expect(
-			getPage('en', '')?.sections.find((section) => section.type === 'hero')?.actions?.[0].href
-		).toBe('/en/software');
+		for (const locale of locales) {
+			const cards = getPage(locale, '')?.sections.find((section) => section.type === 'cardGrid');
+			expect(cards?.list.map((card) => card.href)).toEqual(
+				['page-sections', 'spatial-elements', 'b-different-games'].map(
+					(id) => '/' + locale + '/software/' + id
+				)
+			);
+		}
 	});
 });

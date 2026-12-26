@@ -25,16 +25,64 @@
 			"layout": "full",
 			"size": "s",
 			"headline": "Software",
-			"introduction": {
-				"de": "Mit Page Sections und Spatial Elements entwickle ich Werkzeuge für Websites und interaktive 3D-Anwendungen. Bei b-different.games arbeite ich mit meinem Team an Spielen. Hier stelle ich die Projekte und die Ideen dahinter vor.",
-				"en": "I build Page Sections and Spatial Elements for websites and interactive 3D experiences. At b-different.games, I work on games with my team. Here you can explore the projects and the ideas behind them."
-			},
 			"textBackground": false,
 			"image": {
 				"src": "/images/heroes/projects-light.png",
 				"srcDark": "/images/heroes/projects.png",
 				"alt": "",
 				"objectFit": "contain"
+			},
+			"lead": {
+				"blocks": [
+					{
+						"type": "paragraph",
+						"text": [
+							{
+								"type": "text",
+								"text": {
+									"de": "Mit ",
+									"en": "With "
+								}
+							},
+							{
+								"type": "link",
+								"text": "Page Sections",
+								"href": "/software/page-sections"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " und ",
+									"en": " and "
+								}
+							},
+							{
+								"type": "link",
+								"text": "Spatial Elements",
+								"href": "/software/spatial-elements"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " entwickle ich Werkzeuge für Websites und interaktive 3D-Anwendungen. Bei ",
+									"en": " I build tools for websites and interactive 3D applications. At "
+								}
+							},
+							{
+								"type": "link",
+								"text": "b-different.games",
+								"href": "/software/b-different-games"
+							},
+							{
+								"type": "text",
+								"text": {
+									"de": " basteln wir an kostenlosen kleinen Spielen herum. Hier stelle ich die Projekte und die Ideen dahinter vor.",
+									"en": ", we tinker with little games you can play for free. Here I share the projects and the ideas behind them."
+								}
+							}
+						]
+					}
+				]
 			}
 		},
 		{

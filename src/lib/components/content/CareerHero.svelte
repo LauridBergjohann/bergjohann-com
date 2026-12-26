@@ -65,10 +65,7 @@
 	}
 	:global(html[data-theme='dark'] .spatial-hero:has(.career-intro)) {
 		--lobby-ink: #f3f5fa;
-		--lobby-wall: #101925;
-	}
-	:global(html[data-theme='dark'] .spatial-hero:has(.career-intro) .poster) {
-		--spatial-hero-poster: var(--poster-dark);
+		--lobby-wall: #292b2f;
 	}
 	@media (prefers-color-scheme: dark) {
 		:global(
@@ -85,10 +82,7 @@
 		}
 		:global(html:not([data-theme]) .spatial-hero:has(.career-intro)) {
 			--lobby-ink: #f3f5fa;
-			--lobby-wall: #101925;
-		}
-		:global(html:not([data-theme]) .spatial-hero:has(.career-intro) .poster) {
-			--spatial-hero-poster: var(--poster-dark);
+			--lobby-wall: #292b2f;
 		}
 	}
 	:global(.spatial-hero.aligned:has(.career-intro) .block::before) {
@@ -107,7 +101,7 @@
 
 	/* The stage portals the open hero. Scope styles to its content in either location. */
 	:global(.spatial-hero.aligned:has(.career-intro) .copy) {
-		--bottom: clamp(2rem, 7.2vw, 9rem);
+		--bottom: clamp(2rem, 9.5vw, 11rem);
 		padding-right: max(
 			var(--ps-grid-gap, 1rem),
 			calc(8vw - var(--hero-inset, var(--ps-frame-right, 0px)))
@@ -125,7 +119,7 @@
 		margin-top: 1rem;
 	}
 	.career-intro {
-		font-size: clamp(1rem, 1.14vw, 1.17rem);
+		font-size: clamp(1rem, 1.04vw, 1.17rem);
 		line-height: 1.5;
 		text-wrap: pretty;
 	}
@@ -136,6 +130,14 @@
 	.career-intro p + p {
 		margin-top: 0.9em;
 	}
+	/* The stage fades the shade with the text. The 3D canvas changes separately. */
+	:global(.spatial-hero.aligned:has(.career-intro) .shade::after) {
+		content: '';
+		position: absolute;
+		pointer-events: none;
+		inset: 0;
+		opacity: calc(1 - var(--hero-progress));
+	}
 	@media (min-width: 48.01rem) and (max-width: 96rem) {
 		:global(.spatial-hero.aligned:has(.career-intro) .copy) {
 			padding-right: max(1rem, calc(7vw - var(--hero-inset, 0px)));
@@ -144,11 +146,7 @@
 		:global(.spatial-hero.aligned:has(.career-intro) .copy .block) {
 			width: 36vw;
 		}
-		:global(.spatial-hero.aligned:has(.career-intro) .scene::after) {
-			content: '';
-			pointer-events: none;
-			position: absolute;
-			inset: 0;
+		:global(.spatial-hero.aligned:has(.career-intro) .shade::after) {
 			background: linear-gradient(
 				to right,
 				transparent 52%,
@@ -167,11 +165,7 @@
 			padding: calc(var(--ps-nav-height, 64px) + 3rem) var(--ps-grid-gap, 1rem) 74vw;
 			justify-content: flex-start;
 		}
-		:global(.spatial-hero.aligned:has(.career-intro) .scene::after) {
-			content: '';
-			pointer-events: none;
-			position: absolute;
-			inset: 0;
+		:global(.spatial-hero.aligned:has(.career-intro) .shade::after) {
 			background: linear-gradient(
 				var(--lobby-wall) 0%,
 				var(--lobby-wall) calc(100% - 74vw),

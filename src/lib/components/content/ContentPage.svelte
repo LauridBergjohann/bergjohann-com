@@ -6,6 +6,7 @@
 	import { pathFor } from '#lib/i18n/locale.js';
 	import { ContentPage as SpatialPage, type SpatialScene } from '@spatial-elements/sveltekit';
 	import CareerHero from './CareerHero.svelte';
+	import IntroHero from './IntroHero.svelte';
 	import Features from './Features.svelte';
 	import Timeline from './Timeline.svelte';
 	import VideoChapters from './VideoChapters.svelte';
@@ -37,7 +38,12 @@
 {#snippet sections()}
 	<Sections
 		sections={career ? page.sections.slice(1) : page.sections}
-		renderers={{ features: Features, timeline: Timeline, videoChapters: VideoChapters }}
+		renderers={{
+			hero: IntroHero,
+			features: Features,
+			timeline: Timeline,
+			videoChapters: VideoChapters
+		}}
 	/>
 {/snippet}
 {#if career && scene}

@@ -1,7 +1,7 @@
 import type { SpatialScene } from '@spatial-elements/sveltekit';
 import type { ContentPage } from './api/content.js';
 import { pathFor } from './i18n/locale.js';
-import { deskResource } from './spatialResources.js';
+import { deskResource, deskShadowAtlas, deskShadowTile } from './spatialResources.js';
 
 // Use a common world unit for the desk and lobby during the flight.
 // Scaling the full destination, including both eyes and targets, keeps its
@@ -10,6 +10,7 @@ const scale = 0.1;
 function point(x: number, y: number, z: number): [number, number, number] {
 	return [x * scale, y * scale, z * scale];
 }
+// Compensate for the half-alpha crossfade between the two lobby photographs.
 const lit = { color: '#ffffff', intensity: 2 };
 const off = { color: '#000000' };
 
@@ -26,9 +27,21 @@ export function careerScene(page: ContentPage): SpatialScene {
 		darkFallbackImage: '/images/career/atrium-night.webp',
 		environment: {
 			themes: {
-				light: { roomMaterials: { 'lobby-light': lit, 'lobby-dark': off } },
+				light: {
+					roomMaterials: {
+						'lobby-light': lit,
+						wordmark: { color: '#008878' },
+						'lobby-dark': off,
+						'wall-wash': { color: '#fff1df' }
+					}
+				},
 				dark: {
-					roomMaterials: { 'lobby-light': off, 'lobby-dark': lit },
+					roomMaterials: {
+						'lobby-light': off,
+						'lobby-dark': lit,
+						wordmark: { color: '#00776d' },
+						'wall-wash': { color: '#fffaf6', intensity: 2.15 }
+					},
 					intensity: 0.28,
 					exposure: 0.9,
 					lights: [
@@ -40,12 +53,19 @@ export function careerScene(page: ContentPage): SpatialScene {
 			},
 			hdr,
 			rotation: -0.56,
-			intensity: 0.63,
-			exposure: 1,
+			intensity: 0.36,
+			exposure: 0.97,
 			lights: [
-				{ position: [-5, 6, 3], color: '#fff7ed', intensity: 1.75 },
-				{ position: [4, 3, 3], color: '#ffe1bb', intensity: 0.84 }
+				{ position: [-5, 6, 3], color: '#fff7ed', intensity: 1.64 },
+				{ position: [4, 3, 3], color: '#ffe4c5', intensity: 0.8 }
 			],
+			// The plinth mesh supplies the visible stone. Keep the rectangular
+			// receiver inside it so only the moving contact decal shows.
+			surface: {
+				size: [0.4, 0.26],
+				position: point(-3.06, -0.01, 0),
+				shadowAtlas: deskShadowAtlas
+			},
 			objects: [
 				{ resource: deskResource('atrium'), scale, castShadow: false, receiveShadow: false }
 			]
@@ -69,7 +89,7 @@ export function careerScene(page: ContentPage): SpatialScene {
 				rotation: [0, 0.912, 0],
 				scale: 1.09 * scale,
 				restOnSurface: true,
-				contacts: [],
+				shadowTile: deskShadowTile('porsche'),
 				object: {
 					id: 'porsche',
 					title: 'Vaillant Porsche 911 Turbo',

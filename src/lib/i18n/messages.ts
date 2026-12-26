@@ -7,6 +7,17 @@ export interface Messages {
 		mobilePages: string;
 		tags: string;
 		showPagesIn: string;
+		assembly: {
+			previous: string;
+			next: string;
+			backLabel: string;
+			nextLabel: string;
+			step: string;
+			steps: string;
+			overview: string;
+			value: string;
+			hint: string;
+		};
 	};
 	brand: { name: string; logoLight: string; logoDark: string };
 	error: { notFound: string; failed: string; backHome: string };

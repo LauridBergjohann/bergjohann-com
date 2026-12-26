@@ -92,7 +92,23 @@ scene.traverse((node) => {
 				11: 'dark'
 			}[material] ?? 'dark';
 		let coords;
+		// The separate black moulding crosses the boundary of the stone guard.
+		// Preserve the full strip, including its long triangles under the door.
+		const moulding =
+			index === 56 &&
+			points.every(
+				(p) => Math.abs(p.x) > 0.86 && p.y > 0.353 && p.y < 0.421 && p.z > -0.55 && p.z < 1.19
+			);
+		// The thin stone guard under the strip otherwise intersects the painted sill.
 		if (
+			index === 56 &&
+			points.every(
+				(p) => Math.abs(p.x) > 0.817 && p.y > 0.269 && p.y < 0.372 && p.z > -0.505 && p.z < -0.16
+			)
+		)
+			continue;
+		if (
+			!moulding &&
 			[56, 28].includes(index) &&
 			Math.abs(x) > 0.83 &&
 			z > -0.84 &&
@@ -111,6 +127,7 @@ scene.traverse((node) => {
 		)
 			key = 'paint';
 		if (
+			!moulding &&
 			y < 0.36 &&
 			y > 0.234 &&
 			Math.abs(x) > 0.82 &&
@@ -121,7 +138,8 @@ scene.traverse((node) => {
 			key = 'paint';
 		if (key === 'lamps') coords = ids.map((j) => uv.getElement(j, []));
 		// Carry the sill graphics around the stone guard as far as the rear flare.
-		if (index === 56 && Math.abs(x) > 0.83 && z > -0.6 && z < 0.22 && y < 0.38) key = 'paint';
+		if (!moulding && index === 56 && Math.abs(x) > 0.83 && z > -0.6 && z < 0.22 && y < 0.38)
+			key = 'paint';
 		if (key === 'paint') {
 			if (index === 15) {
 				key = 'bonnet';
@@ -129,7 +147,7 @@ scene.traverse((node) => {
 					const v = T.MathUtils.clamp((p.z - 1.08) / 1.44, 0.001, 0.999);
 					return [0.5 + p.x / 1.39, v];
 				});
-			} else if (Math.abs(x) > 0.64 && !(z < -0.93 && y > 1.015) && y < 1.46 && z < 2.49) {
+			} else if (Math.abs(x) > 0.64 && !(z < -0.93 && y > 1.13) && y < 1.46 && z < 2.49) {
 				key = x > 0 ? 'port' : 'starboard';
 				coords = points.map((p) => [
 					(1280 - Math.sign(x) * p.z * 500) / 2560,
@@ -190,7 +208,7 @@ function cockpit() {
 	box([0, 912, -1102], [1120, 192, 217], leather, 60, 'rubber');
 	for (const side of [-1, 1]) {
 		const cx = side * 338;
-		box([side * 698, 595, -161], [110, 426, 1490], leather, 20, 'rubber');
+		box([side * 654, 568, -161], [110, 386, 1490], leather, 20, 'rubber');
 		at([cx, 743, -371], [-0.16, 0, 0], () => {
 			box([0, 0, 0], [445, 559, 130], leather, 52, 'rubber');
 			box([0, 316, 5], [258, 170, 135], leather, 48, 'rubber');
@@ -429,10 +447,10 @@ for (const s of [-1, 1]) {
 await save('porsche', new URL('../../static/assets/home/', import.meta.url), {
 	// Keep the white lettering legible at desk scale under the window reflection.
 	finishes: {
-		port: [0.09, 0.22],
-		starboard: [0.09, 0.22],
-		bonnet: [0, 0.26],
-		enamel: [0, 0.24],
+		port: [0.04, 0.32],
+		starboard: [0.04, 0.32],
+		bonnet: [0, 0.32],
+		enamel: [0, 0.32],
 		glass: [0.12, 0.08, 0.26],
 		banner: [0, 0.59],
 		headlamp: [0.06, 0.18],

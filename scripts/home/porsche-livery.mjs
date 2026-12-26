@@ -2,7 +2,7 @@
 import { texture } from '../model-making/geometry.mjs';
 import { sharp } from './assets.mjs';
 
-export const turquoise = '#00767a';
+export const turquoise = '#00766e';
 const paint = '<rect width="100%" height="100%" fill="' + turquoise + '"/>';
 async function art(name, w, h, body, px = w, py = h) {
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${py}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" font-family="Arial" font-weight="bold">${body}</svg>`;

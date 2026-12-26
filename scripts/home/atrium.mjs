@@ -4,7 +4,6 @@ import { readFile } from 'node:fs/promises';
 import { add, at, box, save, texture } from '../model-making/geometry.mjs';
 import { sharp } from './assets.mjs';
 
-const yaw = 0.912;
 const x = -3060;
 const stone = 2830;
 const depth = 2080;
@@ -17,11 +16,9 @@ const widthMm = 19400;
 const centerY = 1280 - 8750 * Math.tan(angle) + ((523 - 470.5) * widthMm) / 1672;
 for (const mode of ['light', 'dark']) {
 	const key = 'lobby-' + mode;
-	texture(
-		key,
-		await readFile(new URL('./werdegang-halle-' + mode + '.webp', import.meta.url)),
-		'image/webp'
-	);
+	const photo = await readFile(new URL('./werdegang-halle-' + mode + '.webp', import.meta.url));
+	texture(key, photo, 'image/webp');
+	// Keep the full photographic plane for the sides and shadows of the sign.
 	const wall = new T.PlaneGeometry(widthMm, (widthMm * 941) / 1672)
 		.rotateX(-angle)
 		.translate(0, centerY, mode === 'dark' ? -8745 : -8750);
@@ -30,8 +27,121 @@ for (const mode of ['light', 'dark']) {
 	add(wall, 0xffffff, key);
 }
 
-// Millimetres in plinth space. Bake the directional shadow and four tyre
-// footprints into the stone to keep the photographic floor untouched.
+// A solid front face for the raised wordmark. Trace the sign once across both
+// backplates, in sixths of a source pixel from (540,420). The rabbit stays in
+// the photograph. Screen-space highlights no longer modulate individual strokes.
+function sign() {
+	const rect = (x, y, w, h) =>
+		new T.Shape()
+			.moveTo(x, y)
+			.lineTo(x + w, y)
+			.lineTo(x + w, y + h)
+			.lineTo(x, y + h)
+			.closePath();
+	const v = new T.Shape()
+		.moveTo(27, 59)
+		.lineTo(68, 59)
+		.lineTo(112, 226)
+		.lineTo(155, 59)
+		.lineTo(195, 59)
+		.lineTo(137, 278)
+		.lineTo(88, 278)
+		.closePath();
+	function a(x, y) {
+		const glyph = new T.Shape()
+			.moveTo(x + 14, y + 13)
+			.bezierCurveTo(x + 69, y - 10, x + 117, y, x + 117, y + 53)
+			.lineTo(x + 117, y + 164)
+			.lineTo(x + 87, y + 164)
+			.lineTo(x + 84, y + 150)
+			.bezierCurveTo(x + 51, y + 183, x, y + 169, x, y + 122)
+			.bezierCurveTo(x, y + 77, x + 28, y + 66, x + 81, y + 66)
+			.bezierCurveTo(x + 81, y + 28, x + 56, y + 29, x + 16, y + 45)
+			.closePath();
+		glyph.holes.push(
+			new T.Path()
+				.moveTo(x + 81, y + 94)
+				.bezierCurveTo(x + 53, y + 94, x + 36, y + 98, x + 36, y + 117)
+				.bezierCurveTo(x + 36, y + 145, x + 81, y + 140, x + 81, y + 111)
+				.closePath()
+		);
+		return glyph;
+	}
+	const dot = new T.Shape().absellipse(343, 72, 19, 21, 0, Math.PI * 2, false);
+	const n = new T.Shape()
+		.moveTo(651, 114)
+		.lineTo(684, 114)
+		.lineTo(687, 128)
+		.bezierCurveTo(721, 96, 778, 105, 778, 161)
+		.lineTo(778, 277)
+		.lineTo(741, 277)
+		.lineTo(741, 172)
+		.bezierCurveTo(741, 138, 708, 136, 689, 161)
+		.lineTo(689, 277)
+		.lineTo(651, 277)
+		.closePath();
+	const t = new T.Shape()
+		.moveTo(814, 66)
+		.lineTo(850, 66)
+		.lineTo(850, 112)
+		.lineTo(891, 112)
+		.lineTo(891, 145)
+		.lineTo(850, 145)
+		.lineTo(850, 221)
+		.quadraticCurveTo(850, 249, 892, 241)
+		.lineTo(892, 273)
+		.bezierCurveTo(849, 288, 814, 275, 814, 235)
+		.lineTo(814, 145)
+		.lineTo(793, 145)
+		.lineTo(793, 112)
+		.lineTo(814, 112)
+		.closePath();
+	const letters = new T.ShapeGeometry(
+		[
+			v,
+			a(182, 115),
+			dot,
+			rect(324, 119, 37, 158),
+			rect(386, 50, 36, 227),
+			rect(449, 48, 36, 229),
+			a(505, 113),
+			n,
+			t
+		],
+		8
+	);
+	const unit = widthMm / 1672;
+	letters
+		.scale(unit / 6, -unit / 6, 1)
+		.translate((540 - 836) * unit, (470.5 - 420) * unit, 0)
+		.rotateX(-angle)
+		.translate(0, centerY, -8725);
+	add(letters, 0xffffff, 'wordmark');
+}
+sign();
+
+// Soft grazing light on the plaster, registered to the photographed wall.
+// Use a low-opacity unlit surface instead of amplifying noise in the shadows.
+// Its right edge falls into shade before the plant.
+const columns = [884, 985, 1190, 1360, 1450, 1510, 1550];
+const levels = [0, 0.25, 0.65, 1];
+const wash = new T.PlaneGeometry(1, 1, columns.length - 1, levels.length - 1);
+add(wash, 0xffffff, 'wall-wash');
+const { position, color } = wash.attributes;
+for (let i = 0; i < position.count; i++) {
+	const u = columns[i % columns.length],
+		t = levels[Math.floor(i / columns.length)];
+	const top = 123 - (u - 884) * 0.241,
+		bottom = 629 + (u - 884) * 0.059;
+	const v = top + t * (bottom - top);
+	const strength =
+		(1 - T.MathUtils.smoothstep(u, 1360, 1550)) * (0.96 - 0.42 * t + 0.04 * Math.sin(t * Math.PI));
+	position.setXYZ(i, widthMm * (u / 1672 - 0.5), (widthMm * (470.5 - v)) / 1672, 0);
+	color.setXYZ(i, strength, strength, strength);
+}
+wash.rotateX(-angle).translate(0, centerY, -8735);
+
+// The Porsche carries its own contact shadow. Keep the stone bare during the flight.
 const width = 1536,
 	height = 1024,
 	rgb = Buffer.alloc(width * height * 3);
@@ -41,28 +151,13 @@ for (let j = 0; j < height; j++)
 	for (let i = 0; i < width; i++) {
 		const u = (i / width - 0.5) * 2 * stone,
 			v = (j / height - 0.5) * 2 * depth;
-		const a = (Math.cos(yaw) * u - Math.sin(yaw) * v) / 1.09,
-			b = (Math.sin(yaw) * u + Math.cos(yaw) * v) / 1.09;
-		const gap = Math.hypot(Math.max(0, Math.abs(a) - 664), Math.max(0, Math.abs(b) - 1630));
-		const tyre = Math.hypot(
-			Math.max(0, Math.abs(Math.abs(a) - 780) - 80),
-			Math.min(Math.abs(b - 1227), Math.abs(b + 1044))
-		);
-		const spill = Math.hypot(
-			Math.max(0, Math.abs(a - 150) - 590),
-			Math.max(0, Math.abs(b - 160) - 1470)
-		);
-		const shade =
-			Math.exp(-((gap / 310) ** 2)) * 0.63 +
-			Math.exp(-((spill / 405) ** 2)) * 0.21 +
-			Math.exp(-((tyre / 119) ** 2)) * 0.55;
 		const grain =
 			noise() * 34 +
 			Math.sin(0.004 * u + Math.sin(v * 0.017)) * 3 +
 			3 * Math.sin((u + 2 * v) / 90) -
 			Math.max(0, noise() - 0.45) * 1140;
 		for (const [k, c] of [230, 207, 183].entries())
-			rgb[(j * width + i) * 3 + k] = Math.min(255, (c + grain) * Math.max(0.085, 1 - shade));
+			rgb[(j * width + i) * 3 + k] = Math.min(255, c + grain);
 	}
 texture(
 	'limestone',
@@ -121,12 +216,13 @@ at([x, 0, 0], [0, 0, 0], () => {
 	});
 });
 await save('atrium', new URL('../../static/assets/home/', import.meta.url), {
-	unlit: ['lobby-light', 'lobby-dark', 'contact'],
+	unlit: ['lobby-light', 'lobby-dark', 'wall-wash', 'contact', 'wordmark'],
 	finishes: {
 		'lobby-dark': [0, 1, 0.5],
+		'wall-wash': [0, 1, 0.032],
 		limestone: [0, 0.68],
 		cutStone: [0, 0.65],
 		edge: [0, 0.61]
 	},
-	cull: ['lobby-light', 'lobby-dark', 'edge', 'limestone', 'cutStone']
+	cull: ['lobby-light', 'lobby-dark', 'wall-wash', 'edge', 'limestone', 'cutStone']
 });

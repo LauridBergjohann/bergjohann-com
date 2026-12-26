@@ -9,7 +9,7 @@
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "npm run check:content && svelte-check --tsconfig ./tsconfig.json",
-		"check:content": "svelte-kit sync && node scripts/check-content.mjs",
+		"check:content": "svelte-kit sync && node scripts/check-content.mjs && node scripts/spatial-assets.mjs --check",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
@@ -20,6 +20,8 @@
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build",
 		"verify": "npm run check && npm run build",
+		"generate:spatial": "node scripts/spatial-assets.mjs",
+		"benchmark:spatial": "node scripts/benchmark-spatial.mjs",
 		"generate:icons": "node scripts/generate-icons.mjs",
 		"build:preview": "npm run check:content && vite build --mode preview"
 	},
@@ -36,6 +38,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26.6.12",
+		"@types/three": "0.187.0",
 		"@vitest/browser-playwright": "^5.1.2",
 		"@vitest/coverage-v8": "^5.1.2",
 		"eslint": "^10.17.0",
@@ -62,8 +65,11 @@
 	},
 	"dependencies": {
 		"@lucide/svelte": "^1.94.0",
-		"@page-sections/core": "0.11.0",
-		"@page-sections/svelte": "0.11.0"
+		"@page-sections/core": "0.13.0",
+		"@page-sections/svelte": "0.13.0",
+		"@spatial-elements/core": "1.1.0",
+		"@spatial-elements/sveltekit": "1.1.0",
+		"three": "0.187.0"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.ts",

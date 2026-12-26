@@ -1,27 +1,32 @@
 import type { SpatialScene } from '@spatial-elements/sveltekit';
-import { deskResource } from './spatialResources.js';
-import shadows from './desk-shadows.json';
+import { deskResource, deskShadowAtlas, deskShadowTile } from './spatialResources.js';
 import { pathFor, type Locale } from '#lib/i18n/locale.js';
 
 const assets = '/assets/home/';
 const hdr = assets + 'poly_haven_studio.loghdr.webp';
-const day = { color: '#ffffff', intensity: 2 },
+const daylight = { color: '#fffbf6', intensity: 1.52 },
+	night = { color: '#ffffff', intensity: 2 },
 	off = { color: '#000000' };
 const environment: SpatialScene['environment'] = {
 	hdr,
 	rotation: 0.75,
-	intensity: 0.54,
-	exposure: 1,
+	intensity: 0.46,
+	exposure: 0.94,
 	themes: {
 		light: {
-			roomMaterials: { AM: day, PM: off, ceiling: { color: '#e3d8cd' }, led: { color: '#ccccbf' } },
+			roomMaterials: {
+				AM: daylight,
+				PM: off,
+				ceiling: { color: '#e3d8cd' },
+				led: { color: '#ccccbf' }
+			},
 			taskLights: false
 		},
 		dark: {
 			roomMaterials: {
 				AM: off,
-				PM: day,
-				ceiling: { color: '#0b1421' },
+				PM: night,
+				ceiling: { color: '#232529' },
 				led: { color: '#ffc365', intensity: 3.6 }
 			},
 			intensity: 0.147,
@@ -44,20 +49,20 @@ const environment: SpatialScene['environment'] = {
 		size: [1.64, 0.8],
 		position: [0.06, 0, 0],
 		texture: assets + 'task.webp',
-		bakedLight: { lightColor: '#000000', overlayColor: '#fff9f0' },
+		bakedLight: { lightColor: '#000000', overlayColor: '#eee4d8' },
 		thickness: 0.004,
 		bevel: 0.0015,
 		color: '#f9eddf',
 		roughness: 0.82,
-		shadowAtlas: { texture: assets + 'shadows.webp', columns: Object.keys(shadows).length }
+		shadowAtlas: deskShadowAtlas
 	},
 	objects: [
 		{ resource: deskResource('study'), layer: 'room', baked: true },
 		{ resource: deskResource('joinery'), castShadow: false }
 	],
 	lights: [
-		{ position: [2, 2.3, 0.14], intensity: 1.9, color: '#fff1df' },
-		{ position: [-1, 1.75, 2], intensity: 0.95, color: '#fff7ed' }
+		{ position: [2, 2.3, 0.14], intensity: 1.53, color: '#fff1df' },
+		{ position: [-1, 1.75, 2], intensity: 0.82, color: '#fff7ed' }
 	]
 };
 
@@ -67,13 +72,12 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 	const about = de ? 'ueber-mich/' : 'about/';
 	const workshop = de ? 'werkstatt' : 'workshop';
 	function item(
-		id: string,
+		id: Parameters<typeof deskResource>[0],
 		label: string,
 		slug: string,
 		pose: Omit<Placement, 'object' | 'id'>
 	): Placement {
 		const source = deskResource(id === 'office' ? 'workstation' : id);
-		const tile = shadows[id as keyof typeof shadows];
 		return {
 			id,
 			label,
@@ -86,15 +90,15 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 				geometry: { low: source, high: source }
 			},
 			restOnSurface: true,
-			shadowTile: tile && { ...tile, offset: [tile.offset[0], tile.offset[1]] },
+			shadowTile: deskShadowTile(id),
 			...pose
 		};
 	}
 	function photo(id: 'sailing' | 'cycling' | 'aviation', label: string, x: number) {
 		return item(id, label, about + 'hobbies#hobbies-' + id, {
-			position: [x, 0.617, -0.428],
+			position: [x - 0.035, 0.576, -0.428],
 			rotation: [Math.PI / 2, 0, 0],
-			scale: 0.55,
+			scale: 0.58,
 			restOnSurface: false,
 			contacts: []
 		});
@@ -109,26 +113,25 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 		portraitFallbackImage: assets + 'day-tall.webp',
 		darkFallbackImage: assets + 'night.webp',
 		camera: {
-			position: [0.37, 0.52, 1.98],
-			// Pivot 70% down the same optical ray. The lens, eye and neutral
-			// framing stay fixed; even at -10° the eye clears the room fade.
-			target: [0.1145, 0.373, 0.594],
+			position: [0.37, 0.775, 2.055],
+			// Pivot partway down the sightline to the middle of the desk.
+			target: [0.1145, 0.446, 0.6165],
 			fov: 29.4,
 			minAspect: 2,
 			parallax: 0.35,
 			orbit: { yaw: 15, pitch: 10, maxZoom: 3, pan: 0.15 }
 		},
 		portraitCamera: {
-			position: [0.29, 1.04, 1.99],
-			target: [0.076, 0.838, 0],
+			position: [0.29, 1.17, 2.015],
+			target: [0.076, 0.815, 0],
 			fov: 61,
 			minAspect: 0.739,
 			parallax: 0.24
 		},
 		placements: [
-			photo('sailing', de ? 'Segeln' : 'Sailing', -0.34),
+			photo('sailing', de ? 'Segeln' : 'Sailing', -0.348),
 			photo('cycling', de ? 'Radfahren' : 'Cycling', 0),
-			photo('aviation', de ? 'Hubschrauberfliegen' : 'Flying helicopters', 0.34),
+			photo('aviation', de ? 'Hubschrauberfliegen' : 'Flying helicopters', 0.348),
 			item('office', 'Software', 'software', {
 				position: [-0.052, 0, 0],
 				restOnSurface: false,
@@ -142,16 +145,16 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 				}
 			}),
 			item('california', de ? 'VW T3 · Werkstatt' : 'VW T3 · Workshop', workshop, {
-				position: [0.7, 0.348, -0.329],
-				rotation: [0, -0.8, 0],
-				scale: 0.046
+				position: [0.713, 0.348, -0.297],
+				rotation: [0, -1.12, 0],
+				scale: 0.0598
 			}),
 			item('transmitter', de ? 'Modellbau' : 'Model making', de ? 'modellbau' : 'model-making', {
 				position: [0.637, 0.105, -0.364],
 				scale: 0.79
 			}),
 			item('gamepad', 'B Different Games', 'software/b-different-games', {
-				position: [0.85, 0.188, -0.377],
+				position: [0.85, 0.188, -0.393],
 				rotation: [Math.PI / 2, 0, 0],
 				restOnSurface: false,
 				contacts: [],
@@ -159,17 +162,17 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 			}),
 			item('porsche', de ? 'Werdegang' : 'Career', about + (de ? 'werdegang' : 'career'), {
 				position: [-0.552, 0, 0.173],
-				rotation: [0, 1.23, 0],
+				rotation: [0, 1.01, 0],
 				scale: 0.056,
 				portrait: { position: [-0.544, 0, 0.198], scale: 0.059 }
 			}),
 			item('joker', de ? 'Werkstatt' : 'Workshop', workshop, {
-				position: [0.594, 0, -0.132],
-				rotation: [0, 0.235, 0],
+				position: [0.552, 0, 0.276],
+				rotation: [0, 0.13, 0],
 				scale: 1.42
 			}),
 			item('bricks', 'Brick Design', de ? 'modellbau/brick-design' : 'model-making/brick-design', {
-				position: [0.397, 0, 0.147],
+				position: [0.387, 0, 0.01],
 				rotation: [0, -0.27, 0],
 				scale: 1.1
 			}),
@@ -178,10 +181,10 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 				de ? 'Veröffentlichungen' : 'Publications',
 				about + (de ? 'veroeffentlichungen' : 'publications'),
 				{
-					position: [0.643, 0, 0.146],
+					position: [0.642, 0, -0.072],
 					rotation: [0, -0.14, 0],
 					scale: 1.01,
-					portrait: { position: [0.607, 0, 0.15], scale: 0.91 }
+					portrait: { position: [0.611, 0, -0.065], scale: 0.91 }
 				}
 			)
 		]

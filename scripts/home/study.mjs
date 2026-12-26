@@ -48,14 +48,48 @@ async function lighting(name, g, paint) {
 		add(mesh, white, key);
 	}
 }
-// Extend the plaster above the desktop crop for tall phone cameras.
-const plaster = new T.PlaneGeometry(3820, 2650, 1, 2).translate(-890, 475, -450);
-for (let i = 0; i < 6; i++) {
-	plaster.attributes.position.setY(i, i < 2 ? 4200 : i < 4 ? 1800 : -850);
-	plaster.attributes.uv.setY(i, i < 2 ? 0.001 : i < 4 ? 0.002 : 1);
+// Preserve the lighting around the desk. Stretch only the outer edges of the
+// maps beyond the extreme camera angles, including the view below the sill.
+const left = -6000;
+function backdrop(z, columns, rows) {
+	const mesh = new T.PlaneGeometry(1, 1, columns.length - 1, rows.length - 1);
+	for (const [j, [y, v]] of rows.entries()) {
+		for (const [i, [x, u]] of columns.entries()) {
+			const vertex = j * columns.length + i;
+			mesh.attributes.position.setXYZ(vertex, x, y, z);
+			mesh.attributes.uv.setXY(vertex, u, v);
+		}
+	}
+	return mesh;
 }
+const plaster = backdrop(
+	-450,
+	[
+		[left, 0.0005],
+		[-2800, 0.001],
+		[1020, 1]
+	],
+	[
+		[4200, 0.001],
+		[1800, 0.002],
+		[-850, 1]
+	]
+);
+const view = backdrop(
+	-605,
+	[
+		[870, 0],
+		[2670, 1],
+		[4000, 1]
+	],
+	[
+		[1690, 0],
+		[-350, 1],
+		[-1600, 1]
+	]
+);
 await lighting('wall', plaster, wall);
-await lighting('window', plane(1800, 2040, 1770, 670, -605), outside);
+await lighting('window', view, outside);
 
 const screen = new T.PlaneGeometry(802, 332, 96, 1);
 const { position, uv } = screen.attributes;
@@ -72,7 +106,7 @@ box([boardX, boardY, -434], [466, 480, 23], steel, 9, 'steel');
 const panel = plane(462, 476, boardX, boardY, -421.7);
 await lighting('grid', panel, board);
 box([851, 670, -259], [382, 6, 11], white, 1, 'led');
-box([730, 330, -238], [364, 5, 14], white, 1, 'led');
+box([730, 330, -205], [364, 5, 14], white, 1, 'led');
 
 box([1970, 2760, -652], [2060, 2330, 30], white, 0, 'ceiling');
 await save('study', new URL('../../static/assets/home/', import.meta.url), {
@@ -81,6 +115,9 @@ await save('study', new URL('../../static/assets/home/', import.meta.url), {
 	bake(model) {
 		for (const mat of model.getRoot().listMaterials()) {
 			const name = mat.getName();
+			// Sample the nearest edge on the room extensions, never the opposite edge.
+			if (name.startsWith('wall') || name.startsWith('window'))
+				mat.getBaseColorTextureInfo().setWrapS(33071).setWrapT(33071); // CLAMP_TO_EDGE
 			if (name.endsWith('AM') || name.endsWith('PM')) mat.setName(name.slice(-2));
 		}
 	}
@@ -94,11 +131,15 @@ box([1055, 1200, -413], [26, 2420, 60], '#4d5152', 2, 'trim');
 box([1090, 20, 310], [174, 54, 1510], oakEdge, 3, 'timber');
 box([1057, 68, 310], [60, 45, 1510], ink, 3, 'trim');
 box([1070, -717, 300], [128, 1420, 1520], '#ede1cf', 0, 'plaster');
-for (let j = 0; j < 22; j++) box([0, -760, 90 * j - 400], [4800, 44, 89], white, 1, 'oak');
-box([-850, -688, -432], [3720, 104, 23], '#fff4e6', 2, 'plaster');
+for (let j = 0; j < 22; j++) {
+	const z = 90 * j - 400;
+	box([0, -760, z], [4800, 44, 89], white, 1, 'oak');
+	box([(left - 2400) / 2, -760, z], [-2400 - left, 44, 89], white, 1, 'oak');
+}
+box([(left + 1010) / 2, -688, -432], [1010 - left, 104, 23], '#fff4e6', 2, 'plaster');
 box([851, 688, -350], [438, 32, 200], white, 4, 'oak');
 for (const [x, y, w, d] of [
-	[730, 348, 396, 185],
+	[730, 348, 396, 218],
 	[639, 105, 182, 134]
 ]) {
 	const z = -421 + d / 2;

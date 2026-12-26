@@ -1,22 +1,85 @@
 <script lang="ts">
 	import '../app.css';
+	import { heroNavigation } from '#lib/heroNavigation.js';
+	import SpatialLayout from '#lib/components/SpatialLayout.svelte';
 	import PageSectionsTheme from '#lib/components/content/PageSectionsTheme.svelte';
 	import Header from '#lib/components/header/Header.svelte';
 	import Footer from '#lib/components/footer/Footer.svelte';
 	import { page } from '$app/state';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import type { LayoutProps } from './$types';
 	let { children, data }: LayoutProps = $props();
+	const heroes = $derived(heroNavigation(data.locale, () => page.url));
 	const slugs = $derived(page.data.slugs ?? { en: '', de: '' });
+
+	// Keep the renderer alive while travelling between spatial scenes.
+	const brand = $derived(
+		page.route.id === '/[lang=locale]' || page.data.scene?.id === 'career'
+			? 'home'
+			: page.route.id?.includes('/[making=making]')
+				? 'bricks'
+				: page.route.id?.includes('/[workshop=workshop]')
+					? 'workshop'
+					: undefined
+	);
+	// Switch directly between the model bench and the garage, in either language.
+	const directSwitch = new Set([
+		'/[lang=locale]/[making=making]',
+		'/[lang=locale]/[workshop=workshop]'
+	]);
+	onNavigate((navigation) => {
+		if (
+			navigation.type !== 'link' ||
+			!navigation.to ||
+			(directSwitch.has(navigation.from?.route.id ?? '') &&
+				directSwitch.has(navigation.to.route.id ?? '')) ||
+			!(navigation.event.target instanceof Element) ||
+			!navigation.event.target.closest('.site-header a') ||
+			navigation.from?.url.pathname === navigation.to.url.pathname ||
+			!document.startViewTransition ||
+			matchMedia('(prefers-reduced-motion: reduce)').matches ||
+			heroes.owns(navigation.to.url)
+		)
+			return;
+
+		return new Promise<void>((resolve) => {
+			const fade = document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+			// A second navigation can skip the snapshot before it is ready.
+			void fade.ready.catch(resolve);
+			void fade.finished.catch(resolve);
+		});
+	});
+	// The spatial stage takes over scrolling but unmounts before restoring a
+	// fragment on a regular page. Finish that handoff for the three desk photos.
+	afterNavigate(({ from, to, type }) => {
+		if (type !== 'link' || from?.route.id !== '/[lang=locale]') return;
+		const hash = to?.url.hash;
+		if (!hash?.startsWith('#hobbies-')) return;
+		document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+	});
 </script>
 
 <PageSectionsTheme messages={data.messages.components}>
-	<Header
-		currentPath={page.url.pathname}
-		navigation={data.navigation}
-		locale={data.locale}
-		messages={data.messages}
-		{slugs}
-	/>
-	{@render children()}
-	<Footer messages={data.messages} />
+	{#if brand}
+		<SpatialLayout
+			{data}
+			{brand}
+			{children}
+			resolveHero={heroes.resolveHero}
+			onHeroTransition={heroes.onHeroTransition}
+		/>
+	{:else}
+		<Header
+			currentPath={page.url.pathname}
+			navigation={data.navigation}
+			locale={data.locale}
+			messages={data.messages}
+			{slugs}
+		/>
+		{@render children()}
+		<Footer messages={data.messages} />
+	{/if}
 </PageSectionsTheme>

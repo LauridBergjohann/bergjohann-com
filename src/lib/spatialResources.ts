@@ -1,27 +1,32 @@
-// A flying model must have the same cache key in both rooms so its decoded
-// geometry (especially the camper) can be shared throughout the transition.
-const extensions: Record<string, string[]> = {
-	garage: ['KHR_materials_unlit', 'KHR_lights_punctual'],
-	sailing: ['KHR_materials_specular'],
-	cycling: ['KHR_materials_specular'],
-	aviation: ['KHR_materials_specular'],
-	ix: ['KHR_materials_specular', 'EXT_texture_webp'],
-	joker: ['EXT_texture_webp'],
-	office: ['EXT_texture_webp', 'KHR_lights_punctual', 'KHR_materials_specular'],
-	interior: ['KHR_materials_unlit'],
-	dusk: ['KHR_materials_unlit']
+import type { SpatialElementAssetResource } from '@spatial-elements/core';
+import shadows from './desk-shadows.json';
+import generated from './spatial-assets.json';
+
+// The same file must have the same cache key on both sides of a flight.
+// JSON widens the GLB and decoder literals emitted by defineSpatialAsset.
+type Assets = typeof generated;
+const assets = generated as {
+	[Folder in keyof Assets]: Record<keyof Assets[Folder], SpatialElementAssetResource>;
 };
-function model(folder: string, id: string, revision: string) {
-	return {
-		url: '/assets/' + folder + '/' + id + '.glb',
-		format: 'glb' as const,
-		revision,
-		requirements: {
-			decoders: ['draco'] as const,
-			extensions: ['KHR_draco_mesh_compression', ...(extensions[id] ?? [])]
-		}
-	};
+
+export const californiaBounds = generated.workshop.california.bounds as {
+	min: [number, number, number];
+	max: [number, number, number];
+};
+
+// A shared tile lets Spatial Elements move the contact along with the model
+// between the desk and its destination.
+export const deskShadowAtlas = {
+	texture: '/assets/home/shadows.webp',
+	columns: Object.keys(shadows).length
+};
+
+export function deskShadowTile(id: string) {
+	const tile = shadows[id as keyof typeof shadows];
+	return tile && { ...tile, offset: [tile.offset[0], tile.offset[1]] as [number, number] };
 }
-export const workshopResource = (id: string) => model('workshop', id, 'garage-7');
-export const deskResource = (id: string) =>
-	id === 'california' ? workshopResource(id) : model('home', id, 'desk-8');
+
+export const workshopResource = (id: keyof Assets['workshop']) => assets.workshop[id];
+export const deskResource = (id: keyof Assets['home'] | 'california') =>
+	id === 'california' ? workshopResource(id) : assets.home[id];
+export const benchResource = (id: keyof Assets['model-making']) => assets['model-making'][id];

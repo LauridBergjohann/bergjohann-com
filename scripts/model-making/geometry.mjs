@@ -103,7 +103,7 @@ export function wire(points, r, c, m = 'paint', curved = false) {
 	}
 	add(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v)), points.length * 5, r, 8), c, m);
 }
-export function sheet(rows, c, m = 'paint') {
+export function sheet(rows, c, m = 'paint', normals) {
 	const g = new T.BufferGeometry(),
 		idx = [],
 		n = rows[0].length;
@@ -116,7 +116,8 @@ export function sheet(rows, c, m = 'paint') {
 	);
 	g.setAttribute('position', new T.Float32BufferAttribute(rows.flat(2), 3));
 	g.setIndex(idx);
-	g.computeVertexNormals();
+	if (normals) g.setAttribute('normal', new T.Float32BufferAttribute(normals, 3));
+	else g.computeVertexNormals();
 	add(g, c, m);
 }
 export function ring(p, R, r, c, m = 'metal', angle = 0, arc = 2 * pi) {
@@ -262,8 +263,13 @@ export function assemble(
 
 export async function save(name, directory = out, options) {
 	mkdirSync(directory, { recursive: true });
-	const { doc, tris } = assemble(name, options);
+	const { doc } = assemble(name, options);
 	await options?.bake?.(doc);
+	const tris = doc
+		.getRoot()
+		.listMeshes()
+		.flatMap((mesh) => mesh.listPrimitives())
+		.reduce((sum, p) => sum + p.getIndices().getCount() / 3, 0);
 	await doc.transform(draco({ quantizePosition: 15, quantizeNormal: 10 }));
 	const glb = await io.writeBinary(doc);
 	writeFileSync(new URL(name + '.glb', directory), glb);

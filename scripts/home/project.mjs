@@ -80,11 +80,11 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 	}
 	const [lampX, lampZ, lampWeight] = {
 		transmitter: [-1.4, -0.09, 2],
-		porsche: [-1.32, 0.53, 2],
+		porsche: [-1.29, 0.87, 4],
 		california: [1.33, 0.06, 2],
-		bricks: [0.84, 0.93, 3],
-		ix: [1.33, 0.9, 2],
-		joker: [1.32, 0.44, 2],
+		bricks: [0.88, 0.48, 3],
+		ix: [1.47, 0.29, 2],
+		joker: [1.27, 1.09, 2],
 		gamepad: [-1.32, 1.09, 2],
 		felt: [0, 0, 3],
 		office: [0, 0, 3]
@@ -141,7 +141,7 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 			ix: 0.002,
 			transmitter: 0.012,
 			california: 0.015,
-			porsche: 0.016
+			porsche: 0.011
 		}[id] ?? 0.026;
 	const diffuse = await sharp(coverage, { raw })
 		.blur(width * softness)
@@ -156,9 +156,11 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 			// Keep the cast shadow lighter than the contact edge on fabric.
 			const light = pad
 				? (1 - 0.84 * (coverage[n] / 255) ** 1.5) * (1 - (0.2 * diffuse[n]) / 255)
-				: clearance || id === 'ix' || id === 'joker'
-					? (1 - 0.89 * (coverage[n] / 255) ** 1.18) * (1 - (0.35 * diffuse[n]) / 255)
-					: (1 - (0.95 * coverage[n]) / 255) ** 1.45 * (1 - (0.65 * diffuse[n]) / 255);
+				: id === 'porsche'
+					? (1 - 0.95 * (coverage[n] / 255) ** 0.86) * (1 - (0.65 * diffuse[n]) / 255)
+					: clearance || id === 'ix' || id === 'joker'
+						? (1 - 0.89 * (coverage[n] / 255) ** 1.18) * (1 - (0.35 * diffuse[n]) / 255)
+						: (1 - (0.95 * coverage[n]) / 255) ** 1.45 * (1 - (0.65 * diffuse[n]) / 255);
 			bytes[4 * n + 3] = Math.round(255 * fade * (1 - light));
 		}
 	console.log(id, triangles.length / 3);

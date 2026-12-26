@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { onMount } from 'svelte';
 	import { ButtonGroup } from '@page-sections/svelte';
 	import Icon from './Icon.svelte';
@@ -30,10 +31,11 @@
 </script>
 
 <div
-	class="preference-options"
-	class:preference-responsive={labelled === 'responsive'}
-	class:preference-icon-only={!labelled}
-	use:describeControls={descriptions}
+	class={[
+		'preference-options',
+		{ 'preference-responsive': labelled === 'responsive', 'preference-icon-only': !labelled }
+	]}
+	{@attach fromAction(describeControls, () => descriptions)}
 >
 	<ButtonGroup
 		label={messages.settings.appearance}

@@ -15,44 +15,54 @@
 	},
 	"sections": [
 		{
+			"type": "heading",
 			"id": "workbench-hero",
-			"type": "hero",
-			"composition": "artwork",
 			"title": {
 				"de": "Werkstatt",
 				"en": "Workshop"
 			},
-			"headingLevel": 1,
-			"spacing": "none",
-			"background": {
-				"color": "transparent",
-				"size": "full"
-			},
-			"layout": "full",
-			"size": "s",
 			"headline": {
 				"de": "Werkstatt",
 				"en": "Workshop"
 			},
-			"introduction": {
-				"de": "In meiner Werkstatt repariere ich Dinge und passe sie an meinen Alltag an. Hier zeige ich, welche Werkzeuge ich benutze und wie ich bei den einzelnen Arbeiten vorgehe. Den Anfang macht mein VW T3 California.",
-				"en": "My workshop is where I fix things and adapt them to everyday use. I’ll share the tools I use and the steps behind each job, starting with my VW T3 California."
+			"headingLevel": 1
+		},
+		{
+			"id": "california",
+			"type": "richText",
+			"title": "VW T3 California",
+			"headline": {
+				"de": "Mein VW T3 California",
+				"en": "My VW T3 California"
 			},
-			"textBackground": false,
-			"image": {
-				"src": "/images/heroes/workbench-light.png",
-				"srcDark": "/images/heroes/workbench.png",
-				"alt": "",
-				"objectFit": "contain"
+			"headingLevel": 2,
+			"headingSize": "l",
+			"layout": "narrow",
+			"spacing": "spacious",
+			"background": {
+				"color": "standard",
+				"size": "full"
 			},
-			"actions": [
+			"blocks": [
 				{
-					"label": {
-						"de": "Zu meinem VW T3 California",
-						"en": "Meet my VW T3 California"
-					},
-					"href": "/workshop/vw-t3-california",
-					"variant": "primary"
+					"type": "paragraph",
+					"text": {
+						"de": "In meiner Werkstatt schraube ich an einem grün-weißen VW T3 California von 1989. Hinter dem Fahrersitz steckt eine kleine Küche, und dank des Westfalia-Hochdachs kann man im Bus auf zwei Etagen schlafen.",
+						"en": "In my workshop, I work on a green and white 1989 VW T3 California. There’s a little kitchen behind the driver’s seat, and the Westfalia high roof gives the camper two levels of sleeping space."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": [
+						{
+							"type": "link",
+							"text": {
+								"de": "Meinen VW-Bus in 3D entdecken",
+								"en": "Explore my VW camper in 3D"
+							},
+							"href": "/workshop/vw-t3-california"
+						}
+					]
 				}
 			]
 		}

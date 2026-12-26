@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { Header as PageHeader, Popup, tooltip } from '@page-sections/svelte';
 	import { resolveNavigation } from '@page-sections/core';
 	import { afterNavigate } from '$app/navigation';
@@ -95,7 +96,7 @@
 					bind:this={searchButton}
 					aria-label={messages.search.label}
 					aria-controls="mobile-search"
-					use:tooltip={messages.search.label}
+					{@attach fromAction(tooltip, () => messages.search.label)}
 				>
 					<Icon id="search" size={18} />
 				</summary>

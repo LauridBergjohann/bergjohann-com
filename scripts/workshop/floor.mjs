@@ -3,31 +3,6 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const sharp = createRequire(resolve('package.json'))('sharp');
 
-export async function floor(out) {
-	const size = 768;
-	const pixels = Buffer.alloc(size * size * 4);
-	for (let i = 0; i < size * size; i++) {
-		const u = (i % size) / size,
-			v = Math.floor(i / size) / size,
-			x = (u - 0.5) * 6,
-			z = (v - 0.5) * 6;
-		// Diffuse underside occlusion combined with the four tyre contact patches.
-		const d = Math.hypot(Math.max(0, Math.abs(x) - 0.54), Math.max(0, Math.abs(z) - 1.75));
-		const ground = Math.hypot(
-			Math.max(0, Math.abs(Math.abs(x) - 0.763) - 0.07),
-			Math.min(Math.abs(z - 1.103), Math.abs(z + 1.355))
-		);
-		pixels[i * 4 + 3] = Math.min(
-			245,
-			168 * Math.exp(-5 * d * d) + 150 * Math.exp(-204 * ground * ground)
-		);
-	}
-	await sharp(pixels, { raw: { width: size, height: size, channels: 4 } })
-		.webp({ lossless: true })
-		.toFile(fileURLToPath(new URL('shade.webp', out)));
-	await concrete(out);
-}
-
 // Repeatable value noise in room coordinates. Separate scales for worn patches,
 // aggregate and fine grit so the surface still reads at grazing angles.
 export function weather(seed) {
@@ -52,7 +27,7 @@ export function weather(seed) {
 export const clamp = (v) => Math.max(0, Math.min(1, v));
 export const byte = (v) => Math.round(Math.max(0, Math.min(255, v)));
 
-async function concrete(out) {
+export async function floor(out) {
 	const n = 2560,
 		span = 36.21,
 		unit = n / span;

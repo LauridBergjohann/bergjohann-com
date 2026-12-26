@@ -29,6 +29,25 @@ function clip(points, plane, positive) {
 	return result;
 }
 
+// A pressed sheet has a shallow crown between sill and belt. Carry its
+// reflection across the paint boundary without moving the door edges,
+// and leave the existing normals on the wheel arches and trim intact.
+function panelNormals(positions, normals) {
+	const { smoothstep, clamp } = T.MathUtils;
+	const normal = new T.Vector3();
+	for (let i = 0; i < positions.count; i++) {
+		const x = Math.abs(positions.getX(i)),
+			y = positions.getY(i);
+		normal.fromBufferAttribute(normals, i);
+		const side = smoothstep(Math.abs(normal.x), 0.94, 0.99) * smoothstep(x, 826, 865);
+		const crown = smoothstep(y, 540, 720) * (1 - smoothstep(y, 1045, 1230));
+		if (!side || !crown) continue;
+		normal.y += side * crown * clamp((y - 792) / 1510, -0.085, 0.15);
+		normal.normalize();
+		normals.setXYZ(i, normal.x, normal.y, normal.z);
+	}
+}
+
 export async function body(folder) {
 	const vertices = [null],
 		uv = [null],
@@ -170,6 +189,7 @@ export async function body(folder) {
 		g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
 		g.setAttribute('normal', new T.Float32BufferAttribute(n, 3));
 		g.normalizeNormals();
+		if (mat === 'enamel') panelNormals(g.attributes.position, g.attributes.normal);
 		if (uv.length) g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
 		add(g, color, mat);
 	}
