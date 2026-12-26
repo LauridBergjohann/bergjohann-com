@@ -1,22 +1,34 @@
-// From the Spatial Elements tool checkout, pass the supplied empty expanded hall.
+// Build from the tools checkout. Embed both supplied photographs unchanged.
 import * as T from 'three';
 import { readFile } from 'node:fs/promises';
 import { add, at, box, save, texture } from '../model-making/geometry.mjs';
 import { sharp } from './assets.mjs';
 
-const yaw = -0.965;
-const x = 3110;
+const yaw = 0.912;
+const x = -3060;
 const stone = 2830;
 const depth = 2080;
 // A rectilinear photograph on a plane perpendicular to the optical axis.
 // Leave overscan on every edge for parallax. Never remap it as an HDR.
-texture('lobby', await readFile(process.argv[2]), 'image/webp');
-const wall = new T.PlaneGeometry(19350, (19350 * 941) / 1672)
-	.rotateX(-0.037)
-	.translate(0, 1170, -8750);
-const wallUV = wall.attributes.uv;
-for (let i = 0; i < wallUV.count; i++) wallUV.setY(i, 1 - wallUV.getY(i));
-add(wall, 0xffffff, 'lobby');
+// A 3:1 field spans ~1580 source pixels. The optical axis hits row 523.
+// The opaque receiver and half-alpha pass use complementary linear gains.
+const angle = Math.atan((2.58 - 1.28) / 20);
+const widthMm = 19400;
+const centerY = 1280 - 8750 * Math.tan(angle) + ((523 - 470.5) * widthMm) / 1672;
+for (const mode of ['light', 'dark']) {
+	const key = 'lobby-' + mode;
+	texture(
+		key,
+		await readFile(new URL('./werdegang-halle-' + mode + '.webp', import.meta.url)),
+		'image/webp'
+	);
+	const wall = new T.PlaneGeometry(widthMm, (widthMm * 941) / 1672)
+		.rotateX(-angle)
+		.translate(0, centerY, mode === 'dark' ? -8745 : -8750);
+	const uv = wall.attributes.uv;
+	for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
+	add(wall, 0xffffff, key);
+}
 
 // Millimetres in plinth space. Bake the directional shadow and four tyre
 // footprints into the stone to keep the photographic floor untouched.
@@ -36,7 +48,14 @@ for (let j = 0; j < height; j++)
 			Math.max(0, Math.abs(Math.abs(a) - 780) - 80),
 			Math.min(Math.abs(b - 1227), Math.abs(b + 1044))
 		);
-		const shade = Math.exp(-((gap / 325) ** 2)) * 0.82 + Math.exp(-((tyre / 135) ** 2)) * 0.48;
+		const spill = Math.hypot(
+			Math.max(0, Math.abs(a - 150) - 590),
+			Math.max(0, Math.abs(b - 160) - 1470)
+		);
+		const shade =
+			Math.exp(-((gap / 310) ** 2)) * 0.63 +
+			Math.exp(-((spill / 405) ** 2)) * 0.21 +
+			Math.exp(-((tyre / 119) ** 2)) * 0.55;
 		const grain =
 			noise() * 34 +
 			Math.sin(0.004 * u + Math.sin(v * 0.017)) * 3 +
@@ -94,7 +113,7 @@ at([x, 0, 0], [0, 0, 0], () => {
 	radii.forEach((r, i) =>
 		shadow.attributes.color.setW(i, 0.79 * Math.exp(-Math.max(0, r - 1) * 21))
 	);
-	at([705, 24, 1730], [-0.55, -0.15, 0], () => {
+	at([-1160, 24, 1640], [-0.55, 0.17, 0], () => {
 		box([0, 31, 0], [285, 124, 14], 0x725743, 4, 'edge');
 		box([0, 31, 9], [274, 115, 6], 0xfff9ec, 2, 'edge');
 		for (let i = 0; i < 4; i++)
@@ -102,7 +121,12 @@ at([x, 0, 0], [0, 0, 0], () => {
 	});
 });
 await save('atrium', new URL('../../static/assets/home/', import.meta.url), {
-	unlit: ['lobby', 'contact'],
-	finishes: { limestone: [0, 0.68], cutStone: [0, 0.65], edge: [0, 0.61] },
-	cull: ['lobby', 'edge', 'limestone', 'cutStone']
+	unlit: ['lobby-light', 'lobby-dark', 'contact'],
+	finishes: {
+		'lobby-dark': [0, 1, 0.5],
+		limestone: [0, 0.68],
+		cutStone: [0, 0.65],
+		edge: [0, 0.61]
+	},
+	cull: ['lobby-light', 'lobby-dark', 'edge', 'limestone', 'cutStone']
 });

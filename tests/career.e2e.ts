@@ -67,6 +67,20 @@ test('spatial posters never expose substitute navigation', async ({ browser, bas
 			'Software Architect bei der Vaillant Group'
 		);
 		await expect(page.locator('#journey')).toHaveCount(1);
+		const poster = page.locator('[data-spatial-hero] .poster');
+		for (const [width, height, day, night] of [
+			[390, 844, 'atrium-tall', 'atrium-night-tall'],
+			[1920, 900, 'werdegang-vaillant-porsche', 'atrium-night']
+		] as const) {
+			await page.setViewportSize({ width, height });
+			for (const colorScheme of ['light', 'dark'] as const) {
+				await page.emulateMedia({ colorScheme });
+				const image = colorScheme === 'light' ? day : night;
+				await expect
+					.poll(() => poster.evaluate((element) => getComputedStyle(element).backgroundImage))
+					.toContain('/images/career/' + image + '.webp');
+			}
+		}
 	} finally {
 		await page.close();
 	}
@@ -89,4 +103,37 @@ test('direct career entry keeps a single model, heading and timeline through res
 			.poll(async () => page.evaluate(() => document.documentElement.scrollWidth))
 			.toBeLessThanOrEqual(width);
 	}
+});
+
+test('career keeps the active theme and stage on history navigation with reduced motion', async ({
+	page
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
+	await page.setViewportSize({ width: 1920, height: 900 });
+	await page.goto('/de');
+	const canvas = page.locator('.spatial-hero canvas.loaded');
+	await expect(canvas).toBeVisible({ timeout: 45000 });
+	const choices = page.locator('.preference-options:visible button');
+	await choices.nth(1).click();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	const link = page.locator('a[data-hero-link][href="/de/ueber-mich/werdegang"]');
+	await link.focus();
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL('/de/ueber-mich/werdegang');
+	await expect(page.locator('.career-intro')).toBeVisible();
+	await expect(canvas).toBeVisible({ timeout: 45000 });
+	await page.goBack();
+	await expect(page).toHaveURL('/de');
+	await expect(link).toHaveCount(1);
+	await page.goForward();
+	await expect(page).toHaveURL('/de/ueber-mich/werdegang');
+	await expect(page.locator('.career-intro')).toBeVisible();
+	await expect(canvas).toBeVisible({ timeout: 45000 });
+	await expect(page.locator('[data-hero-journey]')).toHaveCount(0);
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	const stage = await canvas.elementHandle();
+	await choices.first().click();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+	await expect(canvas).toBeVisible();
+	expect(await canvas.evaluate((current, prev) => current === prev, stage)).toBe(true);
 });
