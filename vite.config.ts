@@ -4,11 +4,24 @@ import { playwright } from '@vitest/browser-playwright';
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import path from 'node:path';
+import { lstatSync } from 'node:fs';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+
+const local = lstatSync('node_modules/@spatial-elements/sveltekit', {
+	throwIfNoEntry: false
+})?.isSymbolicLink();
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig(({ mode }) => ({
 	ssr: { noExternal: ['@spatial-elements/sveltekit'] },
+	// Late icon discovery during a hero journey would reload the whole page.
+	optimizeDeps: { exclude: ['@lucide/svelte'], include: ['@3dconnexion/3dconnexionjs'] },
+	resolve: {
+		dedupe: ['svelte', 'three', '@sveltejs/kit', '@page-sections/core', '@page-sections/svelte']
+	},
+	server: local
+		? { fs: { allow: [process.cwd(), path.resolve('../spatial-elements')] } }
+		: undefined,
 	plugins: [
 		tailwindcss(),
 		sveltekit({

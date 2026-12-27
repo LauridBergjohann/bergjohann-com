@@ -29,6 +29,46 @@ npm run dev
 npm run dev -- --open
 ```
 
+### Test Spatial Surfaces locally
+
+Use Node 24 and npm with sibling checkouts named `spatial-elements` and
+`bergjohann-com`. Install once in each checkout with `npm ci`. Start the
+library first and wait for both watchers to report that they are ready.
+
+```sh
+cd spatial-elements
+npm run dev
+```
+
+In another terminal, from the same parent directory, run the site.
+
+```sh
+cd bergjohann-com
+npm run spatial:local
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Open [the desk](http://127.0.0.1:5173/de) in a WebGPU browser. Edit a
+component in `../spatial-elements/packages/sveltekit/src`. The library
+watcher rebuilds the public entry points, then Vite refreshes the site.
+The links live only in `node_modules`. TypeScript follows the consumer's
+peer dependencies and Vite deduplicates Svelte and Three.js.
+
+Stop the site before switching back. The script restores the two installed
+packages offline. A fresh `npm ci` also returns to the lockfile versions.
+
+```sh
+npm run spatial:published
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+The installed 1.1.0 hero keeps its original wallpaper. The linked hero
+renders the two monitor windows. The page API supplies both the desktop
+and blog index from `src/lib/server/blog.ts`. Published entries take
+precedence over the separate development examples. Production builds omit
+the examples and their routes. With no posts the Blog title still opens
+the existing overview.
+
 ## Building
 
 To create a production version of your app:

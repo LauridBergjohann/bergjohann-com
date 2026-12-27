@@ -5,6 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
+		"spatial:local": "node scripts/spatial-link.mjs local && svelte-kit sync",
+		"spatial:published": "node scripts/spatial-link.mjs published && svelte-kit sync",
 		"build": "npm run check:content && vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",

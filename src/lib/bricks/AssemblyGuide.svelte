@@ -9,7 +9,9 @@
 	import documents from './documents.json';
 	import { partHighlight } from './partHighlight';
 	import { getContext, onMount, tick } from 'svelte';
-	import { Download, Play, ArrowLeft } from '@lucide/svelte';
+	import Download from '@lucide/svelte/icons/download';
+	import Play from '@lucide/svelte/icons/play';
+	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import { modelPartTip, mousePartTip, shortPartName } from './partTooltip';
 	import { STAGE_CONTEXT_KEY, type StageContext } from '@spatial-elements/core/stage/panelContext';
 	import {
