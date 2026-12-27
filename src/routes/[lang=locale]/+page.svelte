@@ -2,6 +2,7 @@
 	import { RichTextContent, Sections } from '@page-sections/svelte';
 	import { ContentPage, SpatialHeroSection, spatialHeroFrom } from '@spatial-elements/sveltekit';
 	import Features from '#lib/components/content/Features.svelte';
+	import Monitor from '#lib/components/content/Monitor.svelte';
 	import { pathFor } from '#lib/i18n/locale.js';
 	import type { PageProps } from './$types';
 	import { spatialPage } from '#lib/spatialPage.svelte.js';
@@ -30,10 +31,15 @@
 	<meta property="og:locale:alternate" content={data.locale === 'de' ? 'en_GB' : 'de_DE'} />
 </svelte:head>
 
+{#snippet surfaces()}
+	<Monitor locale={data.locale} posts={data.content.latestPosts ?? []} />
+{/snippet}
+
 <ContentPage page={{ title: data.title, breadcrumbs: [] }} hdr={scene.environment.hdr!}>
 	<SpatialHeroSection
 		section={{ id: heading.id, title: welcome.headline ?? scene.title, headingLevel: 1 }}
 		{...spatialHeroFrom(scene)}
+		{...{ surfaces }}
 		height={{ viewportFraction: 0.96, maxPx: 1100 }}
 		contentAlignment="left"
 		contentVerticalAlignment="center"
