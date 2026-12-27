@@ -48,6 +48,7 @@ test.describe('Software portal', () => {
 		await link.focus();
 		await page.keyboard.press('Enter');
 		await expect(overlay).toHaveAttribute('data-progress', '0.37000');
+		await expect(page.locator('[data-portal-room] canvas')).toHaveCSS('object-fit', 'fill');
 		await expect(overlay.locator('[data-portal-item]')).toBeInViewport({ ratio: 0.99 });
 		await step(0.67);
 		await expect(overlay).toHaveAttribute('data-progress', '0.67000');
@@ -75,6 +76,7 @@ test.describe('Software portal', () => {
 		const history = page.goBack();
 		await expect(overlay).toHaveAttribute('data-portal-flight', 'return');
 		await expect(overlay).toHaveAttribute('data-side', 'room', { timeout: 30000 });
+		await expect(page.locator('[data-portal-room] canvas')).toHaveCSS('object-fit', 'fill');
 		await step(0);
 		await history;
 		await expect(overlay).toHaveCount(0);
