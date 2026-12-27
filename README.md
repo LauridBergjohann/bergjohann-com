@@ -69,6 +69,21 @@ precedence over the separate development examples. Production builds omit
 the examples and their routes. With no posts the Blog title still opens
 the existing overview.
 
+### Software portal
+
+Click the editor or focus it and press Enter. The display fills the viewport
+while the editor travels independently to the Software hero. Back and the
+home link return through the display. The menu and direct links open the
+finished hero immediately. Portrait layouts retain the desk wallpaper.
+The destination always shows the editor with the local packages.
+
+Both scenes use `src/lib/landscape.ts` for the six ridges and the sky.
+`Mountains.svelte` renders the layers and `Editor.svelte` provides the shared
+window. Future project windows belong next to the window in the
+`backdrop` snippet of `SoftwareHero.svelte`. Keep the introduction and
+the existing project section separate. For step-by-step inspection and
+the projection contract, see `../spatial-elements/docs/spatial-surfaces.md`.
+
 ## Building
 
 To create a production version of your app:

@@ -21,7 +21,7 @@
 {#if Backdrop}
 	<Backdrop
 		id="alpine"
-		layout={!display && narrow.current ? { ...artwork, anchor: [0.85, 0.49] } : artwork}
+		layout={!display && narrow.current ? { ...artwork, anchor: [0.8, 0.52] } : artwork}
 		surface={display
 			? { placementId: 'office', target: { material: 'Dusk' }, position: [0, 0, 0.0017] }
 			: undefined}
@@ -33,7 +33,11 @@
 					{#each colours.light.sky as colour, i (i)}
 						<stop
 							offset={i / 3}
-							style:stop-color={'light-dark(' + colour + ',' + colours.dark.sky[i] + ')'}
+							style:stop-color={'color-mix(in srgb, light-dark(' +
+								colour +
+								',' +
+								colours.dark.sky[i] +
+								') 91%, black)'}
 						/>
 					{/each}
 				</linearGradient>
@@ -43,14 +47,7 @@
 					<stop offset="1" stop-color="#ffdbb1" stop-opacity="0" />
 				</radialGradient>
 			</defs>
-			<rect
-				x="-800"
-				y="-600"
-				width="3200"
-				height="1800"
-				fill={'url(#' + gradient + ')'}
-				style="filter:brightness(.91)"
-			/>
+			<rect x="-800" y="-600" width="3200" height="1800" fill={'url(#' + gradient + ')'} />
 			<g class="night" fill="#fff9dc">
 				{#each stars as star, i (i)}
 					<circle

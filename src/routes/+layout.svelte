@@ -33,6 +33,7 @@
 		if (
 			navigation.type !== 'link' ||
 			!navigation.to ||
+			(page.data.content?.id === 'projects' && navigation.to.route.id === '/[lang=locale]') ||
 			(directSwitch.has(navigation.from?.route.id ?? '') &&
 				directSwitch.has(navigation.to.route.id ?? '')) ||
 			!(navigation.event.target instanceof Element) ||

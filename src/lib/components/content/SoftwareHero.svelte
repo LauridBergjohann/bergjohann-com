@@ -13,7 +13,7 @@
 	<Mountains />
 	<div class="light" data-portal-tint></div>
 	<div class="window-position" bind:clientWidth={width}>
-		<div class="float" style:transform={'scale(' + (width ? width / 540 : 0.6) + ')'}>
+		<div class="float" style:transform={width ? 'scale(' + width / 540 + ')' : undefined}>
 			<Editor {locale} />
 		</div>
 	</div>
@@ -52,7 +52,8 @@
 		position: absolute;
 		left: 76%;
 		top: 54%;
-		width: min(29vw, 53svh, 570px);
+		--window-width: min(29vw, 53svh, 570px);
+		width: var(--window-width);
 		aspect-ratio: 540/366;
 		transform: translate(-50%, -50%);
 	}
@@ -60,6 +61,13 @@
 		position: absolute;
 		inset: 0 auto auto 0;
 		transform-origin: 0 0;
+		transform: scale(0.6);
+	}
+	/* Match the responsive size even before the first client measurement. */
+	@supports (transform: scale(calc(1px / 1px))) {
+		.float {
+			transform: scale(calc(round(nearest, var(--window-width), 1px) / 540px));
+		}
 	}
 	:global(#projects-hero > .spatial-hero.aligned) {
 		margin-inline: min(0px, 50% - 50vw);
@@ -98,8 +106,13 @@
 		color: #f3f5ff;
 	}
 	@media (orientation: portrait), (max-width: 719px) {
+		/* Keep the compact artwork anchor while MediaQuery hydrates. */
+		:global([data-spatial-backdrop='alpine']:not([data-display])) {
+			--initial-anchor-x: 80cqw;
+			--initial-anchor-y: 52cqh;
+		}
 		:global(.spatial-hero.aligned:has(.software-intro) .copy) {
-			padding: 8.5rem 6vw min(95vw, 27rem);
+			padding: 8.5rem 6vw min(101vw, 29rem);
 			justify-content: flex-start;
 		}
 		:global(.spatial-hero.aligned:has(.software-intro) .block) {
@@ -118,7 +131,7 @@
 			top: auto;
 			bottom: 9%;
 			left: 50%;
-			width: min(76vw, 410px);
+			--window-width: min(76vw, 410px);
 			transform: translateX(-50%);
 		}
 	}
