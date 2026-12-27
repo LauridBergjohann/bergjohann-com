@@ -1,4 +1,5 @@
 // Bake static lighting and scenery in surface space, never in camera space.
+import { artwork, colours, ridges, stars } from '../../src/lib/landscape.ts';
 import { sharp } from './assets.mjs';
 let seed = 541;
 export const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -44,43 +45,17 @@ async function render(w, h, body, quality = 94) {
 	return sharp(Buffer.from(svg)).webp({ quality }).toBuffer();
 }
 export async function landscape(night) {
-	seed = 93;
-	const palette = night
-		? ['#294979', '#203d69', '#1e355c', '#162c50', '#12243d', '#0e1c32']
-		: ['#e89b88', '#cd817e', '#a36270', '#704f67', '#384461', '#192f42'];
-	const ridges = palette
-		.map((colour, i) => {
-			let h = 0;
-			const pts = many(801, (j) => {
-				const t = j / 800;
-				h = 0.87 * h + random() * 5 - 2.5;
-				const y =
-					347 +
-					42 * i +
-					51 * Math.cos(t * 7 + i * 0.7) +
-					19 * Math.sin(t * 18 - i * 0.84) +
-					10 * Math.cos(t * 29 + i) +
-					h;
-				return ' ' + j * 2 + ',' + Math.round(y);
-			});
-			return '<path fill="' + colour + '" d="M0 690 L' + pts + 'V690Z"/>';
-		})
-		.join('');
-	const sky = night
-		? ['#0b1428', '#172d50', '#496da0', '#789bce']
-		: ['#685577', '#f4b8aa', '#ffd6ab', '#f37e74'];
+	const { sky, radius, ridges: palette } = colours[night ? 'dark' : 'light'];
+	const [cx, cy] = artwork.focus;
 	return render(
-		1600,
-		666,
+		...artwork.resolution,
 		fill('sky', sky) +
-			rect(0, 0, 1600, 666, 'url(#sky)') +
+			rect(0, 0, ...artwork.resolution, 'url(#sky)') +
 			(night
-				? many(64, () => glow(random() * 1600, random() * 270, 1.65, 1.65, 'sun'))
-				: glow(1070, 207, 146, 153, 'sun')) +
-			'<circle fill="#fff9dc" cx="1070" cy="197" r="' +
-			(night ? 36 : 62) +
-			'"/>' +
-			ridges
+				? stars.map(([x, y]) => glow(x, y, 1.65, 1.65, 'sun')).join('')
+				: glow(cx, cy + 10, 146, 153, 'sun')) +
+			`<circle fill="#fff9dc" cx="${cx}" cy="${cy}" r="${radius}"/>` +
+			ridges.map(({ path }, i) => `<path fill="${palette[i]}" d="${path}"/>`).join('')
 	);
 }
 

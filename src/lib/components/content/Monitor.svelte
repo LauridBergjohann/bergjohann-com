@@ -4,7 +4,8 @@
 	import type { PathnameWithSearchOrHash } from '$app/types';
 	import type { Component } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
-	import CodeXml from '@lucide/svelte/icons/code-xml';
+	import Editor from './Editor.svelte';
+	import Mountains from './Mountains.svelte';
 	import NotebookText from '@lucide/svelte/icons/notebook-text';
 	import type { BlogLink } from '#lib/api/content.js';
 	import { pathFor, type Locale } from '#lib/i18n/locale.js';
@@ -31,25 +32,16 @@
 {/snippet}
 
 {#if Surface && desktop.current}
+	<Mountains display />
 	<Surface {...screen} id="desktop-software" region={[0.078, 0.21, 0.418, 0.66]}>
 		<a
-			class="window editor"
+			class="window software"
+			data-sveltekit-preload-data="hover"
+			data-portal-trigger="alpine"
 			href={resolve(pathFor(locale, 'software') as PathnameWithSearchOrHash)}
 			aria-label="Software"
 		>
-			<span class="bar">{@render controls()}<CodeXml size={39} strokeWidth={2.8} />Software</span>
-			<span class="tabs" aria-hidden="true"><span><b>◆</b> Hero.svelte</span></span>
-			<code aria-hidden="true">
-				<span><b>&lt;script&gt;</b></span>
-				<span>&nbsp;&nbsp;<em>const</em> <i>name</i> = <strong>'Laurid'</strong>;</span>
-				<span><b>&lt;/script&gt;</b></span>
-				<span class="blank"></span>
-				<span>
-					<b>&lt;h1&gt;</b>{de ? 'Hallo, ich bin ' : 'Hi, I’m '}<i>{'{name}'}</i>.<b>&lt;/h1&gt;</b>
-				</span>
-				<span class="blank"></span>
-				<span><u>&lt;Hero</u> <i>{'{scene}'}</i> <u>/&gt;</u></span>
-			</code>
+			<Editor {locale} />
 		</a>
 	</Surface>
 	<Surface {...screen} id="desktop-blog" region={[0.548, 0.4, 0.418, 0.53]} resolution={[540, 306]}>
@@ -108,10 +100,11 @@
 		cursor: pointer;
 		text-decoration: none;
 	}
-	.editor {
-		background: #20232afa;
-		color: #f7f8fb;
-		border-color: #494a53;
+	.software {
+		display: block;
+		overflow: visible;
+		border: none;
+		background: none;
 	}
 	.bar {
 		height: 55px;
@@ -125,12 +118,6 @@
 		line-height: 1;
 		background: #fff5;
 		border-bottom: 2px solid #63515121;
-	}
-	.editor .bar {
-		background: #181b20;
-	}
-	.editor :global(svg) {
-		color: #50edcb;
 	}
 	.lights {
 		display: flex;
@@ -148,60 +135,6 @@
 	}
 	.lights i:last-child {
 		background: #34c749;
-	}
-	.tabs {
-		display: flex;
-		height: 52px;
-		padding: 6px 0 0 24px;
-		background: #2a2d34;
-	}
-	.tabs span {
-		background: #20232a;
-		border-radius: 11px 11px 0 0;
-		padding: 4px 24px;
-		font-size: 25px;
-		font-weight: 600;
-	}
-	.tabs b {
-		color: #ff7451;
-	}
-	code {
-		display: grid;
-		padding: 12px 0;
-		font:
-			550 26px/1.25 Consolas,
-			monospace;
-		letter-spacing: -0.025em;
-		counter-reset: line;
-	}
-	code span {
-		white-space: pre;
-	}
-	code span::before {
-		counter-increment: line;
-		content: counter(line);
-		display: inline-block;
-		width: 64px;
-		padding-left: 21px;
-		color: #99a2b3;
-	}
-	code b {
-		color: #ff7b8b;
-	}
-	code strong {
-		color: #ffda7c;
-	}
-	code em {
-		color: #76aaff;
-		font-style: normal;
-	}
-	code i {
-		color: #81ebf8;
-		font-style: normal;
-	}
-	code u {
-		color: #dfabff;
-		text-decoration: none;
 	}
 	.articles {
 		display: grid;
@@ -274,8 +207,9 @@
 		color: #d8e1ef;
 		filter: brightness(0.82);
 	}
-	:global(html[data-theme='dark']) .editor {
-		background: #111621fa;
+	:global(html[data-theme='dark']) .software {
+		background: none;
+		filter: none;
 	}
 	:global(html[data-theme='dark']) .bar {
 		background: #222b38;
@@ -306,22 +240,9 @@
 		}
 	}
 	@container (max-width: 1280px) {
-		.tabs {
-			display: none;
-		}
 		.bar {
 			font-size: 42px;
 			height: 66px;
-		}
-		.blank {
-			display: none;
-		}
-		code {
-			font-size: 33px;
-			line-height: 1.68;
-		}
-		code span:nth-child(5) {
-			font-size: 25px;
 		}
 		.row {
 			font-size: 45px;

@@ -14,7 +14,9 @@
 
 	// Keep the renderer alive while travelling between spatial scenes.
 	const brand = $derived(
-		page.route.id === '/[lang=locale]' || page.data.scene?.id === 'career'
+		page.route.id === '/[lang=locale]' ||
+			page.data.scene?.id === 'career' ||
+			page.data.content?.id === 'projects'
 			? 'home'
 			: page.route.id?.includes('/[making=making]')
 				? 'bricks'

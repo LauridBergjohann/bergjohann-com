@@ -6,6 +6,7 @@
 	import { pathFor } from '#lib/i18n/locale.js';
 	import { ContentPage as SpatialPage, type SpatialScene } from '@spatial-elements/sveltekit';
 	import CareerHero from './CareerHero.svelte';
+	import SoftwareHero from './SoftwareHero.svelte';
 	import IntroHero from './IntroHero.svelte';
 	import Features from './Features.svelte';
 	import Timeline from './Timeline.svelte';
@@ -23,6 +24,7 @@
 	} = $props();
 	const first = $derived(page.sections[0]);
 	const career = $derived(page.id === 'career' && first?.type === 'hero' ? first : null);
+	const software = $derived(page.id === 'projects' && first?.type === 'hero' ? first : null);
 	const trail = $derived(
 		resolveNavigation(navigation, { pathname: pathFor(page.locale, page.slug) })
 	);
@@ -37,7 +39,7 @@
 
 {#snippet sections()}
 	<Sections
-		sections={career ? page.sections.slice(1) : page.sections}
+		sections={career || software ? page.sections.slice(1) : page.sections}
 		renderers={{
 			hero: IntroHero,
 			features: Features,
@@ -46,14 +48,18 @@
 		}}
 	/>
 {/snippet}
-{#if career && scene}
+{#if (career && scene) || software}
 	<SpatialPage
 		page={{ title: page.title, breadcrumbs }}
-		hdr={scene.environment.hdr!}
+		hdr={scene?.environment.hdr ?? '/assets/home/poly_haven_studio.loghdr.webp'}
 		breadcrumbHomeHref={pathFor(page.locale, '')}
 		breadcrumbHomeLabel={homeLabel}
 	>
-		<CareerHero section={career} {scene} />
+		{#if software}
+			<SoftwareHero section={software} locale={page.locale} />
+		{:else if career && scene}
+			<CareerHero section={career} {scene} />
+		{/if}
 		{@render sections()}
 	</SpatialPage>
 {:else}
