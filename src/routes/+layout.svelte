@@ -3,6 +3,7 @@
 	import { heroNavigation } from '#lib/heroNavigation.js';
 	import SpatialLayout from '#lib/components/SpatialLayout.svelte';
 	import PageSectionsTheme from '#lib/components/content/PageSectionsTheme.svelte';
+	import BlogPanorama from '#lib/components/content/BlogPanorama.svelte';
 	import Header from '#lib/components/header/Header.svelte';
 	import Footer from '#lib/components/footer/Footer.svelte';
 	import { page } from '$app/state';
@@ -78,6 +79,7 @@
 			onHeroTransition={heroes.onHeroTransition}
 		/>
 	{:else}
+		{#if page.data.content?.magazine}<BlogPanorama />{/if}
 		<Header
 			currentPath={page.url.pathname}
 			navigation={data.navigation}

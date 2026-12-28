@@ -23,6 +23,7 @@
 
 	let { content, children }: { content: ContentPage; children: Snippet } = $props();
 	const background = { color: 'standard', size: 'standard' } as const;
+	const panel = { background, layout: 'wide', style: { width: '73rem' } } as const;
 	const locale = $derived(content.locale);
 	const de = $derived(locale === 'de');
 	const index = $derived(pathFor(locale, 'blog'));
@@ -112,15 +113,16 @@
 			section={{
 				id: 'blog-cards',
 				title: related,
-				headline: related,
+				headline: magazine ? undefined : related,
 				layout: 'wide',
+				...(magazine ? panel : {}),
 				divider: 'top'
 			}}
 			list={posts.map((post) => ({
 				...post,
 				eyebrow: blogDate(post.publishedAt, locale) + '  ·  ' + readTime(post.minutes, locale)
 			}))}
-			itemSpan={{ m: 4, l: posts.length === 2 ? 6 : 4 }}
+			itemSpan={{ m: 4, l: magazine || posts.length === 2 ? 6 : 4 }}
 			cardTone="muted"
 			cardSize="m"
 			mediaFit="cover"
@@ -134,13 +136,20 @@
 {/snippet}
 
 {#if magazine}
-	<Section section={{ ...content.sections[0], background }} renderHeader={false} inset>
-		<div class="intro">
-			<Heading text={content.title} level={1} size="xl" introduction={content.description} />
-			<Link href={index + '/feed.xml'} data-sveltekit-reload type="application/rss+xml">
-				<Rss size={18} />{de ? 'RSS-Feed' : 'RSS feed'}
-			</Link>
-		</div>
+	<Section
+		section={{
+			...content.sections[0],
+			headline: content.title,
+			headingAlign: 'center',
+			headingSize: 'xl',
+			background: { color: 'transparent', size: 'standard' },
+			spacing: 'none'
+		}}
+	/>
+	<Section
+		section={{ ...panel, id: 'blog-filters', title: de ? 'Beiträge filtern' : 'Filter posts' }}
+		inset
+	>
 		<div class="filters">
 			{#each filters as tag (tag.id)}
 				<form method="GET" action={index} data-sveltekit-reset="false">
@@ -164,21 +173,30 @@
 				{#if filtered}<Link href={index} data-sveltekit-reset="false">
 						<RotateCcw size={16} />{de ? 'Zurücksetzen' : 'Reset'}
 					</Link>{/if}
+				<Link
+					class="rss"
+					aria-label={de ? 'RSS-Feed' : 'RSS feed'}
+					href={index + '/feed.xml'}
+					data-sveltekit-reload
+					type="application/rss+xml"
+				>
+					<Rss size={21} />
+				</Link>
 			</div>
 		</div>
 		{#if !results.length}<p>
 				{de ? 'Noch keine Beiträge veröffentlicht.' : 'No posts published yet.'}
 			</p>{/if}
 	</Section>
-	{#each results as post, i (post.id)}
+	{#each filtered ? results : results.slice(0, 1) as post, i (post.id)}
 		<MediaTextSection
 			section={{
 				id: post.id,
 				title: post.title,
-				layout: 'wide',
-				background,
+				...panel,
 				divider: 'top',
-				mediaWidth: 40,
+				spacing: 'tight',
+				mediaWidth: filtered ? 40 : 50,
 				mediaSide: 'left',
 				align: 'center'
 			}}
@@ -197,6 +215,7 @@
 			</div>
 		</MediaTextSection>
 	{/each}
+	{#if !filtered}{@render cards(results.slice(1))}{/if}
 {:else}
 	{#if article}
 		<Section
@@ -319,11 +338,52 @@
 	.art :global(picture) {
 		height: 100%;
 	}
-	.intro :global(.headline) {
-		font-size: clamp(2rem, 3.2vw, 2.55rem);
+	:global(main.blog-index) {
+		background: transparent;
 	}
-	.intro :global(.introduction) {
-		font-size: clamp(1.05rem, 1.25vw, 1.125rem);
+	:global(.blog-index .breadcrumbs) {
+		--ps-body: var(--foreground);
+	}
+	:global(.blog-index .breadcrumbs [aria-current]) {
+		opacity: 0.88;
+	}
+	:global(#blog-overview .section-heading) {
+		display: grid;
+		align-items: center;
+		min-height: clamp(6.5rem, 8vw, 7.5rem);
+	}
+	:global(#blog-overview h1) {
+		font-size: clamp(2.4rem, 4vw, 3.65rem);
+		letter-spacing: -0.045em;
+		line-height: 1.1;
+	}
+	:global(.blog-index .ps-section) {
+		--ps-surface-shadow: 0 6px 24px rgb(21 42 39 / 10%);
+	}
+	:global(.blog-index #blog-overview ~ .ps-section > .ps-section-content) {
+		padding-inline: clamp(0.75rem, 2.2vw, 2.125rem);
+	}
+	:global(.blog-index .ps-section:has(.ps-media-text) > .ps-section-content) {
+		padding-block: 1rem;
+	}
+	:global(#blog-filters > .ps-section-content) {
+		padding-block: 1.25rem 0.75rem;
+	}
+	:global(.blog-index .ps-media-text .copy .text) {
+		margin-inline: 0;
+		padding-inline: 0;
+	}
+	:global(.blog-index #blog-cards > .ps-section-content) {
+		padding-top: 1rem;
+	}
+	:global(.blog-index .rss) {
+		justify-content: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--ps-radius);
+	}
+	:global(.blog-index .rss:hover) {
+		background: var(--ps-selection);
 	}
 	:global(#blog-overview ~ .ps-section .preview-image) {
 		display: block;
@@ -334,16 +394,16 @@
 		text-decoration: none;
 	}
 	.summary h2 {
-		line-height: 1.25;
+		letter-spacing: -0.035em;
+		line-height: 1.2;
 		font-weight: 650;
-		font-size: clamp(1.55rem, 2.35vw, 2rem);
+		font-size: clamp(1.55rem, 2.5vw, 2.125rem);
 		text-wrap: balance;
 	}
 	.topics :global(a),
-	:is(.intro, .count, .summary) > :global(a) {
+	:is(.count, .summary) > :global(a) {
 		text-decoration: none;
 	}
-	.intro,
 	.filters,
 	.count,
 	.topics,
@@ -351,23 +411,17 @@
 	.meta > *,
 	.actions,
 	button,
-	:is(.intro, .count, .actions, .summary) > :global(a) {
+	:is(.count, .actions, .summary) > :global(a) {
 		display: flex;
 		align-items: center;
 		gap: 0.45rem;
 	}
-	.intro,
 	.filters,
 	.topics,
 	.actions,
 	.meta {
 		flex-wrap: wrap;
 	}
-	.intro {
-		justify-content: space-between;
-		align-items: baseline;
-	}
-	.intro :global(a),
 	.count :global(a),
 	.actions :global(a),
 	.actions button,
@@ -377,14 +431,13 @@
 		cursor: pointer;
 		width: fit-content;
 	}
-	:is(.intro, .count, .actions, .summary, .topics) :global(a:hover),
+	:is(.count, .actions, .summary, .topics) :global(a:hover),
 	button:hover {
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
 	.filters {
-		margin-top: 1.15rem;
-		gap: 0.65rem;
+		gap: 0.625rem;
 	}
 	.count,
 	.meta {
@@ -394,6 +447,7 @@
 	}
 	.count {
 		margin-left: auto;
+		flex-wrap: wrap;
 	}
 	.actions {
 		gap: 1.2rem;
@@ -423,7 +477,7 @@
 		margin-top: 1.25rem;
 	}
 	.summary p {
-		font-size: clamp(1rem, 1.1vw, 1.055rem);
+		font-size: clamp(1rem, 1.15vw, 1.125rem);
 		line-height: 1.55;
 		margin-top: 1rem;
 	}
@@ -464,13 +518,15 @@
 		.count {
 			flex-basis: 100%;
 			justify-content: space-between;
-			margin-top: 0.5rem;
-		}
-		.intro :global(a) {
-			margin-top: 0.5rem;
 		}
 		.filters {
-			gap: 0.5rem;
+			gap: 0.45rem;
+		}
+		:global(#blog-filters > .ps-section-content) {
+			padding-block: 0.875rem 0.375rem;
+		}
+		:global(.blog-index .ps-section:has(.ps-media-text) > .ps-section-content) {
+			padding-block: 0.75rem;
 		}
 	}
 </style>

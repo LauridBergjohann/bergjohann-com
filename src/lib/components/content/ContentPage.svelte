@@ -80,7 +80,7 @@
 			page={{ ...page, breadcrumbs }}
 			id={page.id}
 			lang={page.locale}
-			class="site-content-page"
+			class={page.magazine ? 'site-content-page blog-index' : 'site-content-page'}
 			manageDocumentTitle={false}
 			breadcrumbHomeHref={pathFor(page.locale, '')}
 			breadcrumbHomeLabel={homeLabel}

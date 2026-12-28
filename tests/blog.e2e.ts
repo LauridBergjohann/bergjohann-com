@@ -3,8 +3,14 @@ import { test, expect } from '@playwright/test';
 test('blog filter, native tag targets and language remain URL driven', async ({ page }) => {
 	await page.goto('/de/blog');
 	await expect(page.locator('h1')).toHaveText('Blog');
-	await expect(page.locator('.ps-media-text')).toHaveCount(3);
-	await expect(page.locator('#blog-cards')).toHaveCount(0);
+	await expect(page.locator('.ps-media-text')).toHaveCount(1);
+	await expect(page.locator('#blog-cards .ps-card')).toHaveCount(2);
+	const heading = page.locator('#blog-overview h1');
+	const title = await heading.boundingBox();
+	await expect(page.getByRole('link', { name: 'RSS-Feed' })).toHaveJSProperty(
+		'pathname',
+		'/de/blog/feed.xml'
+	);
 	for (const row of await page.locator('.ps-media-text').all()) {
 		const target = await row.getByRole('link', { name: 'Beitrag lesen' }).getAttribute('href');
 		await expect(row.locator('.medium a')).toHaveAttribute('href', target!);
@@ -15,6 +21,8 @@ test('blog filter, native tag targets and language remain URL driven', async ({ 
 	await chip.press('Enter');
 	await expect(chip).toHaveAttribute('aria-pressed', 'true');
 	await expect(chip).toBeFocused();
+	expect(await heading.boundingBox()).toEqual(title);
+	await expect(page.locator('#blog-filters [role=status]')).toHaveText('2 Beiträge');
 	await expect(page.locator('#blog-cards')).toHaveCount(0);
 	await expect(page.locator('.ps-media-text')).toHaveCount(2);
 	await page.getByRole('button', { name: 'Spieleentwicklung' }).click();
@@ -35,7 +43,7 @@ test('blog filter, native tag targets and language remain URL driven', async ({ 
 	await page.goBack();
 	await expect(page.locator('.ps-media-text')).toHaveCount(1);
 	await page.getByRole('link', { name: 'Reset', exact: true }).click();
-	await page.locator('.summary a[href*="tag=personal"]').first().click();
+	await page.locator('#blog-cards a[href*="tag=personal"]').first().click();
 	await expect(page).toHaveURL(/\/en\/blog\?tag=personal/);
 	await expect(page.locator('.ps-media-text')).toHaveCount(2);
 });
@@ -56,7 +64,7 @@ test('phone without scripts can filter, read and compare both scenes', async ({
 	await page.getByRole('button', { name: 'Spieleentwicklung' }).click();
 	await expect(page.locator('.ps-media-text')).toHaveCount(2);
 	await page.getByRole('button', { name: 'Alle', exact: true }).click();
-	await page.locator('.medium a[href*="warum-ich-wieder"]').first().click();
+	await page.locator('#blog-cards .primary-link[href*="warum-ich-wieder"]').first().click();
 	await expect(page.locator('h1')).toHaveText('Warum ich wieder blogge');
 	for (const src of ['day', 'night'])
 		await expect(page.locator('img[src="/assets/home/' + src + '.webp"]').first()).toBeVisible();
@@ -105,16 +113,20 @@ test('overview, article and related cards can reuse section ids on client naviga
 	page
 }) => {
 	await page.goto('/de/blog');
-	for (const selector of ['.summary h2 a[href*="1-0-0"]', '.medium a[href*="warum-ich-wieder"]']) {
+	for (const selector of [
+		'.summary h2 a[href*="1-0-0"]',
+		'#blog-cards .primary-link[href*="warum-ich-wieder"]'
+	]) {
 		const link = page.locator(selector).first();
 		await link.focus();
 		await link.press('Enter');
 		await expect(page.locator('#blog-heading .cover img')).toBeVisible();
+		await expect(page.locator('main.blog-index, .panorama')).toHaveCount(0);
 		await expect(page.locator('#blog-cards')).toHaveCount(1);
 		await page.locator('#blog-links a[href="/de/blog"]').click();
 		await expect(page.locator('#blog-overview')).toBeVisible();
-		await expect(page.locator('.ps-media-text')).toHaveCount(3);
-		await expect(page.locator('#blog-cards')).toHaveCount(0);
+		await expect(page.locator('.ps-media-text')).toHaveCount(1);
+		await expect(page.locator('#blog-cards .ps-card')).toHaveCount(2);
 	}
 });
 
@@ -131,4 +143,44 @@ test('article sections share the page grid and prose starts at its left inset', 
 	expect(cover!.width).toBeCloseTo(media!.width, 0);
 	expect(intro!.x).toBeCloseTo(media!.x, 0);
 	expect(intro!.width).toBeLessThan(cover!.width);
+});
+
+test('the blog panorama frames the server-rendered heading without moving the filter panel', async ({
+	browser,
+	baseURL
+}) => {
+	const page = await browser.newPage({
+		baseURL,
+		javaScriptEnabled: false,
+		colorScheme: 'dark',
+		viewport: { width: 1920, height: 900 }
+	});
+	try {
+		await page.goto('/en/blog');
+		await expect(page.locator('h1')).toHaveText('Blog');
+		const sky = page.locator('.panorama');
+		await expect(sky).toHaveCSS('background-image', /02-moon/);
+		await expect(sky).toHaveCSS('pointer-events', 'none');
+		expect((await sky.boundingBox())!.y).toBe(0);
+		const panel = await page.locator('#blog-filters').boundingBox();
+		expect(panel!.y).toBeGreaterThanOrEqual(230);
+		expect(panel!.y).toBeLessThanOrEqual(250);
+		await expect(page.locator('.preview-image')).toBeInViewport({ ratio: 1 });
+		await expect(page.getByRole('link', { name: 'Read post', exact: true })).toBeInViewport();
+		await expect(page.locator('#blog-cards')).toBeInViewport();
+		for (const width of [1366, 960, 768, 390, 320]) {
+			await page.setViewportSize({ width, height: 800 });
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+			await expect(page.getByRole('link', { name: 'RSS feed' })).toBeInViewport({ ratio: 1 });
+		}
+		await page.emulateMedia({ colorScheme: 'light' });
+		await expect(sky).toHaveCSS('background-image', /02-sun/);
+		await page.getByRole('button', { name: 'Software', exact: true }).click();
+		await expect(page.locator('main.blog-index')).toBeVisible();
+		await expect(page.locator('#blog-cards')).toHaveCount(0);
+		await page.goBack();
+		await expect(page.locator('#blog-cards .ps-card')).toHaveCount(2);
+	} finally {
+		await page.close();
+	}
 });
