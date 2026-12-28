@@ -19,7 +19,14 @@
 				try {
 					if (generation !== sequence) return;
 					const images = Array.from(group.querySelectorAll('image'));
-					await Promise.all(images.map((image) => image.decode()));
+					// WebKit and older DOM typings may omit SVGImageElement.decode.
+					const decode = (image: SVGImageElement) => {
+						if ('decode' in image && typeof image.decode === 'function') return image.decode();
+						const bitmap = new Image();
+						bitmap.src = image.href.baseVal;
+						return bitmap.decode();
+					};
+					await Promise.all(images.map(decode));
 					if (generation === sequence) decoded = images.length === 7;
 				} catch {
 					// Navigation remains native when a bitmap could not be decoded.

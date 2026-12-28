@@ -25,6 +25,9 @@
 	const first = $derived(page.sections[0]);
 	const career = $derived(page.id === 'career' && first?.type === 'hero' ? first : null);
 	const software = $derived(page.id === 'projects' && first?.type === 'hero' ? first : null);
+	const projectLibrary = $derived(
+		page.sections.find((section) => section.id === 'project-library')
+	);
 	const trail = $derived(
 		resolveNavigation(navigation, { pathname: pathFor(page.locale, page.slug) })
 	);
@@ -56,7 +59,11 @@
 		breadcrumbHomeLabel={homeLabel}
 	>
 		{#if software}
-			<SoftwareHero section={software} locale={page.locale} />
+			<SoftwareHero
+				section={software}
+				locale={page.locale}
+				projects={projectLibrary?.type === 'cardGrid' ? projectLibrary.list : []}
+			/>
 		{:else if career && scene}
 			<CareerHero section={career} {scene} />
 		{/if}

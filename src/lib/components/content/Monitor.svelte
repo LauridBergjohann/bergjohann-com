@@ -18,6 +18,30 @@
 		? T
 		: Component<Record<string, unknown>>;
 	const Surface: Display | undefined = Reflect.get(spatial, 'SpatialSurface');
+	// Decode the project previews on explicit intent. These are the same
+	// URLs used by the windows and the first row of the project library.
+	let previews: HTMLImageElement[] | undefined;
+	function prepareSoftware() {
+		if (
+			previews ||
+			document.hidden ||
+			(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+		)
+			return;
+		previews = [
+			'projects/page-sections',
+			'projects/spatial-elements',
+			'projects/b-different-games',
+			'projects/reel-foundations',
+			'projects/reel-detail-pages',
+			'hobbies/sailing'
+		].map((path) => {
+			const image = new Image();
+			image.src = '/images/' + path + '.webp';
+			void image.decode().catch(() => {});
+			return image;
+		});
+	}
 	const screen = {
 		placementId: 'office',
 		target: { material: 'Dusk' },
@@ -38,6 +62,8 @@
 			class="window software"
 			data-sveltekit-preload-data="hover"
 			data-portal-trigger="alpine"
+			onpointerenter={prepareSoftware}
+			onfocus={prepareSoftware}
 			href={resolve(pathFor(locale, 'software') as PathnameWithSearchOrHash)}
 			aria-label="Software"
 		>

@@ -21,12 +21,27 @@ test.describe('Software portal', () => {
 		await expect(page.locator('[data-portal-flight], a:has([data-portal-item])')).toHaveCount(0);
 		await expect(page.locator('h1')).toHaveText('Software');
 		await expect(page.locator('.software-intro a')).toHaveCount(3);
+		const windows = page.locator('[data-spatial-surface] a');
+		await expect(windows).toHaveCount(3);
+		await windows.first().focus();
+		for (const [index, slug] of [
+			'page-sections',
+			'spatial-elements',
+			'b-different-games'
+		].entries()) {
+			if (index) await page.keyboard.press('Tab');
+			await expect(windows.nth(index)).toBeFocused();
+			await expect(windows.nth(index)).toHaveAttribute('href', '/en/software/' + slug);
+			await expect(windows.nth(index)).toBeInViewport({ ratio: 0.99 });
+		}
 		await expect
 			.poll(async () => {
 				const intro = await page.locator('.software-intro').boundingBox();
 				return (await item.boundingBox())!.y - intro!.y - intro!.height;
 			})
 			.toBeGreaterThan(0);
+		await page.keyboard.press('Enter');
+		await expect(page).toHaveURL('/en/software/b-different-games');
 	});
 
 	test('the same editor crosses the display and docks again on Back', async ({ page }) => {
@@ -54,6 +69,7 @@ test.describe('Software portal', () => {
 		await page.keyboard.press('Enter');
 		await expect(overlay).toHaveAttribute('data-elapsed', '0');
 		await expect(page).toHaveURL('/de/software');
+		await expect(page.locator('[data-portal-destination] [data-spatial-surface] a')).toHaveCount(3);
 		await expect(page.locator('[data-portal-room] canvas')).toHaveCSS('object-fit', 'fill');
 		const target = await page.locator('[data-portal-destination]').boundingBox();
 		const room = page.locator('[data-portal-room]');

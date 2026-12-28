@@ -34,9 +34,9 @@ export function composeAlpine(width: number, height: number, p: number) {
 	// The seven original layers share the same 2400 × 1200 coordinates.
 	// Keep the lowest opaque row against the frame, including on ultrawide.
 	const groundScale = portrait
-		? Math.max(width / 1470, height / 2250)
+		? Math.min(width / 1230, height / 2000)
 		: Math.min(width / 2350, height / 1270);
-	const groundX = width * (portrait ? 0.31 : 0.364) - 900 * groundScale;
+	const groundX = width * (portrait ? 0.27 : 0.364) - 900 * groundScale;
 	const groundY = height - 1190 * groundScale;
 	// Row 552 is the first opaque hair pixel. Reveal from below the opening.
 	const top = height + 8 - 552 * groundScale;

@@ -3,9 +3,15 @@
 	import { RichTextContent } from '@page-sections/svelte';
 	import type { ContentSection } from '#lib/api/content.js';
 	import type { Locale } from '#lib/i18n/locale.js';
+	import type { CardItem } from '@page-sections/core';
+	import ProjectWindows from './ProjectWindows.svelte';
 	import Editor from './Editor.svelte';
 	import Mountains from './Mountains.svelte';
-	let { section, locale }: { section: ContentSection; locale: Locale } = $props();
+	let {
+		section,
+		locale,
+		projects
+	}: { section: ContentSection; locale: Locale; projects: CardItem[] } = $props();
 	let width = $state(0);
 </script>
 
@@ -17,6 +23,7 @@
 			<Editor {locale} />
 		</div>
 	</div>
+	<ProjectWindows {projects} {locale} />
 {/snippet}
 
 <SpatialHeroSection
@@ -43,6 +50,9 @@
 </SpatialHeroSection>
 
 <style>
+	:global(.spatial-hero:has(.software-intro) > .scene) {
+		container-type: size;
+	}
 	.light {
 		position: absolute;
 		inset: 0;
@@ -50,9 +60,9 @@
 	}
 	.window-position {
 		position: absolute;
-		left: 43.8%;
+		left: 41.5%;
 		top: 31%;
-		--window-width: min(22vw, 36svh, 510px);
+		--window-width: min(21vw, 48cqh, 510px);
 		width: var(--window-width);
 		aspect-ratio: 540/366;
 		transform: translate(-50%, -50%) perspective(1000px) rotateY(11deg) rotateZ(2.5deg);
@@ -76,7 +86,9 @@
 		display: none;
 	}
 	:global(.spatial-hero.aligned:has(.software-intro) > .copy) {
-		padding-left: max(2.8vw, calc(3.6vw - var(--hero-inset, 0px)));
+		margin-inline: 0;
+		width: 100%;
+		padding-left: clamp(3.6vw, 100vw - 90rem, 5vw);
 		padding-bottom: clamp(4rem, 10vw, 13rem);
 	}
 	:global(.spatial-hero.aligned:has(.software-intro) > .copy .block) {
@@ -98,6 +110,7 @@
 	}
 	.software-intro :global(p) {
 		color: inherit !important;
+		opacity: 1;
 	}
 	:global(html[data-theme='dark']) .light {
 		background: linear-gradient(90deg, #061224b0, #06122470 24%, transparent 34%);
@@ -109,7 +122,7 @@
 	}
 	@media (orientation: portrait), (max-width: 719px) {
 		:global(.spatial-hero.aligned:has(.software-intro) > .copy) {
-			padding: 8.5rem 6vw min(108vw, 33rem);
+			padding: 8.5rem 6vw min(105vw, 34rem);
 			justify-content: flex-start;
 		}
 		:global(.spatial-hero.aligned:has(.software-intro) > .copy .block) {
@@ -126,9 +139,9 @@
 		}
 		.window-position {
 			top: auto;
-			bottom: 26%;
-			left: 68%;
-			--window-width: min(51vw, 365px);
+			bottom: min(63vw, 20.5rem);
+			left: 31%;
+			--window-width: min(52vw, 265px);
 			transform: translateX(-50%);
 		}
 	}

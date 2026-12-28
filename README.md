@@ -71,18 +71,25 @@ the existing overview.
 
 ### Software portal
 
-Click the editor or focus it and press Enter. The display fills the viewport
-while the editor travels independently to the Software hero. Back and the
-home link return through the display. The menu and direct links open the
-finished hero immediately. Portrait layouts retain the desk wallpaper.
-The destination always shows the editor with the local packages.
+Click the editor or focus it and press Enter. The stage projects the
+live display onto the measured Software hero in 900 ms. The editor keeps
+its own size and perspective. The route commits independently, so the
+first scroll, focus change or link activation can take over. Back and
+the home link can reuse the parked desk while the layout still matches.
+Direct visits, the menu, portrait layouts and reduced motion skip the flight.
 
-Both scenes use `src/lib/landscape.ts` for the six ridges and the sky.
-`Mountains.svelte` renders the layers and `Editor.svelte` provides the shared
-window. Future project windows belong next to the window in the
-`backdrop` snippet of `SoftwareHero.svelte`. Keep the introduction and
-the existing project section separate. For step-by-step inspection and
-the projection contract, see `../spatial-elements/docs/spatial-surfaces.md`.
+`src/lib/alpine.ts` frames the seven original 2400 × 1200 layers in
+`static/images/heroes/birka/{light,dark}`. `Mountains.svelte` decodes
+the active theme. Only sky, sun or moon, peaks, mist and forest appear
+on the desk. A single foreground group holds Birka and the meadow.
+`Editor.svelte` supplies the common visual. `ProjectWindows.svelte`
+uses the same localized links as the project library. Its three backdrop
+surfaces also work without WebGPU.
+
+Run `npm run build:preview` with the local packages linked, then run
+`npx playwright test tests/portal.e2e.ts tests/monitor.e2e.ts` with
+a WebGPU-capable browser. For step-by-step inspection and the projection
+contract, see `../spatial-elements/docs/spatial-surfaces.md`.
 
 ## Building
 
