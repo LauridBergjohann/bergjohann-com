@@ -74,7 +74,7 @@
 		</time>
 		<span><Clock3 size={16} />{readTime(post.minutes, locale)}</span>
 		{#if full}
-			<span>{blogAuthor}</span>
+			<span class="author">{blogAuthor}</span>
 			{#if post.updatedAt && Date.parse(post.updatedAt) > Date.parse(post.publishedAt)}
 				<time datetime={post.updatedAt}>
 					{de ? 'Aktualisiert am' : 'Updated'}
@@ -220,6 +220,7 @@
 					<Link href={project.href}>{project.title}<ArrowRight size={16} /></Link>
 				{/each}
 				<Link href={index}>{de ? 'Zurück zum Blog' : 'Back to blog'}</Link>
+				<noscript><input aria-label={copy} readonly value={url} /></noscript>
 				<button type="button" onclick={() => share(url)}><Link2 size={18} />{copy}</button>
 				<span role="status">{copied === url ? (de ? 'Link kopiert' : 'Link copied') : ''}</span>
 				{#if copied === 'fallback'}<input
@@ -235,6 +236,30 @@
 {/if}
 
 <style>
+	@media (scripting: none) {
+		.actions button {
+			display: none;
+		}
+	}
+	.author {
+		font-weight: 600;
+		color: var(--color-link);
+	}
+	:global(.site-content-page .sections:has(> #blog-heading) > .ps-section) {
+		--ps-surface-shadow: none;
+		--ps-panel-border: transparent;
+	}
+	:global(#blog-heading) {
+		padding-block: 1.25rem;
+	}
+	:global(#blog-links) {
+		padding-block: 1rem;
+	}
+	:global(#blog-heading h1) {
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+
 	:global(.site-content-page .sections:has(> #blog-overview)),
 	:global(.site-content-page .sections:has(> #blog-heading)) {
 		margin: 0.75rem auto;
