@@ -46,16 +46,16 @@
 	.light {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(90deg, #fff1deed 0%, #ffead7c9 29%, transparent 53%);
+		background: linear-gradient(90deg, #fffcef91 0%, #fffced56 24%, transparent 34%);
 	}
 	.window-position {
 		position: absolute;
-		left: 76%;
-		top: 54%;
-		--window-width: min(29vw, 53svh, 570px);
+		left: 43.8%;
+		top: 31%;
+		--window-width: min(22vw, 36svh, 510px);
 		width: var(--window-width);
 		aspect-ratio: 540/366;
-		transform: translate(-50%, -50%);
+		transform: translate(-50%, -50%) perspective(1000px) rotateY(11deg) rotateZ(2.5deg);
 	}
 	.float {
 		position: absolute;
@@ -72,23 +72,23 @@
 	:global(#projects-hero > .spatial-hero.aligned) {
 		margin-inline: min(0px, 50% - 50vw);
 	}
-	:global(.spatial-hero.aligned:has(.software-intro) .block::before) {
+	:global(.spatial-hero.aligned:has(.software-intro) > .copy .block::before) {
 		display: none;
 	}
-	:global(.spatial-hero.aligned:has(.software-intro) .copy) {
-		padding-left: max(4vw, calc(7vw - var(--hero-inset, 0px)));
-		padding-bottom: clamp(2rem, 7vw, 10rem);
+	:global(.spatial-hero.aligned:has(.software-intro) > .copy) {
+		padding-left: max(2.8vw, calc(3.6vw - var(--hero-inset, 0px)));
+		padding-bottom: clamp(4rem, 10vw, 13rem);
 	}
-	:global(.spatial-hero.aligned:has(.software-intro) .block) {
-		width: min(36vw, 37rem);
+	:global(.spatial-hero.aligned:has(.software-intro) > .copy .block) {
+		width: min(25.5vw, 32rem);
 		text-align: left;
 	}
-	:global(.spatial-hero.aligned:has(.software-intro):not(.compact) .copy) {
+	:global(.spatial-hero.aligned:has(.software-intro):not(.compact) > .copy) {
 		color: #241b2d;
 	}
 	:global(.spatial-hero.aligned:has(.software-intro) .support p) {
 		color: inherit;
-		font-size: clamp(16px, 1.28vw, 23px);
+		font-size: clamp(15px, 1.19vw, 22px);
 		line-height: 1.45;
 	}
 	.software-intro :global(a) {
@@ -100,38 +100,35 @@
 		color: inherit !important;
 	}
 	:global(html[data-theme='dark']) .light {
-		background: linear-gradient(90deg, #0b1428f5, #0b1428bd 23%, transparent 52%);
+		background: linear-gradient(90deg, #061224b0, #06122470 24%, transparent 34%);
 	}
-	:global(html[data-theme='dark'] .spatial-hero.aligned:has(.software-intro):not(.compact) .copy) {
+	:global(
+		html[data-theme='dark'] .spatial-hero.aligned:has(.software-intro):not(.compact) > .copy
+	) {
 		color: #f3f5ff;
 	}
 	@media (orientation: portrait), (max-width: 719px) {
-		/* Keep the compact artwork anchor while MediaQuery hydrates. */
-		:global([data-spatial-backdrop='alpine']:not([data-display])) {
-			--initial-anchor-x: 80cqw;
-			--initial-anchor-y: 52cqh;
-		}
-		:global(.spatial-hero.aligned:has(.software-intro) .copy) {
-			padding: 8.5rem 6vw min(101vw, 29rem);
+		:global(.spatial-hero.aligned:has(.software-intro) > .copy) {
+			padding: 8.5rem 6vw min(108vw, 33rem);
 			justify-content: flex-start;
 		}
-		:global(.spatial-hero.aligned:has(.software-intro) .block) {
+		:global(.spatial-hero.aligned:has(.software-intro) > .copy .block) {
 			width: 88vw;
 		}
 		:global(.spatial-hero.aligned:has(.software-intro) .support p) {
 			font-size: 16px;
 		}
 		.light {
-			background: linear-gradient(#fff1deed, #ffead7b3 40%, transparent 67%);
+			background: linear-gradient(#fffcedbf, #fffced96 36%, transparent 60%);
 		}
 		:global(html[data-theme='dark']) .light {
-			background: linear-gradient(#0b1428f5, #0b1428bb 42%, transparent 68%);
+			background: linear-gradient(#061224b0, #06122465 36%, transparent 60%);
 		}
 		.window-position {
 			top: auto;
-			bottom: 9%;
-			left: 50%;
-			--window-width: min(76vw, 410px);
+			bottom: 26%;
+			left: 68%;
+			--window-width: min(51vw, 365px);
 			transform: translateX(-50%);
 		}
 	}

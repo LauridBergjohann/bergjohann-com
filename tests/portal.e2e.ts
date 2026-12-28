@@ -44,43 +44,55 @@ test.describe('Software portal', () => {
 				[value, swap] as const
 			);
 		await page.evaluate(() => (document.documentElement.dataset.portalTest = ''));
-		await step(0.37);
-		await link.focus();
-		await page.keyboard.press('Enter');
-		await expect(overlay).toHaveAttribute('data-progress', '0.37000');
-		await expect(page.locator('[data-portal-room] canvas')).toHaveCSS('object-fit', 'fill');
-		await expect(overlay.locator('[data-portal-item]')).toBeInViewport({ ratio: 0.99 });
-		await step(0.67);
-		await expect(overlay).toHaveAttribute('data-progress', '0.67000');
-		const rect = await overlay.locator('[data-portal-item]').boundingBox();
-		await step(0.67, true);
-		await expect(overlay).toHaveAttribute('data-side', 'hero', { timeout: 20000 });
-		expect(await overlay.locator('[data-portal-item]').boundingBox()).toEqual(rect);
-		const crop = () =>
-			page.locator('[data-spatial-backdrop] [data-backdrop-frame]').evaluate((frame) => {
-				const { x, y, width } = frame.getBoundingClientRect();
-				return [x, y, width];
-			});
-		const display = await crop();
-		await step(0.835);
-		await expect(overlay).toHaveAttribute('data-progress', '0.83500');
-		const halfway = await crop();
-		await step(1);
-		await expect(overlay).toHaveCount(0);
-		await expect(page).toHaveURL('/de/software');
-		await expect(page.locator('[data-portal-item]')).toHaveCount(1);
-		// Resizing the hero must not replace the interpolated crop with a new cover.
-		const final = await crop();
-		halfway.forEach((value, i) => expect(value).toBeCloseTo((display[i] + final[i]) / 2, 1));
-		await step(0.4);
-		const history = page.goBack();
-		await expect(overlay).toHaveAttribute('data-portal-flight', 'return');
-		await expect(overlay).toHaveAttribute('data-side', 'room', { timeout: 30000 });
-		await expect(page.locator('[data-portal-room] canvas')).toHaveCSS('object-fit', 'fill');
 		await step(0);
-		await history;
+		await expect(page.locator('[data-portal-decoded]')).toHaveAttribute(
+			'data-portal-decoded',
+			'true'
+		);
+		await link.focus();
+		await page.waitForLoadState('networkidle');
+		await page.keyboard.press('Enter');
+		await expect(overlay).toHaveAttribute('data-elapsed', '0');
+		await expect(page).toHaveURL('/de/software');
+		await expect(page.locator('[data-portal-room] canvas')).toHaveCSS('object-fit', 'fill');
+		const target = await page.locator('[data-portal-destination]').boundingBox();
+		const room = page.locator('[data-portal-room]');
+		let previousWidth = 0;
+		for (const elapsed of [0, 150, 300, 450, 600, 750, 900]) {
+			await step(elapsed / 900);
+			await expect(overlay).toHaveAttribute('data-elapsed', String(elapsed));
+			await expect(overlay.locator('[data-portal-item]')).toBeInViewport({ ratio: 0.99 });
+			const first = await room.locator('[data-backdrop-strip]').first().boundingBox();
+			const last = await room.locator('[data-backdrop-strip]').last().boundingBox();
+			const width = last!.x + last!.width - first!.x;
+			expect(width).toBeGreaterThan(previousWidth);
+			expect(width).toBeLessThanOrEqual(target!.width + 1);
+			expect((await room.boundingBox())!.height).toBeLessThan(800);
+			previousWidth = width;
+		}
+		const final = await overlay.locator('[data-portal-item]').boundingBox();
+		expect(Math.abs(previousWidth - target!.width)).toBeLessThan(1);
+		const endpoint = await room.locator('[data-backdrop-strip]').first().boundingBox();
+		expect(Math.abs(endpoint!.height - target!.height)).toBeLessThan(1);
+		await step(1, true);
 		await expect(overlay).toHaveCount(0);
-		await expect(link).toBeVisible();
-		await expect(page.locator('[data-spatial-surface]')).toHaveCount(2);
+		const editor = page.locator('[data-portal-item]');
+		await expect(editor).toHaveCount(1);
+		const resting = await editor.boundingBox();
+		for (const key of ['x', 'y', 'width', 'height'] as const) {
+			expect(Math.abs(final![key] - resting![key])).toBeLessThan(1);
+		}
+		await step(0);
+		await page.goBack();
+		await expect(overlay).toHaveAttribute('data-portal-flight', 'return');
+		await expect(overlay).toHaveAttribute('data-progress', '1.00000');
+		const left = await room.locator('[data-backdrop-strip]').first().boundingBox();
+		expect(Math.abs(left!.x)).toBeLessThan(1);
+		await step(0.7);
+		await expect(overlay).toHaveAttribute('data-elapsed', '630');
+		await page.keyboard.press('PageDown');
+		await expect(overlay).toHaveCount(0);
+		await expect(page.locator('[data-portal-copy]')).toHaveCount(0);
+		await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
 	});
 });

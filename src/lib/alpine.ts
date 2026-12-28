@@ -1,0 +1,56 @@
+import type { ThemePreference } from './theme.js';
+
+export const alpine = {
+	resolution: [2400, 1200],
+	focus: [505, 207],
+	anchor: [0.21, 0.18]
+} as const;
+
+// 802 × 332 mm bowed LCD. Its visible UV rectangle is shallower than the artwork.
+export const panel = [2400, 994] as const;
+const source = '/images/heroes/birka/';
+const layers = ['01-sky', '02-sun', '03-distant', '04-mist', '05-forest', '06-meadow', '07-birka'];
+export const layerUrls = (mode: ThemePreference) =>
+	layers.map(
+		(name, i) => source + mode + '/' + (mode === 'dark' && i === 1 ? '02-moon' : name) + '.webp'
+	);
+
+const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+
+export function composeAlpine(width: number, height: number, p: number) {
+	const ratio = width / height;
+	const portrait = ratio < 1.12;
+	const scale = Math.max(width / 2400, height / 1200) * 1.032;
+	const x = Math.max(
+		width - 2390 * scale,
+		Math.min(-10 * scale, width * (portrait ? 0.78 : 0.21) - 505 * scale)
+	);
+	const y = Math.max(height - 1185 * scale, Math.min(-10 * scale, height * 0.18 - 207 * scale));
+	const place = (depth: number) => ({
+		x,
+		scale,
+		y: Math.min(-5 * scale, Math.max(height - 1194 * scale, y - p * depth * scale))
+	});
+	// The seven original layers share the same 2400 × 1200 coordinates.
+	// Keep the lowest opaque row against the frame, including on ultrawide.
+	const groundScale = portrait
+		? Math.max(width / 1470, height / 2250)
+		: Math.min(width / 2350, height / 1270);
+	const groundX = width * (portrait ? 0.31 : 0.364) - 900 * groundScale;
+	const groundY = height - 1190 * groundScale;
+	// Row 552 is the first opaque hair pixel. Reveal from below the opening.
+	const top = height + 8 - 552 * groundScale;
+	const ground = {
+		x: groundX,
+		y: mix(top, groundY, p),
+		scale: groundScale
+	};
+	return {
+		sky: place(0),
+		sun: place(0),
+		distant: place(12),
+		mist: place(48),
+		forest: place(83),
+		ground
+	};
+}

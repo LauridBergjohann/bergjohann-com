@@ -1,120 +1,84 @@
 <script lang="ts">
-	import * as spatial from '@spatial-elements/sveltekit';
-	import type { Component } from 'svelte';
-	import { MediaQuery } from 'svelte/reactivity';
-	import { artwork, colours, ridges, stars } from '#lib/landscape.js';
+	import { SpatialBackdrop } from '@spatial-elements/sveltekit';
+	import { onMount } from 'svelte';
+	import { themePreference } from '#lib/theme.js';
+	import { alpine, panel, composeAlpine, layerUrls } from '#lib/alpine.js';
 	let { display = false }: { display?: boolean } = $props();
-	const uid = $props.id();
-	const gradient = 'mountains-' + uid;
-	// Approximate the baked monitor's post-exposure tones in CSS sRGB.
-	const day = ['#d0947c', '#c0776f', '#984e5b', '#5d364f', '#1d2846', '#041424'];
-	const night = ['#0d3a79', '#092b63', '#072351', '#071841', '#06142e', '#040d22'];
-	const [cx, cy] = artwork.focus;
-	const narrow = new MediaQuery('(orientation:portrait),(max-width:719px)');
-	const [width, height] = artwork.resolution;
-	type BackdropComponent = typeof spatial extends { SpatialBackdrop: infer T }
-		? T
-		: Component<Record<string, unknown>>;
-	const Backdrop: BackdropComponent | undefined = Reflect.get(spatial, 'SpatialBackdrop');
+	const names = ['sky', 'sun', 'distant', 'mist', 'forest'] as const;
+	const depth = [0, 0.8, 3, 7, 12];
+	let urls = $state<string[]>([]);
+	let group: SVGGElement;
+	let decoded = $state(false);
+	onMount(() => {
+		let sequence = 0;
+		const stop = themePreference.subscribe((mode) => {
+			const generation = ++sequence;
+			decoded = false;
+			urls = layerUrls(mode);
+			queueMicrotask(async () => {
+				try {
+					if (generation !== sequence) return;
+					const images = Array.from(group.querySelectorAll('image'));
+					await Promise.all(images.map((image) => image.decode()));
+					if (generation === sequence) decoded = images.length === 7;
+				} catch {
+					// Navigation remains native when a bitmap could not be decoded.
+				}
+			});
+		});
+		return () => {
+			sequence++;
+			stop();
+		};
+	});
 </script>
 
-{#if Backdrop}
-	<Backdrop
-		id="alpine"
-		layout={!display && narrow.current ? { ...artwork, anchor: [0.8, 0.52] } : artwork}
-		surface={display
-			? { placementId: 'office', target: { material: 'Dusk' }, position: [0, 0, 0.0017] }
-			: undefined}
-		segments={16}
-	>
-		<svg {width} {height} overflow="visible" aria-hidden="true">
-			<defs>
-				<linearGradient id={gradient} x2="0" y2="666" gradientUnits="userSpaceOnUse">
-					{#each colours.light.sky as colour, i (i)}
-						<stop
-							offset={i / 3}
-							style:stop-color={'color-mix(in srgb, light-dark(' +
-								colour +
-								',' +
-								colours.dark.sky[i] +
-								') 91%, black)'}
-						/>
-					{/each}
-				</linearGradient>
-				<radialGradient id={gradient + '-glow'}>
-					<stop stop-color="#fffce9" />
-					<stop offset=".5" stop-color="#ffefd7" stop-opacity=".77" />
-					<stop offset="1" stop-color="#ffdbb1" stop-opacity="0" />
-				</radialGradient>
-			</defs>
-			<rect x="-800" y="-600" width="3200" height="1800" fill={'url(#' + gradient + ')'} />
-			<g class="night" fill="#fff9dc">
-				{#each stars as star, i (i)}
-					<circle
-						cx={star[0]}
-						cy={star[1]}
-						r={i % 3 === 0 ? 1.55 : 1}
-						opacity={0.45 + (i % 5) / 9}
-					/>
-				{/each}
-			</g>
-			<g class="layer" style:--depth="0.8px" opacity=".91">
-				<ellipse
-					class="day"
-					{cx}
-					cy={cy + 10}
-					rx="146"
-					ry="153"
-					fill={'url(#' + gradient + '-glow)'}
-				/>
-				<circle class="day" {cx} {cy} r={colours.light.radius} fill="#fff9dc" />
-				<circle class="night" {cx} {cy} r={colours.dark.radius} fill="#fff9dc" />
-			</g>
-			{#each ridges as ridge, i (i)}
-				<path
-					class="layer"
-					d={ridge.path}
-					style:--depth={ridge.depth + 'px'}
-					style:fill={'light-dark(' + day[i] + ',' + night[i] + ')'}
-				/>
+<SpatialBackdrop
+	id="alpine"
+	layout={alpine}
+	compose={composeAlpine}
+	displayResolution={panel}
+	surface={display
+		? { placementId: 'office', target: { material: 'Dusk' }, position: [0, 0, 0.0017] }
+		: undefined}
+	segments={16}
+>
+	<svg width="2400" height="1200" overflow="visible" aria-hidden="true">
+		<g bind:this={group} data-portal-decoded={decoded}>
+			{#each names as name, index (name)}
+				<g data-backdrop-plane={name}>
+					<g class="layer" style:--depth={depth[index] + 'px'}>
+						<image href={urls[index]} width="2400" height="1200" />
+					</g>
+				</g>
 			{/each}
-		</svg>
-	</Backdrop>
-{/if}
+			<g data-backdrop-plane="ground">
+				<g class="layer" style:--depth="16px">
+					<image class="meadow" href={urls[5]} width="2400" height="1200" />
+					<image href={urls[6]} width="2400" height="1200" />
+				</g>
+			</g>
+		</g>
+	</svg>
+</SpatialBackdrop>
 
 <style>
-	:global([data-spatial-backdrop='alpine']),
-	:global([data-backdrop-frame]) {
-		color-scheme: light;
-		--show-day: inline;
-		--show-night: none;
-	}
-	:global(html[data-theme='dark'] [data-spatial-backdrop='alpine']),
-	:global(html[data-theme='dark'] [data-backdrop-frame]) {
-		color-scheme: dark;
-		--show-day: none;
-		--show-night: inline;
-	}
-	.night {
-		display: var(--show-night);
-	}
-	.day {
-		display: var(--show-day);
+	.meadow {
+		mask-image: linear-gradient(90deg, transparent, black 7%);
 	}
 	.layer {
 		transform: translate(
 			calc(var(--backdrop-x, 0) * var(--depth)),
-			calc(var(--backdrop-y, 0) * var(--depth) * 0.48)
+			calc(var(--backdrop-y, 0) * var(--depth) * 0.45)
 		);
-		transition: transform 420ms ease-out;
 	}
-	:global(html[data-spatial-portal]) .layer {
-		transition: none;
+	:global(html:not([data-spatial-portal])) .layer {
+		transition: transform 160ms ease-out;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.layer {
 			transform: none;
-			transition: none;
+			transition: none !important;
 		}
 	}
 </style>
