@@ -4,14 +4,14 @@ import { pathFor, type Locale } from '#lib/i18n/locale.js';
 
 const assets = '/assets/home/';
 const hdr = assets + 'poly_haven_studio.loghdr.webp';
-const daylight = { color: '#fffbf6', intensity: 1.52 },
+const daylight = { color: '#fffbf6', intensity: 1.37 },
 	night = { color: '#ffffff', intensity: 2 },
 	off = { color: '#000000' };
 const environment: SpatialScene['environment'] = {
 	hdr,
 	rotation: 0.75,
-	intensity: 0.46,
-	exposure: 0.94,
+	intensity: 0.4,
+	exposure: 0.845,
 	themes: {
 		light: {
 			roomMaterials: {
@@ -33,7 +33,7 @@ const environment: SpatialScene['environment'] = {
 			exposure: 0.93,
 			taskLights: true,
 			surface: {
-				color: '#79788c',
+				color: '#827a7b',
 				reflectionIntensity: 0.1,
 				bakedLight: { lightColor: '#fcb374', overlayColor: '#6e6a78' }
 			},
@@ -52,7 +52,7 @@ const environment: SpatialScene['environment'] = {
 		bakedLight: { lightColor: '#000000', overlayColor: '#eee4d8' },
 		thickness: 0.004,
 		bevel: 0.0015,
-		color: '#f9eddf',
+		color: '#f2d5b3',
 		roughness: 0.82,
 		shadowAtlas: deskShadowAtlas
 	},

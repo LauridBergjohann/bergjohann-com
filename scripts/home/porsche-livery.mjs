@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { texture } from '../model-making/geometry.mjs';
 import { sharp } from './assets.mjs';
 
-export const turquoise = '#00989a';
+export const turquoise = '#007b70';
 const paint = '<rect width="100%" height="100%" fill="' + turquoise + '"/>';
 async function art(name, w, h, body, px = w, py = h) {
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${py}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" font-family="Arial" font-weight="bold">${body}</svg>`;
@@ -53,14 +53,39 @@ const bunny = `<g stroke="#191d21" stroke-width="3.6" stroke-linejoin="round" st
 const bands = ['#ffb431', '#ff512e', '#cf317b'];
 // Each side has its own reading direction. The coordinates here are 500 units
 // per metre of the source mesh, with the origin under the middle of the cabin.
+// The crown rolls inwards while the foot is almost vertical. Give the
+// curved part more space in the projection so each stripe keeps its width.
+function arch(edge, reverse = false) {
+	const foot = 204 - edge * 10;
+	const crown = 410 + edge * 22;
+	const points = [
+		[foot, 187],
+		[foot + 48, 350 + edge * 4],
+		[335 - edge * 10, crown],
+		[491, crown],
+		[637 + edge * 7, crown],
+		[688 + edge * 12, 367 + edge * 14],
+		[765 + edge * 10, 290 + edge * 10],
+		[805 + edge * 6, 264 + edge * 14],
+		[881, 271 + edge * 14]
+	];
+	const curve = (start, end) => points.slice(start, end).join(' ');
+	if (reverse) {
+		points.reverse();
+		return `L${points[0]} Q${curve(1, 3)} C${curve(3, 9)}`;
+	}
+	return `M${points[0]} C${curve(1, 7)} Q${curve(7, 9)}`;
+}
+
 function flank(s) {
 	const X = (z) => 1280 - s * z * 500;
 	const stripes = bands
 		.map((color, i) => {
 			const d = i * 12;
 			const h = 536 + d;
+			// Overlap adjacent colours slightly to avoid hairlines after rasterization.
 			return `<path fill="none" stroke="${color}" stroke-width="13" d="M-570 ${656 + i * 15} L-544 ${656 + i * 15} C${-517 + d} ${560 + i * 14} -466 ${h} -411 ${h} Q180 ${h - 1} 420 ${h + 9} C${498 + d} ${h + 12} ${505 + d} 588 ${461 + d} 621"/>
-  <path fill="none" stroke="${color}" stroke-width="17" d="M${206 - i * 18} 196 C${255 - i * 23} 354 330 ${427 + i * 16} 491 ${427 + i * 16} C644 ${427 + i * 16} ${688 + i * 16} ${375 + i * 17} 770 ${292 + i * 14} Q804 ${266 + i * 14} 881 ${273 + i * 14}"/>`;
+  <path fill="${color}" d="${arch(i)} ${arch(i + 1.04, true)}Z"/>`;
 		})
 		.join('');
 	return (

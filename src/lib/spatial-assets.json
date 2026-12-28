@@ -110,7 +110,7 @@
 		"porsche": {
 			"url": "/assets/home/porsche.glb",
 			"format": "glb",
-			"revision": "58252fed22a28a709a99c5da2ef26328dc538fb597d6f23d5af621c5f64dc75c",
+			"revision": "0de479ecc68feff6234098c10bb68476f7c12b7e1d220628989939bfd446840b",
 			"requirements": {
 				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
 				"decoders": ["draco"]

@@ -136,6 +136,10 @@ scene.traverse((node) => {
 			[28, 56].includes(index)
 		)
 			key = 'paint';
+		// Paint the wheel-arch returns and the strip above the bumper. The
+		// concertina rubber below the strip and the indicator recess stay black.
+		if (index === 56 && z > 1.9 && ((z < 2.09 && Math.abs(x) > 0.9) || (y > 0.598 && z > 2.26)))
+			key = 'paint';
 		if (key === 'lamps') coords = ids.map((j) => uv.getElement(j, []));
 		// Carry the sill graphics around the stone guard as far as the rear flare.
 		if (!moulding && index === 56 && Math.abs(x) > 0.83 && z > -0.6 && z < 0.22 && y < 0.38)
@@ -212,7 +216,8 @@ function cockpit() {
 	box([0, 386, -246], [1450, 242, 2200], leather, 32, 'rubber');
 	box([0, 705, 581], [1380, 185, 308], leather, 58, 'rubber');
 	box([0, 734, -917], [1250, 186, 405], leather, 38, 'rubber');
-	box([0, 912, -1102], [1120, 192, 217], leather, 60, 'rubber');
+	// Keep the parcel shelf beneath the sloping rear screen and its pillars.
+	box([0, 843, -1102], [960, 125, 217], leather, 60, 'rubber');
 	for (const side of [-1, 1]) {
 		const cx = side * 338;
 		box([side * 654, 568, -161], [110, 386, 1490], leather, 20, 'rubber');
