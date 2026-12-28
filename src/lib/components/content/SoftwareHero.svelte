@@ -60,12 +60,20 @@
 	}
 	.window-position {
 		position: absolute;
+		--depth: min(0.63vw, 14px);
+		translate: calc(var(--backdrop-x, 0) * var(--depth))
+			calc(var(--backdrop-y, 0) * var(--depth) * 0.45);
 		left: 41.5%;
 		top: 31%;
 		--window-width: min(21vw, 48cqh, 510px);
 		width: var(--window-width);
 		aspect-ratio: 540/366;
 		transform: translate(-50%, -50%) perspective(1000px) rotateY(11deg) rotateZ(2.5deg);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html:not([data-spatial-portal])) .window-position {
+			transition: translate 160ms ease-out;
+		}
 	}
 	.float {
 		position: absolute;

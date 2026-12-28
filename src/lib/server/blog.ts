@@ -35,7 +35,13 @@ export function blogPage(
 		href: pathFor(locale, 'blog/' + text[locale].slug),
 		image
 	}));
-	if (page?.id === 'home') return { ...page, latestPosts: links.slice(0, 3) };
+	if (page?.id === 'home') {
+		const latestPosts = links.slice(0, 3).map((link, index) => ({
+			...link,
+			introduction: articles[index].text[locale].introduction
+		}));
+		return { ...page, latestPosts };
+	}
 	if (page?.id === 'blog') {
 		const title = local ? label : locale === 'de' ? 'Neue Beiträge' : 'Latest posts';
 		const hero = page.sections[0];

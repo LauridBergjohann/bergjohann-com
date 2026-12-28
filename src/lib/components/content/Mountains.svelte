@@ -4,6 +4,8 @@
 	import { themePreference } from '#lib/theme.js';
 	import { alpine, panel, composeAlpine, layerUrls } from '#lib/alpine.js';
 	let { display = false }: { display?: boolean } = $props();
+	const uid = $props.id();
+	const meadow = 'meadow-' + uid;
 	const names = ['sky', 'sun', 'distant', 'mist', 'forest'] as const;
 	const depth = [0, 0.8, 3, 7, 12];
 	let urls = $state<string[]>([]);
@@ -61,7 +63,9 @@
 			{/each}
 			<g data-backdrop-plane="ground">
 				<g class="layer" style:--depth="16px">
-					<image class="meadow" href={urls[5]} width="2400" height="1200" />
+					<!-- Extend the edge on wide screens without rasterizing a mask per display strip. -->
+					<use href={'#' + meadow} transform="translate(1 0) scale(-2 1)" />
+					<image id={meadow} href={urls[5]} width="2400" height="1200" />
 					<image href={urls[6]} width="2400" height="1200" />
 				</g>
 			</g>
@@ -70,9 +74,6 @@
 </SpatialBackdrop>
 
 <style>
-	.meadow {
-		mask-image: linear-gradient(90deg, transparent, black 7%);
-	}
 	.layer {
 		transform: translate(
 			calc(var(--backdrop-x, 0) * var(--depth)),

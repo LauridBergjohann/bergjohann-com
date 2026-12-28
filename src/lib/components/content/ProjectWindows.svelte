@@ -12,7 +12,11 @@
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import GamePreview from './GamePreview.svelte';
 
-	let { projects, locale }: { projects: CardItem[]; locale: Locale } = $props();
+	let {
+		projects,
+		locale,
+		prepare = false
+	}: { projects: CardItem[]; locale: Locale; prepare?: boolean } = $props();
 	const de = $derived(locale === 'de');
 	const windows = [
 		{ id: 'page-sections', icon: Layers, resolution: [400, 480] },
@@ -29,40 +33,53 @@
 
 {#each cards as { id, icon: Icon, resolution, project } (id)}
 	{#if project?.href}
-		<div class={['project', id]} data-portal-reveal>
-			<SpatialSurface {id} projection="backdrop" {resolution} interactive>
-				<a href={resolve(project.href as PathnameWithSearchOrHash)} aria-label={project.title}>
-					<span class="bar">
-						<span class="lights" aria-hidden="true"></span>
-						<Icon /><strong>{project.title}</strong>
-						<ArrowUpRight />
+		{#snippet face()}
+			<span class="bar">
+				<span class="lights" aria-hidden="true"></span>
+				<Icon /><strong>{project.title}</strong>
+				<ArrowUpRight />
+			</span>
+			{#if id === 'page-sections'}
+				<span class="site" aria-hidden="true">
+					<span class="banner">
+						{de ? 'Modulare Seitenabschnitte' : 'Modular page sections'}
 					</span>
-					{#if id === 'page-sections'}
-						<span class="site" aria-hidden="true">
-							<span class="banner">
-								{de ? 'Modulare Seitenabschnitte' : 'Modular page sections'}
-							</span>
-							<span class="features">
-								<span><Layers />{de ? 'Flexibel' : 'Flexible'}</span>
-								<span><Grid />Modular</span>
-								<span><Zap />{de ? 'Effizient' : 'Efficient'}</span>
-							</span>
-							<span class="tiles"><span></span><span></span><span></span></span>
-						</span>
-					{:else if id === 'spatial-elements'}
-						<span class="model" aria-hidden="true">
-							<span class="grid"></span>
-							<span class="axes"></span>
-							<span class="plane"></span>
-							<span class="inspector">
-								<b>Transform</b><span>X</span><span>Y</span><span>Z</span>
-							</span>
-						</span>
-					{:else}
-						<GamePreview />
-					{/if}
-				</a>
-			</SpatialSurface>
+					<span class="features">
+						<span><Layers />{de ? 'Flexibel' : 'Flexible'}</span>
+						<span><Grid />Modular</span>
+						<span><Zap />{de ? 'Effizient' : 'Efficient'}</span>
+					</span>
+					<span class="tiles"><span></span><span></span><span></span></span>
+				</span>
+			{:else if id === 'spatial-elements'}
+				<span class="model" aria-hidden="true">
+					<span class="grid"></span>
+					<span class="axes"></span>
+					<span class="plane"></span>
+					<span class="inspector">
+						<b>Transform</b><span>X</span><span>Y</span><span>Z</span>
+					</span>
+				</span>
+			{:else}
+				<GamePreview />
+			{/if}
+		{/snippet}
+		<div class={['project', id]} data-portal-reveal={prepare ? undefined : ''}>
+			{#if prepare}
+				<div style:aspect-ratio={resolution.join(' / ')} style:container-type="inline-size">
+					<div class="face">{@render face()}</div>
+				</div>
+			{:else}
+				<SpatialSurface {id} projection="backdrop" {resolution} interactive>
+					<a
+						class="face"
+						href={resolve(project.href as PathnameWithSearchOrHash)}
+						aria-label={project.title}
+					>
+						{@render face()}
+					</a>
+				</SpatialSurface>
+			{/if}
 		</div>
 	{/if}
 {/each}
@@ -70,11 +87,15 @@
 <style>
 	.project {
 		position: absolute;
-		will-change: transform;
+		--portal-reveal: clamp(0, (var(--portal-time, 1) - var(--enter)) * 6, 1);
+		translate: calc(var(--backdrop-x, 0) * var(--depth))
+			calc(var(--backdrop-y, 0) * var(--depth) * 0.45);
 		z-index: 2;
 		transform: translate(-50%, -50%) perspective(1200px) rotateY(var(--turn)) rotateZ(var(--tilt));
 	}
 	.page-sections {
+		--depth: min(1.12vw, 22px);
+		--enter: 0.66;
 		--turn: -12deg;
 		--tilt: 2.5deg;
 		left: 60%;
@@ -83,6 +104,8 @@
 		z-index: 3;
 	}
 	.spatial-elements {
+		--depth: min(0.75vw, 16px);
+		--enter: 0.74;
 		--turn: -16deg;
 		--tilt: -4deg;
 		left: 82.5%;
@@ -90,6 +113,8 @@
 		width: min(27vw, 55cqh);
 	}
 	.b-different-games {
+		--depth: min(0.92vw, 18px);
+		--enter: 0.82;
 		--turn: -12deg;
 		--tilt: 2.5deg;
 		left: 82.5%;
@@ -99,7 +124,7 @@
 	.project:is(:hover, :focus-within) {
 		z-index: 4;
 	}
-	a {
+	.face {
 		display: grid;
 		grid-template-rows: max(11cqw, 17px) 1fr;
 		width: 100%;
@@ -118,16 +143,20 @@
 			inset 0 1px #fff3;
 		transform-origin: 50% 70%;
 	}
-	a:focus-visible {
-		outline: 3px solid #00e9ad;
-		outline-offset: 4px;
+	@media (prefers-reduced-motion: reduce) {
+		.project {
+			translate: none;
+		}
 	}
-	@media (hover: hover) {
-		a:hover {
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		:global(html:not([data-spatial-portal])) a:hover {
 			transform: translateY(-1.6cqw) scale(1.035);
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
+		:global(html:not([data-spatial-portal])) .project {
+			transition: translate 160ms ease-out;
+		}
 		:global(html:not([data-spatial-portal])) a {
 			transition: transform 150ms ease-out;
 		}
@@ -157,7 +186,7 @@
 			4cqw 0 #ffbc34,
 			8cqw 0 #27d35b;
 	}
-	.page-sections a {
+	.page-sections .face {
 		background: #faf9f5;
 		border-color: #fff;
 		color: #112527;

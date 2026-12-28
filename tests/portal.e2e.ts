@@ -64,6 +64,9 @@ test.describe('Software portal', () => {
 			'data-portal-decoded',
 			'true'
 		);
+		await link.hover();
+		await expect(link).toHaveCSS('outline-style', 'solid');
+		await expect(link.locator('.tabs > span')).toHaveCount(2);
 		await link.focus();
 		await page.waitForLoadState('networkidle');
 		await page.keyboard.press('Enter');
@@ -85,6 +88,22 @@ test.describe('Software portal', () => {
 			expect(width).toBeLessThanOrEqual(target!.width + 1);
 			expect((await room.boundingBox())!.height).toBeLessThan(800);
 			previousWidth = width;
+			const opacity = await page
+				.locator('[data-portal-reveal]')
+				.evaluateAll((windows) =>
+					windows.map((window) => Number(getComputedStyle(window).opacity))
+				);
+			if (elapsed <= 450) expect(opacity).toEqual([0, 0, 0]);
+			if (elapsed === 600) {
+				expect(opacity[0]).toBeGreaterThan(0);
+				expect(opacity.slice(1)).toEqual([0, 0]);
+			}
+			if (elapsed === 750) {
+				expect(opacity[0]).toBeGreaterThan(opacity[1]);
+				expect(opacity[1]).toBeGreaterThan(opacity[2]);
+				expect(opacity[2]).toBeGreaterThan(0);
+			}
+			if (elapsed === 900) expect(opacity).toEqual([1, 1, 1]);
 		}
 		const final = await overlay.locator('[data-portal-item]').boundingBox();
 		expect(Math.abs(previousWidth - target!.width)).toBeLessThan(1);
@@ -98,6 +117,19 @@ test.describe('Software portal', () => {
 		for (const key of ['x', 'y', 'width', 'height'] as const) {
 			expect(Math.abs(final![key] - resting![key])).toBeLessThan(1);
 		}
+		const panels = page.locator('.window-position, [data-portal-reveal]');
+		const positions = () =>
+			panels.evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().x));
+		const before = await positions();
+		expect(before).toHaveLength(4);
+		await page.mouse.move(1410, 490);
+		await expect
+			.poll(async () => (await positions()).every((x, i) => x > before[i] + 4))
+			.toBe(true);
+		const firstLink = page.locator('[data-portal-reveal] a').first();
+		await firstLink.hover();
+		await expect(firstLink).toHaveCSS('outline-style', 'solid');
+		await page.mouse.move(1410, 490);
 		await step(0);
 		await page.goBack();
 		await expect(overlay).toHaveAttribute('data-portal-flight', 'return');

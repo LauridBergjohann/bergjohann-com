@@ -29,7 +29,9 @@ describe('monitor and blog', () => {
 			const links = read('')!.latestPosts!;
 			const grid = read('blog')!.sections.find((s) => s.type === 'cardGrid');
 			expect(grid?.list.map((item) => item.href)).toEqual(links.map((item) => item.href));
-			for (const { href, title } of links) expect(read(href.slice(4))?.title).toBe(title);
+			for (const { href, title, introduction } of links) {
+				expect(read(href.slice(4))).toMatchObject({ title, description: introduction });
+			}
 			const single = [{ ...previewPosts[0], image: undefined }];
 			expect(blogPage(locale, '', getPage(locale, ''), single)?.latestPosts).toEqual([
 				{ ...links[0], image: undefined }

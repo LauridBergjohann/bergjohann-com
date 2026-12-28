@@ -67,7 +67,8 @@ renders the two monitor windows. The page API supplies both the desktop
 and blog index from `src/lib/server/blog.ts`. Published entries take
 precedence over the separate development examples. Production builds omit
 the examples and their routes. With no posts the Blog title still opens
-the existing overview.
+the existing overview. The monitor rows reuse the article introductions
+as two-line previews. Each accessible link keeps the article title.
 
 ### Software portal
 
@@ -84,7 +85,10 @@ the active theme. Only sky, sun or moon, peaks, mist and forest appear
 on the desk. A single foreground group holds Birka and the meadow.
 `Editor.svelte` supplies the common visual. `ProjectWindows.svelte`
 uses the same localized links as the project library. Its three backdrop
-surfaces also work without WebGPU.
+surfaces also work without WebGPU. The desktop prepares the route, images
+and inert window artwork on idle. The three windows fade in over the
+last third of the flight, starting 72 ms apart. They and the editor
+share the landscape's pointer coordinates with different depth factors.
 
 Run `npm run build:preview` with the local packages linked, then run
 `npx playwright test tests/portal.e2e.ts tests/monitor.e2e.ts` with
