@@ -73,17 +73,21 @@
 		{@render sections()}
 	</SpatialPage>
 {:else}
-	<Page
-		page={{ ...page, breadcrumbs }}
-		id={page.id}
-		lang={page.locale}
-		class="site-content-page"
-		manageDocumentTitle={false}
-		breadcrumbHomeHref={pathFor(page.locale, '')}
-		breadcrumbHomeLabel={homeLabel}
-	>
-		{#if page.article || page.magazine || page.relatedPosts?.length}
-			<Blog content={page}>{@render sections()}</Blog>
-		{:else}{@render sections()}{/if}
-	</Page>
+	<!-- A section registry belongs to one route. Outgoing sections can still be
+	     mounted while the incoming route registers identical section IDs. -->
+	{#key page.id}
+		<Page
+			page={{ ...page, breadcrumbs }}
+			id={page.id}
+			lang={page.locale}
+			class="site-content-page"
+			manageDocumentTitle={false}
+			breadcrumbHomeHref={pathFor(page.locale, '')}
+			breadcrumbHomeLabel={homeLabel}
+		>
+			{#if page.article || page.magazine || page.relatedPosts?.length}
+				<Blog content={page}>{@render sections()}</Blog>
+			{:else}{@render sections()}{/if}
+		</Page>
+	{/key}
 {/if}

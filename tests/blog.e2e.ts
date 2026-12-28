@@ -94,3 +94,17 @@ test('feeds and sitemap parse as XML and contain only public canonical links', a
 		}
 	}
 });
+
+test('overview, article and related cards can reuse section ids on client navigation', async ({
+	page
+}) => {
+	await page.goto('/de/blog');
+	for (const selector of ['.summary a[href*="1-0-0"]', '#blog-cards a[href*="warum-ich-wieder"]']) {
+		await page.locator(selector).first().click();
+		await expect(page.locator('#blog-heading .cover img')).toBeVisible();
+		await expect(page.locator('#blog-cards')).toHaveCount(1);
+		await page.locator('#blog-links a[href="/de/blog"]').click();
+		await expect(page.locator('#blog-overview')).toBeVisible();
+		await expect(page.locator('#blog-cards .ps-card')).toHaveCount(2);
+	}
+});
