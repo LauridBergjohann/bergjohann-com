@@ -60,16 +60,41 @@ test.describe('Software portal', () => {
 		await page.mouse.move(1300, 910);
 		await page.waitForTimeout(300);
 		expect(await pose()).toBe(0);
+		// Compare scale at the same camera pose. Moving the eye changes the
+		// foreshortening of the panel and of the protruding wing.
+		const bounds = (await face.boundingBox())!;
+		const x = Math.round(bounds.x + bounds.width / 2);
+		const y = Math.round(bounds.y + bounds.height / 2);
+		await scene.dispatchEvent('pointermove', {
+			pointerType: 'mouse',
+			clientX: x,
+			clientY: y,
+			bubbles: true
+		});
+		await expect.poll(pose).toBeCloseTo(x / 720 - 1, 4);
 		const ratio = async () =>
 			(await plane.boundingBox())!.width / (await face.boundingBox())!.width;
 		const base = await ratio();
 		const width = (await plane.boundingBox())!.width;
-		await face.hover();
+		await page.mouse.move(x, y);
 		await expect(face).toHaveCSS('outline-style', 'solid');
 		await expect
 			.poll(async () => (await plane.boundingBox())!.width)
 			.toBeGreaterThan(width * 1.015);
 		expect(await ratio()).toBeCloseTo(base, 1);
+		const wing = face.locator('.hit path');
+		expect(
+			await wing.evaluate((node) => {
+				const path = node as SVGPathElement;
+				const left = node.closest('a')!.getBoundingClientRect().left;
+				for (let t = 0; t < path.getTotalLength(); t += 2) {
+					const point = path.getPointAtLength(t).matrixTransform(path.getScreenCTM()!);
+					if (point.x < left - 5 && document.elementFromPoint(point.x, point.y) === node)
+						return true;
+				}
+				return false;
+			})
+		).toBe(true);
 	});
 
 	test('a portrait tap flies in both directions and follows device tilt after arrival', async ({
@@ -148,7 +173,11 @@ test.describe('Software portal', () => {
 			await expect
 				.poll(async () => Math.abs((await cub.boundingBox())!.x - end))
 				.toBeGreaterThan(0.25);
-			for (const [i, value] of (await relative()).entries()) expect(value).toBeCloseTo(level[i], 3);
+			// The local eye moves relative to the window. A baked image would
+			// keep exactly the same normalised offset.
+			await expect
+				.poll(async () => Math.abs((await relative())[0] - level[0]))
+				.toBeGreaterThan(0.008);
 			await sensor.send('DeviceOrientation.clearDeviceOrientationOverride');
 			await jump(0);
 			await page.goBack();

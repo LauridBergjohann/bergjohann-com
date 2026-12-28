@@ -1,6 +1,8 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { flyCub } from '#lib/cubFlight.js';
+	import { onMount } from 'svelte';
+	import { preview, bufferSpan, cubProjection, type CubView } from '#lib/cubPose.js';
+	let { update }: { update: (geometry: ReturnType<typeof cubProjection>) => void } = $props();
 	let canvas: HTMLCanvasElement;
 	let carrier: HTMLSpanElement;
 	let ready = $state(false);
@@ -32,14 +34,21 @@
 				live = false;
 			}
 		);
-		renderer.draw(progress);
+		let view: CubView = preview;
+		const panel = carrier.closest<HTMLElement>('[data-spatial-eye]')!;
+		function place(event: Event) {
+			view = (event as CustomEvent<CubView>).detail;
+			update(cubProjection(view));
+			renderer.draw(progress, false, view);
+		}
+		panel.addEventListener('spatialplaneview', place);
 		function fly(event: Event) {
 			const t = (event as CustomEvent<number>).detail;
 			const u = Math.max(0, Math.min(1, (t - 0.04) / 0.74));
 			const next = u * (1 + u - u * u);
 			if (next === progress) return;
 			progress = next;
-			renderer.draw(progress);
+			renderer.draw(progress, false, view);
 		}
 		function transfer(event: Event) {
 			if (!live) return;
@@ -51,6 +60,13 @@
 			target.replaceWith(canvas);
 			signal.addEventListener('abort', renderer.dispose, { once: true });
 			const scene = current.closest('.scene')!;
+			current.closest('[data-spatial-eye]')?.addEventListener(
+				'spatialplaneview',
+				(event) => {
+					view = (event as CustomEvent<CubView>).detail;
+				},
+				{ signal }
+			);
 			let previous = -1;
 			scene.addEventListener(
 				'spatialportalreturn',
@@ -60,7 +76,7 @@
 					if (u === previous) return;
 					previous = u;
 					current.style.visibility = u === 1 ? 'hidden' : '';
-					if (u < 1) renderer.draw(u * u * (2 - u), true);
+					if (u < 1) renderer.draw(u * u * (2 - u), true, view);
 				},
 				{ signal }
 			);
@@ -68,6 +84,7 @@
 		scene.addEventListener('spatialportalframe', fly);
 		canvas.addEventListener('spatialportaltransfer', transfer);
 		return () => {
+			panel.removeEventListener('spatialplaneview', place);
 			scene.removeEventListener('spatialportalframe', fly);
 			canvas.removeEventListener('spatialportaltransfer', transfer);
 			if (!transferred) renderer.dispose();
@@ -78,6 +95,7 @@
 <span
 	bind:this={carrier}
 	class={['aircraft', { live }]}
+	style:--span={bufferSpan}
 	data-portal-ready={ready}
 	aria-hidden="true"
 >
@@ -93,7 +111,11 @@
 		left: -16%;
 		aspect-ratio: 8/5;
 		pointer-events: none;
-		filter: drop-shadow(0 6px 5px #06141f59);
+	}
+	.aircraft.live {
+		width: calc(var(--span) * 100%);
+		left: calc((1 - var(--span)) * 50%);
+		top: calc((1 - var(--span)) * 50%);
 	}
 	img,
 	canvas {

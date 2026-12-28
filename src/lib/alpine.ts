@@ -59,3 +59,13 @@ export function composeAlpine(width: number, height: number, p: number) {
 		ground
 	};
 }
+
+/** Keep the orbit centre attached to the same point in Birka's artwork at every crop. */
+export function alpineCamera(width: number, height: number) {
+	const { ground } = composeAlpine(width, height, 1);
+	return {
+		target: [ground.x + 900 * ground.scale, ground.y + 860 * ground.scale],
+		distance: Math.max(width * 1.04, height * 0.78),
+		orbit: [5, 2.5]
+	} as const;
+}

@@ -20,7 +20,7 @@
 {#snippet backdrop()}
 	<Mountains {returnScene} />
 	<div class="light" data-portal-tint></div>
-	<div class="window-position" bind:clientWidth={width}>
+	<div class="window-position" data-spatial-plane="0.09 12 -3 -2" bind:clientWidth={width}>
 		<div class="float" style:transform={width ? 'scale(' + width / 540 + ')' : undefined}>
 			<Editor {locale} />
 		</div>
@@ -58,16 +58,7 @@
 <style>
 	:global(.spatial-hero:has(.software-intro) > .scene) {
 		container-type: size;
-	}
-	@media (orientation: landscape) and (min-width: 720px) {
-		/* All four windows share one moving vanishing point. */
-		:global(.spatial-hero:has(.software-intro) > .scene) {
-			perspective: max(1150px, 106vw);
-			perspective-origin: calc(62% + var(--backdrop-x, 0) * 9%)
-				calc(46% + var(--backdrop-y, 0) * 11%);
-			--yaw: calc(var(--backdrop-x, 0) * 2.8deg);
-			--pitch: calc(var(--backdrop-y, 0) * -2deg);
-		}
+		--cluster: min(100cqw, 230cqh);
 	}
 	.light {
 		position: absolute;
@@ -81,16 +72,12 @@
 	}
 	.window-position {
 		position: absolute;
-		--depth: min(0.49vw, 10px);
-		translate: calc(var(--backdrop-x, 0) * var(--depth))
-			calc(var(--backdrop-y, 0) * var(--depth) * 0.45);
-		left: 41.5%;
+		left: calc(62% - 0.205 * var(--cluster));
 		top: 31%;
 		--window-width: min(21vw, 48cqh, 510px);
 		width: var(--window-width);
 		aspect-ratio: 540/366;
-		transform: translate(-50%, -50%) rotateY(calc(11deg + var(--yaw, 0deg)))
-			rotateX(var(--pitch, 0deg)) rotateZ(2.5deg);
+		transform: translate(-50%, -50%) rotateY(12deg) rotateX(-3deg) rotateZ(2deg);
 	}
 	.float {
 		position: absolute;
@@ -151,11 +138,10 @@
 			);
 		}
 		.window-position {
-			top: auto;
-			bottom: min(63vw, 20.5rem);
+			top: calc(100% - min(63vw, 20.5rem) - var(--window-width) * 183 / 540);
 			left: 31%;
 			--window-width: min(52vw, 265px);
-			transform: translateX(-50%);
+			transform: translate(-50%, -50%) rotate(2deg);
 		}
 	}
 </style>

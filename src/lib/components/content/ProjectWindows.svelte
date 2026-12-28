@@ -10,16 +10,35 @@
 	import Grid from '@lucide/svelte/icons/layout-grid';
 	import Zap from '@lucide/svelte/icons/zap';
 	import WindowBar from './WindowBar.svelte';
-	import { grid, axes } from '#lib/cubPose.js';
+	import { cubProjection, preview } from '#lib/cubPose.js';
 	import CarbonCub from './CarbonCub.svelte';
 	import GamePreview from './GamePreview.svelte';
 
 	let { projects, locale }: { projects: CardItem[]; locale: Locale } = $props();
+	let geometry = $state.raw(cubProjection(preview));
 	const de = $derived(locale === 'de');
 	const windows = [
-		{ id: 'page-sections', icon: Layers, resolution: [400, 480], reveal: '0.60 0.84' },
-		{ id: 'spatial-elements', icon: Box, resolution: [400, 250], reveal: '0.79 1' },
-		{ id: 'b-different-games', icon: Gamepad, resolution: [400, 250], reveal: '0.69 0.93' }
+		{
+			id: 'page-sections',
+			pose: '0.34 -8 2 2',
+			icon: Layers,
+			resolution: [400, 480],
+			reveal: '0.60 0.84'
+		},
+		{
+			id: 'spatial-elements',
+			pose: '0.28 -14 -4 2',
+			icon: Box,
+			resolution: [400, 250],
+			reveal: '0.79 1'
+		},
+		{
+			id: 'b-different-games',
+			pose: '0.23 -10 4 -2',
+			icon: Gamepad,
+			resolution: [400, 250],
+			reveal: '0.69 0.93'
+		}
 	] as const;
 	const cards = $derived(
 		windows.map((window) => ({
@@ -29,7 +48,7 @@
 	);
 </script>
 
-{#each cards as { id, icon: Icon, resolution, project, reveal } (id)}
+{#each cards as { id, icon: Icon, resolution, project, reveal, pose } (id)}
 	{#if project?.href}
 		{#snippet face()}
 			<WindowBar icon={Icon} title={project.title} />
@@ -48,14 +67,17 @@
 			{:else if id === 'spatial-elements'}
 				<span class="model" aria-hidden="true">
 					<svg class="work-plane" viewBox="0 0 400 250" fill="none">
-						<path d={grid} stroke="#b5dae745" stroke-width=".75" />
-						{#each axes as path, i (path)}
+						<path d={geometry.grid} stroke="#b5dae745" stroke-width=".75" />
+						{#each geometry.axes as path, i (i)}
 							<path d={path} stroke={['#ff675b', '#79ed57', '#00c1ff'][i]} stroke-width="1.6" />
 						{/each}
 					</svg>
 					<span class="inspector">
 						<b>Transform</b><span>X</span><span>Y</span><span>Z</span>
 					</span>
+					<svg aria-hidden="true" class="receiver" viewBox="0 0 400 250">
+						<path d={geometry.shadow} fill="#07121a" />
+					</svg>
 				</span>
 			{:else}
 				<GamePreview />
@@ -63,6 +85,8 @@
 		{/snippet}
 		<div
 			class={['project', id]}
+			data-spatial-plane={pose}
+			data-spatial-eye={id === 'spatial-elements' ? '' : undefined}
 			data-portal-reveal={id === 'spatial-elements' ? undefined : reveal}
 			data-portal-motion={id === 'spatial-elements' ? '' : undefined}
 		>
@@ -74,7 +98,10 @@
 				>
 					{#if id === 'spatial-elements'}
 						<span class="panel" data-portal-reveal={reveal}>{@render face()}</span>
-						<CarbonCub />
+						<CarbonCub update={(value) => (geometry = value)} />
+						<svg class="hit" aria-hidden="true" viewBox="0 0 400 250">
+							<path d={geometry.hit} fill="transparent" stroke="transparent" stroke-width="3" />
+						</svg>
 					{:else}{@render face()}{/if}
 				</a>
 			</SpatialSurface>
@@ -86,42 +113,30 @@
 	.project {
 		position: absolute;
 		will-change: transform, opacity;
-		translate: calc(var(--backdrop-x, 0) * var(--depth))
-			calc(var(--backdrop-y, 0) * var(--depth) * 0.45);
-		z-index: 2;
-		transform: translate(-50%, -50%) rotateY(calc(var(--turn) + var(--yaw, 0deg)))
-			rotateX(var(--pitch, 0deg)) rotateZ(var(--tilt));
 	}
 	.page-sections {
-		--depth: min(0.62vw, 12px);
-		--turn: -12deg;
-		--tilt: 2.5deg;
-		left: 60%;
-		top: 52%;
-		width: min(21vw, 48cqh);
-		z-index: 3;
+		left: calc(62% - 0.048 * var(--cluster));
+		top: 60.5%;
+		width: min(19.5vw, 44cqh);
+		transform: translate(-50%, -50%) rotateY(-8deg) rotateZ(-2deg);
+		z-index: 4;
 	}
 	.spatial-elements {
-		--depth: min(0.43vw, 9px);
-		--turn: -16deg;
-		--tilt: -4deg;
-		left: 82.5%;
-		top: 32.5%;
-		width: min(27vw, 55cqh);
+		left: calc(62% + 0.214 * var(--cluster));
+		top: 33%;
+		width: min(24.4vw, 53cqh);
+		transform: translate(-50%, -50%) rotateY(-14deg) rotateZ(-2deg);
+		z-index: 3;
 	}
 	.b-different-games {
-		--depth: min(0.52vw, 10px);
-		--turn: -12deg;
-		--tilt: 2.5deg;
-		left: 82.5%;
-		top: 70%;
-		width: min(24.5vw, 49cqh);
+		left: calc(62% + 0.195 * var(--cluster));
+		top: 75%;
+		width: min(24vw, 48cqh);
+		transform: translate(-50%, -50%) rotateY(-10deg) rotateZ(2deg);
+		z-index: 2;
 	}
 	:global(html[data-spatial-portal]) .project.spatial-elements {
 		z-index: 5;
-	}
-	.project:is(:hover, :focus-within) {
-		z-index: 4;
 	}
 	.face {
 		position: relative;
@@ -147,10 +162,11 @@
 		color: #fcfdff;
 		line-height: 1.15;
 		text-decoration: none;
+		--edge: calc(var(--plane-side-x, 0) * 2.4cqw) calc(var(--plane-side-y, 0) * 2.4cqw + 0.42cqw) 0
+			#49595e;
 		box-shadow:
-			calc(var(--backdrop-x, 0) * -1.2cqw) calc(3cqw - var(--backdrop-y, 0) * 0.7cqw) 6cqw -1cqw
-				#0d243678,
-			0 1cqw 2cqw #00172844,
+			var(--edge),
+			0 2cqw 4cqw -0.8cqw #0d24365c,
 			inset 0 1px #fff3;
 		position: relative;
 		transform-origin: 50% 70%;
@@ -165,11 +181,7 @@
 			100%;
 		background-position-x: calc(50% + var(--backdrop-x, 0) * 44%);
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.project {
-			translate: none;
-		}
-	}
+
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
 		:global(html:not([data-spatial-portal])) a:is(:hover, :focus-visible) {
 			transform: translateY(-1.6cqw) scale(1.035);
@@ -259,14 +271,44 @@
 		overflow: hidden;
 		background: radial-gradient(at 48% 42%, #4a6568, #14292f);
 	}
-	.work-plane {
+	.work-plane,
+	.hit,
+	.receiver {
 		position: absolute;
-		width: 123%;
-		left: -16%;
-		top: -3%;
-		aspect-ratio: 8/5;
+		inset: 0;
+		width: 100%;
+		height: 100%;
 		pointer-events: none;
+	}
+	.work-plane {
 		clip-path: inset(16% 0 0);
+	}
+	.receiver {
+		filter: blur(1.35cqw);
+		opacity: 0.6;
+	}
+	.hit {
+		overflow: visible;
+	}
+	:global(.aircraft.live) + .hit path {
+		pointer-events: painted;
+	}
+	:global(html[data-spatial-portal]) .hit path {
+		pointer-events: none;
+	}
+	:global(html:not([data-spatial-portal])) .spatial-elements a:is(:hover, :focus-visible) {
+		filter: drop-shadow(1.5px 0 0 var(--spatial-surface-ink, #7db7ff))
+			drop-shadow(-1.5px 0 0 var(--spatial-surface-ink, #7db7ff))
+			drop-shadow(0 1.5px 0 var(--spatial-surface-ink, #7db7ff))
+			drop-shadow(0 -1.5px 0 var(--spatial-surface-ink, #7db7ff));
+	}
+	.spatial-elements .panel {
+		box-shadow:
+			var(--edge),
+			inset 0 1px #fff3;
+	}
+	.spatial-elements {
+		filter: drop-shadow(0 7px 10px #0f233642);
 	}
 
 	.inspector {
@@ -293,27 +335,23 @@
 	}
 	@media (orientation: portrait), (max-width: 719px) {
 		.project {
-			width: min(38vw, 216px);
-			left: 75%;
-			--turn: -6deg;
-			--tilt: 1deg;
+			--size: min(38vw, 216px);
+			width: var(--size);
+			left: 74%;
 		}
 		.page-sections {
-			top: auto;
-			bottom: min(61vw, 20rem);
-			left: 77%;
-			width: min(32vw, 165px);
-			transform: translateX(-50%) rotate(-3deg);
+			--size: min(32vw, 165px);
+			top: calc(100% - min(61vw, 20rem) - 0.6 * var(--size));
+			left: 76%;
+			transform: translate(-50%, -50%) rotate(-3deg);
 		}
 		.spatial-elements {
-			top: auto;
-			bottom: min(32vw, 10.5rem);
-			transform: translateX(-50%) rotate(-2deg);
+			top: calc(100% - min(32vw, 10.5rem) - 0.3125 * var(--size));
+			transform: translate(-50%, -50%) rotate(-2deg);
 		}
 		.b-different-games {
-			top: auto;
-			bottom: min(5vw, 1.5rem);
-			transform: translateX(-50%) rotate(2deg);
+			top: calc(100% - min(5vw, 1.5rem) - 0.3125 * var(--size));
+			transform: translate(-50%, -50%) rotate(2deg);
 		}
 		.face {
 			--caption: clamp(9px, 2.25vw, 13px);

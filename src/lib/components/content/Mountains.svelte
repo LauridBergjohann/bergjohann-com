@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { themePreference } from '#lib/theme.js';
 	import AlpinePoster from './AlpinePoster.svelte';
-	import { alpine, panel, composeAlpine, layerUrls } from '#lib/alpine.js';
+	import { alpine, panel, alpineCamera, composeAlpine, layerUrls } from '#lib/alpine.js';
 	let { display = false, returnScene }: { display?: boolean; returnScene?: SpatialScene } =
 		$props();
 	const uid = $props.id();
@@ -58,6 +58,7 @@
 	{returnScene}
 	layout={alpine}
 	compose={composeAlpine}
+	camera={display ? undefined : alpineCamera}
 	displayResolution={panel}
 	surface={display
 		? { placementId: 'office', target: { material: 'Dusk' }, position: [0, 0, 0.0017] }

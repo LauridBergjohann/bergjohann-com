@@ -1,3 +1,4 @@
+import type { CubView } from './cubPose.js';
 // Preparing a fresh WebGL context can stall the main thread for seconds.
 // The desk prepares one worker during idle time. Never attach a second scene.
 let pending: Worker | undefined;
@@ -40,7 +41,7 @@ export function flyCub(
 	const worker = pending ?? start();
 	pending = undefined;
 	let active = true;
-	let draw: (progress: number, departing: boolean) => void;
+	let draw: (progress: number, departing: boolean, view: CubView) => void;
 	let dispose: () => void;
 	if (worker) {
 		const surface = canvas.getContext('bitmaprenderer');
@@ -50,16 +51,16 @@ export function flyCub(
 			return { draw: () => {}, dispose: () => {} };
 		}
 		let busy = false;
-		let queued: [number, boolean] | undefined;
+		let queued: [number, boolean, CubView] | undefined;
 		dispose = () => worker.terminate();
-		draw = (progress, departing) => {
+		draw = (progress, departing, view) => {
 			// Always draw the latest camera sample. Avoid accumulating stale frames.
 			if (busy) {
-				queued = [progress, departing];
+				queued = [progress, departing, view];
 				return;
 			}
 			busy = true;
-			worker.postMessage({ width: canvas.width, progress, departing });
+			worker.postMessage({ width: canvas.width, progress, departing, view });
 		};
 		worker.onerror = () => {
 			if (!active) return;
@@ -83,9 +84,9 @@ export function flyCub(
 		};
 	} else {
 		canvas.addEventListener('webglcontextlost', fallback, { once: true });
-		let next: [number, boolean] = [1, false];
-		draw = (progress, departing) => {
-			next = [progress, departing];
+		let next: [number, boolean, CubView] | undefined;
+		draw = (progress, departing, view) => {
+			next = [progress, departing, view];
 		};
 		dispose = () => {};
 		void import('./cubView.js')
@@ -93,14 +94,14 @@ export function flyCub(
 				if (!active) return;
 				const renderer = cubView(canvas);
 				dispose = renderer.dispose;
-				draw = (progress, departing) => show(renderer.draw(progress, departing));
-				draw(...next);
+				draw = (progress, departing, view) => show(renderer.draw(progress, departing, view));
+				if (next) draw(...next);
 			})
 			.catch(fallback);
 	}
 	return {
-		draw(progress: number, departing = false) {
-			if (active) draw(progress, departing);
+		draw(progress: number, departing: boolean, view: CubView) {
+			if (active) draw(progress, departing, view);
 		},
 		dispose() {
 			if (active) {
