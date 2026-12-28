@@ -88,8 +88,10 @@ the post from `publishedAt` onwards. Record significant revisions in
 The two windows have separate links. The screen surround, keyboard and
 mouse are scenery. Click the editor, focus it and press Enter, or use
 Software in the main menu. The blog slides away as the zoom begins.
-The source holds its pose during route preparation. Camera and fades
-then share one 900 ms clock. Slow frames can extend the shot. The editor keeps
+The source holds its pose during route preparation. Camera, project reveals
+and the crossfade below the hero share a 900 ms animation clock. Route
+loading and graphics preparation happen before it starts. Slow frames
+can extend the shot. The editor keeps
 its own size and perspective. The route commits independently, so the
 first scroll, focus change or link activation can take over. Back and
 the home breadcrumb reuse the parked desk. A direct visit to Software
@@ -112,12 +114,18 @@ uses the same localized links as the project library. Its three backdrop
 surfaces also work without WebGPU. The monitor preloads route data and
 images on idle. Only the Software page mounts the three project windows.
 The Carbon Cub in `src/lib/carbonCub.ts` uses lofted cross sections,
-braced floats and a separate propeller. `cubView.ts` uses the tangent
-of a 3D Bézier curve for the approach and banks through the turn.
+braced floats and a separate propeller. `cubView.ts` aligns the model with
+the tangents of the inbound curve and the climb on return. `cubPose.ts`
+projects the grid and axes through the same virtual camera at rest. The
+monitor can prepare one worker during idle time. It expires after 30 seconds.
+The renderer delivers frames with their corresponding positions. Browsers
+without offscreen rendering can draw directly to the canvas.
 Page Sections and the game window fade in en route. Spatial Elements appears
 behind the aircraft once it arrives. The matching transparent WebP comes
 from the model at rest and covers static and reduced-motion views.
-The windows and aircraft share the backdrop's mouse and tilt input.
+The aircraft and editor grid share one surface link, hover outline and
+transform. Spatial Elements samples the pointer inside the hero and supplies
+the same damped mouse and tilt coordinates to all windows.
 The camera pivots around Birka and moves
 the distant mountains in the opposite direction to the nearby windows.
 The scan sweeps the same light band over the windows and the other linked objects.

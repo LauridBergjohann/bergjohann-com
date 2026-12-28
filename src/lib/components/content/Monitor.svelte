@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as spatial from '@spatial-elements/sveltekit';
+	import { prepareCub } from '#lib/cubFlight.js';
 	import { preloadData } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { PathnameWithSearchOrHash } from '$app/types';
@@ -28,7 +29,10 @@
 			(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
 		)
 			return;
+		// Warm the model module with the same idle/data-saver policy as the artwork.
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) prepareCub();
 		previews = [
+			'projects/carbon-cub',
 			'projects/page-sections',
 			'projects/spatial-elements',
 			'projects/b-different-games',
@@ -44,7 +48,7 @@
 	}
 	const software = $derived(resolve(pathFor(locale, 'software') as PathnameWithSearchOrHash));
 	let trigger = $state<HTMLAnchorElement>();
-	// Only warm data and images. Project windows belong to the software route.
+	// Only warm data, modules and images. Project windows belong to the software route.
 	$effect(() => {
 		const link = trigger;
 		const url = software;
@@ -132,7 +136,7 @@
 				{:else}
 					<div class="empty">
 						<img src="/images/heroes/blog-light.png" alt="" />
-						{de ? 'Dieser Blog entsteht gerade.' : 'This blog is a work in progress.'}
+						{de ? 'Noch keine Beiträge.' : 'No posts yet.'}
 					</div>
 				{/each}
 			</div>

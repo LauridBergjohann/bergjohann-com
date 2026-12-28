@@ -44,6 +44,34 @@ test.describe('Software portal', () => {
 		await expect(page).toHaveURL('/en/software/b-different-games');
 	});
 
+	test('only motion inside the hero moves the entire linked model window', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 1000 });
+		await page.goto('/de/software');
+		const face = page.locator('.project.spatial-elements a');
+		const plane = face.locator('canvas');
+		const scene = page.locator('[data-spatial-hero] > .scene');
+		await expect(plane).toBeVisible();
+		const pose = () =>
+			scene.evaluate((e) => Number(getComputedStyle(e).getPropertyValue('--backdrop-x')));
+		await page.mouse.move(1320, 520);
+		await expect.poll(pose).toBeGreaterThan(0.6);
+		await page.mouse.move(420, 930);
+		await expect.poll(pose).toBe(0);
+		await page.mouse.move(1300, 910);
+		await page.waitForTimeout(300);
+		expect(await pose()).toBe(0);
+		const ratio = async () =>
+			(await plane.boundingBox())!.width / (await face.boundingBox())!.width;
+		const base = await ratio();
+		const width = (await plane.boundingBox())!.width;
+		await face.hover();
+		await expect(face).toHaveCSS('outline-style', 'solid');
+		await expect
+			.poll(async () => (await plane.boundingBox())!.width)
+			.toBeGreaterThan(width * 1.015);
+		expect(await ratio()).toBeCloseTo(base, 1);
+	});
+
 	test('a portrait tap flies in both directions and follows device tilt after arrival', async ({
 		browser,
 		baseURL
@@ -79,20 +107,29 @@ test.describe('Software portal', () => {
 			const start = (await cub.boundingBox())!.x;
 			await jump(0.5);
 			await expect(flight).toHaveAttribute('data-elapsed', '450');
+			await expect.poll(async () => (await cub.boundingBox())!.x).toBeLessThan(start);
 			const midway = (await cub.boundingBox())!.x;
-			expect(midway).toBeLessThan(start);
-			await expect(page.locator('.project.spatial-elements')).toHaveCSS('opacity', '0');
+			await expect(page.locator('.project.spatial-elements .panel')).toHaveCSS('opacity', '0');
 			await jump(0.78);
 			await expect(flight).toHaveAttribute('data-elapsed', '702');
-			await expect(page.locator('.project.spatial-elements')).toHaveCSS('opacity', '0');
+			await expect(page.locator('.project.spatial-elements .panel')).toHaveCSS('opacity', '0');
+			await expect.poll(async () => (await cub.boundingBox())!.x).toBeLessThan(midway);
 			const end = (await cub.boundingBox())!.x;
-			expect(end).toBeLessThan(midway);
 			await jump(1, true);
 			await expect(flight).toHaveCount(0);
-			await expect(page.locator('.project.spatial-elements')).toHaveCSS('opacity', '1');
+			await expect(page.locator('.project.spatial-elements .panel')).toHaveCSS('opacity', '1');
 			expect((await cub.boundingBox())!.x).toBeCloseTo(end);
-			const pixels = () => cub.evaluate((node) => (node as HTMLCanvasElement).toDataURL());
-			const level = await pixels();
+			const card = page.locator('.project.spatial-elements a');
+			const relative = async () => {
+				const plane = (await cub.boundingBox())!,
+					panel = (await card.boundingBox())!;
+				return [
+					(plane.x - panel.x) / panel.width,
+					(plane.y - panel.y) / panel.height,
+					plane.width / panel.width
+				];
+			};
+			const level = await relative();
 			// Drive the browser's sensor rather than interleaving synthetic events
 			// with its own samples. Allow the post-touch filter to settle first.
 			const sensor = await page.context().newCDPSession(page);
@@ -111,11 +148,17 @@ test.describe('Software portal', () => {
 			await expect
 				.poll(async () => Math.abs((await cub.boundingBox())!.x - end))
 				.toBeGreaterThan(0.25);
-			expect(await pixels()).not.toBe(level);
+			for (const [i, value] of (await relative()).entries()) expect(value).toBeCloseTo(level[i], 3);
 			await sensor.send('DeviceOrientation.clearDeviceOrientationOverride');
-			await jump(0.5);
+			await jump(0);
 			await page.goBack();
 			await expect(flight).toHaveAttribute('data-portal-flight', 'return');
+			await expect(flight).toHaveAttribute('data-elapsed', '0');
+			const from = (await cub.boundingBox())!.y;
+			await jump(0.35);
+			await expect(flight).toHaveAttribute('data-elapsed', '315');
+			await expect.poll(async () => (await cub.boundingBox())!.y).toBeLessThan(from - 35);
+			await jump(0.5);
 			await expect(flight).toHaveAttribute('data-elapsed', '450');
 			await jump(1, true);
 			await expect(flight).toHaveCount(0);
@@ -292,6 +335,19 @@ test.describe('Software portal', () => {
 			await step(elapsed / 900);
 			await expect(overlay).toHaveAttribute('data-elapsed', String(elapsed));
 			await expect(overlay.locator('[data-portal-item]')).toBeInViewport({ ratio: 0.99 });
+			const incoming = page.locator('[data-spatial-hero-placeholder] + .ps-section');
+			const outgoing = page.locator('[data-portal-content]');
+			if (elapsed === 0 || elapsed === 450) {
+				await expect(incoming).toHaveCSS('opacity', '0');
+				await expect(outgoing).toHaveCSS('opacity', '1');
+			}
+			if (elapsed === 750) {
+				for (const layer of [incoming, outgoing]) {
+					const alpha = Number(await layer.evaluate((el) => getComputedStyle(el).opacity));
+					expect(alpha).toBeGreaterThan(0);
+					expect(alpha).toBeLessThan(1);
+				}
+			}
 			const first = await room.locator('[data-backdrop-strip]').first().boundingBox();
 			const last = await room.locator('[data-backdrop-strip]').last().boundingBox();
 			const width = last!.x + last!.width - first!.x;
@@ -326,6 +382,7 @@ test.describe('Software portal', () => {
 		expect(Math.abs(endpoint!.height - target!.height)).toBeLessThan(1);
 		await step(1, true);
 		await expect(overlay).toHaveCount(0);
+		await expect(page.locator('[data-portal-content]')).toHaveCount(0);
 		const editor = page.locator('[data-portal-item]');
 		await expect(editor).toHaveCount(1);
 		const resting = await editor.boundingBox();
@@ -357,6 +414,11 @@ test.describe('Software portal', () => {
 		await page.goBack();
 		await expect(overlay).toHaveAttribute('data-portal-flight', 'return');
 		await expect(overlay).toHaveAttribute('data-progress', '1.00000');
+		await expect(page.locator('[data-spatial-hero-placeholder] + .ps-section')).toHaveCSS(
+			'opacity',
+			'0'
+		);
+		await expect(page.locator('[data-portal-content]')).toHaveCSS('opacity', '1');
 		const left = await room.locator('[data-backdrop-strip]').first().boundingBox();
 		expect(Math.abs(left!.x)).toBeLessThan(1);
 		await step(150 / 900);

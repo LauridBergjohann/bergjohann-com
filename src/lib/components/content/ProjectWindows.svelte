@@ -10,6 +10,7 @@
 	import Grid from '@lucide/svelte/icons/layout-grid';
 	import Zap from '@lucide/svelte/icons/zap';
 	import WindowBar from './WindowBar.svelte';
+	import { grid, axes } from '#lib/cubPose.js';
 	import CarbonCub from './CarbonCub.svelte';
 	import GamePreview from './GamePreview.svelte';
 
@@ -46,8 +47,12 @@
 				</span>
 			{:else if id === 'spatial-elements'}
 				<span class="model" aria-hidden="true">
-					<span class="grid"></span>
-					<span class="axes"></span>
+					<svg class="work-plane" viewBox="0 0 400 250" fill="none">
+						<path d={grid} stroke="#b5dae745" stroke-width=".75" />
+						{#each axes as path, i (path)}
+							<path d={path} stroke={['#ff675b', '#79ed57', '#00c1ff'][i]} stroke-width="1.6" />
+						{/each}
+					</svg>
 					<span class="inspector">
 						<b>Transform</b><span>X</span><span>Y</span><span>Z</span>
 					</span>
@@ -56,28 +61,29 @@
 				<GamePreview />
 			{/if}
 		{/snippet}
-		<div class={['project', id]} data-portal-reveal={reveal}>
+		<div
+			class={['project', id]}
+			data-portal-reveal={id === 'spatial-elements' ? undefined : reveal}
+			data-portal-motion={id === 'spatial-elements' ? '' : undefined}
+		>
 			<SpatialSurface {id} projection="backdrop" {resolution} interactive>
 				<a
-					class="face"
+					class={['face', { framed: id !== 'spatial-elements' }]}
 					href={resolve(project.href as PathnameWithSearchOrHash)}
 					aria-label={project.title}
 				>
-					{@render face()}
+					{#if id === 'spatial-elements'}
+						<span class="panel" data-portal-reveal={reveal}>{@render face()}</span>
+						<CarbonCub />
+					{:else}{@render face()}{/if}
 				</a>
 			</SpatialSurface>
 		</div>
-		{#if id === 'spatial-elements'}
-			<div class="aircraft spatial-elements" data-portal-motion aria-hidden="true">
-				<CarbonCub />
-			</div>
-		{/if}
 	{/if}
 {/each}
 
 <style>
-	.project,
-	.aircraft {
+	.project {
 		position: absolute;
 		will-change: transform, opacity;
 		translate: calc(var(--backdrop-x, 0) * var(--depth))
@@ -85,11 +91,6 @@
 		z-index: 2;
 		transform: translate(-50%, -50%) rotateY(calc(var(--turn) + var(--yaw, 0deg)))
 			rotateX(var(--pitch, 0deg)) rotateZ(var(--tilt));
-	}
-	.aircraft {
-		pointer-events: none;
-		aspect-ratio: 400/250;
-		z-index: 5;
 	}
 	.page-sections {
 		--depth: min(0.62vw, 12px);
@@ -116,10 +117,23 @@
 		top: 70%;
 		width: min(24.5vw, 49cqh);
 	}
+	:global(html[data-spatial-portal]) .project.spatial-elements {
+		z-index: 5;
+	}
 	.project:is(:hover, :focus-within) {
 		z-index: 4;
 	}
 	.face {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: 4cqw;
+		transform-origin: 50% 70%;
+		text-decoration: none;
+	}
+	.framed,
+	.panel {
 		display: grid;
 		--caption: clamp(9px, 5.2cqw, 26px);
 		grid-template-rows: max(10cqw, 17px) 1fr;
@@ -141,7 +155,8 @@
 		position: relative;
 		transform-origin: 50% 70%;
 	}
-	.face::after {
+	.framed::after,
+	.panel::after {
 		content: '';
 		position: absolute;
 		inset: 0;
@@ -151,13 +166,12 @@
 		background-position-x: calc(50% + var(--backdrop-x, 0) * 44%);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.project,
-		.aircraft {
+		.project {
 			translate: none;
 		}
 	}
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		:global(html:not([data-spatial-portal])) a:hover {
+		:global(html:not([data-spatial-portal])) a:is(:hover, :focus-visible) {
 			transform: translateY(-1.6cqw) scale(1.035);
 		}
 	}
@@ -242,47 +256,23 @@
 		background-image: url('/images/projects/reel-foundations.webp');
 	}
 	.model {
-		isolation: isolate;
-		position: relative;
 		overflow: hidden;
 		background: radial-gradient(at 48% 42%, #4a6568, #14292f);
 	}
-	.grid {
+	.work-plane {
 		position: absolute;
-		inset: -70%;
-		background-image:
-			linear-gradient(#a2bfc945 1px, transparent 1px),
-			linear-gradient(90deg, #a2bfc945 1px, transparent 1px);
-		background-size: 8cqw 8cqw;
-		transform: perspective(110cqw) rotateX(60deg) rotateZ(35deg);
+		width: 123%;
+		left: -16%;
+		top: -3%;
+		aspect-ratio: 8/5;
+		pointer-events: none;
+		clip-path: inset(16% 0 0);
 	}
-	.axes {
-		position: absolute;
-		left: 45%;
-		top: 6%;
-		width: 0.5cqw;
-		height: 83%;
-		background: #79ed57;
-	}
-	.axes::before,
-	.axes::after {
-		content: '';
-		position: absolute;
-		top: 80%;
-		left: -46cqw;
-		width: 92cqw;
-		height: 0.5cqw;
-		transform: rotate(15deg);
-		background: #ff675b;
-	}
-	.axes::after {
-		transform: rotate(-25deg);
-		background: #00c1ff;
-	}
+
 	.inspector {
 		position: absolute;
 		right: 1%;
-		top: 3%;
+		top: 19%;
 		bottom: 3%;
 		width: 19%;
 		padding: 3% 2%;
@@ -302,8 +292,7 @@
 		float: right;
 	}
 	@media (orientation: portrait), (max-width: 719px) {
-		.project,
-		.aircraft {
+		.project {
 			width: min(38vw, 216px);
 			left: 75%;
 			--turn: -6deg;
