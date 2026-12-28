@@ -4,7 +4,6 @@ const targets = [
 	'/de/ueber-mich/hobbies#hobbies-sailing',
 	'/de/ueber-mich/hobbies#hobbies-cycling',
 	'/de/ueber-mich/hobbies#hobbies-aviation',
-	'/de/software',
 	'/de/werkstatt',
 	'/de/modellbau',
 	'/de/software/b-different-games',
@@ -14,7 +13,9 @@ const targets = [
 	'/de/ueber-mich/veroeffentlichungen'
 ];
 
-test('the desk links the whole computer, photographs and tabletop models', async ({ page }) => {
+test('the desk links windows, photographs and tabletop models but leaves the workstation unlinked', async ({
+	page
+}) => {
 	const errors: string[] = [];
 	const initialRequests: string[] = [];
 	page.on('request', (request) => {
@@ -45,12 +46,14 @@ test('the desk links the whole computer, photographs and tabletop models', async
 		targets
 	);
 	await expect(page.getByText('Links auf dem Schreibtisch', { exact: true })).toHaveCount(0);
-	await expect(links.nth(7)).toHaveText('Werdegang');
-	await expect(links.nth(8)).toHaveText('Werkstatt');
-	await expect(links.nth(10)).toHaveText('Veröffentlichungen');
-	await expect(links.nth(5)).toHaveText('Modellbau');
+	await expect(links.nth(6)).toHaveText('Werdegang');
+	await expect(links.nth(7)).toHaveText('Werkstatt');
+	await expect(links.nth(9)).toHaveText('Veröffentlichungen');
+	await expect(links.nth(4)).toHaveText('Modellbau');
 	const stage = await canvas.boundingBox();
 	expect(stage!.height).toBeLessThan(887);
+	await expect(page.locator('[data-hero-link="3"]')).toHaveCount(0);
+	await expect(page.locator('[data-portal-trigger]')).toHaveAttribute('href', '/de/software');
 	// Hit the screen, light bar, keyboard and mouse, then the remaining objects.
 	const hits = await page.evaluate(() => {
 		const picked: string[] = [];
@@ -88,7 +91,7 @@ test('the desk links the whole computer, photographs and tabletop models', async
 		document.removeEventListener('click', capture, true);
 		return picked;
 	});
-	expect(hits).toEqual(['3', '3', '3', '3', '0', '1', '2', '4', '7', '8', '6', '9', '10', '5']);
+	expect(hits).toEqual(['0', '1', '2', '4', '7', '8', '6', '9', '10', '5']);
 	await expect(page.locator('h1')).toHaveText('Hallo, ich bin Laurid.');
 	await expect(page.locator('#welcome')).toContainText(
 		'Ich begeistere mich für Softwarearchitektur'
@@ -99,9 +102,9 @@ test('the desk links the whole computer, photographs and tabletop models', async
 	await expect(page.locator('#hobbies-cycling')).toBeInViewport();
 	await page.goBack();
 	await expect(canvas).toBeVisible({ timeout: 45000 });
-	await links.nth(7).focus();
+	await links.nth(6).focus();
 	await page.keyboard.press('Enter');
-	await expect(page).toHaveURL(targets[7]);
+	await expect(page).toHaveURL(targets[6]);
 	const intro = page.locator('[data-spatial-hero]');
 	await expect(intro).toContainText('Software Architect bei der Vaillant Group');
 	await expect(intro.locator('canvas.loaded')).toBeVisible();
@@ -148,11 +151,11 @@ test.describe('portrait desk', () => {
 			});
 			return { initial, layouts, observer };
 		});
-		await page.locator('a[data-hero-link]').nth(7).focus();
+		await page.locator('a[data-hero-link]').nth(6).focus();
 		await page.keyboard.press('Enter');
 		for (const direction of ['out', 'in']) {
 			if (direction === 'in') await page.goBack();
-			await expect(page).toHaveURL(direction === 'out' ? targets[7] : '/de');
+			await expect(page).toHaveURL(direction === 'out' ? targets[6] : '/de');
 			await expect.poll(() => samples.evaluate((s, d) => s.layouts.has(d), direction)).toBe(true);
 			await expect(page.locator('[data-hero-journey]')).toHaveCount(0);
 			const { initial, layout } = await samples.evaluate(
@@ -172,14 +175,14 @@ test.describe('portrait desk', () => {
 		await page.goto('/en');
 		const canvas = page.locator('.spatial-hero canvas.loaded');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
-		await expect(page.locator('a[data-hero-link]').nth(5)).toHaveText('Model making');
+		await expect(page.locator('a[data-hero-link]').nth(4)).toHaveText('Model making');
 		// Tap the transmitter, clear of the Porsche and the framed flying photograph.
 		await page.touchscreen.tap(305, 454);
 		await expect(page).toHaveURL('/en/model-making');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		await page.goBack();
 		await expect(page).toHaveURL('/en');
-		await expect(page.locator('a[data-hero-link]').nth(5)).toHaveText('Model making');
+		await expect(page.locator('a[data-hero-link]').nth(4)).toHaveText('Model making');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		expect(errors).toEqual([]);
 	});
@@ -272,11 +275,11 @@ test('server HTML shows the desk poster without a separate link menu', async ({
 });
 
 for (const [source, link, id] of [
-	['/de', 4, 'vw-t3-california'],
-	['/de', 7, 'porsche'],
-	['/de', 8, 'joker'],
-	['/de', 9, 'bricks'],
-	['/de', 5, 'transmitter'],
+	['/de', 3, 'vw-t3-california'],
+	['/de', 6, 'porsche'],
+	['/de', 7, 'joker'],
+	['/de', 8, 'bricks'],
+	['/de', 4, 'transmitter'],
 	['/de/modellbau', 1, 'bricks'],
 	['/de', '/de/modellbau', 'transmitter'],
 	['/de', '/de/werkstatt', 'vw-t3-california']

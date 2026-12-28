@@ -6,17 +6,19 @@
 	import type { CardItem } from '@page-sections/core';
 	import ProjectWindows from './ProjectWindows.svelte';
 	import Editor from './Editor.svelte';
+	import { deskScene } from '#lib/home.js';
 	import Mountains from './Mountains.svelte';
 	let {
 		section,
 		locale,
 		projects
 	}: { section: ContentSection; locale: Locale; projects: CardItem[] } = $props();
+	const returnScene = $derived(deskScene(locale, locale === 'de' ? 'Startseite' : 'Home'));
 	let width = $state(0);
 </script>
 
 {#snippet backdrop()}
-	<Mountains />
+	<Mountains {returnScene} />
 	<div class="light" data-portal-tint></div>
 	<div class="window-position" bind:clientWidth={width}>
 		<div class="float" style:transform={width ? 'scale(' + width / 540 + ')' : undefined}>
@@ -53,6 +55,16 @@
 	:global(.spatial-hero:has(.software-intro) > .scene) {
 		container-type: size;
 	}
+	@media (orientation: landscape) and (min-width: 720px) {
+		/* All four windows share one moving vanishing point. */
+		:global(.spatial-hero:has(.software-intro) > .scene) {
+			perspective: max(1150px, 106vw);
+			perspective-origin: calc(62% + var(--backdrop-x, 0) * 9%)
+				calc(46% + var(--backdrop-y, 0) * 11%);
+			--yaw: calc(var(--backdrop-x, 0) * 4deg);
+			--pitch: calc(var(--backdrop-y, 0) * -3deg);
+		}
+	}
 	.light {
 		position: absolute;
 		inset: 0;
@@ -60,7 +72,7 @@
 	}
 	.window-position {
 		position: absolute;
-		--depth: min(0.63vw, 14px);
+		--depth: min(0.73vw, 15px);
 		translate: calc(var(--backdrop-x, 0) * var(--depth))
 			calc(var(--backdrop-y, 0) * var(--depth) * 0.45);
 		left: 41.5%;
@@ -68,12 +80,8 @@
 		--window-width: min(21vw, 48cqh, 510px);
 		width: var(--window-width);
 		aspect-ratio: 540/366;
-		transform: translate(-50%, -50%) perspective(1000px) rotateY(11deg) rotateZ(2.5deg);
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		:global(html:not([data-spatial-portal])) .window-position {
-			transition: translate 160ms ease-out;
-		}
+		transform: translate(-50%, -50%) rotateY(calc(11deg + var(--yaw, 0deg)))
+			rotateX(var(--pitch, 0deg)) rotateZ(2.5deg);
 	}
 	.float {
 		position: absolute;

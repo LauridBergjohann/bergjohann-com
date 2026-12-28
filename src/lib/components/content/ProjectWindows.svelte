@@ -9,7 +9,7 @@
 	import Layers from '@lucide/svelte/icons/layers';
 	import Grid from '@lucide/svelte/icons/layout-grid';
 	import Zap from '@lucide/svelte/icons/zap';
-	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
+	import WindowBar from './WindowBar.svelte';
 	import GamePreview from './GamePreview.svelte';
 
 	let {
@@ -34,11 +34,7 @@
 {#each cards as { id, icon: Icon, resolution, project } (id)}
 	{#if project?.href}
 		{#snippet face()}
-			<span class="bar">
-				<span class="lights" aria-hidden="true"></span>
-				<Icon /><strong>{project.title}</strong>
-				<ArrowUpRight />
-			</span>
+			<WindowBar icon={Icon} title={project.title} />
 			{#if id === 'page-sections'}
 				<span class="site" aria-hidden="true">
 					<span class="banner">
@@ -87,11 +83,13 @@
 <style>
 	.project {
 		position: absolute;
+		will-change: transform, opacity;
 		--portal-reveal: clamp(0, (var(--portal-time, 1) - var(--enter)) * 6, 1);
 		translate: calc(var(--backdrop-x, 0) * var(--depth))
 			calc(var(--backdrop-y, 0) * var(--depth) * 0.45);
 		z-index: 2;
-		transform: translate(-50%, -50%) perspective(1200px) rotateY(var(--turn)) rotateZ(var(--tilt));
+		transform: translate(-50%, -50%) rotateY(calc(var(--turn) + var(--yaw, 0deg)))
+			rotateX(var(--pitch, 0deg)) rotateZ(var(--tilt));
 	}
 	.page-sections {
 		--depth: min(1.12vw, 22px);
@@ -126,7 +124,8 @@
 	}
 	.face {
 		display: grid;
-		grid-template-rows: max(11cqw, 17px) 1fr;
+		--caption: clamp(9px, 5.2cqw, 26px);
+		grid-template-rows: max(10cqw, 17px) 1fr;
 		width: 100%;
 		height: 100%;
 		box-sizing: border-box;
@@ -138,10 +137,21 @@
 		line-height: 1.15;
 		text-decoration: none;
 		box-shadow:
-			0 3cqw 6cqw -1cqw #0d243678,
+			calc(var(--backdrop-x, 0) * -1.2cqw) calc(3cqw - var(--backdrop-y, 0) * 0.7cqw) 6cqw -1cqw
+				#0d243678,
 			0 1cqw 2cqw #00172844,
 			inset 0 1px #fff3;
+		position: relative;
 		transform-origin: 50% 70%;
+	}
+	.face::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(113deg, transparent 10%, #ffffff12 48%, transparent 62%) 0 0 / 220%
+			100%;
+		background-position-x: calc(50% + var(--backdrop-x, 0) * 44%);
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.project {
@@ -154,47 +164,17 @@
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		:global(html:not([data-spatial-portal])) .project {
-			transition: translate 160ms ease-out;
-		}
 		:global(html:not([data-spatial-portal])) a {
 			transition: transform 150ms ease-out;
 		}
 	}
-	.bar {
-		display: flex;
-		align-items: center;
-		gap: 2cqw;
-		padding: 0 3cqw;
-		font-size: max(5.2cqw, 10px);
-		white-space: nowrap;
-	}
-	.bar :global(svg) {
-		width: 1.1em;
-		height: 1.1em;
-	}
-	.bar :global(svg:last-child) {
-		margin-left: auto;
-	}
-	.lights {
-		width: 2.7cqw;
-		height: 2.7cqw;
-		border-radius: 100%;
-		margin-right: 9.5cqw;
-		background: #ff6257;
-		box-shadow:
-			4cqw 0 #ffbc34,
-			8cqw 0 #27d35b;
-	}
 	.page-sections .face {
+		--window-icon: #00836a;
+		--control-background: transparent;
 		background: #faf9f5;
 		border-color: #fff;
 		color: #112527;
 	}
-	.page-sections .bar {
-		font-size: max(5.8cqw, 10px);
-	}
-	.page-sections .bar :global(svg:first-of-type),
 	.features :global(svg) {
 		color: #00836a;
 	}
@@ -443,11 +423,8 @@
 			bottom: min(5vw, 1.5rem);
 			transform: translateX(-50%) rotate(2deg);
 		}
-		.lights {
-			display: none;
-		}
-		.bar {
-			font-size: clamp(9px, 2.4vw, 14px);
+		.face {
+			--caption: clamp(9px, 2.25vw, 13px);
 		}
 	}
 </style>

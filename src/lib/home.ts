@@ -74,14 +74,14 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 	function item(
 		id: Parameters<typeof deskResource>[0],
 		label: string,
-		slug: string,
+		slug: string | null,
 		pose: Omit<Placement, 'object' | 'id'>
 	): Placement {
 		const source = deskResource(id === 'office' ? 'workstation' : id);
 		return {
 			id,
 			label,
-			href: pathFor(locale, slug),
+			href: slug === null ? null : pathFor(locale, slug),
 			object: {
 				id: id === 'california' ? 'vw-t3-california' : id,
 				title: label,
@@ -132,7 +132,7 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 			photo('sailing', de ? 'Segeln' : 'Sailing', -0.348),
 			photo('cycling', de ? 'Radfahren' : 'Cycling', 0),
 			photo('aviation', de ? 'Hubschrauberfliegen' : 'Flying helicopters', 0.348),
-			item('office', 'Software', 'software', {
+			item('office', de ? 'Arbeitsplatz' : 'Workstation', null, {
 				position: [-0.052, 0, 0],
 				restOnSurface: false,
 				taskLight: {

@@ -1,13 +1,14 @@
 <script lang="ts">
-	import { SpatialBackdrop } from '@spatial-elements/sveltekit';
+	import { SpatialBackdrop, type SpatialScene } from '@spatial-elements/sveltekit';
 	import { onMount } from 'svelte';
 	import { themePreference } from '#lib/theme.js';
 	import { alpine, panel, composeAlpine, layerUrls } from '#lib/alpine.js';
-	let { display = false }: { display?: boolean } = $props();
+	let { display = false, returnScene }: { display?: boolean; returnScene?: SpatialScene } =
+		$props();
 	const uid = $props.id();
 	const meadow = 'meadow-' + uid;
 	const names = ['sky', 'sun', 'distant', 'mist', 'forest'] as const;
-	const depth = [0, 0.8, 3, 7, 12];
+	const depth = [0, 1, 3.5, 5, 8.5];
 	let urls = $state<string[]>([]);
 	let group: SVGGElement;
 	let decoded = $state(false);
@@ -44,6 +45,7 @@
 
 <SpatialBackdrop
 	id="alpine"
+	{returnScene}
 	layout={alpine}
 	compose={composeAlpine}
 	displayResolution={panel}
@@ -62,7 +64,7 @@
 				</g>
 			{/each}
 			<g data-backdrop-plane="ground">
-				<g class="layer" style:--depth="16px">
+				<g class="layer" style:--depth="17px">
 					<!-- Extend the edge on wide screens without rasterizing a mask per display strip. -->
 					<use href={'#' + meadow} transform="translate(1 0) scale(-2 1)" />
 					<image id={meadow} href={urls[5]} width="2400" height="1200" />
@@ -80,13 +82,9 @@
 			calc(var(--backdrop-y, 0) * var(--depth) * 0.45)
 		);
 	}
-	:global(html:not([data-spatial-portal])) .layer {
-		transition: transform 160ms ease-out;
-	}
 	@media (prefers-reduced-motion: reduce) {
 		.layer {
 			transform: none;
-			transition: none !important;
 		}
 	}
 </style>

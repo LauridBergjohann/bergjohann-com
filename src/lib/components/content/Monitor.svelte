@@ -5,6 +5,7 @@
 	import type { PathnameWithSearchOrHash } from '$app/types';
 	import type { Component } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
+	import WindowBar from './WindowBar.svelte';
 	import Editor from './Editor.svelte';
 	import Mountains from './Mountains.svelte';
 	import NotebookText from '@lucide/svelte/icons/notebook-text';
@@ -101,10 +102,6 @@
 	} as const;
 </script>
 
-{#snippet controls()}
-	<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-{/snippet}
-
 {#if Surface && desktop.current}
 	{#if preparing}
 		<div aria-hidden="true" inert class="prepare" data-portal-prepare>
@@ -129,12 +126,12 @@
 	<Surface
 		{...screen}
 		id="desktop-blog"
-		region={[0.517, 0.133, 0.444, 0.766]}
+		region={[0.519, 0.145, 0.435, 0.7355]}
 		resolution={[540, 384]}
 	>
 		<div class="window blog">
 			<a class="bar" href={resolve(pathFor(locale, 'blog') as PathnameWithSearchOrHash)}>
-				{@render controls()}<NotebookText size={34} strokeWidth={2.4} />Blog
+				<WindowBar icon={NotebookText} title="Blog" />
 			</a>
 			<div class="articles">
 				{#each posts as post (post.href)}
@@ -205,40 +202,17 @@
 		text-decoration: none;
 	}
 	.software {
+		will-change: transform;
 		display: block;
 		overflow: visible;
 		border: none;
 		background: none;
 	}
 	.bar {
-		height: 55px;
-		display: flex;
-		align-items: center;
-		gap: 15px;
-		padding-inline: 18px;
-		font-size: 34px;
-		font-weight: 720;
-		letter-spacing: -0.02em;
-		line-height: 1;
+		flex: 0 0 44px;
+		height: 44px;
 		background: #fff5;
-		border-bottom: 2px solid #63515121;
-	}
-	.lights {
-		display: flex;
-		gap: 11px;
-		margin-right: 19px;
-	}
-	.lights i {
-		width: 18px;
-		height: 18px;
-		border-radius: 50%;
-		background: #ff6059;
-	}
-	.lights i:nth-child(2) {
-		background: #ffbf30;
-	}
-	.lights i:last-child {
-		background: #34c749;
+		box-shadow: inset 0 -2px #63515121;
 	}
 	.articles {
 		display: grid;

@@ -72,23 +72,26 @@ as two-line previews. Each accessible link keeps the article title.
 
 ### Software portal
 
-Click the editor or focus it and press Enter. The stage projects the
+The two windows have separate links. The screen surround, keyboard and
+mouse are scenery. Click the editor or focus it and press Enter. The stage projects the
 live display onto the measured Software hero in 900 ms. The editor keeps
 its own size and perspective. The route commits independently, so the
 first scroll, focus change or link activation can take over. Back and
-the home link can reuse the parked desk while the layout still matches.
-Direct visits, the menu, portrait layouts and reduced motion skip the flight.
+the home breadcrumb reuse the parked desk. A direct visit to Software
+prepares the scene for the return link. Portrait layouts, reduced motion
+and unavailable assets retain normal navigation.
 
 `src/lib/alpine.ts` frames the seven original 2400 × 1200 layers in
 `static/images/heroes/birka/{light,dark}`. `Mountains.svelte` decodes
 the active theme. Only sky, sun or moon, peaks, mist and forest appear
 on the desk. A single foreground group holds Birka and the meadow.
-`Editor.svelte` supplies the common visual. `ProjectWindows.svelte`
+`Editor.svelte` supplies the shared editor. `WindowBar.svelte` draws the
+same title bar and decorative controls across the windows. `ProjectWindows.svelte`
 uses the same localized links as the project library. Its three backdrop
 surfaces also work without WebGPU. The desktop prepares the route, images
 and inert window artwork on idle. The three windows fade in over the
 last third of the flight, starting 72 ms apart. They and the editor
-share the landscape's pointer coordinates with different depth factors.
+share a moving vanishing point and a damped pointer position with the landscape.
 
 Run `npm run build:preview` with the local packages linked, then run
 `npx playwright test tests/portal.e2e.ts tests/monitor.e2e.ts` with

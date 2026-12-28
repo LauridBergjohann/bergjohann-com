@@ -1,4 +1,5 @@
 <script lang="ts">
+	import WindowBar from './WindowBar.svelte';
 	import CodeXml from '@lucide/svelte/icons/code-xml';
 	import type { Locale } from '#lib/i18n/locale.js';
 
@@ -6,9 +7,7 @@
 </script>
 
 <div class="editor" data-portal-item="desktop-software" aria-hidden="true">
-	<span class="bar">
-		<span class="lights"></span><CodeXml size={30} strokeWidth={2.5} />Software
-	</span>
+	<span class="bar"><WindowBar icon={CodeXml} title="Software" /></span>
 	<span class="tree">
 		<strong>Explorer</strong>
 		<b>⌄ &nbsp;website</b>
@@ -57,7 +56,7 @@
 		width: 540px;
 		height: 366px;
 		display: grid;
-		grid-template: 43px 34px 1fr 23px / 147px 1fr;
+		grid-template: 44px 34px 1fr 23px / 147px 1fr;
 		overflow: hidden;
 		background: #1c232b;
 		border: 2px solid #525b64;
@@ -75,24 +74,10 @@
 		grid-column: 1 / -1;
 		display: flex;
 		align-items: center;
-		padding: 0 18px;
 		background: #2b323a;
 	}
 	.bar {
-		font-size: 26px;
-		font-weight: 720;
-		gap: 12px;
 		color: white;
-	}
-	.lights {
-		width: 15px;
-		height: 15px;
-		border-radius: 50%;
-		margin-right: 56px;
-		background: #ff6257;
-		box-shadow:
-			23px 0 #ffbc34,
-			46px 0 #27d35b;
 	}
 	.tree {
 		grid-row: 2 / span 2;
@@ -188,6 +173,7 @@
 		font-weight: inherit;
 	}
 	.status {
+		padding-inline: 18px;
 		justify-content: space-between;
 		font-size: 13px;
 		background: #184957;

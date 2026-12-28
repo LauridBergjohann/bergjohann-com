@@ -44,6 +44,74 @@ test.describe('Software portal', () => {
 		await expect(page).toHaveURL('/en/software/b-different-games');
 	});
 
+	test('the first click starts the 900 ms zoom before routing', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/de');
+		const trigger = page.locator('[data-portal-trigger]');
+		await expect(trigger).toBeVisible({ timeout: 45000 });
+		await expect(page.locator('[data-portal-decoded]')).toHaveAttribute(
+			'data-portal-decoded',
+			'true'
+		);
+		await trigger.evaluate((link) => {
+			link.addEventListener(
+				'click',
+				(event) => {
+					const zoom = link
+						.closest('.scene')!
+						.getAnimations()
+						.find((animation) => animation.effect?.getTiming().duration === 900);
+					if (zoom?.startTime != null && Math.abs(Number(zoom.startTime) - event.timeStamp) < 1)
+						document.documentElement.dataset.zoomAtClick = 'true';
+				},
+				{ once: true }
+			);
+		});
+		await trigger.click();
+		await expect(page.locator('html')).toHaveAttribute('data-zoom-at-click', 'true');
+		await expect(page).toHaveURL('/de/software');
+		await expect(page.locator('[data-portal-copy]')).toHaveCount(0);
+		await expect(page.locator('[data-portal-item]')).toHaveCount(1);
+	});
+
+	test('the home breadcrumb enters the display after a direct Software visit', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/de/software');
+		await expect(page.locator('[data-portal-home]')).toHaveAttribute('data-portal-home', '/de');
+		await expect(page.locator('.stage')).toHaveAttribute('data-stage-state', 'enhanced', {
+			timeout: 45000
+		});
+		await page.waitForLoadState('networkidle');
+		await page.evaluate(() => {
+			document.documentElement.dataset.portalTest = '';
+			document.documentElement.dataset.portalStep = '0.5';
+		});
+		const home = page.locator('.breadcrumbs .home a').first();
+		await expect(home).toHaveAttribute('href', '/de');
+		await home.click();
+		await expect(page).toHaveURL('/de');
+		await expect(page.locator('[data-portal-flight="return"]')).toHaveAttribute(
+			'data-elapsed',
+			'450'
+		);
+		await page.keyboard.press('Escape');
+		await expect(page.locator('[data-portal-copy]')).toHaveCount(0);
+		const windows = page.locator('[data-spatial-surface] .window-bar');
+		await expect(windows).toHaveCount(2);
+		expect(
+			await windows.evaluateAll((bars) =>
+				bars.map((bar) => [
+					(bar as HTMLElement).offsetHeight,
+					getComputedStyle(bar).fontSize,
+					bar.querySelectorAll('.controls > *').length
+				])
+			)
+		).toEqual([
+			[44, '26px', 3],
+			[44, '26px', 3]
+		]);
+	});
+
 	test('the same editor crosses the display and docks again on Back', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('/de?stage-test=1');
