@@ -53,6 +53,17 @@ test.describe('Software portal', () => {
 		await expect(plane).toBeVisible();
 		const pose = () =>
 			scene.evaluate((e) => Number(getComputedStyle(e).getPropertyValue('--backdrop-x')));
+		// The empty width of the trail used to intercept pointer motion and
+		// send the camera back to its neutral position below the header.
+		const trail = page.locator('.breadcrumbs').first();
+		const row = (await trail.boundingBox())!;
+		const above = row.y + row.height / 2;
+		await page.mouse.move(1120, row.y + row.height + 8);
+		await expect.poll(pose).toBeGreaterThan(0.45);
+		await page.mouse.move(1120, above);
+		await page.mouse.move(380, above, { steps: 8 });
+		await expect.poll(pose).toBeLessThan(-0.4);
+		await expect(trail.locator('a').first()).toHaveAttribute('href', /\/de\/?$/);
 		await page.mouse.move(1320, 520);
 		await expect.poll(pose).toBeGreaterThan(0.6);
 		await page.mouse.move(420, 930);

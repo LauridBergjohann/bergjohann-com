@@ -13,17 +13,17 @@ import { carbonCub } from './carbonCub.js';
 import { approachHandle, bufferSpan, cubRig, intersect, preview, type CubView } from './cubPose.js';
 
 const approach = new CubicBezierCurve3(
-	new Vector3(52, 0, -58),
-	new Vector3(14, -3, -35),
+	new Vector3(18, 1.65, -38),
+	new Vector3(11, -1.3, -22),
 	new Vector3(...approachHandle),
 	new Vector3()
 );
 const climb = new CubicBezierCurve3(
 	new Vector3(),
-	new Vector3(...approachHandle).multiplyScalar(-0.62),
+	new Vector3(...approachHandle).multiplyScalar(-0.85),
 	// Clear the upper edge even when a phone is tilted towards the wing.
-	new Vector3(-5, 7.6, 4.7),
-	new Vector3(-7.5, 14, 6)
+	new Vector3(-10, 4.7, 7),
+	new Vector3(-18, 10.6, 10)
 );
 
 export function cubView(canvas: HTMLCanvasElement | OffscreenCanvas) {
@@ -78,7 +78,7 @@ export function cubView(canvas: HTMLCanvasElement | OffscreenCanvas) {
 			aircraft.rotation.set(
 				-Math.asin(heading.y),
 				Math.atan2(heading.x, heading.z),
-				departing ? 0.32 * Math.sin(Math.PI * progress) : -0.26 * Math.sin(Math.PI * 2 * progress),
+				departing ? 0.16 * Math.sin(Math.PI * progress) : -0.105 * Math.sin(Math.PI * progress),
 				'YXZ'
 			);
 			propeller.rotation.z = Math.PI * (progress * 5 + 0.13);

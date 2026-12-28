@@ -77,9 +77,9 @@ test('the desk links windows, photographs and tabletop models but leaves the wor
 			[1145, 187],
 			[1430, 330],
 			[402, 665],
-			[1353, 755],
+			[1353, 725],
 			[1500, 459],
-			[1164, 658],
+			[1205, 630],
 			[1370, 657],
 			[1344, 478]
 		]) {

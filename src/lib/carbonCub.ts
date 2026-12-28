@@ -10,6 +10,7 @@ import {
 	SphereGeometry,
 	Vector3
 } from 'three';
+import { cubDimensions } from './cubPose.js';
 import { cubMarkings } from './cubMarkings.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -165,10 +166,11 @@ export function carbonCub() {
 	function pane(a: Point, b: Point, c: Point, d: Point) {
 		windows.push(...a, ...b, ...c, ...a, ...c, ...d);
 	}
+	const doorRear = 0.8 - cubDimensions.door;
 	const cabin = [
-		[-1.36, 0.352, 0.485, 0.557],
-		[-1.13, 0.397, 0.452, 0.82],
-		[-0.65, 0.465, 0.445, 1],
+		[-1.48, 0.345, 0.51, 0.56],
+		[-1.29, 0.37, 0.49, 0.8],
+		[-0.76, 0.443, 0.449, 1],
 		[0.68, 0.489, 0.45, 1.025],
 		[0.91, 0.488, 0.454, 0.995],
 		[1.455, 0.424, 0.458, 0.478]
@@ -193,11 +195,16 @@ export function carbonCub() {
 		}
 		rod(lower(cabin[0]), upper(cabin[1]), 0.019, yellow);
 		rod(upper(cabin[1]), upper(cabin[2]), 0.019, yellow);
-		rod([side * 0.38, 0.48, -1.13], [-side * 0.395, 0.99, -0.48], 0.012, black);
+		rod([side * 0.36, 0.5, -1.29], [-side * 0.395, 0.99, -0.48], 0.012, black);
 		rod([side * 0.425, 1, 0.88], [-side * 0.1, 0.49, 1.28], 0.014, black);
-		rod([side * 0.48, 0.18, -0.34], [side * 0.48, 0.18, -0.145], 0.014, graphite);
+		rod(
+			[side * 0.48, 0.18, doorRear + 0.06],
+			[side * 0.48, 0.18, doorRear + 0.255],
+			0.014,
+			graphite
+		);
 	}
-	for (const z of [-0.67, 0.26]) {
+	for (const z of [-0.78, 0.26]) {
 		oval([0, 0.6, z], [0.291, 0.255, 0.073], 0x383432);
 		oval([0, 0.813, z - 0.018], [0.165, 0.098, 0.058], 0x272327);
 		for (const side of [-1, 1])
@@ -224,9 +231,9 @@ export function carbonCub() {
 		const x = (n: number) => side * n;
 		rod([x(0.43), 0.44, 1.455], [x(0.435), 1, 0.91], 0.026, yellow);
 		rod([x(0.486), 0.38, 0.8], [x(0.43), 1, 0.92], 0.031, black);
-		rod([x(0.47), 0.38, -0.4], [x(0.422), 1, -0.38], 0.019, yellow);
-		rod([x(0.46), 0.37, -0.59], [x(0.39), 0.93, -0.9], 0.012, graphite);
-		rod([x(0.46), 0.4, -0.54], [x(0.49), 0.4, 0.8], 0.024, yellow);
+		rod([x(0.458), 0.38, doorRear], [x(0.413), 1, doorRear + 0.018], 0.019, yellow);
+		rod([x(0.445), 0.4, doorRear - 0.14], [x(0.39), 0.93, -0.9], 0.012, graphite);
+		rod([x(0.45), 0.4, doorRear - 0.1], [x(0.49), 0.4, 0.8], 0.024, yellow);
 		rod([x(0.22), 0.46, 1.38], [x(0.05), 1, 0.87], 0.012, black);
 		oval([x(0.35), 0.107, 1.914], [0.117, 0.16, 0.382], yellow);
 		oval([x(0.243), 0.15, 2.305], [0.093, 0.103, 0.057], black);
@@ -242,6 +249,11 @@ export function carbonCub() {
 		rod([x(0.28), -0.17, 1.6], [x(0.32), -0.435, 1.53], 0.047, graphite);
 	}
 	oval([0, 0.462, 2], [0.123, 0.022, 0.21], black);
+	// Station widths above are fractions of the maximum cabin width.
+	// Scale the complete cabin together, leaving floats and wings independent.
+	const { fuselage, halfSpan, wingChord, halfTail } = cubDimensions;
+	for (const part of parts) part.scale(fuselage, 1, 1);
+	glazing.scale(fuselage, 1, 1);
 	// A rounded high wing with camber, dihedral, a yellow leading edge
 	// and a separate control-surface seam on the trailing edge.
 
@@ -262,14 +274,14 @@ export function carbonCub() {
 		[0.51, -0.02]
 	];
 	const span = [
-		[0, 1.58],
-		[0.55, 1.58],
-		[4.48, 1.55],
+		[0, wingChord / 1.01],
+		[0.55, wingChord / 1.01],
+		[4.48, wingChord / 1.01],
 		[4.88, 1.49],
 		[5.13, 1.31],
-		[5.29, 1.01],
-		[5.38, 0.56],
-		[5.39, 0.14]
+		[halfSpan - 0.125, 1.01],
+		[halfSpan - 0.032, 0.56],
+		[halfSpan, 0.14]
 	];
 	for (const side of [-1, 1]) {
 		const x = (n: number) => side * n;
@@ -294,9 +306,13 @@ export function carbonCub() {
 				yellow
 			]
 		);
-		oval([x(5.36), 1.18, 0.86], [0.046, 0.044, 0.081], side === 1 ? 0xf74030 : 0x19bda0);
+		oval(
+			[x(halfSpan - 0.045), 1.18, 0.86],
+			[0.046, 0.044, 0.081],
+			side === 1 ? 0xf74030 : 0x19bda0
+		);
 		for (const z of [0.06, 1.08]) {
-			rod([x(0.455), -0.325, 0.54], [x(3.43), 1.08, z], 0.029);
+			rod([x(0.455 * fuselage), -0.325, 0.54], [x(3.43), 1.08, z], 0.029);
 			rod([x(1.95), 0.39, (z + 0.54) / 2], [x(1.95), 1.04, z], 0.014);
 		}
 		// Aileron breaks, hinges, rib tapes and inspection fasteners.
@@ -309,11 +325,11 @@ export function carbonCub() {
 			rod([x(r), 1.178 + r * 0.025, 0.96], [x(r), 1.178 + r * 0.025, 1.005], 0.014, chrome);
 		}
 		if (side === 1) rod([x(0.33), 1.16, 0.81], [x(0.33), 1.39, 0.698], 0.008, graphite);
-		rod([x(0.44), -0.324, 1.36], [x(0.455), 0.397, 1.36], 0.007, 0x935314);
+		rod([x(0.44 * fuselage), -0.324, 1.36], [x(0.455 * fuselage), 0.397, 1.36], 0.007, 0x935314);
 		for (let i = 0; i < 5; i++)
-			oval([x(0.453), 0.3 - i * 0.115, 1.371], [0.012, 0.013, 0.012], chrome);
+			oval([x(0.453 * fuselage), 0.3 - i * 0.115, 1.371], [0.012, 0.013, 0.012], chrome);
 		// Braced stabilizer and fin.
-		oval([x(0.66), 0.351, -3.973], [0.995, 0.044, 0.515], chrome);
+		oval([x(0.66), 0.351, -3.973], [halfTail - 0.66, 0.044, 0.515], chrome);
 		rod([x(0.085), 1.205, -4.094], [x(1.2), 0.36, -4.04], 0.01);
 		rod([x(0.08), 0.182, -4.123], [x(1.2), 0.36, -4.04], 0.01);
 	}
@@ -338,7 +354,7 @@ export function carbonCub() {
 	for (const side of [-1, 1]) {
 		rod([side * 0.036, 0.415, -4.279], [side * 0.039, 1.425, -4.233], 0.009, graphite);
 		rod([side * 0.045, 1.061, -4.235], [side * 0.046, 1.063, -4.48], 0.008, graphite);
-		rod([side * 0.18, 0.394, -4.1], [side * 1.538, 0.372, -4.1], 0.008, alloy);
+		rod([side * 0.18, 0.394, -4.1], [side * (halfTail - 0.095), 0.372, -4.1], 0.008, alloy);
 	}
 
 	// Twin stepped V-bottom floats. Split the keel at the step, leaving
@@ -399,9 +415,9 @@ export function carbonCub() {
 		rod([x - 0.039, -1.36, 2.47], [x + 0.039, -1.36, 2.47], 0.093, black);
 		rod([x - 0.042, -1.36, 2.47], [x + 0.042, -1.36, 2.47], 0.051, chrome);
 		for (const z of [-0.8, 1.305]) {
-			rod([x, -0.995, z], [side * 0.345, -0.276, z * 0.69], 0.036, pearl);
-			rod([x, -0.995, z], [-side * 0.345, -0.276, z * 0.69], 0.012, chrome);
-			rod([x, -0.995, z], [side * 0.376, -0.345, 0.406], 0.022, chrome);
+			rod([x, -0.995, z], [side * 0.345 * fuselage, -0.276, z * 0.69], 0.036, pearl);
+			rod([x, -0.995, z], [-side * 0.345 * fuselage, -0.276, z * 0.69], 0.012, chrome);
+			rod([x, -0.995, z], [side * 0.376 * fuselage, -0.345, 0.406], 0.022, chrome);
 		}
 	}
 	for (const z of [-0.8, 1.305]) rod([-1.052, -0.986, z], [1.052, -0.986, z], 0.042, pearl);
@@ -419,6 +435,7 @@ export function carbonCub() {
 	const skin = join();
 	skin.castShadow = skin.receiveShadow = true;
 	const decals = cubMarkings(body);
+	decals.mesh.scale.x = fuselage;
 	aircraft.add(new Mesh(glazing, glass), decals.mesh);
 	for (const side of [-1, 1]) {
 		const blade = [

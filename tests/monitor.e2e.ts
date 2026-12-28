@@ -16,7 +16,16 @@ test('the installed hero keeps its monitor links across orientation changes', as
 	await expect(editor).toHaveAttribute('href', '/en/software');
 	const canvas = page.locator('.spatial-hero canvas.loaded');
 	await expect.poll(() => canvas.evaluate((el) => (el as HTMLCanvasElement).width)).toBe(2880);
+	// Watch the live drawing buffer, not just the first and last frame.
+	await canvas.evaluate((el) => {
+		const pixels = (el as HTMLCanvasElement).width;
+		new MutationObserver(() => {
+			if ((el as HTMLCanvasElement).width < pixels) el.setAttribute('data-lost-detail', '');
+		}).observe(el, { attributes: true, attributeFilter: ['width'] });
+	});
+	await page.mouse.move(900, 260, { steps: 12 });
 	await editor.hover();
+	await expect(canvas).not.toHaveAttribute('data-lost-detail');
 	await expect(editor).toHaveCSS('outline-style', 'solid');
 	await expect(editor).toHaveCSS('transform', 'none');
 	await editor.focus();
@@ -43,6 +52,7 @@ test('the installed hero keeps its monitor links across orientation changes', as
 	await expect(page.locator('html')).not.toHaveAttribute('data-stray-project');
 	await page.setViewportSize({ width: 390, height: 844 });
 	await expect(displays).toHaveCount(2);
+	await expect.poll(() => canvas.evaluate((el) => (el as HTMLCanvasElement).width)).toBe(780);
 	await expect(editor).toBeInViewport({ ratio: 0.99 });
 	await expect(displays.getByRole('link', { name: 'Blog', exact: true })).toBeInViewport();
 	await expect.poll(async () => (await editor.boundingBox())!.width).toBeGreaterThan(85);

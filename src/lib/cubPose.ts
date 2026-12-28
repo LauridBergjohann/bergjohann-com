@@ -1,7 +1,17 @@
 export type Point = [number, number, number];
 export type CubView = { eye: Point; neutral: Point };
 export const preview: CubView = { eye: [0, 0, 3.8], neutral: [0, 0, 3.8] };
-export const approachHandle = [6.15, -0.27, -3.75] as const;
+// The spinner and rudder set the longitudinal datum. Keep the ratios from
+// the three-view drawing (inches) in both the geometry and its projection.
+const inch = (2.679 + 4.58) / 280;
+export const cubDimensions = {
+	halfSpan: (411 * inch) / 2,
+	wingChord: 63 * inch,
+	halfTail: (118 * inch) / 2,
+	fuselage: 29 * inch,
+	door: 50 * inch
+};
+export const approachHandle = [5.1, -0.27, -4.32] as const;
 export const bufferSpan = 1.65;
 
 // This transform is authored once per responsive layout. Only the neutral
@@ -15,7 +25,7 @@ export function cubRig([x, y, z]: Point) {
 		origin: [u + ((x - u) * depth) / z, v + ((y - v) * depth) / z, depth] as Point,
 		scale,
 		yaw: Math.atan2(x - u, z),
-		pitch: 0.151 - Math.atan2(y - v, Math.hypot(x - u, z))
+		pitch: 0.094 - Math.atan2(y - v, Math.hypot(x - u, z))
 	};
 }
 
@@ -68,13 +78,14 @@ export function cubProjection({ eye, neutral }: CubView) {
 	return { grid, axes, shadow, hit: silhouette(point), local };
 }
 
+const { halfSpan, halfTail, fuselage } = cubDimensions;
 const outlines: Point[][] = [
 	[
-		[-5.38, 1.18, 0.85],
+		[-halfSpan, 1.18, 0.85],
 		[-5.15, 1.16, 1.32],
 		[0, 1.04, 1.47],
 		[5.15, 1.16, 1.32],
-		[5.38, 1.18, 0.85],
+		[halfSpan, 1.18, 0.85],
 		[5.21, 1.16, 0.06],
 		[0, 1.04, -0.14],
 		[-5.21, 1.16, 0.06]
@@ -82,16 +93,16 @@ const outlines: Point[][] = [
 	[
 		[0, 0.12, 2.7],
 		[-0.42, 0.43, 2.1],
-		[-0.46, 1, 0.65],
+		[-fuselage / 2, 1, 0.65],
 		[0, 0.35, -4.45],
-		[0.43, 0.2, -0.4],
+		[fuselage / 2, 0.2, -0.4],
 		[0.44, -0.38, 1.5],
 		[0.32, -0.24, 2.2]
 	],
 	[
-		[-1.6, 0.36, -4],
+		[-halfTail, 0.36, -4],
 		[0, 0.36, -3.46],
-		[1.6, 0.36, -4],
+		[halfTail, 0.36, -4],
 		[0, 0.36, -4.45]
 	],
 	[
