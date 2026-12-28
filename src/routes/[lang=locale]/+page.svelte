@@ -41,6 +41,7 @@
 		{...spatialHeroFrom(scene)}
 		{...{ surfaces }}
 		height={{ viewportFraction: 0.96, maxPx: 1100 }}
+		scrollHeader={{ sticky: false }}
 		contentAlignment="left"
 		contentVerticalAlignment="center"
 		highlight={{

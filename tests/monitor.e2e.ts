@@ -19,8 +19,23 @@ test('the installed hero keeps its monitor links across orientation changes', as
 	await expect(displays.getByRole('link', { name: 'Blog' })).toBeFocused();
 	await page.keyboard.press('Enter');
 	await expect(page).toHaveURL('/en/blog');
+	await page.evaluate(() => {
+		const selector = '[data-portal-prepare], [data-portal-reveal], .project';
+		new MutationObserver((changes, observer) => {
+			for (const change of changes) {
+				for (const node of change.addedNodes) {
+					if (node instanceof Element && (node.matches(selector) || node.querySelector(selector))) {
+						document.documentElement.dataset.strayProject = '';
+						observer.disconnect();
+					}
+				}
+			}
+		}).observe(document.body, { childList: true, subtree: true });
+	});
 	await page.goBack();
 	await expect(editor).toBeVisible({ timeout: 45000 });
+	await expect(page.locator('.spatial-hero canvas.loaded')).toBeVisible({ timeout: 45000 });
+	await expect(page.locator('html')).not.toHaveAttribute('data-stray-project');
 	await page.setViewportSize({ width: 390, height: 844 });
 	await expect(displays).toHaveCount(2);
 	await expect(editor).toBeInViewport({ ratio: 0.99 });
@@ -50,6 +65,11 @@ test('the ultrawide compact title is centred and the open text matches the caree
 		expect(await sizes()).toEqual(career);
 		await page.evaluate(() => scrollTo(0, 1200));
 		await expect(hero).toHaveAttribute('data-progress', '1.000');
+		if (url === '/de') {
+			await expect(hero).toHaveCSS('height', '0px');
+			await expect(page.locator('[data-stage-scroll-shell]')).toBeInViewport();
+			continue;
+		}
 		const box = (await hero.locator('h1 span').boundingBox())!;
 		expect(Math.abs(box.x + box.width / 2 - 1280)).toBeLessThan(1);
 	}
@@ -185,6 +205,31 @@ test('the supporting copy rises with the heading on a phone', async ({ page }) =
 		await expect.poll(pos).toEqual([title, copy]);
 	}
 });
+
+for (const width of [390, 1440]) {
+	test('the home hero collapses under the pinned menu at ' + width, async ({ page }) => {
+		await page.setViewportSize({ width, height: 844 });
+		if (width === 390)
+			await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
+		await page.goto('/de');
+		await expect(page.locator('.stage')).toHaveAttribute(
+			'data-stage-state',
+			width === 390 ? 'fallback' : 'enhanced',
+			{ timeout: 45000 }
+		);
+		const menu = page.locator('[data-stage-scroll-shell]');
+		const hero = page.locator('[data-spatial-hero]');
+		const initial = (await hero.boundingBox())!.height;
+		await page.evaluate(() => scrollTo(0, 250));
+		await expect.poll(async () => (await hero.boundingBox())!.height).toBeLessThan(initial - 200);
+		await page.evaluate(() => scrollTo(0, 1080));
+		await expect(hero).toHaveCSS('height', '0px');
+		await expect(hero.locator('.top')).toHaveCount(0);
+		await expect.poll(async () => Math.abs((await menu.boundingBox())!.y)).toBeLessThan(1);
+		await page.evaluate(() => scrollTo(0, 0));
+		await expect.poll(async () => (await hero.boundingBox())!.height).toBeCloseTo(initial);
+	});
+}
 
 test('a moving gradient scans each project outline', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'no-preference' });

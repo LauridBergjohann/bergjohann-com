@@ -12,16 +12,12 @@
 	import WindowBar from './WindowBar.svelte';
 	import GamePreview from './GamePreview.svelte';
 
-	let {
-		projects,
-		locale,
-		prepare = false
-	}: { projects: CardItem[]; locale: Locale; prepare?: boolean } = $props();
+	let { projects, locale }: { projects: CardItem[]; locale: Locale } = $props();
 	const de = $derived(locale === 'de');
 	const windows = [
-		{ id: 'page-sections', icon: Layers, resolution: [400, 480], reveal: '0.66 0.83' },
-		{ id: 'spatial-elements', icon: Box, resolution: [400, 250], reveal: '0.74 0.91' },
-		{ id: 'b-different-games', icon: Gamepad, resolution: [400, 250], reveal: '0.82 0.99' }
+		{ id: 'page-sections', icon: Layers, resolution: [400, 480], reveal: '0.60 0.84' },
+		{ id: 'spatial-elements', icon: Box, resolution: [400, 250], reveal: '0.68 0.92' },
+		{ id: 'b-different-games', icon: Gamepad, resolution: [400, 250], reveal: '0.76 1' }
 	] as const;
 	const cards = $derived(
 		windows.map((window) => ({
@@ -60,22 +56,16 @@
 				<GamePreview />
 			{/if}
 		{/snippet}
-		<div class={['project', id]} data-portal-reveal={prepare ? undefined : reveal}>
-			{#if prepare}
-				<div style:aspect-ratio={resolution.join(' / ')} style:container-type="inline-size">
-					<div class="face">{@render face()}</div>
-				</div>
-			{:else}
-				<SpatialSurface {id} projection="backdrop" {resolution} interactive>
-					<a
-						class="face"
-						href={resolve(project.href as PathnameWithSearchOrHash)}
-						aria-label={project.title}
-					>
-						{@render face()}
-					</a>
-				</SpatialSurface>
-			{/if}
+		<div class={['project', id]} data-portal-reveal={reveal}>
+			<SpatialSurface {id} projection="backdrop" {resolution} interactive>
+				<a
+					class="face"
+					href={resolve(project.href as PathnameWithSearchOrHash)}
+					aria-label={project.title}
+				>
+					{@render face()}
+				</a>
+			</SpatialSurface>
 		</div>
 	{/if}
 {/each}

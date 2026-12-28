@@ -73,8 +73,10 @@ as two-line previews. Each accessible link keeps the article title.
 ### Software portal
 
 The two windows have separate links. The screen surround, keyboard and
-mouse are scenery. Click the editor or focus it and press Enter. The stage projects the
-live display onto the measured Software hero in 900 ms. The editor keeps
+mouse are scenery. Click the editor, focus it and press Enter, or use
+Software in the main menu. The blog slides away as the zoom begins.
+The camera aims for 900 ms and takes longer when loading or rendering
+is slow. The editor keeps
 its own size and perspective. The route commits independently, so the
 first scroll, focus change or link activation can take over. Back and
 the home breadcrumb reuse the parked desk. A direct visit to Software
@@ -94,12 +96,16 @@ field of view and minimum aspect in `home.ts` determine this crop.
 `AlpinePoster.svelte` matches the landscape crop
 with CSS using the same seven image URLs. `ProjectWindows.svelte`
 uses the same localized links as the project library. Its three backdrop
-surfaces also work without WebGPU. The desktop prepares the route, images
-and inert window artwork on idle. The three windows fade in over the
-last third of the camera path, starting 8% of its duration apart. They and the editor
+surfaces also work without WebGPU. The desktop preloads route data and
+images on idle. Only the Software page mounts the three project windows.
+They fade in over the last 40% of the camera path, starting 8% of its
+duration apart. They and the editor
 share a moving vanishing point. The camera pivots around Birka and moves
 the distant mountains in the opposite direction to the nearby windows.
 The scan sweeps the same light band over the windows and the other linked objects.
+
+The home hero uses `scrollHeader={{ sticky: false }}` to shrink the
+greeting away and keep the main menu pinned. Detail pages keep their title.
 
 Run `npm run build:preview` with the local packages linked, then run
 `npx playwright test tests/portal.e2e.ts tests/monitor.e2e.ts` with

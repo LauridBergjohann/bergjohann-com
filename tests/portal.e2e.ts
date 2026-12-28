@@ -75,6 +75,57 @@ test.describe('Software portal', () => {
 		await expect(page.locator('[data-portal-item]')).toHaveCount(1);
 	});
 
+	test('a slow first menu visit still flies, then Back and Forward follow the same path', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		let release!: () => void;
+		const blocked = new Promise<void>((resolve) => (release = resolve));
+		await page.route('**/api/pages/software?*', async (route) => {
+			await blocked;
+			await route.continue();
+		});
+		await page.goto('/de');
+		await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
+		await page.evaluate(() => {
+			const seen = new Set<string>();
+			new MutationObserver(() => {
+				const flight = document.querySelector<HTMLElement>('[data-portal-flight]');
+				if (!flight) return;
+				const value = Number(flight.dataset.progress);
+				if (value > 0.1 && value < 0.9) {
+					seen.add(flight.dataset.portalFlight!);
+					document.documentElement.dataset.journeys = [...seen].join('/');
+				}
+			}).observe(document.body, {
+				subtree: true,
+				attributes: true,
+				attributeFilter: ['data-progress']
+			});
+		});
+		const menu = page.locator('.site-header a[href="/de/software"]:visible').first();
+		try {
+			await menu.click({ noWaitAfter: true });
+			await expect(page.locator('[data-portal-exit]')).toHaveCSS('opacity', '0');
+			// Hold Kit beyond the original 900 ms deadline.
+			await page.waitForTimeout(950);
+			await expect(page.locator('[data-portal-exit]')).toHaveCSS('translate', '22%');
+		} finally {
+			release();
+		}
+		const html = page.locator('html');
+		await expect(html).toHaveAttribute('data-journeys', 'forward');
+		await expect(page.locator('[data-portal-flight]')).toHaveCount(0);
+		await page.goBack();
+		await expect(html).toHaveAttribute('data-journeys', 'forward/return');
+		await expect(page.locator('[data-portal-flight]')).toHaveCount(0);
+		await expect(page.locator('[data-portal-exit]')).toHaveCSS('opacity', '1');
+		await page.evaluate(() => delete document.documentElement.dataset.journeys);
+		await page.goForward();
+		await expect(html).toHaveAttribute('data-journeys', 'forward/return');
+		await expect(page.locator('[data-portal-flight]')).toHaveCount(0);
+	});
+
 	test('the home breadcrumb enters the display after a direct Software visit', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('/de/software');
@@ -194,6 +245,13 @@ test.describe('Software portal', () => {
 			const width = last!.x + last!.width - first!.x;
 			expect(width).toBeGreaterThan(previousWidth);
 			expect(width).toBeLessThanOrEqual(target!.width + 1);
+			const blog = room.locator('[data-portal-exit]');
+			if (elapsed === 150) {
+				const fade = Number(await blog.evaluate((el) => getComputedStyle(el).opacity));
+				expect(fade).toBeGreaterThan(0);
+				expect(fade).toBeLessThan(1);
+			}
+			if (elapsed >= 300) await expect(blog).toHaveCSS('opacity', '0');
 			expect((await room.boundingBox())!.height).toBeLessThan(800);
 			previousWidth = width;
 			const opacity = await windowOpacities();

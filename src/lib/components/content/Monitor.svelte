@@ -8,9 +8,7 @@
 	import Editor from './Editor.svelte';
 	import Mountains from './Mountains.svelte';
 	import NotebookText from '@lucide/svelte/icons/notebook-text';
-	import type { CardItem } from '@page-sections/core';
-	import ProjectWindows from './ProjectWindows.svelte';
-	import type { BlogLink, ContentPage } from '#lib/api/content.js';
+	import type { BlogLink } from '#lib/api/content.js';
 	import { pathFor, type Locale } from '#lib/i18n/locale.js';
 
 	let { locale, posts }: { locale: Locale; posts: BlogLink[] } = $props();
@@ -46,10 +44,7 @@
 	}
 	const software = $derived(resolve(pathFor(locale, 'software') as PathnameWithSearchOrHash));
 	let trigger = $state<HTMLAnchorElement>();
-	let preparing = $state<CardItem[]>();
-	// A decode alone leaves the first raster of the SVG gradients, perspective
-	// and clips on the navigation path. Paint just the inert faces behind
-	// the opaque desk briefly, using Kit's preloaded data.
+	// Only warm data and images. Project windows belong to the software route.
 	$effect(() => {
 		const link = trigger;
 		const url = software;
@@ -60,23 +55,11 @@
 			matchMedia('(prefers-reduced-motion: reduce)').matches
 		)
 			return;
-		let cancelled = false;
-		let release = 0;
 		let idle = 0;
-		const prepare = async () => {
+		const prepare = () => {
 			if (!link.isConnected || document.hidden || !navigator.gpu) return;
 			prepareSoftware();
-			if (!previews) return;
-			const result = await preloadData(url).catch(() => undefined);
-			if (cancelled || result?.type !== 'loaded' || document.hidden) return;
-			const page: ContentPage | undefined = result.data?.content;
-			const library = page?.sections.find((section) => section.id === 'project-library');
-			if (library?.type !== 'cardGrid') return;
-			preparing = library.list;
-			// Release even if the static desk stops requesting animation frames.
-			release = window.setTimeout(() => {
-				preparing = undefined;
-			}, 250);
+			if (previews) void preloadData(url).catch(() => {});
 		};
 		const visible = new IntersectionObserver(([entry]) => {
 			if (!entry.isIntersecting) return;
@@ -86,10 +69,7 @@
 		visible.observe(link);
 		return () => {
 			visible.disconnect();
-			cancelled = true;
 			cancelIdleCallback(idle);
-			clearTimeout(release);
-			preparing = undefined;
 		};
 	});
 	const screen = {
@@ -103,11 +83,6 @@
 </script>
 
 {#if Surface}
-	{#if preparing}
-		<div aria-hidden="true" inert class="prepare" data-portal-prepare>
-			<ProjectWindows {locale} projects={preparing} prepare />
-		</div>
-	{/if}
 	<Mountains display />
 	<Surface {...screen} id="desktop-software" region={[0.049, 0.185, 0.435, 0.701]}>
 		<a
@@ -129,7 +104,7 @@
 		region={[0.519, 0.145, 0.435, 0.7355]}
 		resolution={[540, 384]}
 	>
-		<div class="window blog">
+		<div class="window blog" data-portal-exit="right">
 			<a class="bar" href={resolve(pathFor(locale, 'blog') as PathnameWithSearchOrHash)}>
 				<WindowBar icon={NotebookText} title="Blog" />
 			</a>
@@ -167,16 +142,6 @@
 {/if}
 
 <style>
-	.prepare {
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		height: min(100%, clamp(34rem, 45vw, 78svh));
-		container-type: size;
-		contain: strict;
-		transform: translateZ(0);
-		pointer-events: none;
-	}
 	.window {
 		--accent: light-dark(#006751, #82e1c4);
 		--hover: light-dark(#d3efe5, #234541);

@@ -33,6 +33,9 @@
 		if (
 			navigation.type !== 'link' ||
 			!navigation.to ||
+			(page.route.id === '/[lang=locale]' &&
+				document.querySelector<HTMLAnchorElement>('[data-portal-trigger]')?.pathname ===
+					navigation.to.url.pathname) ||
 			(page.data.content?.id === 'projects' && navigation.to.route.id === '/[lang=locale]') ||
 			(directSwitch.has(navigation.from?.route.id ?? '') &&
 				directSwitch.has(navigation.to.route.id ?? '')) ||
