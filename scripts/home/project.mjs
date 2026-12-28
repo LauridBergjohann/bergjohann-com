@@ -65,8 +65,9 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 		sum = new Uint16Array(width * width);
 	const cos = Math.cos(yaw),
 		sin = Math.sin(yaw);
-	// Slopes from the centre of the screen light to each object. Both
-	// the office and the mat share the monitor's local coordinate frame.
+	// Use one diffuse contact pass under the desk props in both themes.
+	// The lamp on the mat and the separate shelves keep their local lighting.
+	const contact = ['office', 'porsche', 'bricks', 'ix', 'joker'].includes(id);
 	const pad = id === 'felt';
 	// Sample the contact footprint separately from light blocked by the body.
 	// Heights are in each asset's native units, before the 1:24 placement.
@@ -80,22 +81,15 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 	}
 	const [lampX, lampZ, lampWeight] = {
 		transmitter: [-1.4, -0.09, 2],
-		porsche: [-1.29, 0.87, 4],
 		california: [1.33, 0.06, 2],
-		bricks: [0.88, 0.48, 3],
-		ix: [1.47, 0.29, 2],
-		joker: [1.27, 1.09, 2],
 		gamepad: [-1.32, 1.09, 2],
-		felt: [0, 0, 3],
-		office: [0, 0, 3]
-	}[id];
+		felt: [0, 0, 3]
+	}[id] ?? [0, 0, 0];
 	for (let sample = 0; sample < samples; sample++) {
 		const a = sample * 2.39996323,
 			u = (sample + 0.5) / samples;
-		// Mix ambient occlusion with the large window on the left and
-		// the warm light from the bar above the monitor.
 		const lamp = sample % 10 < lampWeight,
-			window = sample % 10 >= (pad ? 9 : 7);
+			window = !contact && sample % 10 >= (pad ? 9 : 7);
 		const radius = lamp
 			? 0.36 * Math.sqrt(u)
 			: window
@@ -103,14 +97,18 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 				: Math.sqrt(u / (1.06 - u));
 		const sx = radius * Math.cos(a) + (lamp ? lampX : window ? 0.84 : 0);
 		const sz = radius * Math.sin(a) + (lamp ? lampZ : window ? 0.32 : 0);
-		const bar = lamp && (pad || id === 'office');
+		const bar = lamp && pad;
 		const lightX = 0.052 + 0.22 * Math.cos(a);
 		const lightZ = -0.198 - 0.007 * Math.sin(a);
 		for (let i = 0, j = 0; i < points.length; i += 3, j += 2) {
 			const y = points[i + 1] - floor;
 			// The dark contact core follows the footprint. Let only the direct
 			// light cast the long shadow of the arched palm rest on the felt.
-			const height = pad && !lamp && !window ? Math.min(y, 0.0035) : y;
+			const height = contact
+				? Math.min(y, size * 0.028)
+				: pad && !lamp && !window
+					? Math.min(y, 0.0035)
+					: y;
 			if (bar && y > 0.065) continue;
 			const rayX = bar ? (points[i] - lightX) / (0.425 - y) : sx;
 			const rayZ = bar ? (points[i + 2] - lightZ) / (0.425 - y) : sz;
@@ -157,7 +155,7 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 			const light = pad
 				? (1 - 0.84 * (coverage[n] / 255) ** 1.5) * (1 - (0.2 * diffuse[n]) / 255)
 				: id === 'porsche'
-					? (1 - 0.95 * (coverage[n] / 255) ** 0.86) * (1 - (0.65 * diffuse[n]) / 255)
+					? (1 - 0.92 * (coverage[n] / 255) ** 1.5) * (1 - (0.44 * diffuse[n]) / 255)
 					: clearance || id === 'ix' || id === 'joker'
 						? (1 - 0.89 * (coverage[n] / 255) ** 1.18) * (1 - (0.35 * diffuse[n]) / 255)
 						: (1 - (0.95 * coverage[n]) / 255) ** 1.45 * (1 - (0.65 * diffuse[n]) / 255);

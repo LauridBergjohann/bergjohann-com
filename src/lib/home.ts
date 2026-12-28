@@ -170,7 +170,7 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 			}),
 			item('joker', de ? 'Werkstatt' : 'Workshop', workshop, {
 				position: [0.542, 0, 0.265],
-				rotation: [0.2, 0.13, 0],
+				rotation: [0, 0.13, 0],
 				scale: 1.64
 			}),
 			item('bricks', 'Brick Design', de ? 'modellbau/brick-design' : 'model-making/brick-design', {

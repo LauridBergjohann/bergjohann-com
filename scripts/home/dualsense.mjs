@@ -78,9 +78,9 @@ function geometry(triangles, mapped = false) {
 	return mergeVertices(result, 1e-5);
 }
 const gold = '#ffd21d',
-	deep = '#00483b',
+	deep = '#008f72',
 	rubber = '#222127',
-	green = '#003e2b';
+	green = '#006448';
 const webMap = (suffix, size, quality) =>
 	sharp(join(directory, 'DualSense_' + suffix + '.png'))
 		.removeAlpha()
@@ -350,6 +350,8 @@ await save('gamepad', new URL('../../static/assets/home/', import.meta.url), {
 			.setMimeType('image/webp');
 		part.getMaterial().setNormalTexture(normal).setNormalScale(0.48);
 		for (const mat of doc.getRoot().listMaterials()) {
+			// A little bounced colour keeps the recessed green panel visible at night.
+			if (mat.getName() === 'inlay') mat.setEmissiveFactor([0, 0.05, 0.028]);
 			if (mat.getName() === 'edge') mat.setEmissiveFactor([0, 0.33, 0.23]);
 			if (mat.getName() === 'badge') mat.setEmissiveFactor([0.24, 0.14, 0]);
 		}

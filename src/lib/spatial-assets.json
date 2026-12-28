@@ -51,7 +51,7 @@
 		"gamepad": {
 			"url": "/assets/home/gamepad.glb",
 			"format": "glb",
-			"revision": "f23f98250bdab5d0e24a541a6ac911410b5bcd351f31a7e3191e0812efe4b31d",
+			"revision": "ce8e5b40fcc9654383aa892f83440de42eafce818e63309e8030cc9faefd2748",
 			"requirements": {
 				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
 				"decoders": ["draco"]
