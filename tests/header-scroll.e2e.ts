@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 for (const javaScriptEnabled of [true, false]) {
 	test.describe('header with JavaScript ' + javaScriptEnabled, () => {
 		test.use({ javaScriptEnabled });
-		test('header and satellites dock at their initial offsets', async ({ page }) => {
+		test('header and satellites dock at the viewport edge', async ({ page }) => {
 			await page.setViewportSize({ width: 1920, height: 1080 });
 			await page.goto('/en');
 			const controls = [
@@ -22,7 +22,7 @@ for (const javaScriptEnabled of [true, false]) {
 				for (const [index, control] of controls.entries())
 					await expect
 						.poll(async () => (await control.boundingBox())!.y)
-						.toBeCloseTo(initial[index]!.y, 1);
+						.toBeCloseTo(Math.max(0, initial[index]!.y - amount), 1);
 			}
 		});
 		for (const kind of ['settings', 'menu', 'search']) {

@@ -67,7 +67,10 @@ test('the ultrawide compact title is centred and the open text matches the caree
 		await expect(hero).toHaveAttribute('data-progress', '1.000');
 		if (url === '/de') {
 			await expect(hero).toHaveCSS('height', '0px');
-			await expect(page.locator('[data-stage-scroll-shell]')).toBeInViewport();
+			// The native sticky track uses display: contents on wide screens.
+			const header = page.locator('[data-stage-scroll-shell] .ps-navigation > .header');
+			await expect(header).toBeInViewport({ ratio: 0.99 });
+			await expect.poll(async () => (await header.boundingBox())!.y).toBeCloseTo(0, 1);
 			continue;
 		}
 		const box = (await hero.locator('h1 span').boundingBox())!;
@@ -209,7 +212,7 @@ test('the supporting copy rises with the heading on a phone', async ({ page }) =
 	}
 });
 
-for (const width of [390, 1440]) {
+for (const width of [390, 1440, 1920]) {
 	test('the home hero collapses under the pinned menu at ' + width, async ({ page }) => {
 		await page.setViewportSize({ width, height: 844 });
 		if (width === 390)
@@ -230,13 +233,17 @@ for (const width of [390, 1440]) {
 		await page.evaluate(() => scrollTo(0, 250));
 		await expect.poll(async () => (await hero.boundingBox())!.height).toBeLessThan(initial - 200);
 		const during = (await title.boundingBox())!;
+		const surfaces = hero.locator('.surfaces');
+		await expect(surfaces).toHaveCSS('opacity', '1');
+		await expect(surfaces.locator('[data-spatial-surface=desktop-blog]')).toBeVisible();
 		expect(during.x).toBeCloseTo(open.x);
 		expect(during.width).toBeCloseTo(open.width);
 		expect(during.y).toBeLessThan(open.y);
 		await page.evaluate(() => scrollTo(0, 1080));
 		await expect(hero).toHaveCSS('height', '0px');
 		await expect(hero.locator('.top')).toHaveCount(0);
-		await expect.poll(async () => Math.abs((await menu.boundingBox())!.y)).toBeLessThan(1);
+		const header = menu.locator('.ps-navigation > .header');
+		await expect.poll(async () => Math.abs((await header.boundingBox())!.y)).toBeLessThan(1);
 		await page.evaluate(() => scrollTo(0, 0));
 		await expect.poll(async () => (await hero.boundingBox())!.height).toBeCloseTo(initial);
 	});
