@@ -34,7 +34,7 @@ const glyphs = {
 		[0, 3.35, 5.95, 3.35, 4.4, 4.8, 0, 4.8],
 		[2.1, 4, 4.2, 4, 6.7, 8, 4.6, 8]
 	],
-	'-': [[0, 3.35, 3.8, 3.35, 3.8, 4.65, 0, 4.65]]
+	'·': [[0.45, 3.8, 1, 3.15, 2.1, 3.15, 2.7, 3.8, 2.7, 4.7, 2.1, 5.25, 1, 5.25, 0.45, 4.7]]
 };
 function label(text, w, h, y) {
 	let advance = 0;
@@ -55,19 +55,15 @@ function label(text, w, h, y) {
 		for (const p of path) p.set(0.5 + w * (p.x / advance - 0.5), y + (h * p.y) / 8);
 	return strokes;
 }
-const lettering = {
-	banner: label('VAILLANT-KREMER', 0.91, 0.8, 0.1),
-	bonnet: label('KREMER', 0.561, 0.131, 0.672)
-};
-export function letteringOn(key, points, normals, uv, face) {
-	const map = lettering[key];
-	if (!map) return;
+// Leave room for the pillars at both ends of the curved sunstrip.
+const banner = label('VAILLANT·KREMER', 0.724, 0.54, 0.25);
+export function letteringOn(points, normals, uv, face) {
 	const corners = uv.map((pair) => new Vector2(...pair));
 	const area = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 	const [a, b, c] = corners,
 		den = area(a, b, c);
 	if (Math.abs(den) < 1e-10) return;
-	for (let path of map) {
+	for (let path of banner) {
 		for (let i = 0; i < 3 && path.length; i++) {
 			const start = corners[i],
 				end = corners[(i + 1) % 3],

@@ -74,6 +74,8 @@ export function careerScene(page: ContentPage): SpatialScene {
 			position: point(0, 2.58, 20),
 			target: point(0, 1.28, 0),
 			fov: 12.06,
+			// Supersample the fine print on the oblique bonnet and windscreen.
+			renderScale: 1.5,
 			minAspect: 3,
 			orbit: false,
 			parallax: 0.17
