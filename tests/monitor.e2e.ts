@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { existsSync } from 'node:fs';
 
 test('the installed hero keeps its wallpaper until it supports monitor windows', async ({
@@ -28,6 +28,32 @@ test('the installed hero keeps its wallpaper until it supports monitor windows',
 	await expect(page.locator('#welcome a[href="/en/software"]').first()).toBeVisible();
 });
 
+test('the ultrawide compact title is centred and the open text matches the career hero', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 2560, height: 1080 });
+	await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
+	const hero = page.locator('[data-spatial-hero]');
+	const sizes = () =>
+		hero.evaluate((node) =>
+			['h1', '.support p'].map(
+				(selector) => getComputedStyle(node.querySelector(selector)!).fontSize
+			)
+		);
+	await page.goto('/de/ueber-mich/werdegang');
+	const career = await sizes();
+	for (const url of ['/de', '/de/software']) {
+		await page.goto(url);
+		await expect(page.locator('.stage')).toHaveAttribute('data-stage-state', 'fallback');
+		await page.evaluate(() => document.fonts.ready);
+		expect(await sizes()).toEqual(career);
+		await page.evaluate(() => scrollTo(0, 1200));
+		await expect(hero).toHaveAttribute('data-progress', '1.000');
+		const box = (await hero.locator('h1 span').boundingBox())!;
+		expect(Math.abs(box.x + box.width / 2 - 1280)).toBeLessThan(1);
+	}
+});
+
 test('production pages exclude local blog previews', async ({ request }) => {
 	for (const [locale, preview] of [
 		['de', 'mein-vw-t3'],
@@ -42,10 +68,117 @@ test('production pages exclude local blog previews', async ({ request }) => {
 	}
 });
 
-test('the monitor leaves the original poster and navigation intact', async ({ page }) => {
+test('the poster keeps both native monitor links without WebGPU', async ({ page }) => {
 	await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
+	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto('/de');
 	await expect(page.locator('.spatial-hero .poster')).toBeVisible();
-	await expect(page.locator('[data-spatial-surface] a:visible')).toHaveCount(0);
+	const windows = page.locator('[data-spatial-surface]:visible');
+	await expect(windows).toHaveCount(2);
+	await expect(windows.getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/de/blog');
 	await expect(page.locator('#welcome a[href="/de/software"]').first()).toBeVisible();
+	await windows.getByRole('link', { name: 'Software' }).click();
+	await expect(page).toHaveURL('/de/software');
+	await expect(page.locator('.project a')).toHaveCount(3);
+});
+
+test('native links and themed landscape work with JavaScript disabled', async ({
+	browser,
+	baseURL
+}) => {
+	const page = await browser.newPage({
+		baseURL,
+		javaScriptEnabled: false,
+		colorScheme: 'dark',
+		viewport: { width: 1440, height: 900 }
+	});
+	try {
+		await page.goto('/en');
+		const windows = page.locator('[data-spatial-surface]');
+		await expect(windows).toHaveCount(2);
+		await expect(windows.locator('.controls circle')).toHaveCount(6);
+		await expect(page.locator('.landscape.display')).toBeVisible();
+		await windows.getByRole('link', { name: 'Software' }).click();
+		await expect(page).toHaveURL('/en/software');
+		await expect(page.locator('.landscape > div')).toHaveCount(7);
+		await expect(page.locator('.landscape > div').nth(1)).toHaveCSS(
+			'background-image',
+			/dark\/02-moon/
+		);
+		await expect(page.locator('.controls circle')).toHaveCount(12);
+		await page.setViewportSize({ width: 390, height: 844 });
+		await expect(windows).toHaveCount(3);
+		for (const link of await windows.locator('a').all())
+			await expect(link).toBeInViewport({ ratio: 0.99 });
+		await windows.locator('a').nth(1).focus();
+		await page.keyboard.press('Enter');
+		await expect(page).toHaveURL('/en/software/spatial-elements');
+	} finally {
+		await page.close();
+	}
+});
+
+test('the narrow desk keeps its text and window positions when WebGPU takes over', async ({
+	browser,
+	baseURL,
+	page
+}) => {
+	test.setTimeout(90000);
+	const viewport = { width: 720, height: 416 };
+	const bounds = (view: Page) =>
+		view
+			.locator('[data-spatial-hero] :is(h1 span, .support p, [data-spatial-surface])')
+			.evaluateAll((nodes) =>
+				nodes.flatMap((node) => {
+					const { x, y, width, height } = node.getBoundingClientRect();
+					return [x, y, width, height];
+				})
+			);
+
+	const poster = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport });
+	try {
+		await poster.goto('/de');
+		await poster.evaluate(() => document.fonts.ready);
+		const before = await bounds(poster);
+		expect(before).toHaveLength(16);
+
+		await page.setViewportSize(viewport);
+		await page.goto('/de');
+		await expect(page.locator('.spatial-hero canvas.loaded')).toBeVisible({ timeout: 45000 });
+		await page.evaluate(() => document.fonts.ready);
+		const after = await bounds(page);
+		expect(after).toHaveLength(before.length);
+		for (const [i, value] of after.entries()) {
+			expect(Math.abs(value - before[i])).toBeLessThan(1);
+		}
+	} finally {
+		await poster.close();
+	}
+});
+
+test('scan includes the two monitor links and three project windows', async ({ page }) => {
+	test.setTimeout(90000);
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	for (const [url, count] of [
+		['/de', 2],
+		['/de/software', 3]
+	] as const) {
+		await page.goto(url);
+		const scan = page.locator('.spatial-hero .scan');
+		await expect(scan).toBeVisible({ timeout: 45000 });
+		await scan.click();
+		const marked = page.locator('[data-surface-scan]');
+		await expect(marked).toHaveCount(count);
+		expect(
+			await marked.evaluateAll((nodes) =>
+				nodes.every(
+					(node) =>
+						node.hasAttribute('data-spatial-surface') &&
+						getComputedStyle(node.firstElementChild!).outlineStyle === 'solid'
+				)
+			)
+		).toBe(true);
+		await expect(marked).toHaveCount(0);
+	}
 });

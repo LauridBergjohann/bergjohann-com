@@ -40,6 +40,10 @@
 	contentVerticalAlignment="center"
 	height="clamp(34rem,45vw,78svh)"
 	showBreadcrumbs
+	highlight={{
+		autoStart: false,
+		label: locale === 'de' ? 'Projektfenster hervorheben' : 'Highlight project windows'
+	}}
 	overlayTone="auto"
 	overlay="none"
 	scrollIndicatorLabel=""
@@ -61,18 +65,23 @@
 			perspective: max(1150px, 106vw);
 			perspective-origin: calc(62% + var(--backdrop-x, 0) * 9%)
 				calc(46% + var(--backdrop-y, 0) * 11%);
-			--yaw: calc(var(--backdrop-x, 0) * 4deg);
-			--pitch: calc(var(--backdrop-y, 0) * -3deg);
+			--yaw: calc(var(--backdrop-x, 0) * 2.8deg);
+			--pitch: calc(var(--backdrop-y, 0) * -2deg);
 		}
 	}
 	.light {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(90deg, #fffcef91 0%, #fffced56 24%, transparent 34%);
+		background: linear-gradient(
+			90deg,
+			light-dark(#fffcef91, #061224b0),
+			light-dark(#fffced56, #06122470) 24%,
+			transparent 34%
+		);
 	}
 	.window-position {
 		position: absolute;
-		--depth: min(0.73vw, 15px);
+		--depth: min(0.49vw, 10px);
 		translate: calc(var(--backdrop-x, 0) * var(--depth))
 			calc(var(--backdrop-y, 0) * var(--depth) * 0.45);
 		left: 41.5%;
@@ -112,12 +121,10 @@
 		text-align: left;
 	}
 	:global(.spatial-hero.aligned:has(.software-intro):not(.compact) > .copy) {
-		color: #241b2d;
+		color: light-dark(#241b2d, #f3f5ff);
 	}
 	:global(.spatial-hero.aligned:has(.software-intro) .support p) {
 		color: inherit;
-		font-size: clamp(15px, 1.19vw, 22px);
-		line-height: 1.45;
 	}
 	.software-intro :global(a) {
 		color: inherit;
@@ -128,14 +135,6 @@
 		color: inherit !important;
 		opacity: 1;
 	}
-	:global(html[data-theme='dark']) .light {
-		background: linear-gradient(90deg, #061224b0, #06122470 24%, transparent 34%);
-	}
-	:global(
-		html[data-theme='dark'] .spatial-hero.aligned:has(.software-intro):not(.compact) > .copy
-	) {
-		color: #f3f5ff;
-	}
 	@media (orientation: portrait), (max-width: 719px) {
 		:global(.spatial-hero.aligned:has(.software-intro) > .copy) {
 			padding: 8.5rem 6vw min(105vw, 34rem);
@@ -144,14 +143,12 @@
 		:global(.spatial-hero.aligned:has(.software-intro) > .copy .block) {
 			width: 88vw;
 		}
-		:global(.spatial-hero.aligned:has(.software-intro) .support p) {
-			font-size: 16px;
-		}
 		.light {
-			background: linear-gradient(#fffcedbf, #fffced96 36%, transparent 60%);
-		}
-		:global(html[data-theme='dark']) .light {
-			background: linear-gradient(#061224b0, #06122465 36%, transparent 60%);
+			background: linear-gradient(
+				light-dark(#fffcedbf, #061224b0),
+				light-dark(#fffced96, #06122465) 36%,
+				transparent 60%
+			);
 		}
 		.window-position {
 			top: auto;

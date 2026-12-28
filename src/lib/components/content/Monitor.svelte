@@ -16,7 +16,7 @@
 
 	let { locale, posts }: { locale: Locale; posts: BlogLink[] } = $props();
 	const de = $derived(locale === 'de');
-	const desktop = new MediaQuery('(orientation: landscape) and (min-width: 720px)');
+	const desktop = new MediaQuery('(orientation: landscape) and (min-width: 720px)', true);
 	// Installed 1.1.0 does not render the hero's surfaces snippet.
 	type Display = typeof spatial extends { SpatialSurface: infer T }
 		? T
@@ -97,7 +97,8 @@
 		placementId: 'office',
 		target: { material: 'Dusk' },
 		resolution: [540, 366],
-		minWidth: 122,
+		minWidth: 96,
+		poster: true,
 		interactive: true
 	} as const;
 </script>
@@ -178,17 +179,17 @@
 		pointer-events: none;
 	}
 	.window {
-		--accent: #006751;
-		--hover: #d3efe5;
+		--accent: light-dark(#006751, #82e1c4);
+		--hover: light-dark(#d3efe5, #234541);
 		display: flex;
 		flex-direction: column;
 		width: 100%;
 		height: 100%;
 		overflow: hidden;
-		border: 2px solid #34252438;
+		border: 2px solid light-dark(#34252438, #58647c);
 		border-radius: 20px;
-		background: #fffaf5f7;
-		color: #14171b;
+		background: light-dark(#fffaf5f7, #191f2bf7);
+		color: light-dark(#14171b, #d8e1ef);
 		box-shadow:
 			0 10px 24px #25173560,
 			0 2px 6px #241e3844;
@@ -211,7 +212,7 @@
 	.bar {
 		flex: 0 0 44px;
 		height: 44px;
-		background: #fff5;
+		background: light-dark(#fff5, #222b38);
 		box-shadow: inset 0 -2px #63515121;
 	}
 	.articles {
@@ -286,21 +287,6 @@
 	}
 	.empty img {
 		height: 135px;
-	}
-	:global(html[data-theme='dark']) .window {
-		--hover: #234541;
-		--accent: #82e1c4;
-		background: #191f2bf7;
-		border-color: #58647c;
-		color: #d8e1ef;
-		filter: brightness(0.82);
-	}
-	:global(html[data-theme='dark']) .software {
-		background: none;
-		filter: none;
-	}
-	:global(html[data-theme='dark']) .bar {
-		background: #222b38;
 	}
 	:global(html[data-theme='dark']) .thumb img {
 		filter: brightness(0.77);

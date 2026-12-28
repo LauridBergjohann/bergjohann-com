@@ -2,13 +2,16 @@
 	import { SpatialBackdrop, type SpatialScene } from '@spatial-elements/sveltekit';
 	import { onMount } from 'svelte';
 	import { themePreference } from '#lib/theme.js';
+	import AlpinePoster from './AlpinePoster.svelte';
 	import { alpine, panel, composeAlpine, layerUrls } from '#lib/alpine.js';
 	let { display = false, returnScene }: { display?: boolean; returnScene?: SpatialScene } =
 		$props();
 	const uid = $props.id();
 	const meadow = 'meadow-' + uid;
 	const names = ['sky', 'sun', 'distant', 'mist', 'forest'] as const;
-	const depth = [0, 1, 3.5, 5, 8.5];
+	// Orbit around Birka. The far side of the pivot moves against the
+	// windows. Amplitudes are measured in the original 2400 px artwork.
+	const depth = [-41, -38, -33, -24, -14];
 	let urls = $state<string[]>([]);
 	let group: SVGGElement;
 	let decoded = $state(false);
@@ -43,6 +46,9 @@
 	});
 </script>
 
+{#if display || !decoded}
+	<AlpinePoster {display} />
+{/if}
 <SpatialBackdrop
 	id="alpine"
 	{returnScene}
@@ -54,7 +60,13 @@
 		: undefined}
 	segments={16}
 >
-	<svg width="2400" height="1200" overflow="visible" aria-hidden="true">
+	<svg
+		width="2400"
+		height="1200"
+		overflow="visible"
+		aria-hidden="true"
+		style:visibility={!display && !decoded ? 'hidden' : undefined}
+	>
 		<g bind:this={group} data-portal-decoded={decoded}>
 			{#each names as name, index (name)}
 				<g data-backdrop-plane={name}>
@@ -64,7 +76,7 @@
 				</g>
 			{/each}
 			<g data-backdrop-plane="ground">
-				<g class="layer" style:--depth="17px">
+				<g class="layer" style:--depth="0px">
 					<!-- Extend the edge on wide screens without rasterizing a mask per display strip. -->
 					<use href={'#' + meadow} transform="translate(1 0) scale(-2 1)" />
 					<image id={meadow} href={urls[5]} width="2400" height="1200" />

@@ -7,18 +7,10 @@
 	<Icon aria-hidden="true" strokeWidth={2.25} />
 	<strong>{title}</strong>
 	<!-- These are part of the window illustration, never additional controls. -->
-	<svg
-		class="controls"
-		aria-hidden="true"
-		viewBox="0 0 84 22"
-		fill="none"
-		stroke-width="3.5"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-	>
-		<path stroke="#004737" d="M5 17h14" />
-		<rect stroke="#007b5f" x="35" y="4" width="14" height="14" rx="1.5" />
-		<path stroke="#00b78d" d="M65 4l14 14m0-14L65 18" />
+	<svg class="controls" aria-hidden="true" viewBox="0 0 84 22">
+		<circle cx="11" cy="11" r="10" fill="#004737" />
+		<circle cx="42" cy="11" r="10" fill="#007b5f" />
+		<circle cx="73" cy="11" r="10" fill="#00b78d" />
 	</svg>
 </span>
 
@@ -52,9 +44,6 @@
 		box-sizing: content-box;
 		width: 3.2em;
 		height: 0.84em;
-		padding: 0.12em 0.2em;
-		border-radius: 0.24em;
-		background: var(--control-background, #e0f3ed);
 	}
 	@container (max-width: 180px) {
 		.controls {

@@ -92,7 +92,7 @@
 			rotateX(var(--pitch, 0deg)) rotateZ(var(--tilt));
 	}
 	.page-sections {
-		--depth: min(1.12vw, 22px);
+		--depth: min(0.62vw, 12px);
 		--enter: 0.66;
 		--turn: -12deg;
 		--tilt: 2.5deg;
@@ -102,7 +102,7 @@
 		z-index: 3;
 	}
 	.spatial-elements {
-		--depth: min(0.75vw, 16px);
+		--depth: min(0.43vw, 9px);
 		--enter: 0.74;
 		--turn: -16deg;
 		--tilt: -4deg;
@@ -111,7 +111,7 @@
 		width: min(27vw, 55cqh);
 	}
 	.b-different-games {
-		--depth: min(0.92vw, 18px);
+		--depth: min(0.52vw, 10px);
 		--enter: 0.82;
 		--turn: -12deg;
 		--tilt: 2.5deg;
@@ -170,7 +170,6 @@
 	}
 	.page-sections .face {
 		--window-icon: #00836a;
-		--control-background: transparent;
 		background: #faf9f5;
 		border-color: #fff;
 		color: #112527;

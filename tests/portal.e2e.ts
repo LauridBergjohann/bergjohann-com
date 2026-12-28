@@ -48,6 +48,7 @@ test.describe('Software portal', () => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('/de');
 		const trigger = page.locator('[data-portal-trigger]');
+		await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
 		await expect(trigger).toBeVisible({ timeout: 45000 });
 		await expect(page.locator('[data-portal-decoded]')).toHaveAttribute(
 			'data-portal-decoded',
@@ -116,6 +117,7 @@ test.describe('Software portal', () => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('/de?stage-test=1');
 		const link = page.locator('[data-portal-trigger]');
+		await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
 		await expect(link).toBeVisible({ timeout: 45000 });
 		const overlay = page.locator('[data-portal-flight]');
 		const step = async (value: number, swap = false) =>
@@ -188,12 +190,20 @@ test.describe('Software portal', () => {
 		const panels = page.locator('.window-position, [data-portal-reveal]');
 		const positions = () =>
 			panels.evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().x));
+		const background = page.locator('[data-backdrop-plane="distant"] image');
+		const birka = page.locator('[data-backdrop-plane="ground"] image').last();
+		const start = (await birka.boundingBox())!;
+		const mountains = (await background.boundingBox())!;
 		const before = await positions();
 		expect(before).toHaveLength(4);
 		await page.mouse.move(1410, 490);
 		await expect
-			.poll(async () => (await positions()).every((x, i) => x > before[i] + 4))
+			.poll(async () => (await positions()).every((x, i) => x > before[i] + 1))
 			.toBe(true);
+		await expect
+			.poll(async () => (await background.boundingBox())!.x)
+			.toBeLessThan(mountains.x - 12);
+		expect(Math.abs((await birka.boundingBox())!.x - start.x)).toBeLessThan(0.1);
 		const firstLink = page.locator('[data-portal-reveal] a').first();
 		await firstLink.hover();
 		await expect(firstLink).toHaveCSS('outline-style', 'solid');

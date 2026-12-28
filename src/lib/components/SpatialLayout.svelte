@@ -111,6 +111,37 @@
 </BrandStageShell>
 
 <style>
+	/* Match the title and introduction of the career hero independently
+	   of the amount of space each scene reserves for its artwork. */
+	:global(.spatial-hero) {
+		--site-hero-title: clamp(32px, min(4.5vw, max(27rem, 33.333vw) * 0.093), 64px);
+		--site-hero-text: clamp(1rem, 1.04vw, 1.17rem);
+		--site-hero-leading: 1.5;
+	}
+	@media (min-width: 48.01rem) and (max-width: 96rem) {
+		:global(.spatial-hero) {
+			--site-hero-text: clamp(0.895rem, 1.44vw, 1.05rem);
+			--site-hero-leading: 1.39;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:global(.spatial-hero) {
+			--site-hero-title: 28px;
+		}
+	}
+	:global(.spatial-hero.aligned .copy .title) {
+		font-size: var(--site-hero-title);
+	}
+	:global(.spatial-hero:not(.aligned) .copy h1) {
+		font-size: calc(
+			var(--site-hero-title) * (1 - var(--hero-progress)) + 24px * var(--hero-progress)
+		);
+	}
+	:global(.spatial-hero .copy .support > p),
+	:global(.spatial-hero .copy .support :is(.career-intro, .desk-intro, .software-intro) p) {
+		font-size: var(--site-hero-text);
+		line-height: var(--site-hero-leading);
+	}
 	/* Before the stage mounts, use the same system/session colors as the page shell.
 	   After mounting, Spatial Elements supplies the matching values for WebGPU. */
 	:global(.brand-stage-shell:not([data-color-scheme]) > .stage) {

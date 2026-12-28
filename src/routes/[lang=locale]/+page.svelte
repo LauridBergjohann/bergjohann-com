@@ -43,7 +43,9 @@
 		height={{ viewportFraction: 0.96, maxPx: 1100 }}
 		contentAlignment="left"
 		contentVerticalAlignment="center"
-		highlight
+		highlight={{
+			label: de ? 'Interaktive Elemente hervorheben' : 'Highlight interactive elements'
+		}}
 		overlayTone="auto"
 		overlay="none"
 		darkFallbackImage={scene.darkFallbackImage}
@@ -71,10 +73,65 @@
 	:global(.spatial-hero:has(.desk-intro) .scene) {
 		container-type: size;
 	}
+	:global(.spatial-hero:has(.desk-intro) .scene > *) {
+		--desk-poster-width: max(100cqw, 230cqh, min(140cqw, 280cqh));
+	}
 	:global(.spatial-hero:has(.desk-intro) .poster) {
-		background-size: max(100cqw, 230cqh, min(140cqw, 280cqh)) auto;
+		background-size: var(--desk-poster-width) auto;
+	}
+	/* The two projected quads use the 2300 × 1000 poster's coordinates.
+	   The real mesh takes ownership of the same links on the first frame. */
+	:global(.spatial-hero[data-ready='false']:has(.desk-intro) .surfaces) {
+		inset: 50% auto auto 50%;
+		width: 2300px;
+		height: 1000px;
+		transform: translate(-50%, -50%) scale(tan(atan2(var(--desk-poster-width), 2300px)));
+		--surface-stroke: calc(7px / tan(atan2(var(--desk-poster-width), 2300px)));
+	}
+	:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-software']) {
+		transform: matrix3d(
+			0.403327,
+			-0.00297,
+			0,
+			-0.000018573,
+			0.068394,
+			0.43607,
+			0,
+			0.000059559,
+			0,
+			0,
+			1,
+			0,
+			937.4,
+			426.4,
+			0,
+			1
+		);
+	}
+	:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-blog']) {
+		transform: matrix3d(
+			0.327291,
+			-0.011057,
+			0,
+			-0.000075216,
+			0.067263,
+			0.440829,
+			0,
+			0.000058545,
+			0,
+			0,
+			1,
+			0,
+			1185.3,
+			421,
+			0,
+			1
+		);
 	}
 	@media (orientation: portrait), (max-width: 719px) {
+		:global(.spatial-hero:has(.desk-intro) .surfaces) {
+			display: none;
+		}
 		:global(.spatial-hero:has(.desk-intro) .poster) {
 			--poster-light: var(--poster-day-tall);
 			--poster-dark: var(--poster-night-tall);
@@ -106,21 +163,15 @@
 		pointer-events: none;
 	}
 	:global(.spatial-hero.aligned:has(.desk-intro) .block) {
-		width: 24.6vw;
+		width: 26.4vw;
 	}
 	:global(.spatial-hero.aligned:has(.desk-intro) .block::before) {
 		display: none;
 	}
 	:global(.spatial-hero.aligned:has(.desk-intro) .copy h1) {
 		margin-left: 0;
-		translate: calc(var(--hero-inset, 0px) * var(--hero-progress)) 0;
-	}
-	:global(.spatial-hero.aligned:has(.desk-intro) .title) {
-		font-size: min(2.83vw, 62px);
 	}
 	:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
-		font-size: clamp(13px, 1.19vw, 26px);
-		line-height: 1.5;
 		font-weight: 460;
 		margin: 1.3vw 0 0;
 		text-wrap: pretty;
@@ -149,18 +200,27 @@
 	}
 	@media (orientation: landscape) and (max-width: 1100px) {
 		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
-			padding: 68px 3.5vw 74px;
-			min-height: max(53vw, 420px);
-		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .title) {
-			font-size: 2.69vw;
+			justify-content: flex-start;
+			padding: max(74px, 8vw) calc(5vw - 20px) 48px;
+			/* Keep the 23:10 poster within the camera's 140vw crop. */
+			min-height: min(60.8vw, max(53vw, 530px));
 		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
-			width: 23.9vw;
+			width: 25vw;
 		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
-			font-size: clamp(12px, 1.35vw, 15px);
-			line-height: 1.35;
+	}
+	@media (orientation: landscape) and (min-width: 720px) and (max-width: 900px) {
+		:global(.spatial-hero.aligned .copy .support .desk-intro p) {
+			line-height: 1.26;
+			letter-spacing: -0.025em;
+		}
+		/* Leave the clickable model car clear of the last lines. */
+		.desk-intro :global(p)::before {
+			content: '';
+			float: right;
+			width: 10vw;
+			height: 11lh;
+			shape-outside: inset(7.1lh 0 0 0);
 		}
 	}
 	@media (orientation: landscape) and (min-width: 1101px) and (min-aspect-ratio: 21/10) {
@@ -169,12 +229,6 @@
 		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
 			width: min(25.8vw, 52svh);
-		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
-			font-size: clamp(13px, 2.4svh, 25px);
-		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .title) {
-			font-size: min(2.83vw, 5.75svh);
 		}
 	}
 	@media (orientation: portrait), (max-width: 719px) {
@@ -186,12 +240,8 @@
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
 			width: min(87vw, max(80vw, 400px));
 		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .title) {
-			font-size: clamp(28px, 6vw, 48px);
-		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
 			margin-top: 12px;
-			font-size: clamp(16px, 3vw, 23px);
 		}
 	}
 </style>

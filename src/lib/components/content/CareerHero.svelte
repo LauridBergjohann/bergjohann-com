@@ -119,8 +119,6 @@
 		margin-top: 1rem;
 	}
 	.career-intro {
-		font-size: clamp(1rem, 1.04vw, 1.17rem);
-		line-height: 1.5;
 		text-wrap: pretty;
 	}
 	.career-intro p {
@@ -153,10 +151,6 @@
 				color-mix(in srgb, var(--lobby-wall) 92%, transparent) 58% 90%,
 				transparent 100%
 			);
-		}
-		.career-intro {
-			font-size: clamp(0.895rem, 1.44vw, 1.05rem);
-			line-height: 1.39;
 		}
 	}
 	@media (max-width: 48rem) {

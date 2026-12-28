@@ -20,16 +20,17 @@ const mix = (a: number, b: number, p: number) => a + (b - a) * p;
 export function composeAlpine(width: number, height: number, p: number) {
 	const ratio = width / height;
 	const portrait = ratio < 1.12;
-	const scale = Math.max(width / 2400, height / 1200) * 1.032;
+	// Keep enough opaque artwork beyond both edges for the orbit.
+	const scale = Math.max(width / 2400, height / 1200) * 1.05;
 	const x = Math.max(
-		width - 2390 * scale,
-		Math.min(-10 * scale, width * (portrait ? 0.78 : 0.21) - 505 * scale)
+		width - 2350 * scale,
+		Math.min(-50 * scale, width * (portrait ? 0.78 : 0.21) - 505 * scale)
 	);
-	const y = Math.max(height - 1185 * scale, Math.min(-10 * scale, height * 0.18 - 207 * scale));
+	const y = Math.max(height - 1175 * scale, Math.min(-25 * scale, height * 0.18 - 207 * scale));
 	const place = (depth: number) => ({
 		x,
 		scale,
-		y: Math.min(-5 * scale, Math.max(height - 1194 * scale, y - p * depth * scale))
+		y: Math.min(-25 * scale, Math.max(height - 1175 * scale, y - p * depth * scale))
 	});
 	// The seven original layers share the same 2400 × 1200 coordinates.
 	// Keep the lowest opaque row against the frame, including on ultrawide.
