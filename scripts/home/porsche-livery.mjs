@@ -68,7 +68,7 @@ export async function racingGraphics() {
 			paint +
 				`<g transform="translate(1280 0) scale(${s} 1)">${stripes}</g>` +
 				number(X(0.66), 317, 123, 159) +
-				word(X(0.31), 489, 695, 116) +
+				word(X(0.31), 487, 810, 137) +
 				`<g transform="translate(${X(0.04) - 69} 307) scale(.94)">${bunny}</g>` +
 				word(X(1.48) - 6, 309, 287, 59, -9) +
 				text(X(2.07), 456, 'GOODYEAR', 27, 'white', 'font-style="italic"') +
@@ -94,7 +94,7 @@ export async function racingGraphics() {
 			`<rect x="202" y="238" width="396" height="293" rx="5" fill="#0b171b"/>
  <g transform="translate(285 242) scale(1.15)">${logo}</g>` +
 			word(396, 445, 337, 72) +
-			'<rect x="158" y="525" width="484" height="130" fill="#b92319"/>' +
+			'<rect x="148" y="524" width="504" height="134" fill="#b92319"/>' +
 			'<path d="M379 712H421Q421 750 400 758Q379 750 379 712" fill="#f9b034" stroke="black" stroke-width="4"/><path d="M383 722H417M385 735H415" stroke="#b10b18" stroke-width="7"/></g>',
 		2048,
 		608

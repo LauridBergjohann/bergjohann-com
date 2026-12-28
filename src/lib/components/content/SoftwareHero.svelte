@@ -20,7 +20,7 @@
 {#snippet backdrop()}
 	<Mountains {returnScene} />
 	<div class="light" data-portal-tint></div>
-	<div class="window-position" data-spatial-plane="0.09 12 -3 -2" bind:clientWidth={width}>
+	<div class="window-position" data-spatial-plane="-0.105 12 -3 -2" bind:clientWidth={width}>
 		<div class="float" style:transform={width ? 'scale(' + width / 540 + ')' : undefined}>
 			<Editor {locale} />
 		</div>
@@ -73,8 +73,8 @@
 	.window-position {
 		position: absolute;
 		left: calc(62% - 0.205 * var(--cluster));
-		top: 31%;
-		--window-width: min(21vw, 48cqh, 510px);
+		top: 34.8%;
+		--window-width: min(24vw, 53cqh, 560px);
 		width: var(--window-width);
 		aspect-ratio: 540/366;
 		transform: translate(-50%, -50%) rotateY(12deg) rotateX(-3deg) rotateZ(2deg);

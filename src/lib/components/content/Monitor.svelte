@@ -87,7 +87,7 @@
 
 {#if Surface}
 	<Mountains display />
-	<Surface {...screen} id="desktop-software" region={[0.049, 0.185, 0.435, 0.701]}>
+	<Surface {...screen} id="desktop-software" region={[0.026, 0.139, 0.46, 0.752]}>
 		<a
 			class="window software"
 			data-sveltekit-preload-data="hover"
@@ -104,7 +104,7 @@
 	<Surface
 		{...screen}
 		id="desktop-blog"
-		region={[0.519, 0.145, 0.435, 0.7355]}
+		region={[0.514, 0.099, 0.46, 0.799]}
 		resolution={[540, 384]}
 	>
 		<div class="window blog" data-portal-exit="right">
@@ -160,9 +160,6 @@
 		box-shadow:
 			0 10px 24px #25173560,
 			0 2px 6px #241e3844;
-		transition:
-			transform 170ms ease,
-			box-shadow 170ms ease;
 	}
 	a {
 		color: inherit;
@@ -170,7 +167,6 @@
 		text-decoration: none;
 	}
 	.software {
-		will-change: transform;
 		display: block;
 		overflow: visible;
 		border: none;
@@ -234,7 +230,6 @@
 		height: 83px;
 		object-fit: cover;
 		background: inherit;
-		transition: transform 170ms ease;
 	}
 	.summary {
 		min-width: 0;
@@ -275,33 +270,14 @@
 		background: var(--hover);
 	}
 	@media (hover: hover) {
-		.window:hover {
-			transform: scale(1.025);
-			box-shadow:
-				0 13px 30px #20142c88,
-				0 3px 8px #18122666;
-		}
 		.blog a:hover {
 			background: var(--hover);
 			color: var(--accent);
-		}
-		.row:hover img {
-			transform: scale(1.07);
 		}
 	}
 	/* A press registers before the route has finished mounting. */
 	.software:active {
 		filter: brightness(1.2);
 		box-shadow: 0 0 30px var(--spatial-surface-ink, var(--accent));
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.window,
-		.thumb img {
-			transition: none;
-		}
-		.window:hover,
-		.row:hover img {
-			transform: none;
-		}
 	}
 </style>

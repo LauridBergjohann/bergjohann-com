@@ -78,19 +78,19 @@ test.describe('Software portal', () => {
 		const width = (await plane.boundingBox())!.width;
 		await page.mouse.move(x, y);
 		await expect(face).toHaveCSS('outline-style', 'solid');
-		await expect
-			.poll(async () => (await plane.boundingBox())!.width)
-			.toBeGreaterThan(width * 1.015);
+		await page.waitForTimeout(200);
+		expect((await plane.boundingBox())!.width).toBeCloseTo(width, 1);
 		expect(await ratio()).toBeCloseTo(base, 1);
 		const wing = face.locator('.hit path');
 		expect(
 			await wing.evaluate((node) => {
-				const path = node as SVGPathElement;
+				// SVG getScreenCTM flattens the CSS perspective. Query real
+				// screen pixels across the part of the wing outside the card.
+				const box = node.getBoundingClientRect();
 				const left = node.closest('a')!.getBoundingClientRect().left;
-				for (let t = 0; t < path.getTotalLength(); t += 2) {
-					const point = path.getPointAtLength(t).matrixTransform(path.getScreenCTM()!);
-					if (point.x < left - 5 && document.elementFromPoint(point.x, point.y) === node)
-						return true;
+				for (let x = box.left; x < left - 5; x += 2) {
+					for (let y = box.top; y < box.bottom; y += 2)
+						if (document.elementFromPoint(x, y) === node) return true;
 				}
 				return false;
 			})
@@ -155,6 +155,10 @@ test.describe('Software portal', () => {
 				];
 			};
 			const level = await relative();
+			// The canvas includes a transparent margin. The near wing and the
+			// tail can move while a corner of that margin stays on the pivot.
+			const silhouette = card.locator('.hit path');
+			const atRest = (await silhouette.boundingBox())!;
 			// Drive the browser's sensor rather than interleaving synthetic events
 			// with its own samples. Allow the post-touch filter to settle first.
 			const sensor = await page.context().newCDPSession(page);
@@ -171,7 +175,13 @@ test.describe('Software portal', () => {
 				await page.waitForTimeout(30);
 			}
 			await expect
-				.poll(async () => Math.abs((await cub.boundingBox())!.x - end))
+				.poll(async () => {
+					const box = (await silhouette.boundingBox())!;
+					return Math.max(
+						Math.abs(box.x - atRest.x),
+						Math.abs(box.x + box.width - atRest.x - atRest.width)
+					);
+				})
 				.toBeGreaterThan(0.25);
 			// The local eye moves relative to the window. A baked image would
 			// keep exactly the same normalised offset.
@@ -364,6 +374,9 @@ test.describe('Software portal', () => {
 			await step(elapsed / 900);
 			await expect(overlay).toHaveAttribute('data-elapsed', String(elapsed));
 			await expect(overlay.locator('[data-portal-item]')).toBeInViewport({ ratio: 0.99 });
+			const front = page.locator('[data-backdrop-foreground]');
+			if (elapsed <= 450) await expect(front).toHaveCSS('opacity', '0');
+			if (elapsed >= 750) await expect(front).toHaveCSS('opacity', '1');
 			const incoming = page.locator('[data-spatial-hero-placeholder] + .ps-section');
 			const outgoing = page.locator('[data-portal-content]');
 			if (elapsed === 0 || elapsed === 450) {
@@ -422,14 +435,18 @@ test.describe('Software portal', () => {
 		const positions = () =>
 			panels.evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().x));
 		const background = page.locator('[data-backdrop-plane="distant"] image');
-		const birka = page.locator('[data-backdrop-plane="ground"] image').last();
+		const foreground = page.locator('[data-backdrop-foreground]');
+		await expect(foreground).toHaveCSS('z-index', '10');
+		const birka = foreground.locator('[data-backdrop-plane="ground"] image').last();
 		const start = (await birka.boundingBox())!;
 		const mountains = (await background.boundingBox())!;
 		const before = await positions();
 		expect(before).toHaveLength(5);
 		await page.mouse.move(1410, 490);
 		await expect
-			.poll(async () => (await positions()).every((x, i) => x > before[i] + 1))
+			.poll(async () =>
+				(await positions()).every((x, i) => x < before[i] - 1 && x > before[i] - 68)
+			)
 			.toBe(true);
 		await expect
 			.poll(async () => (await background.boundingBox())!.x)

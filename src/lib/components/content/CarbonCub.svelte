@@ -14,7 +14,7 @@
 			return;
 		}
 		const scene = carrier.closest('.scene')!;
-		const width = Math.min(800, Math.max(320, carrier.offsetWidth * devicePixelRatio * 1.25));
+		const width = Math.min(1120, Math.max(360, carrier.offsetWidth * devicePixelRatio * 1.8));
 		canvas.width = Math.ceil(width / 8) * 8;
 		canvas.height = (canvas.width * 5) / 8;
 
@@ -106,14 +106,13 @@
 <style>
 	.aircraft {
 		position: absolute;
-		width: 123%;
-		top: -3%;
-		left: -16%;
+		width: calc(var(--span) * 100%);
+		top: calc((1 - var(--span)) * 50% + 13.12%);
+		left: calc((1 - var(--span)) * 50% - 19.7%);
 		aspect-ratio: 8/5;
 		pointer-events: none;
 	}
 	.aircraft.live {
-		width: calc(var(--span) * 100%);
 		left: calc((1 - var(--span)) * 50%);
 		top: calc((1 - var(--span)) * 50%);
 	}

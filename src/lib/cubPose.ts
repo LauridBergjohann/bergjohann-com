@@ -1,21 +1,21 @@
 export type Point = [number, number, number];
 export type CubView = { eye: Point; neutral: Point };
 export const preview: CubView = { eye: [0, 0, 3.8], neutral: [0, 0, 3.8] };
-export const approachHandle = [5.15, -0.18, -4.7] as const;
+export const approachHandle = [6.15, -0.27, -3.75] as const;
 export const bufferSpan = 1.65;
 
 // This transform is authored once per responsive layout. Only the neutral
 // eye enters it, never the moving eye. All distances are in panel widths.
 export function cubRig([x, y, z]: Point) {
 	const depth = 0.56,
-		u = -0.252,
-		v = -0.102;
-	const scale = (0.122 * (z - depth)) / z;
+		u = -0.197,
+		v = -0.082;
+	const scale = (0.133 * (z - depth)) / z;
 	return {
 		origin: [u + ((x - u) * depth) / z, v + ((y - v) * depth) / z, depth] as Point,
 		scale,
 		yaw: Math.atan2(x - u, z),
-		pitch: 0.382 - Math.atan2(y - v, Math.hypot(x - u, z))
+		pitch: 0.151 - Math.atan2(y - v, Math.hypot(x - u, z))
 	};
 }
 

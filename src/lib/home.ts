@@ -113,10 +113,11 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 		portraitFallbackImage: assets + 'day-tall.webp',
 		darkFallbackImage: assets + 'night.webp',
 		camera: {
-			position: [0.37, 0.775, 2.055],
+			position: [0.136, 0.78, 1.87],
 			// Pivot partway down the sightline to the middle of the desk.
-			target: [0.1145, 0.446, 0.6165],
-			fov: 29.4,
+			target: [0.018, 0.457, 0.56],
+			fov: 28.9,
+			renderScale: 2,
 			minAspect: 2,
 			parallax: 0.35,
 			orbit: { yaw: 15, pitch: 10, maxZoom: 3, pan: 0.15 }
@@ -168,9 +169,9 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 				portrait: { position: [-0.544, 0, 0.198], scale: 0.059 }
 			}),
 			item('joker', de ? 'Werkstatt' : 'Workshop', workshop, {
-				position: [0.552, 0, 0.276],
-				rotation: [0, 0.13, 0],
-				scale: 1.42
+				position: [0.542, 0, 0.265],
+				rotation: [0.2, 0.13, 0],
+				scale: 1.64
 			}),
 			item('bricks', 'Brick Design', de ? 'modellbau/brick-design' : 'model-making/brick-design', {
 				position: [0.387, 0, 0.01],

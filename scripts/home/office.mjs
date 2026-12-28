@@ -23,7 +23,7 @@ for (const file of [
 	'black_walnut_veneer_01-nor_gl.webp'
 ])
 	copyFileSync(showcase + 'hero/' + file, out + file);
-copyFileSync(showcase + 'joker/joker-low.glb', out + 'joker.glb');
+copyFileSync(showcase + 'joker/joker-high.glb', out + 'joker.glb');
 // Keep the whole computer in one placement, with the mouse on the left.
 const doc = await io.read(showcase + 'hero/home-office.glb'),
 	scene = doc.getRoot().listScenes()[0];

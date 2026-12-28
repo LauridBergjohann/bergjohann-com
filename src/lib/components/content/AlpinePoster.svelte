@@ -27,24 +27,25 @@
 		inset: 0;
 		overflow: hidden;
 		pointer-events: none;
-		container-type: size;
 	}
+
 	/* Chords of the curved monitor in the desk poster. */
 	.display {
-		inset: 386px auto auto 909px;
-		width: 538px;
-		height: 238px;
+		container-type: size;
+		inset: 382px auto auto 889px;
+		width: 608px;
+		height: 256px;
 		clip-path: polygon(
-			0 1px,
-			134px 1px,
-			266px 3px,
-			399px 8px,
-			538px 15px,
-			529px 238px,
-			394px 224px,
-			266px 216px,
-			138px 212px,
-			8px 211px
+			0 3px,
+			153px 1px,
+			301px 1px,
+			452px 5px,
+			608px 12px,
+			595px 256px,
+			445px 244px,
+			300px 237px,
+			156px 235px,
+			9px 239px
 		);
 	}
 	@media (orientation: portrait), (max-width: 719px) {
@@ -97,8 +98,9 @@
 		}
 	}
 	.landscape > .ground {
+		z-index: var(--spatial-foreground-z, 10);
 		--unit: min(100cqw / 2350, 100cqh / 1270);
-		left: calc(36.4cqw - 900 * var(--unit));
+		left: calc(39.1cqw - 900 * var(--unit));
 		top: calc(100cqh - 1190 * var(--unit));
 	}
 	.meadow::before {

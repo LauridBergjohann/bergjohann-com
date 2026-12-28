@@ -9,11 +9,11 @@
 	const uid = $props.id();
 	const meadow = 'meadow-' + uid;
 	const names = ['sky', 'sun', 'distant', 'mist', 'forest'] as const;
-	// Orbit around Birka. The far side of the pivot moves against the
-	// windows. Amplitudes are measured in the original 2400 px artwork.
+	// The mountains recede beyond the windows and Birka. Amplitudes are measured in the original 2400 px artwork.
 	const depth = [-41, -38, -33, -24, -14];
 	let urls = $state<string[]>([]);
 	let group: SVGGElement;
+	let foreground = $state<SVGGElement>();
 	let decoded = $state(false);
 	let settled = $state(false);
 	onMount(() => {
@@ -26,7 +26,10 @@
 			queueMicrotask(async () => {
 				try {
 					if (generation !== sequence) return;
-					const images = Array.from(group.querySelectorAll('image'));
+					const images = [
+						...group.querySelectorAll('image'),
+						...(foreground?.querySelectorAll('image') ?? [])
+					];
 					// WebKit and older DOM typings may omit SVGImageElement.decode.
 					const decode = (image: SVGImageElement) => {
 						if ('decode' in image && typeof image.decode === 'function') return image.decode();
@@ -35,7 +38,7 @@
 						return bitmap.decode();
 					};
 					await Promise.all(images.map(decode));
-					if (generation === sequence) decoded = images.length === 7;
+					if (generation === sequence) decoded = images.length === (display ? 5 : 7);
 				} catch {
 					// Keep the poster when a bitmap could not be decoded.
 				} finally {
@@ -53,7 +56,20 @@
 {#if display || !decoded}
 	<AlpinePoster {display} />
 {/if}
+{#snippet front()}
+	<g bind:this={foreground} style:visibility={decoded ? undefined : 'hidden'}>
+		<g data-backdrop-plane="ground">
+			<g class="layer" style:--depth="0px">
+				<!-- Extend the edge on wide screens without rasterizing a mask per display strip. -->
+				<use href={'#' + meadow} transform="translate(1 0) scale(-2 1)" />
+				<image id={meadow} href={urls[5]} width="2400" height="1200" />
+				<image href={urls[6]} width="2400" height="1200" />
+			</g>
+		</g>
+	</g>
+{/snippet}
 <SpatialBackdrop
+	foreground={display ? undefined : front}
 	id="alpine"
 	{returnScene}
 	layout={alpine}
@@ -80,14 +96,6 @@
 					</g>
 				</g>
 			{/each}
-			<g data-backdrop-plane="ground">
-				<g class="layer" style:--depth="0px">
-					<!-- Extend the edge on wide screens without rasterizing a mask per display strip. -->
-					<use href={'#' + meadow} transform="translate(1 0) scale(-2 1)" />
-					<image id={meadow} href={urls[5]} width="2400" height="1200" />
-					<image href={urls[6]} width="2400" height="1200" />
-				</g>
-			</g>
 		</g>
 	</svg>
 </SpatialBackdrop>

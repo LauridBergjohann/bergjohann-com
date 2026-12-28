@@ -56,8 +56,8 @@ function label(text, w, h, y) {
 	return strokes;
 }
 const lettering = {
-	banner: label('VAILLANT-KREMER', 0.745, 0.58, 0.21),
-	bonnet: label('KREMER', 0.466, 0.103, 0.683)
+	banner: label('VAILLANT-KREMER', 0.91, 0.8, 0.1),
+	bonnet: label('KREMER', 0.561, 0.131, 0.672)
 };
 export function letteringOn(key, points, normals, uv, face) {
 	const map = lettering[key];

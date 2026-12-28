@@ -41,7 +41,7 @@ export function composeAlpine(width: number, height: number, p: number) {
 		Math.min(width / 2350, height / 1270),
 		landscape
 	);
-	const groundX = width * mix(0.27, 0.364, landscape) - 900 * groundScale;
+	const groundX = width * mix(0.27, 0.391, landscape) - 900 * groundScale;
 	const groundY = height - 1190 * groundScale;
 	// Row 552 is the first opaque hair pixel. Reveal from below the opening.
 	const top = height + 8 - 552 * groundScale;
@@ -65,7 +65,7 @@ export function alpineCamera(width: number, height: number) {
 	const { ground } = composeAlpine(width, height, 1);
 	return {
 		target: [ground.x + 900 * ground.scale, ground.y + 860 * ground.scale],
-		distance: Math.max(width * 1.04, height * 0.78),
-		orbit: [5, 2.5]
+		distance: Math.max(width * 1.5, height * 0.94),
+		orbit: [2.6, 1.45]
 	} as const;
 }

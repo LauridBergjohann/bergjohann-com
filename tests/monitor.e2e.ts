@@ -14,6 +14,11 @@ test('the installed hero keeps its monitor links across orientation changes', as
 	if (!supported) return;
 	const editor = displays.getByRole('link', { name: 'Software' });
 	await expect(editor).toHaveAttribute('href', '/en/software');
+	const canvas = page.locator('.spatial-hero canvas.loaded');
+	await expect.poll(() => canvas.evaluate((el) => (el as HTMLCanvasElement).width)).toBe(2880);
+	await editor.hover();
+	await expect(editor).toHaveCSS('outline-style', 'solid');
+	await expect(editor).toHaveCSS('transform', 'none');
 	await editor.focus();
 	await page.keyboard.press('Tab');
 	await expect(displays.getByRole('link', { name: 'Blog', exact: true })).toBeFocused();

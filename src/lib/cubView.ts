@@ -3,6 +3,7 @@ import {
 	DirectionalLight,
 	Group,
 	HemisphereLight,
+	PCFShadowMap,
 	PerspectiveCamera,
 	Scene,
 	Vector3,
@@ -36,12 +37,32 @@ export function cubView(canvas: HTMLCanvasElement | OffscreenCanvas) {
 	const camera = new PerspectiveCamera();
 	const rig = new Group();
 	const { aircraft, propeller, dispose } = carbonCub();
-	const sun = new DirectionalLight(0xfff1de, 2.45);
-	sun.position.set(-5, 7, 4);
-	const rim = new DirectionalLight(0xc9eaff, 2);
-	rim.position.set(2, 4, -5);
-	rig.add(aircraft, sun, rim);
-	scene.add(rig, new HemisphereLight(0xf6fbff, 0xb9ccea, 1.68));
+	const sun = new DirectionalLight(0xfff4e3, 2.26);
+	sun.position.set(4.5, 8, 3);
+	sun.castShadow = true;
+	Object.assign(sun.shadow.camera, {
+		left: -0.87,
+		right: 0.87,
+		bottom: -0.87,
+		top: 0.87,
+		near: 0.05,
+		far: 3
+	});
+	sun.shadow.camera.updateProjectionMatrix();
+	sun.shadow.mapSize.set(1024, 1024);
+	sun.shadow.normalBias = 0.002;
+	sun.shadow.bias = -0.00025;
+	renderer.shadowMap.enabled = true;
+	renderer.shadowMap.type = PCFShadowMap;
+	renderer.shadowMap.autoUpdate = false;
+	let shadowPose: CubView['neutral'] | undefined;
+	// Cache the shadow in aircraft space. A change of viewing angle
+	// only changes the eye and reuses the same light-space depth map.
+	aircraft.add(sun, sun.target);
+	const rim = new DirectionalLight(0xe0f0ff, 1.65);
+	rim.position.set(-3, 4, -5);
+	rig.add(aircraft, rim);
+	scene.add(rig, new HemisphereLight(0xf6fbff, 0xffead9, 1.36));
 	return {
 		resize(width: number) {
 			renderer.setSize(width, (width * 5) / 8, false);
@@ -78,11 +99,16 @@ export function cubView(canvas: HTMLCanvasElement | OffscreenCanvas) {
 				50
 			);
 			camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+			if (progress < 1 || departing || neutral.some((v, i) => v !== shadowPose?.[i])) {
+				renderer.shadowMap.needsUpdate = true;
+				shadowPose = !departing && progress === 1 ? neutral : undefined;
+			}
 			renderer.render(scene, camera);
 			return `translate(${(u * 50) / half}%,${(-v * 50) / height}%)`;
 		},
 		dispose() {
 			dispose();
+			sun.shadow.dispose();
 			renderer.dispose();
 		}
 	};

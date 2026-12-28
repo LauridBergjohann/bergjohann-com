@@ -20,21 +20,21 @@
 	const windows = [
 		{
 			id: 'page-sections',
-			pose: '0.34 -8 2 2',
+			pose: '-0.045 -8 2 2',
 			icon: Layers,
 			resolution: [400, 480],
 			reveal: '0.60 0.84'
 		},
 		{
 			id: 'spatial-elements',
-			pose: '0.28 -14 -4 2',
+			pose: '-0.065 -14 -4 2',
 			icon: Box,
 			resolution: [400, 250],
 			reveal: '0.79 1'
 		},
 		{
 			id: 'b-different-games',
-			pose: '0.23 -10 4 -2',
+			pose: '-0.028 -10 4 -2',
 			icon: Gamepad,
 			resolution: [400, 250],
 			reveal: '0.69 0.93'
@@ -115,9 +115,9 @@
 		will-change: transform, opacity;
 	}
 	.page-sections {
-		left: calc(62% - 0.048 * var(--cluster));
-		top: 60.5%;
-		width: min(19.5vw, 44cqh);
+		left: calc(62% - 0.052 * var(--cluster));
+		top: 57.5%;
+		width: min(21vw, 46cqh);
 		transform: translate(-50%, -50%) rotateY(-8deg) rotateZ(-2deg);
 		z-index: 4;
 	}
@@ -130,7 +130,7 @@
 	}
 	.b-different-games {
 		left: calc(62% + 0.195 * var(--cluster));
-		top: 75%;
+		top: 71%;
 		width: min(24vw, 48cqh);
 		transform: translate(-50%, -50%) rotateY(-10deg) rotateZ(2deg);
 		z-index: 2;
@@ -144,7 +144,6 @@
 		width: 100%;
 		height: 100%;
 		border-radius: 4cqw;
-		transform-origin: 50% 70%;
 		text-decoration: none;
 	}
 	.framed,
@@ -169,7 +168,6 @@
 			0 2cqw 4cqw -0.8cqw #0d24365c,
 			inset 0 1px #fff3;
 		position: relative;
-		transform-origin: 50% 70%;
 	}
 	.framed::after,
 	.panel::after {
@@ -182,16 +180,6 @@
 		background-position-x: calc(50% + var(--backdrop-x, 0) * 44%);
 	}
 
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		:global(html:not([data-spatial-portal])) a:is(:hover, :focus-visible) {
-			transform: translateY(-1.6cqw) scale(1.035);
-		}
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		:global(html:not([data-spatial-portal])) a {
-			transition: transform 150ms ease-out;
-		}
-	}
 	.page-sections .face {
 		--window-icon: #00836a;
 		background: #faf9f5;
