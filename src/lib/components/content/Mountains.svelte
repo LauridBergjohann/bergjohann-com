@@ -15,11 +15,13 @@
 	let urls = $state<string[]>([]);
 	let group: SVGGElement;
 	let decoded = $state(false);
+	let settled = $state(false);
 	onMount(() => {
 		let sequence = 0;
 		const stop = themePreference.subscribe((mode) => {
 			const generation = ++sequence;
 			decoded = false;
+			settled = false;
 			urls = layerUrls(mode);
 			queueMicrotask(async () => {
 				try {
@@ -35,7 +37,9 @@
 					await Promise.all(images.map(decode));
 					if (generation === sequence) decoded = images.length === 7;
 				} catch {
-					// Navigation remains native when a bitmap could not be decoded.
+					// Keep the poster when a bitmap could not be decoded.
+				} finally {
+					if (generation === sequence) settled = true;
 				}
 			});
 		});
@@ -67,7 +71,7 @@
 		aria-hidden="true"
 		style:visibility={!display && !decoded ? 'hidden' : undefined}
 	>
-		<g bind:this={group} data-portal-decoded={decoded}>
+		<g bind:this={group} data-portal-decoded={decoded} data-portal-ready={settled}>
 			{#each names as name, index (name)}
 				<g data-backdrop-plane={name}>
 					<g class="layer" style:--depth={depth[index] + 'px'}>

@@ -219,9 +219,17 @@ for (const width of [390, 1440]) {
 		);
 		const menu = page.locator('[data-stage-scroll-shell]');
 		const hero = page.locator('[data-spatial-hero]');
+		await page.evaluate(() => document.fonts.ready);
 		const initial = (await hero.boundingBox())!.height;
+		expect(initial).toBeLessThan(844 * 0.9);
+		const title = hero.locator('h1 span').first();
+		const open = (await title.boundingBox())!;
 		await page.evaluate(() => scrollTo(0, 250));
 		await expect.poll(async () => (await hero.boundingBox())!.height).toBeLessThan(initial - 200);
+		const during = (await title.boundingBox())!;
+		expect(during.x).toBeCloseTo(open.x);
+		expect(during.width).toBeCloseTo(open.width);
+		expect(during.y).toBeLessThan(open.y);
 		await page.evaluate(() => scrollTo(0, 1080));
 		await expect(hero).toHaveCSS('height', '0px');
 		await expect(hero.locator('.top')).toHaveCount(0);

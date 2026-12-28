@@ -40,7 +40,7 @@
 		section={{ id: heading.id, title: welcome.headline ?? scene.title, headingLevel: 1 }}
 		{...spatialHeroFrom(scene)}
 		{...{ surfaces }}
-		height={{ viewportFraction: 0.96, maxPx: 1100 }}
+		height={{ viewportFraction: 0.88, maxPx: 1020 }}
 		scrollHeader={{ sticky: false }}
 		contentAlignment="left"
 		contentVerticalAlignment="center"
@@ -205,7 +205,7 @@
 		margin-inline: 0;
 		width: 100%;
 		padding-inline: 3.5vw;
-		min-height: min(50vw, var(--hero-open-height));
+		min-height: min(48vw, var(--hero-open-height));
 		padding-bottom: clamp(74px, 10vw, 190px);
 		color: var(--desk-ink);
 		pointer-events: none;
@@ -283,7 +283,7 @@
 		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
 			padding: calc(var(--ps-nav-height, 64px) + 22px) 5vw 0;
 			justify-content: flex-start;
-			min-height: max(82svh, 101vw, 620px);
+			min-height: max(79svh, 101vw, 604px);
 		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
 			width: min(87vw, max(80vw, 400px));

@@ -50,7 +50,6 @@
 		const url = software;
 		if (
 			!link ||
-			!matchMedia('(orientation: landscape) and (min-width: 720px)').matches ||
 			!window.requestIdleCallback ||
 			matchMedia('(prefers-reduced-motion: reduce)').matches
 		)

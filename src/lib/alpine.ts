@@ -19,12 +19,14 @@ const mix = (a: number, b: number, p: number) => a + (b - a) * p;
 
 export function composeAlpine(width: number, height: number, p: number) {
 	const ratio = width / height;
-	const portrait = ratio < 1.12;
+	// The portal passes through intermediate aspect ratios even on a phone.
+	const t = Math.max(0, Math.min(1, (ratio - 0.82) / 0.6));
+	const landscape = t * t * (3 - 2 * t);
 	// Keep enough opaque artwork beyond both edges for the orbit.
 	const scale = Math.max(width / 2400, height / 1200) * 1.05;
 	const x = Math.max(
 		width - 2350 * scale,
-		Math.min(-50 * scale, width * (portrait ? 0.78 : 0.21) - 505 * scale)
+		Math.min(-50 * scale, width * mix(0.78, 0.21, landscape) - 505 * scale)
 	);
 	const y = Math.max(height - 1175 * scale, Math.min(-25 * scale, height * 0.18 - 207 * scale));
 	const place = (depth: number) => ({
@@ -34,10 +36,12 @@ export function composeAlpine(width: number, height: number, p: number) {
 	});
 	// The seven original layers share the same 2400 × 1200 coordinates.
 	// Keep the lowest opaque row against the frame, including on ultrawide.
-	const groundScale = portrait
-		? Math.min(width / 1230, height / 2000)
-		: Math.min(width / 2350, height / 1270);
-	const groundX = width * (portrait ? 0.27 : 0.364) - 900 * groundScale;
+	const groundScale = mix(
+		Math.min(width / 1230, height / 2000),
+		Math.min(width / 2350, height / 1270),
+		landscape
+	);
+	const groundX = width * mix(0.27, 0.364, landscape) - 900 * groundScale;
 	const groundY = height - 1190 * groundScale;
 	// Row 552 is the first opaque hair pixel. Reveal from below the opening.
 	const top = height + 8 - 552 * groundScale;

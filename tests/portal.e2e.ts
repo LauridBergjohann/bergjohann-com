@@ -44,35 +44,86 @@ test.describe('Software portal', () => {
 		await expect(page).toHaveURL('/en/software/b-different-games');
 	});
 
-	test('the first click starts the 900 ms zoom before routing', async ({ page }) => {
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto('/de');
-		const trigger = page.locator('[data-portal-trigger]');
-		await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
-		await expect(trigger).toBeVisible({ timeout: 45000 });
-		await expect(page.locator('[data-portal-decoded]')).toHaveAttribute(
-			'data-portal-decoded',
-			'true'
-		);
-		await trigger.evaluate((link) => {
-			link.addEventListener(
-				'click',
-				(event) => {
-					const zoom = link
-						.closest('.scene')!
-						.getAnimations()
-						.find((animation) => animation.effect?.getTiming().duration === 900);
-					if (zoom?.startTime != null && Math.abs(Number(zoom.startTime) - event.timeStamp) < 1)
-						document.documentElement.dataset.zoomAtClick = 'true';
-				},
-				{ once: true }
-			);
+	test('a portrait tap flies in both directions and follows device tilt after arrival', async ({
+		browser,
+		baseURL
+	}) => {
+		const page = await browser.newPage({
+			baseURL,
+			viewport: { width: 390, height: 844 },
+			hasTouch: true,
+			isMobile: true
 		});
-		await trigger.click();
-		await expect(page.locator('html')).toHaveAttribute('data-zoom-at-click', 'true');
-		await expect(page).toHaveURL('/de/software');
-		await expect(page.locator('[data-portal-copy]')).toHaveCount(0);
-		await expect(page.locator('[data-portal-item]')).toHaveCount(1);
+		try {
+			await page.goto('/de');
+			await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
+			await page.evaluate(() => {
+				document.documentElement.dataset.portalTest = '';
+				document.documentElement.dataset.portalStep = '0';
+			});
+			const jump = async (step: number, swap = false) => {
+				await page.evaluate(
+					({ step, swap }) => {
+						document.documentElement.dataset.portalStep = String(step);
+						document.documentElement.toggleAttribute('data-portal-swap', swap);
+					},
+					{ step, swap }
+				);
+			};
+			const flight = page.locator('[data-portal-flight]');
+			await page.locator('[data-portal-trigger]').tap();
+			await expect(flight).toHaveAttribute('data-portal-flight', 'forward');
+			await expect(flight).toHaveAttribute('data-elapsed', '0');
+			const cub = page.locator('.aircraft canvas');
+			await expect(cub).toBeVisible();
+			const start = (await cub.boundingBox())!.x;
+			await jump(0.5);
+			await expect(flight).toHaveAttribute('data-elapsed', '450');
+			const midway = (await cub.boundingBox())!.x;
+			expect(midway).toBeLessThan(start);
+			await expect(page.locator('.project.spatial-elements')).toHaveCSS('opacity', '0');
+			await jump(0.78);
+			await expect(flight).toHaveAttribute('data-elapsed', '702');
+			await expect(page.locator('.project.spatial-elements')).toHaveCSS('opacity', '0');
+			const end = (await cub.boundingBox())!.x;
+			expect(end).toBeLessThan(midway);
+			await jump(1, true);
+			await expect(flight).toHaveCount(0);
+			await expect(page.locator('.project.spatial-elements')).toHaveCSS('opacity', '1');
+			expect((await cub.boundingBox())!.x).toBeCloseTo(end);
+			const pixels = () => cub.evaluate((node) => (node as HTMLCanvasElement).toDataURL());
+			const level = await pixels();
+			// Drive the browser's sensor rather than interleaving synthetic events
+			// with its own samples. Allow the post-touch filter to settle first.
+			const sensor = await page.context().newCDPSession(page);
+			const tilt = (gamma: number) =>
+				sensor.send('DeviceOrientation.setDeviceOrientationOverride', {
+					alpha: 0,
+					beta: 40,
+					gamma
+				});
+			await tilt(0);
+			await page.waitForTimeout(1000);
+			for (let i = 0; i < 42; i++) {
+				await tilt(i * 0.5);
+				await page.waitForTimeout(30);
+			}
+			await expect
+				.poll(async () => Math.abs((await cub.boundingBox())!.x - end))
+				.toBeGreaterThan(0.25);
+			expect(await pixels()).not.toBe(level);
+			await sensor.send('DeviceOrientation.clearDeviceOrientationOverride');
+			await jump(0.5);
+			await page.goBack();
+			await expect(flight).toHaveAttribute('data-portal-flight', 'return');
+			await expect(flight).toHaveAttribute('data-elapsed', '450');
+			await jump(1, true);
+			await expect(flight).toHaveCount(0);
+			await expect(page.locator('[data-portal-item]')).toHaveCount(1);
+			await expect(page.locator('.aircraft')).toHaveCount(0);
+		} finally {
+			await page.close();
+		}
 	});
 
 	test('a slow first menu visit still flies, then Back and Forward follow the same path', async ({
@@ -106,10 +157,11 @@ test.describe('Software portal', () => {
 		const menu = page.locator('.site-header a[href="/de/software"]:visible').first();
 		try {
 			await menu.click({ noWaitAfter: true });
-			await expect(page.locator('[data-portal-exit]')).toHaveCSS('opacity', '0');
+			await expect(page.locator('[data-portal-exit]')).toHaveCSS('opacity', '1');
 			// Hold Kit beyond the original 900 ms deadline.
 			await page.waitForTimeout(950);
-			await expect(page.locator('[data-portal-exit]')).toHaveCSS('translate', '22%');
+			await expect(page.locator('[data-portal-exit]')).toHaveCSS('opacity', '1');
+			await expect(page.locator('.spatial-hero .scene')).toHaveCSS('scale', 'none');
 		} finally {
 			release();
 		}
@@ -262,9 +314,9 @@ test.describe('Software portal', () => {
 			}
 			if (elapsed === 750) {
 				stagger = opacity;
-				expect(opacity[0]).toBeGreaterThan(opacity[1]);
-				expect(opacity[1]).toBeGreaterThan(opacity[2]);
-				expect(opacity[2]).toBeGreaterThan(0);
+				expect(opacity[0]).toBeGreaterThan(opacity[2]);
+				expect(opacity[2]).toBeGreaterThan(opacity[1]);
+				expect(opacity[1]).toBeGreaterThan(0);
 			}
 			if (elapsed === 900) expect(opacity).toEqual([1, 1, 1]);
 		}
@@ -280,7 +332,7 @@ test.describe('Software portal', () => {
 		for (const key of ['x', 'y', 'width', 'height'] as const) {
 			expect(Math.abs(final![key] - resting![key])).toBeLessThan(1);
 		}
-		const panels = page.locator('.window-position, [data-portal-reveal]');
+		const panels = page.locator('.window-position, [data-portal-reveal], .aircraft');
 		const positions = () =>
 			panels.evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().x));
 		const background = page.locator('[data-backdrop-plane="distant"] image');
@@ -288,7 +340,7 @@ test.describe('Software portal', () => {
 		const start = (await birka.boundingBox())!;
 		const mountains = (await background.boundingBox())!;
 		const before = await positions();
-		expect(before).toHaveLength(4);
+		expect(before).toHaveLength(5);
 		await page.mouse.move(1410, 490);
 		await expect
 			.poll(async () => (await positions()).every((x, i) => x > before[i] + 1))

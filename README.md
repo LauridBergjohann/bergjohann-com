@@ -75,12 +75,12 @@ as two-line previews. Each accessible link keeps the article title.
 The two windows have separate links. The screen surround, keyboard and
 mouse are scenery. Click the editor, focus it and press Enter, or use
 Software in the main menu. The blog slides away as the zoom begins.
-The camera aims for 900 ms and takes longer when loading or rendering
-is slow. The editor keeps
+The source holds its pose during route preparation. Camera and fades
+then share one 900 ms clock. Slow frames can extend the shot. The editor keeps
 its own size and perspective. The route commits independently, so the
 first scroll, focus change or link activation can take over. Back and
 the home breadcrumb reuse the parked desk. A direct visit to Software
-prepares the scene for the return link. Portrait layouts, reduced motion
+prepares the scene for the return link. Both orientations support the portal. Reduced motion
 and unavailable assets retain normal navigation.
 
 `src/lib/alpine.ts` frames the seven original 2400 × 1200 layers in
@@ -96,16 +96,21 @@ field of view and minimum aspect in `home.ts` determine this crop.
 `AlpinePoster.svelte` matches the landscape crop
 with CSS using the same seven image URLs. `ProjectWindows.svelte`
 uses the same localized links as the project library. Its three backdrop
-surfaces also work without WebGPU. The desktop preloads route data and
+surfaces also work without WebGPU. The monitor preloads route data and
 images on idle. Only the Software page mounts the three project windows.
-They fade in over the last 40% of the camera path, starting 8% of its
-duration apart. They and the editor
-share a moving vanishing point. The camera pivots around Birka and moves
+The Carbon Cub in `src/lib/carbonCub.ts` uses lofted cross sections,
+braced floats and a separate propeller. `cubView.ts` uses the tangent
+of a 3D Bézier curve for the approach and banks through the turn.
+Page Sections and the game window fade in en route. Spatial Elements appears
+behind the aircraft once it arrives. The matching transparent WebP comes
+from the model at rest and covers static and reduced-motion views.
+The windows and aircraft share the backdrop's mouse and tilt input.
+The camera pivots around Birka and moves
 the distant mountains in the opposite direction to the nearby windows.
 The scan sweeps the same light band over the windows and the other linked objects.
 
-The home hero uses `scrollHeader={{ sticky: false }}` to shrink the
-greeting away and keep the main menu pinned. Detail pages keep their title.
+The home hero uses `scrollHeader={{ sticky: false }}` to fade the greeting
+in its original column and keep the main menu pinned. Detail pages keep their title.
 
 Run `npm run build:preview` with the local packages linked, then run
 `npx playwright test tests/portal.e2e.ts tests/monitor.e2e.ts` with
