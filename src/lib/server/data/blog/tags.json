@@ -1,0 +1,26 @@
+{
+	"personal": {
+		"de": "Persönliches",
+		"en": "Personal"
+	},
+	"software": {
+		"de": "Software",
+		"en": "Software"
+	},
+	"ux": {
+		"de": "User Experience",
+		"en": "User Experience"
+	},
+	"ui": {
+		"de": "User Interface",
+		"en": "User Interface"
+	},
+	"3d": {
+		"de": "3D",
+		"en": "3D"
+	},
+	"games": {
+		"de": "Spieleentwicklung",
+		"en": "Game development"
+	}
+}

@@ -1,3 +1,4 @@
+import { validateBlog } from './check-blog.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,6 +53,27 @@ for (const id of order) {
 		`import type { PageDocument } from '../../content-model';\nconst document: PageDocument = ${JSON.stringify(document, null, '\t')};\nexport default document;\n`
 	);
 }
+const blog = resolve(directory, '../blog');
+const posts = readdirSync(blog)
+	.filter((name) => name.endsWith('.json') && name !== 'tags.json')
+	.map((name) => {
+		const doc = JSON.parse(readFileSync(resolve(blog, name), 'utf8'));
+		if (name !== doc.id + '.json') throw new Error(name + ' must match the blog ID');
+		virtual.set(
+			resolve(blog, name + '.ts'),
+			"import type {Post} from '../../content-model';\nconst post:Post=" +
+				JSON.stringify(doc, null, '\t') +
+				';\nexport default post;\n'
+		);
+		return doc;
+	});
+validateBlog(
+	posts,
+	JSON.parse(readFileSync(resolve(blog, 'tags.json'), 'utf8')),
+	order.map((id) => read(id + '.page.json')),
+	root
+);
+console.log('Validated ' + posts.length + ' bilingual blog posts.');
 const options = { ...parsed.options, noEmit: true, incremental: false };
 const host = ts.createCompilerHost(options);
 const originalGetSourceFile = host.getSourceFile.bind(host);

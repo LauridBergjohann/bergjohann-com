@@ -204,7 +204,7 @@ test('content links stay underlined, footer links underline on hover, and main n
 	page
 }) => {
 	await page.goto('/en');
-	const contentLink = page.locator('.ps-hero-section .ps-actions a').nth(1);
+	const contentLink = page.locator('#welcome a').first();
 	await expect(contentLink).toHaveCSS('text-decoration-line', 'underline');
 	await contentLink.hover();
 	await expect(contentLink).toHaveCSS('text-decoration-line', 'underline');
@@ -213,7 +213,8 @@ test('content links stay underlined, footer links underline on hover, and main n
 	await expect(navigationLink).toHaveCSS('text-decoration-line', 'none');
 	await navigationLink.hover();
 	await expect(navigationLink).toHaveCSS('text-decoration-line', 'none');
-	const cta = page.locator('.ps-hero-section .ps-actions a').first();
+	await page.goto('/en/blog/b-different-games-birka-beaver');
+	const cta = page.locator('.ps-actions a.ps-button').first();
 	await page.mouse.move(0, 0);
 	await expect(cta).toHaveCSS('text-decoration-line', 'none');
 	await cta.hover();

@@ -1,3 +1,4 @@
+import { blogSearch } from './blog.js';
 import { modelSummaries } from './data/models.js';
 import { getPages } from './content';
 import { pathFor, type Locale } from '#lib/i18n/locale.js';
@@ -55,13 +56,16 @@ function contentText(value: unknown, field = ''): string {
 export function searchPages(locale: Locale, query: string): SearchResponse {
 	const q = query.trim().slice(0, 200);
 	const normalized = normalize(q);
-	const pages = getPages(locale).filter((page) => page.id !== 'sections');
+	const pages = [
+		...getPages(locale).filter((page) => page.id !== 'sections'),
+		...blogSearch(locale)
+	];
 	const hits = normalized
 		? pages
 				.map((page) => {
 					const title = normalize(page.title);
 					const description = normalize(page.description);
-					const body = normalize(contentText(page.sections));
+					const body = normalize('body' in page ? page.body : contentText(page.sections));
 					const score =
 						title === normalized
 							? 100
@@ -78,13 +82,15 @@ export function searchPages(locale: Locale, query: string): SearchResponse {
 						label: page.title,
 						href: pathFor(locale, page.slug),
 						image:
-							page.sections
-								.map((section) => {
-									if (section.type === 'mediaText' && section.media.kind === 'document')
-										return section.media.document.pages[0]?.src;
-									return 'image' in section ? section.image?.src : undefined;
-								})
-								.find(Boolean) ?? '/branding/logo-light.svg',
+							'image' in page
+								? page.image
+								: (page.sections
+										.map((section) => {
+											if (section.type === 'mediaText' && section.media.kind === 'document')
+												return section.media.document.pages[0]?.src;
+											return 'image' in section ? section.image?.src : undefined;
+										})
+										.find(Boolean) ?? '/branding/logo-light.svg'),
 						score
 					};
 				})

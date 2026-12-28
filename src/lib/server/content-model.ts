@@ -13,7 +13,34 @@ type Translatable<T> = T extends string
 			: T;
 
 /** One self-contained document per page, independent of its storage backend. */
-export type PageDocument = Translatable<Omit<ContentPage, 'locale' | 'slug' | 'slugs' | 'icon'>> & {
+export type PageDocument = Translatable<
+	Omit<
+		ContentPage,
+		'locale' | 'slug' | 'slugs' | 'icon' | 'article' | 'latestPosts' | 'magazine' | 'relatedPosts'
+	>
+> & {
 	icon: string;
 	slugs: Record<Locale, string>;
 };
+
+type Translation = Record<Locale, string>;
+export interface Post {
+	id: string;
+	status: 'draft' | 'published';
+	publishedAt: string;
+	updatedAt?: string;
+	slugs: Translation;
+	title: Translation;
+	description: Translation;
+	tags: string[];
+	projectIds?: string[];
+	image: {
+		src: string;
+		srcDark?: string;
+		width: number;
+		height: number;
+		alt: Translation;
+		objectFit?: 'cover' | 'contain';
+	};
+	sections: PageDocument['sections'];
+}

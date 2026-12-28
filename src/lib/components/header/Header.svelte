@@ -26,7 +26,11 @@
 		messages: Messages;
 		slugs: Record<Locale, string>;
 	} = $props();
-	const menuItems = $derived(resolveNavigation(navigation, { pathname: currentPath }).items);
+	const menuItems = $derived(
+		resolveNavigation(navigation, {
+			pathname: currentPath.replace(/^(\/(?:de|en)\/blog)\/[^/]+$/, '$1')
+		}).items
+	);
 	let navTick = $state(0);
 	let searchPanel = $state<HTMLDivElement>();
 	let searchButton = $state<HTMLElement>();

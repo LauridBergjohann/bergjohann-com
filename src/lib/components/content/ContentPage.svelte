@@ -8,6 +8,7 @@
 	import CareerHero from './CareerHero.svelte';
 	import SoftwareHero from './SoftwareHero.svelte';
 	import IntroHero from './IntroHero.svelte';
+	import Blog from './Blog.svelte';
 	import Features from './Features.svelte';
 	import Timeline from './Timeline.svelte';
 	import VideoChapters from './VideoChapters.svelte';
@@ -32,11 +33,13 @@
 		resolveNavigation(navigation, { pathname: pathFor(page.locale, page.slug) })
 	);
 	const breadcrumbs = $derived(
-		page.slug === ''
-			? []
-			: trail.activeId === page.id
-				? trail.breadcrumbs
-				: [...trail.breadcrumbs, { label: page.title }]
+		page.article
+			? [{ label: 'Blog', href: pathFor(page.locale, 'blog') }, { label: page.title }]
+			: page.slug === ''
+				? []
+				: trail.activeId === page.id
+					? trail.breadcrumbs
+					: [...trail.breadcrumbs, { label: page.title }]
 	);
 </script>
 
@@ -79,6 +82,8 @@
 		breadcrumbHomeHref={pathFor(page.locale, '')}
 		breadcrumbHomeLabel={homeLabel}
 	>
-		{@render sections()}
+		{#if page.article || page.magazine || page.relatedPosts?.length}
+			<Blog content={page}>{@render sections()}</Blog>
+		{:else}{@render sections()}{/if}
 	</Page>
 {/if}

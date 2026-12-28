@@ -5,7 +5,7 @@ import { pageDocuments as sources } from './page-store';
 import { indexPublicationPreviews } from './publication-previews';
 import { pathFor, type Locale } from '#lib/i18n/locale.js';
 
-function localized(value: unknown, locale: Locale, key?: string): unknown {
+export function localized(value: unknown, locale: Locale, key?: string): unknown {
 	if (Array.isArray(value)) return value.map((item) => localized(item, locale));
 	if (value && typeof value === 'object') {
 		const record = value as Record<string, unknown>;

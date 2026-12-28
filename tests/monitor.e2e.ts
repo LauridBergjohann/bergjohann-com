@@ -16,7 +16,7 @@ test('the installed hero keeps its monitor links across orientation changes', as
 	await expect(editor).toHaveAttribute('href', '/en/software');
 	await editor.focus();
 	await page.keyboard.press('Tab');
-	await expect(displays.getByRole('link', { name: 'Blog' })).toBeFocused();
+	await expect(displays.getByRole('link', { name: 'Blog', exact: true })).toBeFocused();
 	await page.keyboard.press('Enter');
 	await expect(page).toHaveURL('/en/blog');
 	await page.evaluate(() => {
@@ -39,7 +39,7 @@ test('the installed hero keeps its monitor links across orientation changes', as
 	await page.setViewportSize({ width: 390, height: 844 });
 	await expect(displays).toHaveCount(2);
 	await expect(editor).toBeInViewport({ ratio: 0.99 });
-	await expect(displays.getByRole('link', { name: 'Blog' })).toBeInViewport();
+	await expect(displays.getByRole('link', { name: 'Blog', exact: true })).toBeInViewport();
 	await expect.poll(async () => (await editor.boundingBox())!.width).toBeGreaterThan(85);
 	await expect(page.locator('#welcome a[href="/en/software"]').first()).toBeVisible();
 });
@@ -96,7 +96,10 @@ test('the poster keeps both native monitor links without WebGPU', async ({ page 
 	await expect(page.locator('.spatial-hero .poster')).toBeVisible();
 	const windows = page.locator('[data-spatial-surface]:visible');
 	await expect(windows).toHaveCount(2);
-	await expect(windows.getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/de/blog');
+	await expect(windows.getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute(
+		'href',
+		'/de/blog'
+	);
 	await expect(page.locator('#welcome a[href="/de/software"]').first()).toBeVisible();
 	await windows.getByRole('link', { name: 'Software' }).click();
 	await expect(page).toHaveURL('/de/software');

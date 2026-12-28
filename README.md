@@ -64,11 +64,24 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 The installed 1.1.0 hero keeps its original wallpaper. The linked hero
 renders the two monitor windows. The page API supplies both the desktop
-and blog index from `src/lib/server/blog.ts`. Published entries take
-precedence over the separate development examples. Production builds omit
-the examples and their routes. With no posts the Blog title still opens
-the existing overview. The monitor rows reuse the article introductions
-as two-line previews. Each accessible link keeps the article title.
+and blog index from `src/lib/server/blog.ts`. The three newest public entries
+supply monitor links and descriptions. With no posts the Blog title still
+opens the overview.
+
+### Publishing a blog post locally
+
+Copy a `blog-*.json` file in `src/lib/server/data/blog/`. Give it a new
+`blog-` ID, two localised `blog/…` slugs, an ISO timestamp with offset,
+and `status: "draft"`. Fill in both translations, image metadata and the
+Page Sections array. Use unique section IDs, narrow text and wider media.
+Choose tag IDs from `tags.json` and optional `projectIds` from the software
+pages. The index, project links, search, RSS and sitemap follow automatically.
+
+Run `npm run check:content`. Open the direct local development URL, for
+example `http://127.0.0.1:5173/de/blog/mein-beitrag?preview=1`. Draft
+preview is unavailable in production. Set `status` to `published` to list
+the post from `publishedAt` onwards. Record significant revisions in
+`updatedAt` without changing the original publication order.
 
 ### Software portal
 

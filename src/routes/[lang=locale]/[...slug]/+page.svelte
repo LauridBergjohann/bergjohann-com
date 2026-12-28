@@ -6,7 +6,24 @@
 	import { pathFor } from '#lib/i18n/locale.js';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
-	const origin = 'https://bergjohann.com';
+	import { blogOrigin as origin, blogAuthor } from '#lib/api/content.js';
+	const article = $derived(data.content?.article);
+	const schema = $derived(
+		article
+			? JSON.stringify({
+					'@context': 'https://schema.org',
+					'@type': 'BlogPosting',
+					headline: article.title,
+					description: article.description,
+					author: { '@type': 'Person', name: blogAuthor },
+					url: origin + data.canonical,
+					image: origin + article.image.src,
+					datePublished: article.publishedAt,
+					dateModified: article.updatedAt,
+					inLanguage: data.locale
+				}).replaceAll('<', '\\u003c')
+			: ''
+	);
 </script>
 
 <svelte:head>
@@ -21,7 +38,25 @@
 	<meta property="og:url" content={origin + data.canonical} />
 	<meta property="og:locale" content={data.locale === 'de' ? 'de_DE' : 'en_GB'} />
 	<meta property="og:locale:alternate" content={data.locale === 'de' ? 'en_GB' : 'de_DE'} />
-	{#if data.search}<meta name="robots" content="noindex, follow" />{/if}
+	{#if data.content?.magazine || article}
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title={blogAuthor + ' · Blog'}
+			href={origin + pathFor(data.locale, 'blog/feed.xml')}
+		/>
+	{/if}
+	{#if article}
+		<meta property="og:type" content="article" />
+		<meta property="og:image" content={origin + article.image.src} />
+		<meta property="og:image:alt" content={article.image.alt} />
+		<meta property="og:image:width" content={String(article.image.width)} />
+		<meta property="og:image:height" content={String(article.image.height)} />
+		<meta property="article:published_time" content={article.publishedAt} />
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON.stringify with all HTML opening delimiters escaped above. -->
+		{@html '<script type="application/ld+json">' + schema + '<' + '/script>'}
+	{/if}
+	{#if data.search || article?.preview}<meta name="robots" content="noindex, follow" />{/if}
 </svelte:head>
 {#if data.content}
 	<ContentPage

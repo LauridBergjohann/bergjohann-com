@@ -146,7 +146,12 @@ for (const slugs of pagePairs) {
 					await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(data.title);
 					const parentSlug = slugs[locale].split('/').slice(0, -1).join('/');
 					if (parentSlug) {
-						await expect(breadcrumb.locator(`a[href="/${locale}/${parentSlug}"]`)).toBeVisible();
+						// SvelteKit may emit a relative URL for the same parent on spatial detail routes.
+						const parent = breadcrumb.locator('li:not(.home) a').last();
+						await expect(parent).toBeVisible();
+						expect(new URL((await parent.getAttribute('href'))!, page.url()).pathname).toBe(
+							pathFor(locale, parentSlug)
+						);
 					}
 				}
 				responses.push(data);

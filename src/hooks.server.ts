@@ -1,3 +1,4 @@
+import { publishedPosts } from '#lib/server/blog.js';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { getMessages } from '#lib/server/data/ui.js';
 import { translatePackageHtml } from '#lib/components/content/package-messages.js';
@@ -41,6 +42,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 		const knownPage = findPageBySlug(replacement ?? slug);
 		const targetSlug =
 			knownPage?.slugs[locale] ??
+			(slug.startsWith('blog/')
+				? publishedPosts().find((p) => Object.values(p.slugs).includes(slug))?.slugs[locale]
+				: undefined) ??
 			(slug === 'search' || slug === 'suche' ? (locale === 'de' ? 'suche' : 'search') : slug);
 		const target = new URL(event.url);
 		target.pathname = pathFor(locale, targetSlug);
