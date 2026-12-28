@@ -177,7 +177,7 @@ test.describe('portrait desk', () => {
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		await expect(page.locator('a[data-hero-link]').nth(4)).toHaveText('Model making');
 		// Tap the transmitter, clear of the Porsche and the framed flying photograph.
-		await page.touchscreen.tap(305, 454);
+		await page.touchscreen.tap(351, 500);
 		await expect(page).toHaveURL('/en/model-making');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		await page.goBack();

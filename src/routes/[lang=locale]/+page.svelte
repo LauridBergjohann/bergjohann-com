@@ -129,13 +129,60 @@
 		);
 	}
 	@media (orientation: portrait), (max-width: 719px) {
-		:global(.spatial-hero:has(.desk-intro) .surfaces) {
-			display: none;
+		:global(.spatial-hero:has(.desk-intro) .scene > *) {
+			--desk-poster-width: min(208.35cqw, 139.594cqh);
+		}
+		/* Match the narrower field of view in the 1020 × 1632 portrait still. */
+		:global(.spatial-hero[data-ready='false']:has(.desk-intro) .surfaces) {
+			width: 1020px;
+			height: 1632px;
+			transform: translate(-50%, -50%) scale(tan(atan2(var(--desk-poster-width), 1020px)));
+			--surface-stroke: calc(3px / tan(atan2(var(--desk-poster-width), 1020px)));
+		}
+		:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-software']) {
+			transform: matrix3d(
+				0.21870161,
+				0.00042455,
+				0,
+				0.0000006284,
+				0.02345797,
+				0.24800817,
+				0,
+				0.000045996,
+				0,
+				0,
+				1,
+				0,
+				371.1346,
+				952.0427,
+				0,
+				1
+			);
+		}
+		:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-blog']) {
+			transform: matrix3d(
+				0.18447956,
+				-0.03879141,
+				0,
+				-0.0000574,
+				0.02348021,
+				0.24844403,
+				0,
+				0.000046,
+				0,
+				0,
+				1,
+				0,
+				498.4188,
+				948.0157,
+				0,
+				1
+			);
 		}
 		:global(.spatial-hero:has(.desk-intro) .poster) {
 			--poster-light: var(--poster-day-tall);
 			--poster-dark: var(--poster-night-tall);
-			background-size: max(100cqw, 62.5cqh, min(146.14cqw, 108cqh)) auto;
+			background-size: var(--desk-poster-width) auto;
 		}
 	}
 	/* The stage portals the hero out of the page grid when it docks. */

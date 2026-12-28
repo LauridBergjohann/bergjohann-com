@@ -47,6 +47,28 @@
 			8px 211px
 		);
 	}
+	@media (orientation: portrait), (max-width: 719px) {
+		.display {
+			inset: 931px auto auto 356px;
+			width: 275px;
+			height: 121px;
+			clip-path: polygon(
+				0 2px,
+				70px 0,
+				137px 1.5px,
+				205px 5px,
+				275px 11px,
+				271px 120px,
+				204px 111px,
+				138px 106px,
+				72px 105px,
+				4px 107px
+			);
+		}
+	}
+	/* While the live display forms the portal it owns the whole picture.
+	   A newly mounted poster must not cover it while the SVG decodes. */
+	:global([data-portal-destination]) .landscape,
 	:global(.spatial-hero[data-ready='true']) .display {
 		display: none;
 	}

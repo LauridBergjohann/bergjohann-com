@@ -124,8 +124,9 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 		portraitCamera: {
 			position: [0.29, 1.17, 2.015],
 			target: [0.076, 0.815, 0],
-			fov: 61,
-			minAspect: 0.739,
+			// The tall desk poster uses the same centred crop on first paint.
+			fov: 49,
+			minAspect: 0.67,
 			parallax: 0.24
 		},
 		placements: [

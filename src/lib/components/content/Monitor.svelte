@@ -4,7 +4,6 @@
 	import { resolve } from '$app/paths';
 	import type { PathnameWithSearchOrHash } from '$app/types';
 	import type { Component } from 'svelte';
-	import { MediaQuery } from 'svelte/reactivity';
 	import WindowBar from './WindowBar.svelte';
 	import Editor from './Editor.svelte';
 	import Mountains from './Mountains.svelte';
@@ -16,7 +15,6 @@
 
 	let { locale, posts }: { locale: Locale; posts: BlogLink[] } = $props();
 	const de = $derived(locale === 'de');
-	const desktop = new MediaQuery('(orientation: landscape) and (min-width: 720px)', true);
 	// Installed 1.1.0 does not render the hero's surfaces snippet.
 	type Display = typeof spatial extends { SpatialSurface: infer T }
 		? T
@@ -57,6 +55,7 @@
 		const url = software;
 		if (
 			!link ||
+			!matchMedia('(orientation: landscape) and (min-width: 720px)').matches ||
 			!window.requestIdleCallback ||
 			matchMedia('(prefers-reduced-motion: reduce)').matches
 		)
@@ -97,13 +96,13 @@
 		placementId: 'office',
 		target: { material: 'Dusk' },
 		resolution: [540, 366],
-		minWidth: 96,
+		minWidth: 60,
 		poster: true,
 		interactive: true
 	} as const;
 </script>
 
-{#if Surface && desktop.current}
+{#if Surface}
 	{#if preparing}
 		<div aria-hidden="true" inert class="prepare" data-portal-prepare>
 			<ProjectWindows {locale} projects={preparing} prepare />
@@ -221,6 +220,17 @@
 		flex: 1;
 		min-height: 0;
 		padding: 3px 14px 8px;
+	}
+	/* Give an empty blog window a full-size tap target. With posts,
+	   each article keeps its own link. */
+	.blog:has(.empty) {
+		position: relative;
+	}
+	.blog:has(.empty) .bar::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
 	}
 	.row,
 	.empty {

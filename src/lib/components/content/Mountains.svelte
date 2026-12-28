@@ -58,7 +58,7 @@
 	surface={display
 		? { placementId: 'office', target: { material: 'Dusk' }, position: [0, 0, 0.0017] }
 		: undefined}
-	segments={16}
+	segments={8}
 >
 	<svg
 		width="2400"

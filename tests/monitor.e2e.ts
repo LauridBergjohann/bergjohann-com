@@ -1,9 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync } from 'node:fs';
 
-test('the installed hero keeps its wallpaper until it supports monitor windows', async ({
-	page
-}) => {
+test('the installed hero keeps its monitor links across orientation changes', async ({ page }) => {
 	test.setTimeout(90000);
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto('/en');
@@ -24,7 +22,10 @@ test('the installed hero keeps its wallpaper until it supports monitor windows',
 	await page.goBack();
 	await expect(editor).toBeVisible({ timeout: 45000 });
 	await page.setViewportSize({ width: 390, height: 844 });
-	await expect(displays).toHaveCount(0);
+	await expect(displays).toHaveCount(2);
+	await expect(editor).toBeInViewport({ ratio: 0.99 });
+	await expect(displays.getByRole('link', { name: 'Blog' })).toBeInViewport();
+	await expect.poll(async () => (await editor.boundingBox())!.width).toBeGreaterThan(85);
 	await expect(page.locator('#welcome a[href="/en/software"]').first()).toBeVisible();
 });
 
@@ -118,42 +119,89 @@ test('native links and themed landscape work with JavaScript disabled', async ({
 	}
 });
 
-test('the narrow desk keeps its text and window positions when WebGPU takes over', async ({
-	browser,
-	baseURL,
-	page
-}) => {
-	test.setTimeout(90000);
-	const viewport = { width: 720, height: 416 };
-	const bounds = (view: Page) =>
-		view
-			.locator('[data-spatial-hero] :is(h1 span, .support p, [data-spatial-surface])')
-			.evaluateAll((nodes) =>
-				nodes.flatMap((node) => {
-					const { x, y, width, height } = node.getBoundingClientRect();
-					return [x, y, width, height];
-				})
-			);
+for (const viewport of [
+	{ width: 720, height: 416 },
+	{ width: 390, height: 844 }
+]) {
+	test(
+		'the narrow desk keeps its text and window positions when WebGPU takes over at ' +
+			viewport.width,
+		async ({ browser, baseURL, page }) => {
+			test.setTimeout(90000);
+			const bounds = (view: Page) =>
+				view
+					.locator('[data-spatial-hero] :is(h1 span, .support p, [data-spatial-surface])')
+					.evaluateAll((nodes) =>
+						nodes.flatMap((node) => {
+							const { x, y, width, height } = node.getBoundingClientRect();
+							return [x, y, width, height];
+						})
+					);
 
-	const poster = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport });
-	try {
-		await poster.goto('/de');
-		await poster.evaluate(() => document.fonts.ready);
-		const before = await bounds(poster);
-		expect(before).toHaveLength(16);
+			const poster = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport });
+			try {
+				await poster.goto('/de');
+				await poster.evaluate(() => document.fonts.ready);
+				const before = await bounds(poster);
+				expect(before).toHaveLength(16);
 
-		await page.setViewportSize(viewport);
-		await page.goto('/de');
-		await expect(page.locator('.spatial-hero canvas.loaded')).toBeVisible({ timeout: 45000 });
-		await page.evaluate(() => document.fonts.ready);
-		const after = await bounds(page);
-		expect(after).toHaveLength(before.length);
-		for (const [i, value] of after.entries()) {
-			expect(Math.abs(value - before[i])).toBeLessThan(1);
+				await page.setViewportSize(viewport);
+				await page.goto('/de');
+				await expect(page.locator('.spatial-hero canvas.loaded')).toBeVisible({ timeout: 45000 });
+				await page.evaluate(() => document.fonts.ready);
+				const after = await bounds(page);
+				expect(after).toHaveLength(before.length);
+				for (const [i, value] of after.entries()) {
+					expect(Math.abs(value - before[i])).toBeLessThan(1);
+				}
+			} finally {
+				await poster.close();
+			}
 		}
-	} finally {
-		await poster.close();
+	);
+}
+
+test('the supporting copy rises with the heading on a phone', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
+	for (const url of ['/de', '/de/software', '/de/ueber-mich/werdegang']) {
+		await page.goto(url);
+		await expect(page.locator('.stage')).toHaveAttribute('data-stage-state', 'fallback');
+		await page.evaluate(() => document.fonts.ready);
+		const hero = page.locator('[data-spatial-hero]');
+		const pos = () =>
+			hero.evaluate((element) =>
+				['h1', '.support'].map(
+					(selector) => element.querySelector(selector)!.getBoundingClientRect().top
+				)
+			);
+		const [title, copy] = await pos();
+		await page.evaluate(() => scrollTo(0, 85));
+		await expect.poll(async () => copy - (await pos())[1]).toBeGreaterThan(5);
+		const [heading, lead] = await pos();
+		expect(heading).toBeLessThan(title);
+		expect(Math.abs(title - heading - (copy - lead))).toBeLessThan(5);
+		await page.evaluate(() => scrollTo(0, 0));
+		await expect.poll(pos).toEqual([title, copy]);
 	}
+});
+
+test('a moving gradient scans each project outline', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.goto('/de/software');
+	await page.locator('.spatial-hero .scan').click();
+	const project = page.locator('[data-spatial-surface]').first();
+	await expect
+		.poll(() => project.evaluate((element) => getComputedStyle(element, '::after').backgroundImage))
+		.toContain('linear-gradient');
+	await expect
+		.poll(() =>
+			project.evaluate((element) =>
+				parseFloat(getComputedStyle(element).getPropertyValue('--scan-phase'))
+			)
+		)
+		.toBeGreaterThan(0.35);
+	await expect(page.locator('[data-surface-scan]')).toHaveCount(0);
 });
 
 test('scan includes the two monitor links and three project windows', async ({ page }) => {

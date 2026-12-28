@@ -87,17 +87,19 @@ the active theme. Only sky, sun or moon, peaks, mist and forest appear
 on the desk. A single foreground group holds Birka and the meadow.
 `Editor.svelte` supplies the shared editor. `WindowBar.svelte` draws the
 same title bar and three logo-coloured circles across the windows.
-The links are already present in the server HTML. On wide screens their
-CSS transforms follow the 2300 × 1000 desk poster until WebGPU projects
-them onto the monitor. `AlpinePoster.svelte` matches the landscape crop
+The links are already present in the server HTML. Their CSS transforms
+follow the 2300 × 1000 desk poster or the closer crop of the 1020 × 1632
+portrait poster until WebGPU projects them onto the monitor. The portrait
+field of view and minimum aspect in `home.ts` determine this crop.
+`AlpinePoster.svelte` matches the landscape crop
 with CSS using the same seven image URLs. `ProjectWindows.svelte`
 uses the same localized links as the project library. Its three backdrop
 surfaces also work without WebGPU. The desktop prepares the route, images
 and inert window artwork on idle. The three windows fade in over the
-last third of the flight, starting 72 ms apart. They and the editor
+last third of the camera path, starting 8% of its duration apart. They and the editor
 share a moving vanishing point. The camera pivots around Birka and moves
 the distant mountains in the opposite direction to the nearby windows.
-The scan outlines interactive windows with the other linked objects.
+The scan sweeps the same light band over the windows and the other linked objects.
 
 Run `npm run build:preview` with the local packages linked, then run
 `npx playwright test tests/portal.e2e.ts tests/monitor.e2e.ts` with

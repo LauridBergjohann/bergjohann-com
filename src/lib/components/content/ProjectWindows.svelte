@@ -19,9 +19,9 @@
 	}: { projects: CardItem[]; locale: Locale; prepare?: boolean } = $props();
 	const de = $derived(locale === 'de');
 	const windows = [
-		{ id: 'page-sections', icon: Layers, resolution: [400, 480] },
-		{ id: 'spatial-elements', icon: Box, resolution: [400, 250] },
-		{ id: 'b-different-games', icon: Gamepad, resolution: [400, 250] }
+		{ id: 'page-sections', icon: Layers, resolution: [400, 480], reveal: '0.66 0.83' },
+		{ id: 'spatial-elements', icon: Box, resolution: [400, 250], reveal: '0.74 0.91' },
+		{ id: 'b-different-games', icon: Gamepad, resolution: [400, 250], reveal: '0.82 0.99' }
 	] as const;
 	const cards = $derived(
 		windows.map((window) => ({
@@ -31,7 +31,7 @@
 	);
 </script>
 
-{#each cards as { id, icon: Icon, resolution, project } (id)}
+{#each cards as { id, icon: Icon, resolution, project, reveal } (id)}
 	{#if project?.href}
 		{#snippet face()}
 			<WindowBar icon={Icon} title={project.title} />
@@ -60,7 +60,7 @@
 				<GamePreview />
 			{/if}
 		{/snippet}
-		<div class={['project', id]} data-portal-reveal={prepare ? undefined : ''}>
+		<div class={['project', id]} data-portal-reveal={prepare ? undefined : reveal}>
 			{#if prepare}
 				<div style:aspect-ratio={resolution.join(' / ')} style:container-type="inline-size">
 					<div class="face">{@render face()}</div>
@@ -84,7 +84,6 @@
 	.project {
 		position: absolute;
 		will-change: transform, opacity;
-		--portal-reveal: clamp(0, (var(--portal-time, 1) - var(--enter)) * 6, 1);
 		translate: calc(var(--backdrop-x, 0) * var(--depth))
 			calc(var(--backdrop-y, 0) * var(--depth) * 0.45);
 		z-index: 2;
@@ -93,7 +92,6 @@
 	}
 	.page-sections {
 		--depth: min(0.62vw, 12px);
-		--enter: 0.66;
 		--turn: -12deg;
 		--tilt: 2.5deg;
 		left: 60%;
@@ -103,7 +101,6 @@
 	}
 	.spatial-elements {
 		--depth: min(0.43vw, 9px);
-		--enter: 0.74;
 		--turn: -16deg;
 		--tilt: -4deg;
 		left: 82.5%;
@@ -112,7 +109,6 @@
 	}
 	.b-different-games {
 		--depth: min(0.52vw, 10px);
-		--enter: 0.82;
 		--turn: -12deg;
 		--tilt: 2.5deg;
 		left: 82.5%;

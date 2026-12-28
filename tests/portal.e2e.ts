@@ -113,6 +113,37 @@ test.describe('Software portal', () => {
 		]);
 	});
 
+	test('the returning editor docks at the projected window without a second poster crop', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1916, height: 908 });
+		await page.goto('/de/software');
+		await expect(page.locator('.stage')).toHaveAttribute('data-stage-state', 'enhanced', {
+			timeout: 45000
+		});
+		await page.waitForLoadState('networkidle');
+		await page.evaluate(() => {
+			document.documentElement.dataset.portalTest = '';
+			document.documentElement.dataset.portalStep = '1';
+		});
+		await page.locator('.breadcrumbs .home a').first().click();
+		const flight = page.locator('[data-portal-flight="return"]');
+		await expect(flight).toHaveAttribute('data-progress', '0.00000');
+		const editor = flight.locator('[data-portal-item]');
+		const dock = page.locator('[data-portal-room] [data-portal-item]');
+		const last = await editor.boundingBox();
+		const target = await dock.boundingBox();
+		for (const axis of ['x', 'y', 'width', 'height'] as const) {
+			expect(Math.abs(last![axis] - target![axis])).toBeLessThan(1);
+		}
+		await page.evaluate(() => (document.documentElement.dataset.portalSwap = ''));
+		await expect(flight).toHaveCount(0);
+		const resting = await page.locator('[data-portal-trigger] [data-portal-item]').boundingBox();
+		for (const axis of ['x', 'y', 'width', 'height'] as const) {
+			expect(Math.abs(last![axis] - resting![axis])).toBeLessThan(1);
+		}
+	});
+
 	test('the same editor crosses the display and docks again on Back', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('/de?stage-test=1');
@@ -146,6 +177,13 @@ test.describe('Software portal', () => {
 		await expect(page.locator('[data-portal-room] canvas')).toHaveCSS('object-fit', 'fill');
 		const target = await page.locator('[data-portal-destination]').boundingBox();
 		const room = page.locator('[data-portal-room]');
+		const windowOpacities = () =>
+			page
+				.locator('[data-portal-reveal]')
+				.evaluateAll((windows) =>
+					windows.map((window) => Number(getComputedStyle(window).opacity))
+				);
+		let stagger: number[] = [];
 		let previousWidth = 0;
 		for (const elapsed of [0, 150, 300, 450, 600, 750, 900]) {
 			await step(elapsed / 900);
@@ -158,17 +196,14 @@ test.describe('Software portal', () => {
 			expect(width).toBeLessThanOrEqual(target!.width + 1);
 			expect((await room.boundingBox())!.height).toBeLessThan(800);
 			previousWidth = width;
-			const opacity = await page
-				.locator('[data-portal-reveal]')
-				.evaluateAll((windows) =>
-					windows.map((window) => Number(getComputedStyle(window).opacity))
-				);
+			const opacity = await windowOpacities();
 			if (elapsed <= 450) expect(opacity).toEqual([0, 0, 0]);
 			if (elapsed === 600) {
 				expect(opacity[0]).toBeGreaterThan(0);
 				expect(opacity.slice(1)).toEqual([0, 0]);
 			}
 			if (elapsed === 750) {
+				stagger = opacity;
 				expect(opacity[0]).toBeGreaterThan(opacity[1]);
 				expect(opacity[1]).toBeGreaterThan(opacity[2]);
 				expect(opacity[2]).toBeGreaterThan(0);
@@ -214,6 +249,9 @@ test.describe('Software portal', () => {
 		await expect(overlay).toHaveAttribute('data-progress', '1.00000');
 		const left = await room.locator('[data-backdrop-strip]').first().boundingBox();
 		expect(Math.abs(left!.x)).toBeLessThan(1);
+		await step(150 / 900);
+		await expect(overlay).toHaveAttribute('data-elapsed', '150');
+		expect(await windowOpacities()).toEqual(stagger);
 		await step(0.7);
 		await expect(overlay).toHaveAttribute('data-elapsed', '630');
 		await page.keyboard.press('PageDown');
