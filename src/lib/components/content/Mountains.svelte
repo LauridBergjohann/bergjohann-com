@@ -101,6 +101,11 @@
 </SpatialBackdrop>
 
 <style>
+	/* The static panorama places the sun (or moon) in a different crop.
+	   Let the display's light recede just before the new sky is revealed. */
+	[data-backdrop-plane='sun'] {
+		opacity: clamp(0, calc(3.2 - var(--spatial-html-progress, 0) * 5.5), 1);
+	}
 	.layer {
 		transform: translate(
 			calc(var(--backdrop-x, 0) * var(--depth)),

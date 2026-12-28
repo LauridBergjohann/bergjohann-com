@@ -5,6 +5,7 @@
 	import { resolve } from '$app/paths';
 	import type { PathnameWithSearchOrHash } from '$app/types';
 	import type { Component } from 'svelte';
+	import { fromAction } from 'svelte/attachments';
 	import WindowBar from './WindowBar.svelte';
 	import Editor from './Editor.svelte';
 	import Mountains from './Mountains.svelte';
@@ -19,6 +20,23 @@
 		? T
 		: Component<Record<string, unknown>>;
 	const Surface: Display | undefined = Reflect.get(spatial, 'SpatialSurface');
+	// Published versions without HTML transitions keep the ordinary link.
+	type Registration = typeof spatial extends { htmlTransition: infer T }
+		? T
+		: (
+				link: HTMLAnchorElement,
+				options: {
+					target: string;
+					backdrop: string;
+					preview: (link: HTMLAnchorElement) => HTMLElement;
+				}
+			) => void;
+	const htmlTransition: Registration = Reflect.get(spatial, 'htmlTransition') ?? (() => {});
+	const openBlog = fromAction(htmlTransition, () => ({
+		target: 'blog-overview',
+		backdrop: 'alpine',
+		preview: (link: HTMLAnchorElement) => link.parentElement!
+	}));
 	// Decode the project previews on idle or explicit intent. These are the same
 	// URLs used by the windows and the first row of the project library.
 	let previews: HTMLImageElement[] | undefined;
@@ -108,7 +126,12 @@
 		resolution={[540, 384]}
 	>
 		<div class="window blog" data-portal-exit="right">
-			<a class="bar" href={resolve(pathFor(locale, 'blog') as PathnameWithSearchOrHash)}>
+			<a
+				class="bar"
+				data-sveltekit-preload-data="hover"
+				{@attach openBlog}
+				href={resolve(pathFor(locale, 'blog') as PathnameWithSearchOrHash)}
+			>
 				<WindowBar icon={NotebookText} title="Blog" />
 			</a>
 			<div class="articles">
