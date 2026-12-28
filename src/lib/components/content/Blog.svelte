@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import type { RichTextContentData } from '@page-sections/core';
 	import type { Snippet } from 'svelte';
 	import Check from '@lucide/svelte/icons/check';
 	import Rss from '@lucide/svelte/icons/rss';
@@ -14,6 +15,7 @@
 		Chip,
 		MediaTextSection,
 		CardGridSection,
+		RichTextContent,
 		Image
 	} from '@page-sections/svelte';
 	import { blogAuthor, type ContentPage, type BlogPreview } from '#lib/api/content.js';
@@ -21,9 +23,13 @@
 	import { pathFor } from '#lib/i18n/locale.js';
 	import Link from '../helper/Link.svelte';
 
-	let { content, children }: { content: ContentPage; children: Snippet } = $props();
+	let {
+		content,
+		children,
+		intro
+	}: { content: ContentPage; intro?: RichTextContentData; children: Snippet } = $props();
 	const background = { color: 'standard', size: 'standard' } as const;
-	const panel = { background, layout: 'wide', style: { width: '73rem' } } as const;
+	const panel = { background, layout: 'wide', style: { width: '100%' } } as const;
 	const locale = $derived(content.locale);
 	const de = $derived(locale === 'de');
 	const index = $derived(pathFor(locale, 'blog'));
@@ -113,16 +119,16 @@
 			section={{
 				id: 'blog-cards',
 				title: related,
-				headline: magazine ? undefined : related,
+				headline: related,
 				layout: 'wide',
-				...(magazine ? panel : {}),
+
 				divider: 'top'
 			}}
 			list={posts.map((post) => ({
 				...post,
 				eyebrow: blogDate(post.publishedAt, locale) + '  ·  ' + readTime(post.minutes, locale)
 			}))}
-			itemSpan={{ m: 4, l: magazine || posts.length === 2 ? 6 : 4 }}
+			itemSpan={{ m: 4, l: posts.length === 2 ? 6 : 4 }}
 			cardTone="muted"
 			cardSize="m"
 			mediaFit="cover"
@@ -146,76 +152,80 @@
 			spacing: 'none'
 		}}
 	/>
-	<Section
-		section={{ ...panel, id: 'blog-filters', title: de ? 'Beiträge filtern' : 'Filter posts' }}
-		inset
-	>
-		<div class="filters">
-			{#each filters as tag (tag.id)}
-				<form method="GET" action={index} data-sveltekit-reset="false">
-					{#if tag.id}
-						{#each tags as option (option.id)}
-							{#if (option.id === tag.id) !== active.includes(option.id)}
-								<input type="hidden" name="tag" value={option.id} />
-							{/if}
-						{/each}
-					{/if}
-					<Chip
-						type="submit"
-						label={tag.label}
-						selected={tag.selected}
-						icon={tag.selected ? check : undefined}
-					/>
-				</form>
-			{/each}
-			<div class="count">
-				<span role="status" aria-atomic="true">{count}</span>
-				{#if filtered}<Link href={index} data-sveltekit-reset="false">
-						<RotateCcw size={16} />{de ? 'Zurücksetzen' : 'Reset'}
-					</Link>{/if}
-				<Link
-					class="rss"
-					aria-label={de ? 'RSS-Feed' : 'RSS feed'}
-					href={index + '/feed.xml'}
-					data-sveltekit-reload
-					type="application/rss+xml"
-				>
-					<Rss size={21} />
-				</Link>
-			</div>
-		</div>
-		{#if !results.length}<p>
-				{de ? 'Noch keine Beiträge veröffentlicht.' : 'No posts published yet.'}
-			</p>{/if}
-	</Section>
-	{#each filtered ? results : results.slice(0, 1) as post, i (post.id)}
-		<MediaTextSection
-			section={{
-				id: post.id,
-				title: post.title,
-				...panel,
-				divider: 'top',
-				spacing: 'tight',
-				mediaWidth: filtered ? 40 : 50,
-				mediaSide: 'left',
-				align: 'center'
-			}}
+	<div class="blog-panel" data-spatial-html-target="blog-overview">
+		<Section
+			section={{ ...panel, id: 'blog-filters', title: de ? 'Beiträge filtern' : 'Filter posts' }}
+			inset
 		>
-			{#snippet media()}
-				<Link href={post.href} class="preview-image" aria-label={post.title}>
-					{@render picture(post, false, i === 0)}
-				</Link>
-			{/snippet}
-			<div class="summary">
-				{@render metadata(post)}
-				<h2><Link href={post.href}>{post.title}</Link></h2>
-				<p>{post.description}</p>
-				{@render topics(post)}
-				<Link href={post.href}>{de ? 'Beitrag lesen' : 'Read post'} <ArrowRight size={19} /></Link>
+			<div class="filters">
+				{#each filters as tag (tag.id)}
+					<form method="GET" action={index} data-sveltekit-reset="false">
+						{#if tag.id}
+							{#each tags as option (option.id)}
+								{#if (option.id === tag.id) !== active.includes(option.id)}
+									<input type="hidden" name="tag" value={option.id} />
+								{/if}
+							{/each}
+						{/if}
+						<Chip
+							type="submit"
+							label={tag.label}
+							selected={tag.selected}
+							icon={tag.selected ? check : undefined}
+						/>
+					</form>
+				{/each}
+				<div class="count">
+					<span role="status" aria-atomic="true">{count}</span>
+					{#if filtered}<Link href={index} data-sveltekit-reset="false">
+							<RotateCcw size={16} />{de ? 'Zurücksetzen' : 'Reset'}
+						</Link>{/if}
+					<Link
+						class="rss"
+						aria-label={de ? 'RSS-Feed' : 'RSS feed'}
+						href={index + '/feed.xml'}
+						data-sveltekit-reload
+						type="application/rss+xml"
+					>
+						<Rss size={21} />
+					</Link>
+				</div>
 			</div>
-		</MediaTextSection>
-	{/each}
-	{#if !filtered}{@render cards(results.slice(1))}{/if}
+			{#if !results.length}<p>
+					{de ? 'Noch keine Beiträge veröffentlicht.' : 'No posts published yet.'}
+				</p>{/if}
+		</Section>
+		{#each results as post, i (post.id)}
+			<MediaTextSection
+				section={{
+					id: post.id,
+					title: post.title,
+					...panel,
+					divider: 'top',
+					spacing: 'tight',
+					mediaWidth: 40,
+					mediaSide: 'left',
+					align: 'center'
+				}}
+			>
+				{#snippet media()}
+					<Link href={post.href} class="preview-image" aria-label={post.title}>
+						{@render picture(post, false, i === 0)}
+					</Link>
+				{/snippet}
+				<div class="summary">
+					{@render metadata(post)}
+					<h2><Link href={post.href}>{post.title}</Link></h2>
+					<p>{post.description}</p>
+					{@render topics(post)}
+					<Link href={post.href}>
+						{de ? 'Beitrag lesen' : 'Read post'}
+						<ArrowRight size={19} />
+					</Link>
+				</div>
+			</MediaTextSection>
+		{/each}
+	</div>
 {:else}
 	{#if article}
 		<Section
@@ -230,6 +240,7 @@
 		>
 			{@render metadata(article, true)}
 			<Heading text={article.title} level={1} size="xl" />
+			{#if intro}<RichTextContent content={intro} />{/if}
 			{@render topics(article)}
 			<div class="cover">{@render picture(article, false, true)}</div>
 		</Section>
@@ -277,47 +288,133 @@
 		font-weight: 600;
 		color: var(--color-link);
 	}
-	/* Limit standalone prose inside the shared section grid. */
-	:global(
-		.site-content-page
-			.sections:has(> #blog-heading)
-			> .ps-section
-			> .ps-section-content
-			> [data-ps-section-group]
-			> .ps-prose
-	) {
-		max-width: var(--ps-narrow-max);
+	.blog-panel {
+		width: min(100%, 73rem);
+		margin-inline: auto;
+		background: var(--ps-section-standard);
+		box-shadow: 0 6px 24px rgb(21 42 39 / 10%);
+		--ps-surface-shadow: none;
 	}
-	.cover {
-		margin-top: 1.5rem;
+	@media (min-width: 90rem) {
+		.blog-panel {
+			border-radius: var(--ps-radius);
+		}
 	}
-	.cover .art {
-		aspect-ratio: 23 / 10;
-		width: 100%;
+	:global(.site-content-page .sections:has(> #blog-heading)) {
+		--article-inset: clamp(1rem, 4vw, 4.75rem);
+		--article-gap: clamp(1.75rem, 4.4vw, 5.25rem);
+		--reading-column: min(40rem, calc((100% - var(--article-gap)) * 0.53));
+		--reading-grid: var(--reading-column) minmax(0, 1fr);
 	}
-	:global(.site-content-page .sections:has(> #blog-heading) > .ps-section:not(#blog-cards)) {
-		--article-body: clamp(1.05rem, 0.98rem + 0.18vw, 1.125rem);
-		--article-leading: 1.7;
+	:global(.site-content-page .sections:has(> #blog-heading) > .ps-section) {
+		scroll-margin-top: 5rem;
 	}
-	:global(
-		.site-content-page
-			.sections:has(> #blog-heading)
-			> .ps-section:not(#blog-cards)
-			:is(.ps-prose, [data-text-variant], .ps-media-text p, .introduction)
-	) {
-		font-size: var(--article-body);
-		line-height: var(--article-leading);
+	:global(.site-content-page .sections:has(> #blog-heading) > .ps-section > .ps-section-content) {
+		padding-inline: var(--article-inset);
+		padding-block: clamp(1rem, 1.65vw, 1.8rem);
 	}
-	:global(.site-content-page .sections:has(> #blog-heading) > .ps-section:not(#blog-cards) h2) {
-		font-size: clamp(1.3rem, 1rem + 0.65vw, 1.6rem);
-		line-height: 1.28;
-		text-wrap: balance;
+	:global(.site-content-page #blog-heading > .ps-section-content) {
+		display: grid;
+		grid-template-columns: var(--reading-grid);
+		column-gap: var(--article-gap);
+		align-items: center;
+		padding-block: clamp(1.75rem, 3vw, 3.3rem);
+		border-bottom: 1px solid var(--ps-border);
 	}
-	:global(#blog-heading h1) {
-		font-size: clamp(1.85rem, 3.2vw, 2.65rem);
-		line-height: 1.14;
+	:global(#blog-heading :is(.meta, .ps-heading, .ps-prose, .topics)) {
+		grid-column: 1;
+	}
+	:global(#blog-heading .meta) {
+		align-self: end;
+	}
+	:global(#blog-heading .topics) {
+		align-self: start;
+	}
+	:global(#blog-heading .ps-prose) {
+		margin-top: 1.3rem;
+	}
+	:global(.site-content-page #blog-heading h1) {
+		font-size: clamp(1.9rem, 2.7vw, 3.15rem);
+		letter-spacing: -0.043em;
+		line-height: 1.09;
 		text-wrap: balance;
 		overflow-wrap: anywhere;
+	}
+	.cover {
+		grid-column: 2;
+		grid-row: 1/5;
+		width: 100%;
+	}
+	.cover .art {
+		aspect-ratio: 1.88;
+		max-height: 21rem;
+		width: 100%;
+	}
+	:global(#blog-heading ~ .ps-section .ps-section-content > [data-ps-section-group] > .ps-prose),
+	:global(#blog-heading ~ .ps-section .section-heading) {
+		max-width: var(--reading-column);
+	}
+	:global(.site-content-page #blog-heading ~ .ps-section .ps-media-text) {
+		grid-template-columns: var(--reading-grid);
+		gap: var(--article-gap);
+	}
+	:global(.site-content-page #blog-heading ~ .ps-section .ps-media-text .medium) {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: center;
+	}
+	:global(.site-content-page #blog-heading ~ .ps-section .ps-media-text .copy) {
+		grid-column: 1;
+		grid-row: 1;
+		align-self: start;
+	}
+	:global(.site-content-page #blog-heading ~ .ps-section .ps-media-text .text) {
+		max-width: none;
+		margin-inline: 0;
+		padding-inline: 0;
+		gap: 1.1rem;
+	}
+	:global(.site-content-page .sections:has(> #blog-heading) > .ps-section:not(#blog-cards) h2) {
+		font-size: clamp(1.4rem, 1.58vw, 1.8rem);
+		letter-spacing: -0.035em;
+		text-wrap: pretty;
+		line-height: 1.22;
+	}
+	:global(
+		.site-content-page
+			.sections:has(> #blog-heading)
+			:is(.ps-prose, .ps-prose p, .ps-prose li, .ps-media-text p, .introduction, .ps-card p)
+	) {
+		font-size: 1rem;
+		line-height: 1.7;
+		text-wrap: pretty;
+		color: color-mix(in srgb, var(--foreground) 52%, var(--muted));
+	}
+	:global(#blog-heading ~ .ps-section .ps-prose p + p) {
+		margin-block-start: 1.07em;
+	}
+	@media (max-width: 61.25rem) {
+		:global(.site-content-page .sections:has(> #blog-heading)) {
+			--article-inset: clamp(1rem, 4vw, 2.25rem);
+			--reading-grid: minmax(0, 1fr);
+			--reading-column: 100%;
+		}
+		.cover {
+			grid-column: 1;
+			grid-row: auto;
+			margin-top: 1.6rem;
+		}
+		.cover .art {
+			max-height: 16rem;
+			aspect-ratio: 2.1;
+		}
+		:global(.site-content-page #blog-heading ~ .ps-section .ps-media-text .medium) {
+			grid-column: 1;
+			grid-row: 2;
+		}
+		:global(.site-content-page #blog-heading > .ps-section-content) {
+			padding-block: 1.45rem;
+		}
 	}
 
 	:global(#blog-cards .ps-card) {
@@ -357,10 +454,8 @@
 		letter-spacing: -0.045em;
 		line-height: 1.1;
 	}
-	:global(.blog-index .ps-section) {
-		--ps-surface-shadow: 0 6px 24px rgb(21 42 39 / 10%);
-	}
-	:global(.blog-index #blog-overview ~ .ps-section > .ps-section-content) {
+
+	:global(.blog-index .blog-panel > .ps-section > .ps-section-content) {
 		padding-inline: clamp(0.75rem, 2.2vw, 2.125rem);
 	}
 	:global(.blog-index .ps-section:has(.ps-media-text) > .ps-section-content) {
@@ -373,9 +468,7 @@
 		margin-inline: 0;
 		padding-inline: 0;
 	}
-	:global(.blog-index #blog-cards > .ps-section-content) {
-		padding-top: 1rem;
-	}
+
 	:global(.blog-index .rss) {
 		justify-content: center;
 		width: 2.5rem;
@@ -385,7 +478,7 @@
 	:global(.blog-index .rss:hover) {
 		background: var(--ps-selection);
 	}
-	:global(#blog-overview ~ .ps-section .preview-image) {
+	:global(.blog-panel > .ps-section .preview-image) {
 		display: block;
 		border-radius: var(--ps-radius);
 	}
@@ -397,7 +490,7 @@
 		letter-spacing: -0.035em;
 		line-height: 1.2;
 		font-weight: 650;
-		font-size: clamp(1.55rem, 2.5vw, 2.125rem);
+		font-size: clamp(1.28rem, 1.85vw, 1.68rem);
 		text-wrap: balance;
 	}
 	.topics :global(a),
@@ -477,7 +570,7 @@
 		margin-top: 1.25rem;
 	}
 	.summary p {
-		font-size: clamp(1rem, 1.15vw, 1.125rem);
+		font-size: 1rem;
 		line-height: 1.55;
 		margin-top: 1rem;
 	}
@@ -515,6 +608,9 @@
 		padding: 4%;
 	}
 	@media (max-width: 46rem) {
+		:global(#blog-heading .meta) {
+			padding-inline-end: 2.5rem;
+		}
 		.count {
 			flex-basis: 100%;
 			justify-content: space-between;

@@ -24,6 +24,10 @@
 		homeLabel: string;
 	} = $props();
 	const first = $derived(page.sections[0]);
+	// Render an untitled opening paragraph alongside the cover, once.
+	const intro = $derived(
+		page.article && first?.type === 'richText' && !first.headline ? first : undefined
+	);
 	const career = $derived(page.id === 'career' && first?.type === 'hero' ? first : null);
 	const software = $derived(page.id === 'projects' && first?.type === 'hero' ? first : null);
 	const projectLibrary = $derived(
@@ -45,7 +49,7 @@
 
 {#snippet sections()}
 	<Sections
-		sections={career || software ? page.sections.slice(1) : page.sections}
+		sections={career || software || intro ? page.sections.slice(1) : page.sections}
 		renderers={{
 			hero: IntroHero,
 			features: Features,
@@ -80,13 +84,15 @@
 			page={{ ...page, breadcrumbs }}
 			id={page.id}
 			lang={page.locale}
+			showContentMenu={!!page.article}
+			contentMenuLabel={page.locale === 'de' ? 'Inhalt' : 'Contents'}
 			class={page.magazine ? 'site-content-page blog-index' : 'site-content-page'}
 			manageDocumentTitle={false}
 			breadcrumbHomeHref={pathFor(page.locale, '')}
 			breadcrumbHomeLabel={homeLabel}
 		>
 			{#if page.article || page.magazine || page.relatedPosts?.length}
-				<Blog content={page}>{@render sections()}</Blog>
+				<Blog content={page} {intro}>{@render sections()}</Blog>
 			{:else}{@render sections()}{/if}
 		</Page>
 	{/key}
