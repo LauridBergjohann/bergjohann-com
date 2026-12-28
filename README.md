@@ -73,7 +73,9 @@ opens the overview.
 Copy a `blog-*.json` file in `src/lib/server/data/blog/`. Give it a new
 `blog-` ID, two localised `blog/…` slugs, an ISO timestamp with offset,
 and `status: "draft"`. Fill in both translations, image metadata and the
-Page Sections array. Use unique section IDs, narrow text and wider media.
+Page Sections array. Use unique section IDs and `layout: "wide"` for both
+text and media. Standalone prose uses the Page Sections reading width and
+aligns with the left edge of the images.
 Choose tag IDs from `tags.json` and optional `projectIds` from the software
 pages. The index, project links, search, RSS and sitemap follow automatically.
 

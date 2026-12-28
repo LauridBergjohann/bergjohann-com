@@ -22,6 +22,7 @@
 	import Link from '../helper/Link.svelte';
 
 	let { content, children }: { content: ContentPage; children: Snippet } = $props();
+	const background = { color: 'standard', size: 'standard' } as const;
 	const locale = $derived(content.locale);
 	const de = $derived(locale === 'de');
 	const index = $derived(pathFor(locale, 'blog'));
@@ -31,7 +32,7 @@
 	const { active, results } = $derived(
 		filteredPosts(magazine?.posts ?? [], tags, page.url.searchParams.getAll('tag'))
 	);
-	const listing = $derived(active.length > 0);
+	const filtered = $derived(active.length > 0);
 	const count = $derived(
 		results.length +
 			' ' +
@@ -51,7 +52,7 @@
 	const filters = $derived(
 		[{ id: '', label: all }, ...tags].map((t) => ({
 			...t,
-			selected: t.id ? active.includes(t.id) : !listing
+			selected: t.id ? active.includes(t.id) : !filtered
 		}))
 	);
 	const copy = $derived(de ? 'Link kopieren' : 'Copy link');
@@ -105,13 +106,13 @@
 		<Image image={post.image} {eager} />
 	</div>
 {/snippet}
-{#snippet cards(posts: BlogPreview[], headline?: string)}
+{#snippet cards(posts: BlogPreview[])}
 	{#if posts.length}
 		<CardGridSection
 			section={{
 				id: 'blog-cards',
-				title: headline ?? related,
-				headline,
+				title: related,
+				headline: related,
 				layout: 'wide',
 				divider: 'top'
 			}}
@@ -133,7 +134,7 @@
 {/snippet}
 
 {#if magazine}
-	<Section section={content.sections[0]} renderHeader={false} inset>
+	<Section section={{ ...content.sections[0], background }} renderHeader={false} inset>
 		<div class="intro">
 			<Heading text={content.title} level={1} size="xl" introduction={content.description} />
 			<Link href={index + '/feed.xml'} data-sveltekit-reload type="application/rss+xml">
@@ -160,7 +161,7 @@
 			{/each}
 			<div class="count">
 				<span role="status" aria-atomic="true">{count}</span>
-				{#if listing}<Link href={index} data-sveltekit-reset="false">
+				{#if filtered}<Link href={index} data-sveltekit-reset="false">
 						<RotateCcw size={16} />{de ? 'Zurücksetzen' : 'Reset'}
 					</Link>{/if}
 			</div>
@@ -169,33 +170,43 @@
 				{de ? 'Noch keine Beiträge veröffentlicht.' : 'No posts published yet.'}
 			</p>{/if}
 	</Section>
-	{#each listing ? results : results.slice(0, 1) as post, i (post.id)}
+	{#each results as post, i (post.id)}
 		<MediaTextSection
 			section={{
 				id: post.id,
 				title: post.title,
 				layout: 'wide',
+				background,
 				divider: 'top',
-				mediaWidth: listing ? 40 : 50,
+				mediaWidth: 40,
 				mediaSide: 'left',
 				align: 'center'
 			}}
 		>
-			{#snippet media()}{@render picture(post, false, i === 0)}{/snippet}
+			{#snippet media()}
+				<Link href={post.href} class="preview-image" aria-label={post.title}>
+					{@render picture(post, false, i === 0)}
+				</Link>
+			{/snippet}
 			<div class="summary">
 				{@render metadata(post)}
-				<Heading text={post.title} level={2} size={listing ? 'm' : 'l'} />
+				<h2><Link href={post.href}>{post.title}</Link></h2>
 				<p>{post.description}</p>
 				{@render topics(post)}
 				<Link href={post.href}>{de ? 'Beitrag lesen' : 'Read post'} <ArrowRight size={19} /></Link>
 			</div>
 		</MediaTextSection>
 	{/each}
-	{#if !listing}{@render cards(results.slice(1))}{/if}
 {:else}
 	{#if article}
 		<Section
-			section={{ id: 'blog-heading', title: article.title, layout: 'narrow', spacing: 'tight' }}
+			section={{
+				id: 'blog-heading',
+				title: article.title,
+				layout: 'wide',
+				background,
+				spacing: 'tight'
+			}}
 			inset
 		>
 			{@render metadata(article, true)}
@@ -210,7 +221,8 @@
 			section={{
 				id: 'blog-links',
 				title: copy,
-				layout: 'narrow',
+				background,
+				layout: 'wide',
 				divider: 'top',
 				spacing: 'tight'
 			}}
@@ -233,7 +245,7 @@
 			</div>
 		</Section>
 	{/if}
-	{@render cards(content.relatedPosts ?? [], related)}
+	{@render cards(content.relatedPosts ?? [])}
 {/if}
 
 <style>
@@ -246,18 +258,22 @@
 		font-weight: 600;
 		color: var(--color-link);
 	}
-	:global(.site-content-page .sections:has(> #blog-heading) > .ps-section) {
-		--ps-surface-shadow: none;
-		--ps-panel-border: transparent;
-	}
-	:global(#blog-heading) {
-		padding-block: 0.6rem 0;
+	/* Limit standalone prose inside the shared section grid. */
+	:global(
+		.site-content-page
+			.sections:has(> #blog-heading)
+			> .ps-section
+			> .ps-section-content
+			> [data-ps-section-group]
+			> .ps-prose
+	) {
+		max-width: var(--ps-narrow-max);
 	}
 	.cover {
 		margin-top: 1.5rem;
 	}
 	.cover .art {
-		max-height: 19rem;
+		aspect-ratio: 23 / 10;
 		width: 100%;
 	}
 	:global(.site-content-page .sections:has(> #blog-heading) > .ps-section:not(#blog-cards)) {
@@ -278,9 +294,6 @@
 		line-height: 1.28;
 		text-wrap: balance;
 	}
-	:global(#blog-links) {
-		padding-block: 1rem;
-	}
 	:global(#blog-heading h1) {
 		font-size: clamp(1.85rem, 3.2vw, 2.65rem);
 		line-height: 1.14;
@@ -288,14 +301,6 @@
 		overflow-wrap: anywhere;
 	}
 
-	:global(.site-content-page .sections:has(> #blog-overview)),
-	:global(.site-content-page .sections:has(> #blog-heading)) {
-		margin: 0.75rem auto;
-		width: min(94%, 70rem);
-		background: var(--ps-section-standard);
-		border-radius: var(--ps-radius);
-		padding: clamp(0.6rem, 1.2vw, 1.4rem) min(1.7vw, 1.6rem);
-	}
 	:global(#blog-cards .ps-card) {
 		--ps-card-text-inset-block: clamp(1rem, 1.75vw, 1.8rem);
 		--ps-card-text-inset-inline: var(--ps-card-text-inset-block);
@@ -320,20 +325,23 @@
 	.intro :global(.introduction) {
 		font-size: clamp(1.05rem, 1.25vw, 1.125rem);
 	}
-	.summary :global(.headline) {
+	:global(#blog-overview ~ .ps-section .preview-image) {
+		display: block;
+		border-radius: var(--ps-radius);
+	}
+	.summary h2 :global(a) {
+		color: var(--ps-ink);
+		text-decoration: none;
+	}
+	.summary h2 {
+		line-height: 1.25;
+		font-weight: 650;
 		font-size: clamp(1.55rem, 2.35vw, 2rem);
 		text-wrap: balance;
 	}
 	.topics :global(a),
 	:is(.intro, .count, .summary) > :global(a) {
 		text-decoration: none;
-	}
-	@media (max-width: 46rem) {
-		:global(.site-content-page .sections:has(> #blog-overview)),
-		:global(.site-content-page .sections:has(> #blog-heading)) {
-			width: calc(100% - 1rem);
-			padding: 0.5rem 0.125rem;
-		}
 	}
 	.intro,
 	.filters,
@@ -343,7 +351,7 @@
 	.meta > *,
 	.actions,
 	button,
-	:is(.intro, .count, .actions, .summary) :global(a) {
+	:is(.intro, .count, .actions, .summary) > :global(a) {
 		display: flex;
 		align-items: center;
 		gap: 0.45rem;

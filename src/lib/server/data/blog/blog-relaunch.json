@@ -34,7 +34,7 @@
 				"de": "Einleitung",
 				"en": "Introduction"
 			},
-			"layout": "narrow",
+			"layout": "wide",
 			"spacing": "tight",
 			"background": {
 				"color": "standard",
@@ -64,7 +64,7 @@
 			},
 			"headingLevel": 2,
 			"headingSize": "m",
-			"layout": "narrow",
+			"layout": "wide",
 			"spacing": "normal",
 			"background": {
 				"color": "standard",
@@ -157,7 +157,7 @@
 			},
 			"headingLevel": 2,
 			"headingSize": "m",
-			"layout": "narrow",
+			"layout": "wide",
 			"spacing": "normal",
 			"background": {
 				"color": "standard",
@@ -186,7 +186,7 @@
 			},
 			"headingLevel": 2,
 			"headingSize": "m",
-			"layout": "narrow",
+			"layout": "wide",
 			"spacing": "normal",
 			"background": {
 				"color": "standard",
