@@ -78,7 +78,7 @@ function geometry(triangles, mapped = false) {
 	return mergeVertices(result, 1e-5);
 }
 const gold = '#ffd21d',
-	deep = '#008f72',
+	deep = '#007961',
 	rubber = '#222127',
 	green = '#006448';
 const webMap = (suffix, size, quality) =>
@@ -198,9 +198,10 @@ add(mergeVertices(patch), deep, 'inlay');
 
 // Exclude the old PS glyph islands (9,17,18) and mute switch (26).
 const keys = (ids, color, material) => add(geometry(ids.flatMap((i) => parts[i])), color, material);
-keys([2, 3, 7, 10], rubber, 'rubber');
+keys([2, 3], deep, 'sticks');
+keys([7, 10], rubber, 'rubber');
 keys([5, 6, 15, 16, 23, 35, 36, 37], '#162724', 'rubber');
-keys([4], '#007b60', 'inlay');
+keys([4], deep, 'inlay');
 keys([8], '#00d7b6', 'edge');
 keys([11, 12, 13, 14, 24, 25, 27, 28, 29, 30], '#d6dde1', 'keys');
 keys([19, 20, 21, 22], '#f0f3f5', 'keys');
@@ -336,9 +337,10 @@ await save('gamepad', new URL('../../static/assets/home/', import.meta.url), {
 		rim: [0.36, 0.18],
 		keys: [0.08, 0.23],
 		badge: [0.09, 0.32],
+		sticks: [0, 0.72],
 		rubber: [0, 0.83]
 	},
-	cull: ['shell', 'inlay', 'edge', 'keys', 'badge', 'rubber', 'ink'],
+	cull: ['shell', 'inlay', 'edge', 'keys', 'badge', 'sticks', 'rubber', 'ink'],
 	async bake(doc) {
 		const primitives = doc.getRoot().listMeshes()[0].listPrimitives();
 		const part = primitives.find((p) => p.getMaterial().getName() === 'shell');
@@ -351,7 +353,7 @@ await save('gamepad', new URL('../../static/assets/home/', import.meta.url), {
 		part.getMaterial().setNormalTexture(normal).setNormalScale(0.48);
 		for (const mat of doc.getRoot().listMaterials()) {
 			// A little bounced colour keeps the recessed green panel visible at night.
-			if (mat.getName() === 'inlay') mat.setEmissiveFactor([0, 0.05, 0.028]);
+			if (['inlay', 'sticks'].includes(mat.getName())) mat.setEmissiveFactor([0, 0.032, 0.019]);
 			if (mat.getName() === 'edge') mat.setEmissiveFactor([0, 0.33, 0.23]);
 			if (mat.getName() === 'badge') mat.setEmissiveFactor([0.24, 0.14, 0]);
 		}

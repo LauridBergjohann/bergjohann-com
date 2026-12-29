@@ -26,7 +26,7 @@ function triangle(width, mask, xy, i, j, k) {
 		if (end >= start) mask.fill(1, row * width + start, row * width + end + 1);
 	}
 }
-export async function bake(doc, width, id, size, yaw, dx, dz) {
+export async function bake(doc, width, id, size, yaw, dx, dz, lighting = 'day') {
 	const triangles = [],
 		points = [];
 	let floor = Infinity;
@@ -65,9 +65,10 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 		sum = new Uint16Array(width * width);
 	const cos = Math.cos(yaw),
 		sin = Math.sin(yaw);
-	// Use one diffuse contact pass under the desk props in both themes.
-	// The lamp on the mat and the separate shelves keep their local lighting.
-	const contact = ['office', 'porsche', 'bricks', 'ix', 'joker'].includes(id);
+	// Soft skylight reaches under the chassis from all sides. At night the
+	// desk light and the shelf lamp also cast a directional shadow.
+	const vehicle = id === 'california' || id === 'porsche';
+	const contact = vehicle ? lighting === 'day' : ['office', 'bricks', 'ix', 'joker'].includes(id);
 	const pad = id === 'felt';
 	// Sample the contact footprint separately from light blocked by the body.
 	// Heights are in each asset's native units, before the 1:24 placement.
@@ -80,6 +81,7 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 		}
 	}
 	const [lampX, lampZ, lampWeight] = {
+		porsche: [-1.29, 0.87, 4],
 		transmitter: [-1.4, -0.09, 2],
 		california: [1.33, 0.06, 2],
 		gamepad: [-1.32, 1.09, 2],
@@ -88,7 +90,7 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 	for (let sample = 0; sample < samples; sample++) {
 		const a = sample * 2.39996323,
 			u = (sample + 0.5) / samples;
-		const lamp = sample % 10 < lampWeight,
+		const lamp = !contact && sample % 10 < lampWeight,
 			window = !contact && sample % 10 >= (pad ? 9 : 7);
 		const radius = lamp
 			? 0.36 * Math.sqrt(u)
@@ -105,7 +107,7 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 			// The dark contact core follows the footprint. Let only the direct
 			// light cast the long shadow of the arched palm rest on the felt.
 			const height = contact
-				? Math.min(y, size * 0.028)
+				? Math.min(y, size * (vehicle ? 0.064 : 0.028))
 				: pad && !lamp && !window
 					? Math.min(y, 0.0035)
 					: y;
@@ -121,7 +123,13 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 				(0.5 + (points[i + 2] + height * (rayX * sin + rayZ * cos) - dx * sin - dz * cos) / size);
 		}
 		mask.fill(0);
-		const faces = feet.length && !lamp && !window && sample % 10 >= 3 ? feet : triangles;
+		// Sample the body often enough to leave a soft pool between the tyres.
+		// The separate wheel pass anchors the tread at the exact contact points.
+		const treadOnly =
+			contact && vehicle
+				? sample % 10 >= (id === 'porsche' ? 8 : 7)
+				: !lamp && !window && sample % 10 >= 3;
+		const faces = feet.length && treadOnly ? feet : triangles;
 		for (let i = 0; i < faces.length; i += 3)
 			triangle(width, mask, xy, faces[i], faces[i + 1], faces[i + 2]);
 		for (let i = 0; i < mask.length; i++) sum[i] += mask[i];
@@ -139,7 +147,7 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 			ix: 0.002,
 			transmitter: 0.012,
 			california: 0.015,
-			porsche: 0.011
+			porsche: contact ? 0.023 : 0.011
 		}[id] ?? 0.026;
 	const diffuse = await sharp(coverage, { raw })
 		.blur(width * softness)
@@ -154,11 +162,14 @@ export async function bake(doc, width, id, size, yaw, dx, dz) {
 			// Keep the cast shadow lighter than the contact edge on fabric.
 			const light = pad
 				? (1 - 0.84 * (coverage[n] / 255) ** 1.5) * (1 - (0.2 * diffuse[n]) / 255)
-				: id === 'porsche'
-					? (1 - 0.92 * (coverage[n] / 255) ** 1.5) * (1 - (0.44 * diffuse[n]) / 255)
-					: clearance || id === 'ix' || id === 'joker'
-						? (1 - 0.89 * (coverage[n] / 255) ** 1.18) * (1 - (0.35 * diffuse[n]) / 255)
-						: (1 - (0.95 * coverage[n]) / 255) ** 1.45 * (1 - (0.65 * diffuse[n]) / 255);
+				: vehicle && contact
+					? (1 - 0.92 * (coverage[n] / 255) ** (id === 'porsche' ? 1.02 : 1.32)) *
+						(1 - (0.6 * diffuse[n]) / 255)
+					: id === 'porsche'
+						? (1 - 0.95 * (coverage[n] / 255) ** 0.86) * (1 - (0.65 * diffuse[n]) / 255)
+						: clearance || id === 'ix' || id === 'joker'
+							? (1 - 0.89 * (coverage[n] / 255) ** 1.18) * (1 - (0.35 * diffuse[n]) / 255)
+							: (1 - (0.95 * coverage[n]) / 255) ** 1.45 * (1 - (0.65 * diffuse[n]) / 255);
 			bytes[4 * n + 3] = Math.round(255 * fade * (1 - light));
 		}
 	console.log(id, triangles.length / 3);

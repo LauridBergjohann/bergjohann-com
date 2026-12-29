@@ -1,7 +1,7 @@
 import type { SpatialScene } from '@spatial-elements/sveltekit';
 import type { ContentPage } from './api/content.js';
 import { pathFor } from './i18n/locale.js';
-import { deskResource, deskShadowAtlas, deskShadowTile } from './spatialResources.js';
+import { deskResource, deskShadowTile } from './spatialResources.js';
 
 // Use a common world unit for the desk and lobby during the flight.
 // Scaling the full destination, including both eyes and targets, keeps its
@@ -64,7 +64,7 @@ export function careerScene(page: ContentPage): SpatialScene {
 			surface: {
 				size: [0.4, 0.26],
 				position: point(-3.06, -0.01, 0),
-				shadowAtlas: deskShadowAtlas
+				shadowAtlas: { texture: '/assets/home/podium-shadow.webp', columns: 1 }
 			},
 			objects: [
 				{ resource: deskResource('atrium'), scale, castShadow: false, receiveShadow: false }
@@ -91,7 +91,7 @@ export function careerScene(page: ContentPage): SpatialScene {
 				rotation: [0, 0.912, 0],
 				scale: 1.09 * scale,
 				restOnSurface: true,
-				shadowTile: deskShadowTile('porsche'),
+				shadowTile: { ...deskShadowTile('porsche')!, index: 0 },
 				object: {
 					id: 'porsche',
 					title: 'Vaillant Porsche 911 Turbo',

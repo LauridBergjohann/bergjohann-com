@@ -18,7 +18,8 @@ export const californiaBounds = generated.workshop.california.bounds as {
 // between the desk and its destination.
 export const deskShadowAtlas = {
 	texture: '/assets/home/shadows.webp',
-	columns: Object.keys(shadows).length
+	columns: Object.keys(shadows).length,
+	themeRows: true
 };
 
 export function deskShadowTile(id: string) {
