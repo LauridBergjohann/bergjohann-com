@@ -36,7 +36,7 @@ async function home(page: Page, locale = 'de') {
 test.describe('HTML transition from the desk', () => {
 	test.setTimeout(110000);
 
-	test('keyboard and Back crossfade the full blog window even after scrolling, header links stay native', async ({
+	test('keyboard and Back crossfade the full blog window even after scrolling, header reuses the panel', async ({
 		page
 	}) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
@@ -79,9 +79,54 @@ test.describe('HTML transition from the desk', () => {
 		await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
 		await page.locator('.site-header a[href="/de/blog"]:visible').first().click();
 		await expect(page.locator(target)).toBeVisible();
-		await expect(page.locator('html')).toHaveAttribute('data-flights', '2');
+		await expect(page.locator('html')).toHaveAttribute('data-flights', '3');
+		await expect(page.locator(flight)).toHaveCount(0);
 	});
 
+	for (const [locale, query] of [
+		['de', ''],
+		['en', '?tag=ux&tag=ui']
+	] as const) {
+		test(
+			'the intro opens the monitor panel and keeps the requested Blog URL in ' + locale,
+			async ({ page }) => {
+				await home(page, locale);
+				const path = '/' + locale + '/blog' + query;
+				await page.evaluate(() =>
+					Object.assign(document.documentElement.dataset, { portalTest: '', portalStep: '0.7' })
+				);
+				await page.locator('#welcome a[href="' + path + '"]').press('Enter');
+				const panel = page.locator(flight);
+				await expect(panel).toHaveAttribute('data-elapsed', '630');
+				await expect(page).toHaveURL(path);
+				await expect(panel.locator('.window.blog')).toBeVisible();
+				await page.evaluate(() =>
+					Object.assign(document.documentElement.dataset, { portalStep: '1', portalSwap: '' })
+				);
+				await expect(panel).toHaveCount(0);
+				if (query)
+					await expect(page.locator('#blog-filters button[aria-pressed=true]')).toHaveCount(2);
+				await page.evaluate(() => {
+					delete document.documentElement.dataset.portalSwap;
+					document.documentElement.dataset.portalStep = '0.5';
+				});
+				await page.goBack();
+				await expect(panel).toHaveAttribute('data-html-return', '');
+				await expect(panel).toHaveAttribute('data-elapsed', '450', { timeout: 45000 });
+				await page.evaluate(() =>
+					Object.assign(document.documentElement.dataset, { portalStep: '1', portalSwap: '' })
+				);
+				await expect(panel).toHaveCount(0);
+				await page.evaluate(() => {
+					delete document.documentElement.dataset.portalSwap;
+					document.documentElement.dataset.portalStep = '0.6';
+				});
+				await page.goForward();
+				await expect(panel).toHaveAttribute('data-elapsed', '540');
+				await expect(page).toHaveURL(path);
+			}
+		);
+	}
 	test('the entire blog panel returns to the desk in the reverse fade interval', async ({
 		page
 	}) => {
@@ -300,8 +345,18 @@ test.describe('HTML transition from the desk', () => {
 				});
 				await expect(overlay).toHaveCount(0);
 			};
+			const destination = page.locator('#hobbies-' + id + ' img[src="' + url + '"]');
+			// Simulate a font or image above the anchor changing the final layout.
+			if (id === 'sailing')
+				await destination.evaluate((node) => (node.closest('section')!.style.paddingTop = '21px'));
+			await page.evaluate(() => (document.documentElement.dataset.portalStep = '1'));
+			await expect(overlay).toHaveAttribute('data-elapsed', '620');
+			const lastFrame = (await overlay.locator('[data-spatial-shared-image]').boundingBox())!;
 			await finish();
 			await expect(page).toHaveURL('/de/ueber-mich/hobbies#hobbies-' + id);
+			const final = (await destination.boundingBox())!;
+			for (const key of ['x', 'y', 'width', 'height'] as const)
+				expect(Math.abs(lastFrame[key] - final[key])).toBeLessThan(1);
 			await expect(
 				page.locator(`[data-spatial-media-id="${id}-photo"] #hobbies-${id} img[src="${url}"]`)
 			).toBeInViewport();

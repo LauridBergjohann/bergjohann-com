@@ -125,12 +125,13 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 			orbit: { yaw: 15, pitch: 10, maxZoom: 3, pan: 0.15 }
 		},
 		portraitCamera: {
-			position: [0.29, 1.17, 2.015],
-			target: [0.076, 0.815, 0],
+			position: [0.174, 1.13, 2.015],
+			target: [-0.024, 0.69, 0],
 			// The tall desk poster uses the same centred crop on first paint.
 			fov: 49,
 			minAspect: 0.67,
-			parallax: 0.24
+			parallax: 0.24,
+			sensorParallax: 0.55
 		},
 		placements: [
 			photo('sailing', de ? 'Segeln' : 'Sailing', -0.348),
@@ -168,12 +169,13 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 				position: [-0.552, 0, 0.173],
 				rotation: [0, 1.01, 0],
 				scale: 0.056,
-				portrait: { position: [-0.544, 0, 0.198], scale: 0.059 }
+				portrait: { position: [-0.526, 0, 0.128], scale: 0.059 }
 			}),
 			item('joker', de ? 'Werkstatt' : 'Workshop', workshop, {
 				position: [0.542, 0, 0.265],
 				rotation: [0, 0.13, 0],
-				scale: 1.64
+				scale: 1.64,
+				portrait: { position: [0.524, 0, 0.231] }
 			}),
 			item('bricks', 'Brick Design', de ? 'modellbau/brick-design' : 'model-making/brick-design', {
 				position: [0.387, 0, 0.01],

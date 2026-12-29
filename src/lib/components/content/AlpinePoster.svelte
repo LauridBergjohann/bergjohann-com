@@ -50,20 +50,28 @@
 	}
 	@media (orientation: portrait), (max-width: 719px) {
 		.display {
-			inset: 931px auto auto 356px;
-			width: 275px;
-			height: 121px;
+			inset: 886px auto auto 389px;
+			width: 277px;
+			height: 119px;
 			clip-path: polygon(
-				0 2px,
-				70px 0,
-				137px 1.5px,
-				205px 5px,
-				275px 11px,
-				271px 120px,
-				204px 111px,
-				138px 106px,
-				72px 105px,
-				4px 107px
+				0.1px 2.5px,
+				35.1px 1.4px,
+				69.4px 0.9px,
+				103.4px 1px,
+				137.2px 1.7px,
+				171.1px 3px,
+				205.5px 5px,
+				240.4px 7.5px,
+				276.3px 10.7px,
+				271.7px 119px,
+				237px 114.5px,
+				203px 110.9px,
+				169.7px 108.3px,
+				136.8px 106.4px,
+				103.9px 105.5px,
+				70.9px 105.4px,
+				37.6px 106px,
+				3.7px 107.5px
 			);
 		}
 	}

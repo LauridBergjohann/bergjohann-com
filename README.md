@@ -106,12 +106,15 @@ the pinned release. Change them in the framework and its regression tests togeth
    return layers to `returnToSpatial` once before the ordinary header fade.
    Keep the content, panorama and footer markers intact. Avoid a second clock
    or a separate history handler. Route preparation can extend wall time.
-3. Register the whole Blog window and keep the overview panel opaque. Only
-   its title bar starts the flight. Preserve native article and filter links.
+3. Register the whole Blog window and keep the overview panel opaque. Use
+   `matchLinks: 'pathname'` for the title bar, navigation and introduction
+   links to the same localized index. Preserve filter parameters and native
+   article links. Check keyboard, touch and history in each direction.
 4. Add a print to `src/lib/deskPrints.ts` with a placement ID, a unique
    `mediaId` and its target hero section ID. The destination wrapper exposes
-   the same media ID. Keep it stable when replacing the image or changing
-   the localized URL. The most visible print wins on return.
+   the same media ID. Check the last frame against the actual image after
+   the stage releases the anchor, including with smooth scrolling. Keep it
+   stable when replacing the image or changing the localized URL. The most visible print wins on return.
 5. Use `SpatialBackdrop.prepare` with `decodeBackdropImages` for theme changes.
    Subscribe to typed `onSpatialPortal` events and dispose listeners on
    cancellation. The Cub's local pose follows the progress it receives.
@@ -119,6 +122,12 @@ the pinned release. Change them in the framework and its regression tests togeth
    Back, Forward and direct entry in `tests/html.e2e.ts`, `tests/portal.e2e.ts`
    and `tests/home.e2e.ts`. Include phone and desktop, both themes, reduced
    motion and the native poster fallback with WebGPU off.
+
+The portrait desk and lobby use `sensorParallax` independently of pointer
+`parallax`. Check the extreme tilt positions against the scan control and
+the greeting in both languages. Regenerate the day and night WebGPU posters
+after changing either camera. Match the monitor surface matrices and Alpine
+poster outline to the portrait shot before testing without WebGPU.
 
 ### Publishing a blog post locally
 

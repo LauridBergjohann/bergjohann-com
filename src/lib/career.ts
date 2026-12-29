@@ -109,12 +109,13 @@ export function careerScene(page: ContentPage): SpatialScene {
 // A longer lens also keeps the floor in frame behind the plinth.
 export function portraitCamera(width: number): SpatialScene['portraitCamera'] {
 	const intro = width < 360 ? 432 : 368;
-	const y = 6.8 * (intro / (2 * Math.max(width, 320)) + 0.21);
+	const y = 5.8 * (intro / (2 * Math.max(width, 320)) + 0.195);
 	return {
-		position: point(-3.06, y + 2.7, 30),
+		position: point(-3.06, y + 2.25, 30),
 		target: point(-3.06, y, 0),
-		fov: 15.18,
+		fov: 12.95,
 		minAspect: 0.85,
-		parallax: 0.12
+		parallax: 0.12,
+		sensorParallax: 0.5
 	};
 }

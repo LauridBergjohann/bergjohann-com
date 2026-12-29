@@ -121,6 +121,48 @@ test('the desk links windows, photographs and tabletop models but leaves the wor
 
 test.describe('portrait desk', () => {
 	test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+	test('portrait tilt moves the wall while the text and scan stay clear', async ({
+		page,
+		browserName
+	}) => {
+		test.skip(browserName !== 'chromium', 'Needs CDP device orientation emulation');
+		test.setTimeout(75000);
+		const sensor = await page.context().newCDPSession(page);
+		const tilt = (gamma: number) =>
+			sensor.send('DeviceOrientation.setDeviceOrientationOverride', {
+				alpha: 0,
+				beta: 40 + gamma / 2,
+				gamma
+			});
+		try {
+			await tilt(0);
+			await page.goto('/de');
+			await expect(page.locator('.spatial-hero canvas.loaded')).toBeVisible({ timeout: 45000 });
+			const wall = page.locator('[data-spatial-surface="sailing"]');
+			const intro = page.locator('#welcome');
+			const scan = page.locator('.spatial-hero .scan');
+			await expect(scan).toBeVisible();
+			const print = await wall.boundingBox();
+			const copy = await intro.boundingBox();
+			expect(print!.y).toBeGreaterThan(copy!.y + copy!.height);
+			expect((await scan.boundingBox())!.x).toBeGreaterThan(390 / 2);
+			// Let the first orientation establish the neutral pose. Ease through real
+			// samples so the input filter can distinguish a tilt from a device flip.
+			await page.waitForTimeout(900);
+			const start = (await wall.boundingBox())!.x;
+			for (let i = 1; i <= 42; i++) {
+				await tilt(i * 0.65);
+				await page.waitForTimeout(30);
+			}
+			await expect
+				.poll(async () => Math.abs((await wall.boundingBox())!.x - start), { timeout: 8000 })
+				.toBeGreaterThan(3);
+			expect((await wall.boundingBox())!.y).toBeGreaterThan(copy!.y + copy!.height);
+		} finally {
+			await sensor.send('DeviceOrientation.clearDeviceOrientationOverride');
+			await sensor.detach();
+		}
+	});
 	test('the greeting and lobby backdrop keep their layout during both Porsche flights', async ({
 		page
 	}) => {
@@ -182,8 +224,13 @@ test.describe('portrait desk', () => {
 		const canvas = page.locator('.spatial-hero canvas.loaded');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		await expect(page.locator('a[data-hero-link]').nth(4)).toHaveText('Model making');
-		// Tap the transmitter, clear of the Porsche and the framed flying photograph.
-		await page.touchscreen.tap(351, 500);
+		// The portrait camera scales the desk by width around the centre of the
+		// canvas. Hit the visible left stick, above the magazine on the desk.
+		const desk = (await canvas.boundingBox())!;
+		await page.touchscreen.tap(
+			desk.x + desk.width * 0.94,
+			desk.y + desk.height / 2 + desk.width * 0.31
+		);
 		await expect(page).toHaveURL('/en/model-making');
 		await expect(canvas).toBeVisible({ timeout: 45000 });
 		await page.goBack();
