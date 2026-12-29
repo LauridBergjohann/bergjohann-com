@@ -78,7 +78,7 @@ function geometry(triangles, mapped = false) {
 	return mergeVertices(result, 1e-5);
 }
 const gold = '#ffd21d',
-	deep = '#007961',
+	deep = '#00634e',
 	rubber = '#222127',
 	green = '#006448';
 const webMap = (suffix, size, quality) =>
@@ -353,7 +353,7 @@ await save('gamepad', new URL('../../static/assets/home/', import.meta.url), {
 		part.getMaterial().setNormalTexture(normal).setNormalScale(0.48);
 		for (const mat of doc.getRoot().listMaterials()) {
 			// A little bounced colour keeps the recessed green panel visible at night.
-			if (['inlay', 'sticks'].includes(mat.getName())) mat.setEmissiveFactor([0, 0.032, 0.019]);
+			if (['inlay', 'sticks'].includes(mat.getName())) mat.setEmissiveFactor([0, 0.027, 0.016]);
 			if (mat.getName() === 'edge') mat.setEmissiveFactor([0, 0.33, 0.23]);
 			if (mat.getName() === 'badge') mat.setEmissiveFactor([0.24, 0.14, 0]);
 		}
