@@ -1,50 +1,20 @@
 {
 	"id": "blog",
 	"icon": "notebook-pen",
-	"slugs": {
-		"en": "blog",
-		"de": "blog"
-	},
-	"title": {
-		"en": "Blog",
-		"de": "Blog"
-	},
+	"slugs": { "en": "blog", "de": "blog" },
+	"title": { "en": "Blog", "de": "Blog" },
 	"description": {
-		"en": "Ideas and experiences from my personal workshop.",
-		"de": "Ideen und Erfahrungen aus meiner persönlichen Werkstatt."
+		"de": "Was ich beim Entwickeln, Gestalten und Bauen lerne.",
+		"en": "What I learn as I develop, design and build things."
 	},
 	"sections": [
 		{
-			"id": "blog-hero",
-			"type": "hero",
-			"composition": "artwork",
-			"title": {
-				"en": "Blog",
-				"de": "Blog"
-			},
+			"id": "blog-overview",
+			"type": "heading",
+			"title": "Blog",
 			"headingLevel": 1,
-			"spacing": "none",
-			"background": {
-				"color": "transparent",
-				"size": "full"
-			},
-			"layout": "full",
-			"size": "s",
-			"headline": {
-				"en": "Blog",
-				"de": "Blog"
-			},
-			"introduction": {
-				"en": "This blog is a work in progress.",
-				"de": "Dieser Blog entsteht gerade."
-			},
-			"textBackground": false,
-			"image": {
-				"src": "/images/heroes/blog-light.png",
-				"srcDark": "/images/heroes/blog.png",
-				"alt": "",
-				"objectFit": "contain"
-			}
+			"layout": "wide",
+			"spacing": "tight"
 		}
 	]
 }

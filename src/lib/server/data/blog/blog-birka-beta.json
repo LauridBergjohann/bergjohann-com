@@ -1,0 +1,197 @@
+{
+	"id": "blog-birka-beta",
+	"status": "published",
+	"publishedAt": "2026-12-12T15:37:16+01:00",
+	"slugs": {
+		"de": "blog/b-different-games-birka-bieber",
+		"en": "blog/b-different-games-birka-beaver"
+	},
+	"title": {
+		"de": "Mit Birka Bieber startet b-different.games",
+		"en": "Birka Beaver kicks off b-different.games"
+	},
+	"description": {
+		"de": "Meine Kinder und ich haben ein kleines Spielestudio gegründet. Die erste Beta von Birka Bieber könnt ihr direkt im Browser ausprobieren.",
+		"en": "My children and I have started a small game studio. You can try the first beta of Birka Beaver right in your browser."
+	},
+	"tags": ["personal", "games"],
+	"projectIds": ["b-different-games"],
+	"image": {
+		"src": {
+			"de": "/images/blog/birka-de.webp",
+			"en": "/images/blog/birka-en.webp"
+		},
+		"width": 1776,
+		"height": 999,
+		"alt": {
+			"de": "Die violette Startseite von b-different.games mit Birka Bieber auf dem Weg durch den Wald.",
+			"en": "The purple b-different.games homepage with Birka Beaver running through the forest."
+		},
+		"objectFit": "cover"
+	},
+	"sections": [
+		{
+			"id": "birka-intro",
+			"type": "richText",
+			"title": {
+				"de": "Einleitung",
+				"en": "Introduction"
+			},
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Ich hatte die Nase voll von In-App-Käufen und Lootboxen. Gleichzeitig hatte ich mal wieder richtig Lust, etwas Kreatives zu machen. Also haben meine Kinder und ich uns überlegt, wie ein Spiel aussehen müsste, das wir selbst gerne spielen würden.",
+						"en": "I’d had enough of in-app purchases and loot boxes. At the same time, I was itching to do something creative again. So my children and I started thinking about the kind of game we’d love to play."
+					},
+					"variant": "lead"
+				}
+			]
+		},
+		{
+			"id": "birka-studio",
+			"type": "richText",
+			"title": {
+				"de": "Einfach losspielen",
+				"en": "Just start playing"
+			},
+			"headline": {
+				"de": "Einfach losspielen",
+				"en": "Just start playing"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Aus der Idee ist unser kleines Spielestudio b-different.games entstanden. Am 12. Dezember haben wir die gleichnamige Domain registriert.",
+						"en": "That idea grew into a small game studio. On 12 December we registered a domain that doubles as our studio’s name, b-different.games."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Mir war von Anfang an wichtig, dass ihr einfach einen Link im Browser öffnen und losspielen könnt. Unsere Spiele sind kostenlos und auch im Spiel gibt es nichts zu kaufen.",
+						"en": "From the start, I wanted you to be able to open a link in your browser and start playing. Our games are free and there’s nothing to buy later on either."
+					}
+				}
+			]
+		},
+		{
+			"id": "birka-beta",
+			"type": "mediaText",
+			"title": {
+				"de": "Die erste Beta von Birka Bieber",
+				"en": "The first Birka Beaver beta"
+			},
+			"headline": {
+				"de": "Die erste Beta von Birka Bieber",
+				"en": "The first Birka Beaver beta"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/projects/birka-bieber.webp",
+					"width": 1168,
+					"height": 760,
+					"alt": {
+						"de": "Birka Bieber im Wald vor einem Wasserfall.",
+						"en": "Birka Beaver in the forest beside a waterfall."
+					}
+				}
+			},
+			"mediaSide": "left",
+			"mediaWidth": 50,
+			"align": "center",
+			"introduction": {
+				"de": "Birka Bieber ist ein Jump ’n’ Run. Ihr erkundet einen Wald, springt über Hindernisse und entdeckt versteckte Wege. Am Rechner steuert ihr Birka mit der Tastatur, auf dem Smartphone mit den Fingern.",
+				"en": "Birka Beaver is a platformer. Explore a forest, jump over obstacles and discover hidden paths. Use the keyboard on a computer or touch controls on your phone."
+			},
+			"actions": [
+				{
+					"label": {
+						"de": "Birka Bieber spielen",
+						"en": "Play Birka Beaver"
+					},
+					"href": "https://birka-beaver.b-different.games/",
+					"variant": "primary"
+				},
+				{
+					"label": {
+						"de": "Zum Spielestudio",
+						"en": "Visit the studio"
+					},
+					"href": {
+						"de": "https://www.b-different.games/de/",
+						"en": "https://www.b-different.games/en/"
+					},
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"id": "birka-level",
+			"type": "richText",
+			"title": {
+				"de": "Was macht ein Biber anders?",
+				"en": "What would a beaver do differently?"
+			},
+			"headline": {
+				"de": "Was macht ein Biber anders?",
+				"en": "What would a beaver do differently?"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Wenn wir ein Level gestalten, könnten wir einfach eine Brücke über einen Bach bauen. Aber wozu haben wir eigentlich einen Biber als Spielfigur? Viel schöner ist es doch, wenn Birka am Ufer einen Baum so lange annagt, bis er quer über den Bach fällt. Schon hat er seine eigene Brücke gebaut.",
+						"en": "When we design a level, we could just put a bridge across a stream. But what’s the point of playing as a beaver if we do that? It’s much more fun to have Birka gnaw through a tree on the bank so it falls across the stream. There’s the bridge!"
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Beim Testen wird es für uns genau an dieser Stelle schwierig. Wir wissen ja schon, wozu der Baum da ist. Aber woran erkennt ihr das, wenn ihr zum ersten Mal an den Bach kommt?",
+						"en": "That’s exactly where testing gets tricky for us. We already know what the tree is for. How do you work it out the first time you reach the stream?"
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Wenn ihr die Beta ausprobiert, erzählt uns gerne, wo ihr zum ersten Mal hängen geblieben seid und was ihr dann versucht habt.",
+						"en": "If you try the beta, we’d love to hear where you first got stuck and what you tried next."
+					}
+				}
+			]
+		}
+	]
+}

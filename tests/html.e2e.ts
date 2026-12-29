@@ -1,0 +1,295 @@
+import { test, expect, type Page } from '@playwright/test';
+
+const flight = '[data-spatial-html-flight="blog-overview"]';
+const target = '[data-spatial-html-target="blog-overview"]';
+const bar = '.window.blog .bar';
+
+async function home(page: Page, locale = 'de') {
+	await page.goto('/' + locale);
+	await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
+	await expect(page.locator(bar)).toBeVisible();
+	await page.evaluate(() => {
+		const html = document.documentElement;
+		html.dataset.flights = '0';
+		new MutationObserver((entries) => {
+			for (const entry of entries)
+				for (const node of entry.addedNodes)
+					if (node instanceof HTMLElement && node.hasAttribute('data-spatial-html-flight'))
+						html.dataset.flights = String(Number(html.dataset.flights) + 1);
+		}).observe(document.body, { childList: true });
+		new MutationObserver((entries) => {
+			for (const { target } of entries)
+				if (
+					target instanceof HTMLElement &&
+					target.hasAttribute('data-html-handoff') &&
+					Number(target.dataset.elapsed) < 900
+				)
+					html.dataset.transferred = 'yes';
+		}).observe(document.body, {
+			attributes: true,
+			attributeFilter: ['data-elapsed'],
+			subtree: true
+		});
+	});
+}
+
+test.describe('HTML transition from the desk', () => {
+	test.setTimeout(110000);
+
+	test('keyboard and Back crossfade the full blog window even after scrolling, header links stay native', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		let requests = 0;
+		await page.route('**/api/pages/blog?*', async (route) => {
+			requests++;
+			await new Promise((resolve) => setTimeout(resolve, 700));
+			await route.continue();
+		});
+		await home(page);
+		const history = await page.evaluate(() => window.history.length);
+		await page.mouse.move(1180, 255);
+		await page.waitForTimeout(540);
+		await page.locator(bar).focus();
+		await page.keyboard.press('Enter');
+		await expect(page.locator('html')).toHaveAttribute('data-transferred', 'yes');
+		await expect(page.locator(flight)).toHaveCount(0);
+		expect(requests).toBe(1);
+		await expect(page).toHaveURL('/de/blog');
+		expect(await page.evaluate(() => window.history.length)).toBe(history + 1);
+		await expect(page.locator(target)).toHaveCSS('transform', 'none');
+		await expect(page.locator(target + ' .ps-media-text')).toHaveCount(3);
+		await expect(page.locator('canvas')).toHaveCount(0);
+		await expect(page.getByRole('link', { name: 'RSS-Feed' })).toHaveAttribute(
+			'href',
+			'/de/blog/feed.xml'
+		);
+		await page.mouse.wheel(0, 480);
+		await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(50);
+		await page.evaluate(() => delete document.documentElement.dataset.transferred);
+		await page.goBack();
+		await expect(page.locator('html')).toHaveAttribute('data-transferred', 'yes');
+		await expect(page.locator(flight)).toHaveCount(0);
+		await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
+		await page.locator('.site-header a[href="/de/blog"]:visible').first().click();
+		await expect(page.locator(target)).toBeVisible();
+		await expect(page.locator('html')).toHaveAttribute('data-flights', '2');
+	});
+
+	test('portrait touch keeps a single opaque panel through the handoff', async ({
+		browser,
+		baseURL
+	}) => {
+		const page = await browser.newPage({
+			baseURL,
+			viewport: { width: 390, height: 844 },
+			isMobile: true,
+			hasTouch: true,
+			colorScheme: 'dark'
+		});
+		try {
+			await home(page, 'en');
+			await page.evaluate(() => {
+				const d = document.documentElement.dataset;
+				d.portalTest = '';
+				d.portalStep = '0';
+			});
+			await page.locator(bar).tap();
+			const overlay = page.locator(flight);
+			await expect(overlay).toHaveAttribute('data-elapsed', '0');
+			await expect(overlay).toHaveAttribute('inert', '');
+			const widths = [];
+			for (const ms of [280, 300, 340, 520, 640, 720, 900]) {
+				await page.evaluate(
+					(ms) => (document.documentElement.dataset.portalStep = String(ms / 900)),
+					ms
+				);
+				await expect(overlay).toHaveAttribute('data-elapsed', String(ms));
+				const rect = await overlay
+					.locator('.window.blog')
+					.evaluate(
+						(el) =>
+							(el.closest('[data-html-handoff]') ? el.parentElement! : el).getBoundingClientRect()
+								.width
+					);
+				widths.push(rect);
+				await expect(overlay.locator('[data-spatial-shared-image]')).toHaveCount(0);
+				if (ms === 640) {
+					const preview = overlay.locator('.window.blog');
+					await expect(preview).toHaveCSS('opacity', '1');
+					await expect(page.locator(target)).toHaveCSS('opacity', '1');
+					const opacity = await preview
+						.locator('..')
+						.evaluate((el) => Number(getComputedStyle(el).opacity));
+					expect(opacity).toBeGreaterThan(0.35);
+					expect(opacity).toBeLessThan(0.65);
+				}
+			}
+			expect(widths).toEqual([...widths].sort((a, b) => a - b));
+			await expect(overlay).toHaveAttribute('data-html-handoff', '');
+			const panel = await page.locator(target).boundingBox();
+			const shell = await overlay.locator('.window.blog').locator('..').boundingBox();
+			expect(shell!.y).toBeCloseTo(panel!.y, 0);
+			expect(shell!.width).toBeCloseTo(panel!.width, 0);
+			expect(shell!.height).toBeCloseTo(844 - panel!.y, 0);
+			await page.evaluate(() => (document.documentElement.dataset.portalSwap = ''));
+			await expect(overlay).toHaveCount(0);
+			await page.getByRole('button', { name: '3D', exact: true }).click();
+			await expect(page.locator('.ps-media-text')).toHaveCount(1);
+			await page.getByRole('link', { name: 'Read post' }).click();
+			await expect(page.locator('#blog-heading .ps-prose')).toBeVisible();
+		} finally {
+			await page.close();
+		}
+	});
+
+	test('warm pointer visit can be interrupted without hiding the new page', async ({ page }) => {
+		await page.emulateMedia({ colorScheme: 'dark' });
+		await home(page, 'en');
+		const ready = page.waitForResponse(/\/api\/pages\/blog\?lang=en/);
+		await page.locator(bar).hover();
+		await ready;
+		await page.evaluate(() => {
+			const d = document.documentElement.dataset;
+			d.portalTest = '';
+			d.portalStep = '0.5';
+		});
+		await page.locator(bar).click();
+		await expect(page.locator(flight)).toHaveAttribute('data-html-handoff', '');
+		await page.setViewportSize({ width: 1220, height: 840 });
+		await expect(page.locator(flight)).toHaveCount(0);
+		await expect(page.locator(target)).toHaveCSS('opacity', '1');
+		await page.locator('.summary h2 a').first().click();
+		await expect(page.locator('#blog-heading')).toBeVisible();
+		await expect(page.locator('html')).toHaveAttribute('data-flights', '1');
+	});
+
+	test('Back during a portrait transfer restores the live desk and direct post links', async ({
+		browser,
+		baseURL
+	}) => {
+		const page = await browser.newPage({
+			baseURL,
+			viewport: { width: 390, height: 844 },
+			isMobile: true,
+			hasTouch: true,
+			colorScheme: 'light'
+		});
+		try {
+			await home(page);
+			await page.evaluate(() => {
+				const d = document.documentElement.dataset;
+				d.portalTest = '';
+				d.portalStep = '0.55';
+			});
+			await page.locator(bar).tap();
+			await expect(page.locator(flight)).toHaveAttribute('data-html-handoff', '');
+			await page.goBack();
+			await expect(page).toHaveURL('/de');
+			await expect(page.locator(flight)).toHaveAttribute('data-html-return', '');
+			await expect(page.locator(flight)).toHaveAttribute('data-elapsed', '495');
+			await expect(page.locator(flight + ' [data-spatial-shared-image]')).toHaveCount(0);
+			await page.evaluate(() => {
+				const d = document.documentElement.dataset;
+				d.portalStep = '1';
+				d.portalSwap = '';
+			});
+			await expect(page.locator(flight)).toHaveCount(0);
+			await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
+			const link = page.locator('.window.blog a.row').first();
+			const href = await link.getAttribute('href');
+			await link.tap();
+			await expect(page).toHaveURL(href!);
+			await expect(page.locator('#blog-heading')).toBeVisible();
+			await expect(page.locator('html')).toHaveAttribute('data-flights', '2');
+		} finally {
+			await page.close();
+		}
+	});
+
+	for (const [id, file, via] of [
+		['sailing', 'sailing', 'back'],
+		['cycling', 'cycling-courier', 'link'],
+		['aviation', 'aviation-helicopter', 'back']
+	] as const) {
+		test(`carries the ${id} print to its section and returns by ${via}`, async ({ page }) => {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await home(page);
+			await page.evaluate(() => {
+				const d = document.documentElement.dataset;
+				d.portalTest = '';
+				d.portalStep = '0.5';
+			});
+			const photo = page.locator(`[data-spatial-surface="${id}"] [data-spatial-photo]`);
+			const rect = await photo.boundingBox();
+			await page.mouse.click(rect!.x + rect!.width / 2, rect!.y + rect!.height / 2);
+			const url = '/images/hobbies/' + file + '.webp';
+			const overlay = page.locator('[data-spatial-html-flight]');
+			const img = overlay.locator('[data-spatial-shared-image] img');
+			await expect(overlay).toHaveAttribute('data-elapsed', '310');
+			await expect(img).toHaveAttribute('src', new RegExp(file + '\\.webp$'));
+			const midway = await img.boundingBox();
+			expect(midway!.width).toBeGreaterThan(rect!.width);
+			const finish = async () => {
+				await page.evaluate(() => {
+					const d = document.documentElement.dataset;
+					d.portalStep = '1';
+					d.portalSwap = '';
+				});
+				await expect(overlay).toHaveCount(0);
+			};
+			await finish();
+			await expect(page).toHaveURL('/de/ueber-mich/hobbies#hobbies-' + id);
+			await expect(page.locator(`#hobbies-${id} img[src="${url}"]`)).toBeInViewport();
+			await page.evaluate(() => {
+				const d = document.documentElement.dataset;
+				delete d.portalSwap;
+				d.portalStep = '0.5';
+			});
+			if (via === 'back') await page.goBack();
+			else await page.locator('.site-header a[href="/de"]:visible').first().click();
+			await expect(overlay).toHaveAttribute('data-html-return', '');
+			await expect(overlay).toHaveAttribute('data-elapsed', '310');
+			await expect(img).toHaveAttribute('src', new RegExp(file + '\\.webp$'));
+			await finish();
+			await expect(photo).not.toHaveAttribute('data-spatial-lifted', '');
+			await expect(page).toHaveURL('/de');
+		});
+	}
+	test('the visible print takes priority over an old fragment', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 800 });
+		await page.goto('/de/ueber-mich/hobbies#hobbies-sailing');
+		const sailing = page.locator('#hobbies-sailing img');
+		await expect(sailing).toBeInViewport();
+		await page.evaluate(() => {
+			document.getElementById('hobbies-aviation')!.scrollIntoView({ behavior: 'instant' });
+			const d = document.documentElement.dataset;
+			d.portalTest = '';
+			d.portalStep = '0.5';
+		});
+		await expect(sailing).not.toBeInViewport();
+		await expect(page.locator('#hobbies-aviation img')).toBeInViewport({ ratio: 0.98 });
+		await page
+			.locator('#hobbies-aviation img')
+			.evaluate((image) => (image as HTMLImageElement).decode());
+		await page.locator('.site-header a[href="/de"]:visible').first().click();
+		const moving = page.locator('[data-html-return] [data-spatial-shared-image] img');
+		await expect(moving).toHaveAttribute('src', /aviation-helicopter\.webp$/, { timeout: 45000 });
+		await page.evaluate(() => {
+			const d = document.documentElement.dataset;
+			d.portalStep = '1';
+			d.portalSwap = '';
+		});
+		await expect(moving).toHaveCount(0);
+		await expect(page.locator('canvas.loaded')).toBeVisible();
+	});
+
+	test('reduced motion follows the native link without any flight', async ({ page }) => {
+		await home(page);
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.locator(bar).click();
+		await expect(page.locator(target)).toBeVisible();
+		await expect(page.locator('html')).toHaveAttribute('data-flights', '0');
+		await expect(page.locator(flight)).toHaveCount(0);
+	});
+});

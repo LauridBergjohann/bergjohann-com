@@ -59,20 +59,28 @@ test('spatial posters never expose substitute navigation', async ({ browser, bas
 			await page.goto(route);
 			const hero = page.locator('[data-spatial-hero]');
 			await expect(hero).toHaveCount(1);
-			// The desk introduction contains ordinary editorial links in both modes.
-			await expect(hero.locator('a:not(#welcome a)')).toHaveCount(0);
 			if (route === '/de') {
-				const links = hero.locator('#welcome a');
-				expect(
-					await links.evaluateAll((items) => items.map((a) => a.getAttribute('href')))
-				).toEqual([
+				// The introduction and monitor are part of the desk in both modes.
+				await expect(hero.locator('a:not(#welcome a, [data-spatial-surface] a)')).toHaveCount(0);
+				const destinations = (items: HTMLAnchorElement[]) =>
+					items.map((a) => a.pathname + a.search);
+				const monitor = hero.locator('[data-spatial-surface]');
+				if (await monitor.count()) {
+					const targets = await monitor.locator('a').evaluateAll(destinations);
+					expect(targets.slice(0, 2)).toEqual(['/de/software', '/de/blog']);
+					const posts = targets.slice(2);
+					expect(posts).toHaveLength(3);
+					for (const post of posts) expect(post).toMatch(/^\/de\/blog\//);
+				}
+				expect(await hero.locator('#welcome a').evaluateAll(destinations)).toEqual([
 					'/de/software',
-					'/de/software',
+					'/de/blog?tag=ux&tag=ui',
 					'/de/modellbau',
-					'/de/software',
 					'/de/werkstatt',
 					'/de/blog'
 				]);
+			} else {
+				await expect(hero.locator('a')).toHaveCount(0);
 			}
 			await expect(hero.locator('.poster,picture')).toBeVisible();
 		}

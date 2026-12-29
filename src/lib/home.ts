@@ -4,14 +4,14 @@ import { pathFor, type Locale } from '#lib/i18n/locale.js';
 
 const assets = '/assets/home/';
 const hdr = assets + 'poly_haven_studio.loghdr.webp';
-const daylight = { color: '#fffbf6', intensity: 1.52 },
+const daylight = { color: '#fffbf6', intensity: 1.37 },
 	night = { color: '#ffffff', intensity: 2 },
 	off = { color: '#000000' };
 const environment: SpatialScene['environment'] = {
 	hdr,
 	rotation: 0.75,
-	intensity: 0.46,
-	exposure: 0.94,
+	intensity: 0.4,
+	exposure: 0.845,
 	themes: {
 		light: {
 			roomMaterials: {
@@ -33,7 +33,7 @@ const environment: SpatialScene['environment'] = {
 			exposure: 0.93,
 			taskLights: true,
 			surface: {
-				color: '#79788c',
+				color: '#827a7b',
 				reflectionIntensity: 0.1,
 				bakedLight: { lightColor: '#fcb374', overlayColor: '#6e6a78' }
 			},
@@ -52,7 +52,7 @@ const environment: SpatialScene['environment'] = {
 		bakedLight: { lightColor: '#000000', overlayColor: '#eee4d8' },
 		thickness: 0.004,
 		bevel: 0.0015,
-		color: '#f9eddf',
+		color: '#f2d5b3',
 		roughness: 0.82,
 		shadowAtlas: deskShadowAtlas
 	},
@@ -74,14 +74,14 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 	function item(
 		id: Parameters<typeof deskResource>[0],
 		label: string,
-		slug: string,
+		slug: string | null,
 		pose: Omit<Placement, 'object' | 'id'>
 	): Placement {
 		const source = deskResource(id === 'office' ? 'workstation' : id);
 		return {
 			id,
 			label,
-			href: pathFor(locale, slug),
+			href: slug === null ? null : pathFor(locale, slug),
 			object: {
 				id: id === 'california' ? 'vw-t3-california' : id,
 				title: label,
@@ -113,10 +113,11 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 		portraitFallbackImage: assets + 'day-tall.webp',
 		darkFallbackImage: assets + 'night.webp',
 		camera: {
-			position: [0.37, 0.775, 2.055],
+			position: [0.136, 0.78, 1.87],
 			// Pivot partway down the sightline to the middle of the desk.
-			target: [0.1145, 0.446, 0.6165],
-			fov: 29.4,
+			target: [0.018, 0.457, 0.56],
+			fov: 28.9,
+			renderScale: 2,
 			minAspect: 2,
 			parallax: 0.35,
 			orbit: { yaw: 15, pitch: 10, maxZoom: 3, pan: 0.15 }
@@ -124,15 +125,16 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 		portraitCamera: {
 			position: [0.29, 1.17, 2.015],
 			target: [0.076, 0.815, 0],
-			fov: 61,
-			minAspect: 0.739,
+			// The tall desk poster uses the same centred crop on first paint.
+			fov: 49,
+			minAspect: 0.67,
 			parallax: 0.24
 		},
 		placements: [
 			photo('sailing', de ? 'Segeln' : 'Sailing', -0.348),
 			photo('cycling', de ? 'Radfahren' : 'Cycling', 0),
 			photo('aviation', de ? 'Hubschrauberfliegen' : 'Flying helicopters', 0.348),
-			item('office', 'Software', 'software', {
+			item('office', de ? 'Arbeitsplatz' : 'Workstation', null, {
 				position: [-0.052, 0, 0],
 				restOnSurface: false,
 				taskLight: {
@@ -167,9 +169,9 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 				portrait: { position: [-0.544, 0, 0.198], scale: 0.059 }
 			}),
 			item('joker', de ? 'Werkstatt' : 'Workshop', workshop, {
-				position: [0.552, 0, 0.276],
+				position: [0.542, 0, 0.265],
 				rotation: [0, 0.13, 0],
-				scale: 1.42
+				scale: 1.64
 			}),
 			item('bricks', 'Brick Design', de ? 'modellbau/brick-design' : 'model-making/brick-design', {
 				position: [0.387, 0, 0.01],

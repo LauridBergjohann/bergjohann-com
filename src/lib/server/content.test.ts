@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { SectionData } from '@page-sections/core';
 import type { ContentPage } from '#lib/api/content.js';
 import { locales, pathFor } from '#lib/i18n/locale.js';
-import { findPageBySlug, getPage, getPages } from './content';
+import { findPageBySlug, getPage, getPages, localized } from './content';
 
 function visit(
 	value: unknown,
@@ -35,6 +35,19 @@ function media(page: ContentPage): string[] {
 }
 
 describe('localized page content', () => {
+	it('translates page paths while preserving repeated filters and fragments', () => {
+		const suffix = '?tag=ux&tag=ui#blog-filters';
+		for (const locale of locales) {
+			expect(localized({ href: '/blog' + suffix }, locale)).toEqual({
+				href: '/' + locale + '/blog' + suffix
+			});
+			for (const href of ['//example.com/blog', '/assets/foo.webp', '/de/blog']) {
+				expect(localized({ href: href + suffix }, locale)).toEqual({ href: href + suffix });
+			}
+		}
+		expect(localized({ href: '/workshop#tools' }, 'de')).toEqual({ href: '/de/werkstatt#tools' });
+	});
+
 	it('links timeline documents to the matching localized publication and shares only its pages', () => {
 		for (const locale of locales) {
 			const pages = getPages(locale);

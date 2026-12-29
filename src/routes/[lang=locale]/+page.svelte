@@ -1,7 +1,11 @@
 <script lang="ts">
-	import { RichTextContent, Sections } from '@page-sections/svelte';
+	import { RichTextContent, Section, Sections } from '@page-sections/svelte';
 	import { ContentPage, SpatialHeroSection, spatialHeroFrom } from '@spatial-elements/sveltekit';
 	import Features from '#lib/components/content/Features.svelte';
+	import BlogCards from '#lib/components/content/BlogCards.svelte';
+	import Link from '#lib/components/helper/Link.svelte';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import Monitor from '#lib/components/content/Monitor.svelte';
 	import { pathFor } from '#lib/i18n/locale.js';
 	import type { PageProps } from './$types';
 	import { spatialPage } from '#lib/spatialPage.svelte.js';
@@ -13,6 +17,9 @@
 	const de = $derived(data.locale === 'de');
 	const [heading, welcome] = $derived(data.content.sections);
 	const scene = $derived(data.scene);
+	const latest = $derived(data.content.latestPosts ?? []);
+	const allPosts = $derived(de ? 'Alle Blogeinträge ansehen' : 'View all blog posts');
+	const latestTitle = $derived(de ? 'Neueste Blogeinträge' : 'Latest blog posts');
 	const sections = $derived(data.content.sections.slice(2));
 </script>
 
@@ -30,19 +37,27 @@
 	<meta property="og:locale:alternate" content={data.locale === 'de' ? 'en_GB' : 'de_DE'} />
 </svelte:head>
 
+{#snippet surfaces()}
+	<Monitor locale={data.locale} posts={latest} />
+{/snippet}
+
 <ContentPage page={{ title: data.title, breadcrumbs: [] }} hdr={scene.environment.hdr!}>
 	<SpatialHeroSection
 		section={{ id: heading.id, title: welcome.headline ?? scene.title, headingLevel: 1 }}
 		{...spatialHeroFrom(scene)}
-		height={{ viewportFraction: 0.96, maxPx: 1100 }}
+		{surfaces}
+		height={{ viewportFraction: 0.88, maxPx: 1020 }}
+		scrollHeader={{ sticky: false }}
 		contentAlignment="left"
 		contentVerticalAlignment="center"
-		highlight
+		highlight={{
+			label: de ? 'Interaktive Elemente hervorheben' : 'Highlight interactive elements'
+		}}
 		overlayTone="auto"
 		overlay="none"
 		darkFallbackImage={scene.darkFallbackImage}
 		darkPortraitFallbackImage="/assets/home/night-tall.webp"
-		scrollIndicatorLabel={de ? 'Weitere Projekte' : 'More projects'}
+		scrollIndicatorLabel={latest.length ? latestTitle : 'Blog'}
 	>
 		{#snippet actions()}
 			<div id="welcome" class="desk-intro">
@@ -50,10 +65,41 @@
 			</div>
 		{/snippet}
 	</SpatialHeroSection>
+	<BlogCards posts={latest} locale={data.locale} title={latestTitle} latest />
+	<Section
+		section={{
+			id: 'all-posts',
+			title: allPosts,
+			layout: 'wide',
+			spacing: 'none',
+			background: { color: 'standard', size: 'full' }
+		}}
+	>
+		<div class="all-posts">
+			<Link href={pathFor(data.locale, 'blog')}>
+				{allPosts}
+				<ArrowRight size={18} aria-hidden="true" />
+			</Link>
+		</div>
+	</Section>
 	<Sections {sections} renderers={{ features: Features }} />
 </ContentPage>
 
 <style>
+	.all-posts {
+		display: flex;
+		justify-content: center;
+		padding: 0 var(--ps-grid-gap) clamp(1.25rem, 3vw, 2.5rem);
+	}
+	.all-posts :global(a) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		min-height: 2.75rem;
+		font-weight: 600;
+		color: var(--color-link);
+		text-underline-offset: 0.22em;
+	}
 	/* The transition copy keeps classes but drops IDs to avoid duplicate anchors. */
 	/* Before the stage takes over, the hero is still inside the centred page frame. */
 	:global(.ps-page-frame .spatial-hero.aligned:has(.desk-intro)) {
@@ -65,14 +111,116 @@
 	:global(.spatial-hero:has(.desk-intro) .scene) {
 		container-type: size;
 	}
+	:global(.spatial-hero:has(.desk-intro) .scene > *) {
+		--desk-poster-width: max(100cqw, 230cqh, min(140cqw, 280cqh));
+	}
 	:global(.spatial-hero:has(.desk-intro) .poster) {
-		background-size: max(100cqw, 230cqh, min(140cqw, 280cqh)) auto;
+		background-size: var(--desk-poster-width) auto;
+	}
+	/* The two projected quads use the 2300 × 1000 poster's coordinates.
+	   The real mesh takes ownership of the same links on the first frame. */
+	:global(.spatial-hero[data-ready='false']:has(.desk-intro) .surfaces) {
+		inset: 50% auto auto 50%;
+		width: 2300px;
+		height: 1000px;
+		transform: translate(-50%, -50%) scale(tan(atan2(var(--desk-poster-width), 2300px)));
+		--surface-stroke: calc(7px / tan(atan2(var(--desk-poster-width), 2300px)));
+	}
+	:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-software']) {
+		transform: matrix3d(
+			0.518113,
+			0.0007821648,
+			0,
+			0.0000071,
+			0.0870862,
+			0.5292014195,
+			0,
+			0.0000757,
+			0,
+			0,
+			1,
+			0,
+			906.756,
+			418.1620625,
+			0,
+			1
+		);
+	}
+	:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-blog']) {
+		transform: matrix3d(
+			0.426881,
+			-0.0067971539,
+			0,
+			-0.0000625,
+			0.0880597,
+			0.5351175508,
+			0,
+			0.0000765,
+			0,
+			0,
+			1,
+			0,
+			1198.59,
+			407.5710625,
+			0,
+			1
+		);
 	}
 	@media (orientation: portrait), (max-width: 719px) {
+		:global(.spatial-hero:has(.desk-intro) .scene > *) {
+			--desk-poster-width: min(208.35cqw, 139.594cqh);
+		}
+		/* Match the narrower field of view in the 1020 × 1632 portrait still. */
+		:global(.spatial-hero[data-ready='false']:has(.desk-intro) .surfaces) {
+			width: 1020px;
+			height: 1632px;
+			transform: translate(-50%, -50%) scale(tan(atan2(var(--desk-poster-width), 1020px)));
+			--surface-stroke: calc(3px / tan(atan2(var(--desk-poster-width), 1020px)));
+		}
+		:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-software']) {
+			transform: matrix3d(
+				0.2325282974,
+				0.0013624277,
+				0,
+				0.000002,
+				0.0252031646,
+				0.2665506143,
+				0,
+				0.0000494,
+				0,
+				0,
+				1,
+				0,
+				364.5486105915,
+				947.3579485003,
+				0,
+				1
+			);
+		}
+		:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-blog']) {
+			transform: matrix3d(
+				0.1946868813,
+				-0.0417064036,
+				0,
+				-0.0000617,
+				0.0255527585,
+				0.2701742104,
+				0,
+				0.0000501,
+				0,
+				0,
+				1,
+				0,
+				497.0655732813,
+				943.0435367386,
+				0,
+				1
+			);
+		}
 		:global(.spatial-hero:has(.desk-intro) .poster) {
 			--poster-light: var(--poster-day-tall);
 			--poster-dark: var(--poster-night-tall);
-			background-size: max(100cqw, 62.5cqh, min(146.14cqw, 108cqh)) auto;
+			background-size: var(--desk-poster-width) auto;
 		}
 	}
 	/* The stage portals the hero out of the page grid when it docks. */
@@ -94,27 +242,21 @@
 		margin-inline: 0;
 		width: 100%;
 		padding-inline: 3.5vw;
-		min-height: min(50vw, var(--hero-open-height));
+		min-height: min(48vw, var(--hero-open-height));
 		padding-bottom: clamp(74px, 10vw, 190px);
 		color: var(--desk-ink);
 		pointer-events: none;
 	}
 	:global(.spatial-hero.aligned:has(.desk-intro) .block) {
-		width: 24.6vw;
+		width: 26.4vw;
 	}
 	:global(.spatial-hero.aligned:has(.desk-intro) .block::before) {
 		display: none;
 	}
 	:global(.spatial-hero.aligned:has(.desk-intro) .copy h1) {
 		margin-left: 0;
-		translate: calc(var(--hero-inset, 0px) * var(--hero-progress)) 0;
-	}
-	:global(.spatial-hero.aligned:has(.desk-intro) .title) {
-		font-size: min(2.83vw, 62px);
 	}
 	:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
-		font-size: clamp(13px, 1.19vw, 26px);
-		line-height: 1.5;
 		font-weight: 460;
 		margin: 1.3vw 0 0;
 		text-wrap: pretty;
@@ -143,18 +285,27 @@
 	}
 	@media (orientation: landscape) and (max-width: 1100px) {
 		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
-			padding: 68px 3.5vw 74px;
-			min-height: max(53vw, 420px);
-		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .title) {
-			font-size: 2.69vw;
+			justify-content: flex-start;
+			padding: max(74px, 8vw) calc(5vw - 20px) 48px;
+			/* Keep the 23:10 poster within the camera's 140vw crop. */
+			min-height: min(60.8vw, max(53vw, 530px));
 		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
-			width: 23.9vw;
+			width: 25vw;
 		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
-			font-size: clamp(12px, 1.35vw, 15px);
-			line-height: 1.35;
+	}
+	@media (orientation: landscape) and (min-width: 720px) and (max-width: 900px) {
+		:global(.spatial-hero.aligned .copy .support .desk-intro p) {
+			line-height: 1.26;
+			letter-spacing: -0.025em;
+		}
+		/* Leave the clickable model car clear of the last lines. */
+		.desk-intro :global(p)::before {
+			content: '';
+			float: right;
+			width: 10vw;
+			height: 11lh;
+			shape-outside: inset(7.1lh 0 0 0);
 		}
 	}
 	@media (orientation: landscape) and (min-width: 1101px) and (min-aspect-ratio: 21/10) {
@@ -164,28 +315,18 @@
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
 			width: min(25.8vw, 52svh);
 		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
-			font-size: clamp(13px, 2.4svh, 25px);
-		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .title) {
-			font-size: min(2.83vw, 5.75svh);
-		}
 	}
 	@media (orientation: portrait), (max-width: 719px) {
 		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
 			padding: calc(var(--ps-nav-height, 64px) + 22px) 5vw 0;
 			justify-content: flex-start;
-			min-height: max(82svh, 101vw, 620px);
+			min-height: max(79svh, 101vw, 604px);
 		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
 			width: min(87vw, max(80vw, 400px));
 		}
-		:global(.spatial-hero.aligned:has(.desk-intro) .title) {
-			font-size: clamp(28px, 6vw, 48px);
-		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
 			margin-top: 12px;
-			font-size: clamp(16px, 3vw, 23px);
 		}
 	}
 </style>

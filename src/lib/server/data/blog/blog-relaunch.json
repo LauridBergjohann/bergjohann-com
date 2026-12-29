@@ -1,0 +1,220 @@
+{
+	"id": "blog-relaunch",
+	"status": "published",
+	"publishedAt": "2026-11-01T00:00:00+01:00",
+	"slugs": {
+		"de": "blog/warum-ich-wieder-blogge",
+		"en": "blog/why-im-blogging-again"
+	},
+	"title": {
+		"de": "Warum ich wieder blogge",
+		"en": "Why I’m blogging again"
+	},
+	"description": {
+		"de": "Mit dem Relaunch von bergjohann.com kehre ich zum Bloggen zurück. Neben Software geht es künftig auch um Modellbau und meinen VW T3.",
+		"en": "The relaunch of bergjohann.com brings me back to blogging. I’ll be writing about scale models and my VW T3 as well as software."
+	},
+	"tags": ["personal", "software", "ux"],
+	"projectIds": ["page-sections", "spatial-elements"],
+	"image": {
+		"src": "/assets/home/day.webp",
+		"width": 2300,
+		"height": 1000,
+		"alt": {
+			"de": "Mein virtueller Schreibtisch mit Monitor, Fernsteuerung und einem Modell des VW T3.",
+			"en": "My virtual desk with a monitor, a radio transmitter and a model VW T3."
+		},
+		"srcDark": "/assets/home/night.webp"
+	},
+	"sections": [
+		{
+			"id": "relaunch-intro",
+			"type": "richText",
+			"title": {
+				"de": "Einleitung",
+				"en": "Introduction"
+			},
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Wenn jemand vor Jahren schon einmal vor demselben Problem stand wie ich heute, möchte ich wissen, was er ausprobiert hat, woran es gehakt hat und was am Ende funktioniert hat. Genau solche Beiträge möchte ich hier wieder schreiben.",
+						"en": "If someone ran into my problem years ago, I want to know what they tried, where they got stuck and what eventually worked. Those are the kinds of posts I want to write here again."
+					},
+					"variant": "lead"
+				}
+			]
+		},
+		{
+			"id": "relaunch-then",
+			"type": "richText",
+			"title": {
+				"de": "Von lauridmeyer.com zu Social Media",
+				"en": "From lauridmeyer.com to social media"
+			},
+			"headline": {
+				"de": "Von lauridmeyer.com zu Social Media",
+				"en": "From lauridmeyer.com to social media"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Von 2011 bis 2015 habe ich unter lauridmeyer.com einen ziemlich erfolgreichen englischsprachigen Blog betrieben. Damals habe ich zum Beispiel gezeigt, wie sich Messwerte mit WebSockets in Echtzeit im Browser darstellen lassen. Zu meinen Experimenten mit dem Arduino gab es Beispielcode und Videoanleitungen.",
+						"en": "From 2011 to 2015 I wrote a blog in English at lauridmeyer.com. It did pretty well. One of the things I wrote about was how to display live readings in a browser using WebSockets. I also shared sample code and video tutorials for my Arduino experiments."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Irgendwann habe ich immer mehr davon auf Social Media verlagert. Ein Foto und ein paar Sätze zum aktuellen Stand eines Projekts waren schnell geteilt. Inzwischen hat sich die Begeisterung für Social Media bei mir etwas gelegt. Und mir fehlt der Platz, um auch mal in Ruhe zu erklären, wie ich zu einer Lösung gekommen bin.",
+						"en": "Over time I moved more and more of that writing to social media. It was easy to share a photo and a few lines about the latest change to a project. My enthusiasm for social media has since cooled, and I miss having the space to explain how I arrived at a solution."
+					}
+				}
+			]
+		},
+		{
+			"id": "relaunch-lighting",
+			"type": "comparison",
+			"title": {
+				"de": "Mein Schreibtisch bei Tag und bei Nacht",
+				"en": "My desk by day and by night"
+			},
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"comparison": {
+				"a": {
+					"label": {
+						"de": "Tagsüber",
+						"en": "Day"
+					},
+					"image": {
+						"src": "/assets/home/day.webp",
+						"width": 2300,
+						"height": 1000,
+						"alt": {
+							"de": "Mein virtueller Schreibtisch mit Monitor, Fernsteuerung und einem Modell des VW T3.",
+							"en": "My virtual desk with a monitor, a radio transmitter and a model VW T3."
+						}
+					}
+				},
+				"b": {
+					"label": {
+						"de": "Abends",
+						"en": "Evening"
+					},
+					"image": {
+						"src": "/assets/home/night.webp",
+						"width": 2300,
+						"height": 1000,
+						"alt": {
+							"de": "Mein virtueller Schreibtisch am Abend mit eingeschalteter Beleuchtung.",
+							"en": "My virtual desk in the evening with the lights on."
+						}
+					}
+				},
+				"mode": "slider",
+				"position": 50,
+				"objectFit": "contain",
+				"description": {
+					"de": "Auf der Startseite ändert sich mit dem Farbschema auch die Beleuchtung meines Schreibtischs. Mit dem Regler könnt ihr beide Ansichten vergleichen.",
+					"en": "Changing the colour scheme on the homepage also changes the lighting at my desk. Move the slider to compare the two views."
+				},
+				"unavailable": {
+					"de": "Die Ansicht konnte nicht geladen werden.",
+					"en": "This view could not be loaded."
+				}
+			}
+		},
+		{
+			"id": "relaunch-workshop",
+			"type": "richText",
+			"title": {
+				"de": "Was der VW-Bus hier zu suchen hat",
+				"en": "Why there’s a camper on my desk"
+			},
+			"headline": {
+				"de": "Was der VW-Bus hier zu suchen hat",
+				"en": "Why there’s a camper on my desk"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "An manchen Abenden sitze ich über einem Stück Code, an anderen an einem Modell oder schraube unter meinem VW T3 California. In allen drei Fällen bin ich froh, wenn jemand den entscheidenden Handgriff fotografiert oder einen missglückten Versuch dokumentiert hat. Deshalb bekommen auch der Modellbau und meine Werkstatt hier ihren Platz.",
+						"en": "Some evenings I’m puzzling over a piece of code. On others I’m working on a model or lying under my VW T3 California with a spanner in my hand. In all three cases I’m glad when someone has photographed the crucial step or documented an attempt that failed. That’s why my models and workshop have a place here too."
+					}
+				}
+			]
+		},
+		{
+			"id": "relaunch-packages",
+			"type": "richText",
+			"title": {
+				"de": "Wie gut lassen sich meine eigenen npm-Pakete nutzen?",
+				"en": "What are my own npm packages like to use?"
+			},
+			"headline": {
+				"de": "Wie gut lassen sich meine eigenen npm-Pakete nutzen?",
+				"en": "What are my own npm packages like to use?"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Für diesen Blog verwende ich Page Sections. Die 3D-Szenen auf der Startseite und in der Werkstatt baue ich mit Spatial Elements. Beides entwickle ich selbst. Auf bergjohann.com installiere ich die veröffentlichten Pakete über npm, genau wie jeder andere Entwickler. So kann ich an einem echten Projekt testen, wie gut sich die Pakete nutzen lassen und wo ich es anderen Entwicklern noch unnötig schwer mache.",
+						"en": "I use Page Sections for this blog and Spatial Elements for the 3D scenes on the homepage and in the workshop. I develop both libraries. Here at bergjohann.com I install the published packages from npm, just as any other developer would. That lets me test how easy the packages are to use on a real project and spot places where I’m still making life harder than it needs to be for other developers."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Der Bildvergleich weiter oben ist ein gutes Beispiel. Ich möchte zwei Bilder mit einem Schieberegler vergleichen. Wie finde ich heraus, welche Komponente ich brauche? Verstehe ich die Optionen, ohne den Quellcode zu öffnen? Und funktioniert das Ganze auch auf dem Handy?",
+						"en": "Take the comparison above. I have two images and I want a slider between them. How do I find the right component? Can I understand the options without reading the source? And will it work on a phone?"
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Wenn ich für meinen eigenen Blog erst in der Implementierung nachschauen muss, weiß ich ziemlich genau, an welcher Stelle ich als Nächstes an der Dokumentation arbeiten sollte.",
+						"en": "If I have to look up the implementation just to write a post on my own blog, I know exactly which part of the documentation to work on next."
+					}
+				}
+			]
+		}
+	]
+}

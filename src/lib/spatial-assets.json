@@ -51,9 +51,9 @@
 		"gamepad": {
 			"url": "/assets/home/gamepad.glb",
 			"format": "glb",
-			"revision": "5112746395f2843213214bf07712b60ec12769184c014bc37bfa2caab4aa0d6e",
+			"revision": "66b2dbfb5ea6522932798def95df42ab52d474f18432e74c53acbbbe41fa2e57",
 			"requirements": {
-				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression", "KHR_materials_unlit"],
+				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
 				"decoders": ["draco"]
 			}
 		},
@@ -87,7 +87,7 @@
 		"joker": {
 			"url": "/assets/home/joker.glb",
 			"format": "glb",
-			"revision": "74bbc6d74d20349ea22e542be896f0003db4058c4994a2af1c616f15800ce7ab",
+			"revision": "bb3fc50537374a605f2e4dc1437e3e0f3e97774990179286a14325841a679d5b",
 			"requirements": {
 				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
 				"decoders": ["draco"]
@@ -110,7 +110,7 @@
 		"porsche": {
 			"url": "/assets/home/porsche.glb",
 			"format": "glb",
-			"revision": "05c4f94913addf080b704d9c3446b37366a56cf16ccc42fe3858629c46a80e01",
+			"revision": "0de479ecc68feff6234098c10bb68476f7c12b7e1d220628989939bfd446840b",
 			"requirements": {
 				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
 				"decoders": ["draco"]
@@ -137,7 +137,7 @@
 		"transmitter": {
 			"url": "/assets/home/transmitter.glb",
 			"format": "glb",
-			"revision": "e350d410c919ff560b9dd993c9a00dd964d8211388d073611c459375a803bc0c",
+			"revision": "432d5da85c4cd5cff0cce689e458f4c13ea26e0d0e3847d920bc7e038d9ef0cc",
 			"requirements": { "extensions": ["KHR_draco_mesh_compression"], "decoders": ["draco"] }
 		},
 		"workstation": {

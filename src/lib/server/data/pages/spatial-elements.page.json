@@ -238,7 +238,7 @@
 				"de": "Vom Überblick bis ins Detail",
 				"en": "From collection to close-up"
 			},
-			"introduction": {
+			"description": {
 				"de": "Wähle ein Produkt aus und folge ihm auf die Detailseite. Die Kamera behält das Modell im Blick, auch wenn sich Layout und Perspektive ändern.",
 				"en": "Pick a product and follow it to its detail page. The camera keeps it in view as the layout and perspective change."
 			},
@@ -323,7 +323,7 @@
 				"de": "Produkte schon in der Übersicht erkunden",
 				"en": "Explore products right in the collection"
 			},
-			"introduction": {
+			"description": {
 				"de": "Schau dich in einer Werkstatt um, vergleiche Arbeitsplätze und drehe ein Bauteil direkt in seiner Karte. Mit SceneCards öffnest du ganze Szenen.",
 				"en": "Look around a workshop, compare workstations and turn a part inside its card. Scene cards let you explore an entire setting."
 			},
@@ -408,7 +408,7 @@
 				"de": "Wie passt alles zusammen?",
 				"en": "How does it fit together?"
 			},
-			"introduction": {
+			"description": {
 				"de": "Verfolge die Montage Schritt für Schritt. Eine Auswahl in der Teileliste zeigt dir am Modell, wo das gesuchte Teil sitzt, selbst wenn andere Bauteile es verdecken.",
 				"en": "Follow an assembly step by step. Select a part in the list to locate it on the model, even when other components hide it from view."
 			},

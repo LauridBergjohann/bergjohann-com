@@ -1,8 +1,10 @@
 <script lang="ts">
 	import '../app.css';
+	import { returnToSpatial } from '@spatial-elements/sveltekit';
 	import { heroNavigation } from '#lib/heroNavigation.js';
 	import SpatialLayout from '#lib/components/SpatialLayout.svelte';
 	import PageSectionsTheme from '#lib/components/content/PageSectionsTheme.svelte';
+	import BlogPanorama from '#lib/components/content/BlogPanorama.svelte';
 	import Header from '#lib/components/header/Header.svelte';
 	import Footer from '#lib/components/footer/Footer.svelte';
 	import { page } from '$app/state';
@@ -14,7 +16,9 @@
 
 	// Keep the renderer alive while travelling between spatial scenes.
 	const brand = $derived(
-		page.route.id === '/[lang=locale]' || page.data.scene?.id === 'career'
+		page.route.id === '/[lang=locale]' ||
+			page.data.scene?.id === 'career' ||
+			page.data.content?.id === 'projects'
 			? 'home'
 			: page.route.id?.includes('/[making=making]')
 				? 'bricks'
@@ -28,9 +32,31 @@
 		'/[lang=locale]/[workshop=workshop]'
 	]);
 	onNavigate((navigation) => {
+		const content = page.data.content;
+		if (
+			navigation.to?.route.id === '/[lang=locale]' &&
+			(content?.magazine || content?.id === 'hobbies')
+		) {
+			const layers = Array.from(
+				document.querySelectorAll<HTMLElement>('.panorama, main.site-content-page, footer')
+			);
+			const panel = document.querySelector<HTMLElement>(
+				'[data-spatial-html-target="blog-overview"]'
+			);
+			const images = Array.from(
+				document.querySelectorAll<HTMLImageElement>(
+					'#hobbies-sailing img, #hobbies-cycling img, #hobbies-aviation img'
+				)
+			);
+			if (returnToSpatial(navigation, { layers, panel, images })) return;
+		}
 		if (
 			navigation.type !== 'link' ||
 			!navigation.to ||
+			(page.route.id === '/[lang=locale]' &&
+				document.querySelector<HTMLAnchorElement>('[data-portal-trigger]')?.pathname ===
+					navigation.to.url.pathname) ||
+			(page.data.content?.id === 'projects' && navigation.to.route.id === '/[lang=locale]') ||
 			(directSwitch.has(navigation.from?.route.id ?? '') &&
 				directSwitch.has(navigation.to.route.id ?? '')) ||
 			!(navigation.event.target instanceof Element) ||
@@ -72,6 +98,7 @@
 			onHeroTransition={heroes.onHeroTransition}
 		/>
 	{:else}
+		{#if page.data.content?.magazine}<BlogPanorama />{/if}
 		<Header
 			currentPath={page.url.pathname}
 			navigation={data.navigation}

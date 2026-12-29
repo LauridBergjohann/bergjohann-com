@@ -1,4 +1,5 @@
 // Bake static lighting and scenery in surface space, never in camera space.
+import { artwork, colours, ridges, stars } from '../../src/lib/landscape.ts';
 import { sharp } from './assets.mjs';
 let seed = 541;
 export const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -44,43 +45,17 @@ async function render(w, h, body, quality = 94) {
 	return sharp(Buffer.from(svg)).webp({ quality }).toBuffer();
 }
 export async function landscape(night) {
-	seed = 93;
-	const palette = night
-		? ['#294979', '#203d69', '#1e355c', '#162c50', '#12243d', '#0e1c32']
-		: ['#e89b88', '#cd817e', '#a36270', '#704f67', '#384461', '#192f42'];
-	const ridges = palette
-		.map((colour, i) => {
-			let h = 0;
-			const pts = many(801, (j) => {
-				const t = j / 800;
-				h = 0.87 * h + random() * 5 - 2.5;
-				const y =
-					347 +
-					42 * i +
-					51 * Math.cos(t * 7 + i * 0.7) +
-					19 * Math.sin(t * 18 - i * 0.84) +
-					10 * Math.cos(t * 29 + i) +
-					h;
-				return ' ' + j * 2 + ',' + Math.round(y);
-			});
-			return '<path fill="' + colour + '" d="M0 690 L' + pts + 'V690Z"/>';
-		})
-		.join('');
-	const sky = night
-		? ['#0b1428', '#172d50', '#496da0', '#789bce']
-		: ['#685577', '#f4b8aa', '#ffd6ab', '#f37e74'];
+	const { sky, radius, ridges: palette } = colours[night ? 'dark' : 'light'];
+	const [cx, cy] = artwork.focus;
 	return render(
-		1600,
-		666,
+		...artwork.resolution,
 		fill('sky', sky) +
-			rect(0, 0, 1600, 666, 'url(#sky)') +
+			rect(0, 0, ...artwork.resolution, 'url(#sky)') +
 			(night
-				? many(64, () => glow(random() * 1600, random() * 270, 1.65, 1.65, 'sun'))
-				: glow(1070, 207, 146, 153, 'sun')) +
-			'<circle fill="#fff9dc" cx="1070" cy="197" r="' +
-			(night ? 36 : 62) +
-			'"/>' +
-			ridges
+				? stars.map(([x, y]) => glow(x, y, 1.65, 1.65, 'sun')).join('')
+				: glow(cx, cy + 10, 146, 153, 'sun')) +
+			`<circle fill="#fff9dc" cx="${cx}" cy="${cy}" r="${radius}"/>` +
+			ridges.map(({ path }, i) => `<path fill="${palette[i]}" d="${path}"/>`).join('')
 	);
 }
 
@@ -263,18 +238,35 @@ export async function oak() {
 	);
 }
 
-// Red is the ambient pass. Green carries the warm lamp pools.
-// Inverse alpha selects the window streaks on the white laminate.
+// Cut through gently undulating growth rings. In millimetres, the pores
+// follow the long edge of the desk independently of texture resolution.
+function oakGrain(x, z) {
+	const wave = 2.8 * Math.sin(x * 0.008 + z * 0.04) + 1.4 * Math.sin(x * 0.013 - z * 0.15);
+	const across = z + wave + 7 * Math.sin(x * 0.003 + z * 0.027);
+	const rings = Math.hypot(across + 74, 63 + 13 * Math.cos(x * 0.006)) * 0.83;
+	const phase = rings + 0.5 * Math.sin(rings * 0.79) + 0.17 * Math.cos(0.08 * x + z);
+	const pore = Math.max(0, Math.sin(phase)) ** 6;
+	return (
+		1 +
+		0.046 * Math.sin(across * 0.33) +
+		0.038 * Math.sin(across * 1.6) +
+		0.035 * Math.cos(across * 0.085) -
+		0.14 * pore
+	);
+}
+
+// R stores daylight and G the pools of warm light at night. Keep the same
+// wood pattern under both lighting conditions, including the contact shadows.
 export async function desktop(path) {
-	const width = 1230,
-		height = 600,
+	const width = 1640,
+		height = 800,
 		pixels = Buffer.alloc(width * height * 4);
 	const gauss = (x, z, w, h) => Math.exp(-((x / w) ** 2 + (z / h) ** 2));
-	const smooth = (t) => Math.max(0, Math.min(1, t));
+
 	for (let j = 0; j < height; j++)
 		for (let i = 0; i < width; i++) {
-			const x = (i + 0.5) / 0.75 - 760,
-				z = (j + 0.5) / 0.75 - 400,
+			const x = i + 0.5 - 760,
+				z = j + 0.5 - 400,
 				k = 4 * (i + j * width);
 			const pot = Math.hypot(x + 485, z + 227);
 			const ao =
@@ -287,14 +279,12 @@ export async function desktop(path) {
 				0.74 * gauss(x - 589, z + 160, 320, 213) +
 				0.65 * gauss(x + 475, z - 138, 202, 177) +
 				0.22 * gauss(x - 235, z - 134, 433, 192);
-			const t = z + x * 0.27 + Math.sin(x * 0.025) * 1.1;
-			const slats = smooth((Math.sin(t * 0.046) + 0.37) * 3);
-			const window =
-				slats * (0.94 * gauss(x - 729, z, 452, 394) + 0.7 * gauss(x + 614, z + 247, 258, 209));
-			pixels[k] = Math.round(ao * (175 + (21 * x) / 850));
-			pixels[k + 1] = Math.round(213 * ao * lamp);
+			const grain = oakGrain(x, z);
+			const daylight = 177 + 31 * gauss(x - 729, z, 510, 420);
+			pixels[k] = Math.round(ao * grain * daylight);
+			pixels[k + 1] = Math.min(255, Math.round(213 * ao * lamp * grain));
 			pixels[k + 2] = 0;
-			pixels[k + 3] = Math.round(255 - 244 * window * ao);
+			pixels[k + 3] = 255;
 		}
 	await sharp(pixels, { raw: { width, height, channels: 4 } })
 		.webp({ lossless: true })

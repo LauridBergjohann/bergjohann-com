@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { Sun, Moon, Menu, Search, Settings, CodeXml, BriefcaseBusiness } from '@lucide/svelte';
+	import Sun from '@lucide/svelte/icons/sun';
+	import Moon from '@lucide/svelte/icons/moon';
+	import Menu from '@lucide/svelte/icons/menu';
+	import Search from '@lucide/svelte/icons/search';
+	import Settings from '@lucide/svelte/icons/settings';
+	import CodeXml from '@lucide/svelte/icons/code-xml';
+	import BriefcaseBusiness from '@lucide/svelte/icons/briefcase-business';
 	const icons = {
 		sun: Sun,
 		moon: Moon,

@@ -5,7 +5,7 @@ import { add, box, rod, ring, at, pi, texture, save } from '../model-making/geom
 import { turquoise, racingGraphics } from './porsche-livery.mjs';
 import { badge } from '../workshop/graphics.mjs';
 import { io, sharp, simplifyPrimitive, weldPrimitive } from './assets.mjs';
-// Livery placement follows the Vaillant reception photo. Both scenes use this geometry.
+// Both scenes use the same car and the number 9 livery of the Vaillant miniature.
 const { MeshoptSimplifier } = await import(import.meta.resolve('meshoptimizer'));
 await MeshoptSimplifier.ready;
 const car = await io.read(process.argv[2]);
@@ -27,7 +27,7 @@ const surfaces = new Map();
 function face(key, vertices, normals, uv) {
 	if (!surfaces.has(key)) surfaces.set(key, { positions: [], normals: [], uv: [] });
 	const g = surfaces.get(key);
-	if (key === 'banner' || key === 'bonnet') letteringOn(key, vertices, normals, uv, face);
+	if (key === 'banner') letteringOn(vertices, normals, uv, face);
 	for (const [i, p] of vertices.entries()) {
 		g.positions.push(p.x * mm, (p.y - 0.095) * mm, (p.z - 0.2065) * mm);
 		g.normals.push(...normals[i].toArray());
@@ -40,7 +40,7 @@ const finishes = {
 	dark: [black, 'rubber'],
 	rim: [gold, 'alloy'],
 	paint: [turquoise, 'enamel'],
-	glass: ['#4c6972', 'glass'],
+	glass: ['#1b2b34', 'glass'],
 	rubber: ['#24242a', 'rubber'],
 	trim: ['#393942', 'paint']
 };
@@ -136,22 +136,33 @@ scene.traverse((node) => {
 			[28, 56].includes(index)
 		)
 			key = 'paint';
+		// Paint the wheel-arch returns and the strip above the bumper. The
+		// concertina rubber below the strip and the indicator recess stay black.
+		if (index === 56 && z > 1.9 && ((z < 2.09 && Math.abs(x) > 0.9) || (y > 0.598 && z > 2.26)))
+			key = 'paint';
 		if (key === 'lamps') coords = ids.map((j) => uv.getElement(j, []));
 		// Carry the sill graphics around the stone guard as far as the rear flare.
 		if (!moulding && index === 56 && Math.abs(x) > 0.83 && z > -0.6 && z < 0.22 && y < 0.38)
 			key = 'paint';
-		if (key === 'paint') {
+		// Leave the separate mirror housings in plain enamel.
+		const mirror = Math.abs(x) > 0.865 && y > 0.96 && z > 0.708 && z < 0.824;
+		if (key === 'paint' && !mirror) {
 			if (index === 15) {
 				key = 'bonnet';
 				coords = points.map((p) => {
 					const v = T.MathUtils.clamp((p.z - 1.08) / 1.44, 0.001, 0.999);
 					return [0.5 + p.x / 1.39, v];
 				});
-			} else if (Math.abs(x) > 0.64 && !(z < -0.93 && y > 1.13) && y < 1.46 && z < 2.49) {
+			} else if (y > 1.36 && z > -0.77 && z < 0.49 && Math.abs(x) < 0.68) {
+				key = 'roof';
+				coords = points.map((p) => [0.5 + p.x / 1.4, 0.5 + (p.z + 0.11) / 1.4]);
+			} else if (Math.abs(x) > 0.47 && y < 1.22 && z < 2.49) {
 				key = x > 0 ? 'port' : 'starboard';
 				coords = points.map((p) => [
 					(1280 - Math.sign(x) * p.z * 500) / 2560,
-					1 - (p.y * 500) / 820
+					// Unfold the rounded shoulders so the side markings follow the
+					// wings without stretching across the top or repeating on the inside.
+					1 - ((p.y + (0.9 - Math.abs(p.x)) * T.MathUtils.smoothstep(p.y, 0.52, 0.76)) * 500) / 820
 				]);
 			}
 		}
@@ -179,7 +190,7 @@ scene.traverse((node) => {
 						side > 0
 							? vertices.map((p) => [
 									0.5 + p.x / 1.5,
-									T.MathUtils.clamp((1.486 - p.y - 0.07 * p.x * p.x) / 0.12, 0.01, 0.99)
+									T.MathUtils.clamp((1.486 - p.y - 0.135 * p.x * p.x) / 0.12, 0.01, 0.99)
 								])
 							: undefined
 					);
@@ -205,7 +216,8 @@ function cockpit() {
 	box([0, 386, -246], [1450, 242, 2200], leather, 32, 'rubber');
 	box([0, 705, 581], [1380, 185, 308], leather, 58, 'rubber');
 	box([0, 734, -917], [1250, 186, 405], leather, 38, 'rubber');
-	box([0, 912, -1102], [1120, 192, 217], leather, 60, 'rubber');
+	// Keep the parcel shelf beneath the sloping rear screen and its pillars.
+	box([0, 843, -1102], [960, 125, 217], leather, 60, 'rubber');
 	for (const side of [-1, 1]) {
 		const cx = side * 338;
 		box([side * 654, 568, -161], [110, 386, 1490], leather, 20, 'rubber');
@@ -256,10 +268,9 @@ function wheelCentre(lip) {
 	}
 }
 
-// A stepped front air dam with a continuous yellow lip, black mesh
+// A stepped front air dam with a continuous painted lip, black mesh
 // and flared brake ducts, fitted around the centre registration plate.
 function airDam() {
-	const amber = '#ffac10';
 	const skin = (x) => 2099 - 0.000165 * x * x;
 	const band = (low, high, width, color, offset) => {
 		const panel = new T.PlaneGeometry(2 * width, high - low, 32, 1);
@@ -331,7 +342,7 @@ function airDam() {
 			[134, -19],
 			[134, 4]
 		],
-		amber
+		turquoise
 	);
 	band(142, 284, 625, '#11171a', 10);
 	for (let j = 0; j < 4; j++) band(153 + j * 34, 155 + j * 34, 609, '#424348', 12);
@@ -339,7 +350,7 @@ function airDam() {
 		rod([x, 144, skin(x) + 12], [x, 282, skin(x) + 12], 1.3, '#353638', 'metal', 4);
 	for (const side of [-1, 1]) {
 		at([side * 350, 209, skin(350) + 9], [0, side * 0.116, 0], () => {
-			box([0, 0, 0], [114, 175, 61], amber, 15, 'enamel');
+			box([0, 0, 0], [114, 175, 61], turquoise, 15, 'enamel');
 			box([0, -14, 31], [66, 108, 5], black, 2, 'rubber');
 			box([0, 36, 33], [64, 9, 6], '#924312', 1, 'paint');
 		});
@@ -385,7 +396,7 @@ function headlamps() {
 cockpit();
 for (const side of [-1, 1]) {
 	// Underseal meets the rocker stripe at the bottom of the door.
-	box([side * 763, 141, -142], [76, 38, 1514], black, 7, 'rubber');
+	box([side * 736, 141, -142], [76, 38, 1514], black, 7, 'rubber');
 }
 airDam();
 headlamps();
@@ -449,9 +460,10 @@ await save('porsche', new URL('../../static/assets/home/', import.meta.url), {
 	finishes: {
 		port: [0.04, 0.32],
 		starboard: [0.04, 0.32],
-		bonnet: [0, 0.32],
+		bonnet: [0, 0.41],
+		roof: [0, 0.32],
 		enamel: [0, 0.32],
-		glass: [0.12, 0.08, 0.26],
+		glass: [0.16, 0.09, 0.61],
 		banner: [0, 0.59],
 		headlamp: [0.06, 0.18],
 		bumper: [0.03, 0.47],

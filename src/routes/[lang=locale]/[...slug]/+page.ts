@@ -27,7 +27,10 @@ export const load: PageLoad = async ({ params, url, fetch, parent }) => {
 		'/api/pages' +
 			(slug ? '/' + slug.split('/').map(encodeURIComponent).join('/') : '') +
 			'?lang=' +
-			locale
+			locale +
+			(import.meta.env.DEV && slug.startsWith('blog/') && url.searchParams.get('preview') === '1'
+				? '&preview=1'
+				: '')
 	);
 	if (!response.ok)
 		error(

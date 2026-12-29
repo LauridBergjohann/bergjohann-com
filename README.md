@@ -29,6 +29,144 @@ npm run dev
 npm run dev -- --open
 ```
 
+### Test Spatial Surfaces locally
+
+Use Node 24 and npm with sibling checkouts named `spatial-elements` and
+`bergjohann-com`. Install once in each checkout with `npm ci`. Start the
+library first and wait for both watchers to report that they are ready.
+
+```sh
+cd spatial-elements
+npm run dev
+```
+
+In another terminal, from the same parent directory, run the site.
+
+```sh
+cd bergjohann-com
+npm run spatial:local
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Open [the desk](http://127.0.0.1:5173/de) in a WebGPU browser. Edit a
+component in `../spatial-elements/packages/sveltekit/src`. The library
+watcher rebuilds the public entry points, then Vite refreshes the site.
+The links live only in `node_modules`. TypeScript follows the consumer's
+peer dependencies and Vite deduplicates Svelte and Three.js.
+
+Stop the site before switching back. The script restores the two installed
+packages offline. A fresh `npm ci` also returns to the lockfile versions.
+
+```sh
+npm run spatial:published
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Both Spatial Elements packages are pinned to 1.2.0. Local links are optional.
+The desk and the blog index use `src/lib/server/blog.ts`. The monitor and
+the section below the hero share one list of the three most recent published
+posts. Both keep a link to the blog when no posts are available.
+
+### Checking a new framework release
+
+Before updating either framework here, test its published archives in a
+fresh directory with an empty npm cache. For example, run the following
+from a temporary directory, using the versions you intend to pin.
+
+```sh
+npm pack --cache ./fresh-cache --ignore-scripts @spatial-elements/core@1.2.0 @spatial-elements/sveltekit@1.2.0
+```
+
+npm can list a version before the archive is available. If a download
+returns 404, retry it before starting the deployment. Then update the
+lockfile, run `npm ci` in a clean checkout and use `npm ls` to confirm that
+the site and the adapter resolve the same Page Sections and Spatial Elements
+packages. Run `npm run verify` and test the desk against that installation.
+
+### Transition guidelines
+
+Follow the [Spatial Elements transition guidelines](https://github.com/LauridBergjohann/spatial-elements/blob/main/docs/spatial-surfaces.md#transition-guidelines)
+when changing the desk. Keep route choice, picture URLs and composition here.
+Use the package clock for travel, reveal and return. Register the whole Blog
+window as the preview and keep the overview panel opaque. Only its title bar
+starts this flight. Article links, filters and the link below the cards are
+native page links. The shared layout offers the outgoing page to
+`returnToSpatial` once, before the generic page fade. Test both a home link
+and browser Back in `tests/html.e2e.ts`, plus `tests/portal.e2e.ts` for the
+editor. Check the poster links at phone and desktop widths with WebGPU off.
+
+### Publishing a blog post locally
+
+Copy a `blog-*.json` file in `src/lib/server/data/blog/`. Give it a new
+`blog-` ID, two localised `blog/…` slugs, an ISO timestamp with offset,
+and `status: "draft"`. Fill in both translations, image metadata and the
+Page Sections array. Use unique section IDs and `layout: "wide"` for both
+text and media. Standalone prose uses the Page Sections reading width and
+aligns with the left edge of the images.
+Choose tag IDs from `tags.json` and optional `projectIds` from the software
+pages. The index, project links, search, RSS and sitemap follow automatically.
+
+Run `npm run check:content`. Open the direct local development URL, for
+example `http://127.0.0.1:5173/de/blog/mein-beitrag?preview=1`. Draft
+preview is unavailable in production. Set `status` to `published` to list
+the post from `publishedAt` onwards. Record significant revisions in
+`updatedAt` without changing the original publication order.
+
+### Software portal
+
+The two windows have separate links. The screen surround, keyboard and
+mouse are scenery. Click the editor, focus it and press Enter, or use
+Software in the main menu. The blog slides away as the zoom begins.
+The source holds its pose during route preparation. Camera, project reveals
+and the crossfade below the hero share a 900 ms animation clock. Route
+loading and graphics preparation happen before it starts. Slow frames
+can extend the shot. The editor keeps
+its own size and perspective. The route commits independently, so the
+first scroll, focus change or link activation can take over. Back and
+the home breadcrumb reuse the parked desk. A direct visit to Software
+prepares the scene for the return link. Both orientations support the portal. Reduced motion
+and unavailable assets retain normal navigation.
+
+`src/lib/alpine.ts` frames the seven original 2400 × 1200 layers in
+`static/images/heroes/birka/{light,dark}`. `Mountains.svelte` decodes
+the active theme. Only sky, sun or moon, peaks, mist and forest appear
+on the desk. A single foreground group holds Birka and the meadow.
+`Editor.svelte` supplies the shared editor. `WindowBar.svelte` draws the
+same title bar and three logo-coloured circles across the windows.
+The links are already present in the server HTML. Their CSS transforms
+follow the 2300 × 1000 desk poster or the closer crop of the 1020 × 1632
+portrait poster until WebGPU projects them onto the monitor. The portrait
+field of view and minimum aspect in `home.ts` determine this crop.
+`AlpinePoster.svelte` matches the landscape crop
+with CSS using the same seven image URLs. `ProjectWindows.svelte`
+uses the same localized links as the project library. Its three backdrop
+surfaces also work without WebGPU. The monitor preloads route data and
+images on idle. Only the Software page mounts the three project windows.
+The Carbon Cub in `src/lib/carbonCub.ts` uses lofted cross sections,
+braced floats and a separate propeller. `cubView.ts` aligns the model with
+the tangents of the inbound curve and the climb on return. `cubPose.ts`
+projects the grid and axes through the same virtual camera at rest. The
+monitor can prepare one worker during idle time. It expires after 30 seconds.
+The renderer delivers frames with their corresponding positions. Browsers
+without offscreen rendering can draw directly to the canvas.
+Page Sections and the game window fade in en route. Spatial Elements appears
+behind the aircraft once it arrives. The matching transparent WebP comes
+from the model at rest and covers static and reduced-motion views.
+The aircraft and editor grid share one surface link, hover outline and
+transform. Spatial Elements samples the pointer inside the hero and supplies
+the same damped mouse and tilt coordinates to all windows.
+The camera pivots around Birka and moves
+the distant mountains in the opposite direction to the nearby windows.
+The scan sweeps the same light band over the windows and the other linked objects.
+
+The home hero uses `scrollHeader={{ sticky: false }}` to fade the greeting
+in its original column and keep the main menu pinned. Detail pages keep their title.
+
+Run `npm run build:preview` with the local packages linked, then run
+`npx playwright test tests/portal.e2e.ts tests/monitor.e2e.ts` with
+a WebGPU-capable browser. For step-by-step inspection and the projection
+contract, see `../spatial-elements/docs/spatial-surfaces.md`.
+
 ## Building
 
 To create a production version of your app:
@@ -68,7 +206,7 @@ scheduling and display synchronisation. They are not GPU timestamps.
 ### Page Sections integration
 
 Content pages use the published `@page-sections/core` and `@page-sections/svelte`
-packages, pinned to 0.11.0. No sibling checkout or workspace alias is needed.
+packages, pinned to 0.13.0. No sibling checkout or workspace alias is needed.
 
 The homepage project cards select `cardTone: "standard"` against a muted section
 background. References use centered features with standard icon circles. Panels use `tone` with the

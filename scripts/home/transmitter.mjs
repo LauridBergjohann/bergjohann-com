@@ -83,8 +83,8 @@ crown
 	.lineTo(35, 136)
 	.quadraticCurveTo(0, 127, -35, 136);
 mould(crown, 33, 45, 3, graphite);
-box([0, 151, 33], [50, 24, 3], recess, 1.4);
-badge('ix', 46, 21.6, (x, y) => [x, 151 + y, 34.65]);
+box([0, 151, 33], [58, 28, 3], recess, 1.4);
+badge('ix', 55, 25.8, (x, y) => [x, 151 + y, 34.65]);
 box([0, 177, 1], [31, 16, 30], grip, 5);
 rod([0, 178, 1], [0, 260, 1], 9, grip, 'rubber', 12, 3);
 for (let i = 0; i < 5; i++) {

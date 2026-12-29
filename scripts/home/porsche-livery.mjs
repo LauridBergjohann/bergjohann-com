@@ -1,14 +1,17 @@
 // Shared panel coordinates for both viewing directions.
+import { readFile } from 'node:fs/promises';
 import { texture } from '../model-making/geometry.mjs';
 import { sharp } from './assets.mjs';
 
-export const turquoise = '#00766e';
+export const turquoise = '#007b70';
 const paint = '<rect width="100%" height="100%" fill="' + turquoise + '"/>';
 async function art(name, w, h, body, px = w, py = h) {
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${py}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" font-family="Arial" font-weight="bold">${body}</svg>`;
 	const bytes = await sharp(Buffer.from(svg)).webp({ lossless: true, effort: 4 }).toBuffer();
-	// LINEAR_MIPMAP_NEAREST keeps small type from blending with a second, coarser level.
-	texture(name, bytes, 'image/webp', 9985);
+	// The very shallow view across the bonnet picks a mip that blurs the
+	// entire rabbit into a stripe. Sample its small print directly, and let
+	// the larger side and roof textures use the closest mip.
+	texture(name, bytes, 'image/webp', name === 'bonnet' ? 9729 : 9985);
 }
 function text(x, y, label, size, ink = 'white', extra = '') {
 	return `<text x="${x}" y="${y}" text-anchor="middle" fill="${ink}" font-size="${size}" ${extra}>${label}</text>`;
@@ -17,8 +20,8 @@ function text(x, y, label, size, ink = 'white', extra = '') {
 // Hand-lettered sponsor mark. The two sides share the outlines but never mirror the type.
 const a =
 	'M0 39Q13 32 30 32Q61 32 61 60V100H42V93Q35 102 20 102Q-3 102 -3 81Q-3 57 41 59Q41 44 14 51L3 55ZM41 71Q17 70 17 80Q17 89 29 86Q41 85 41 71Z';
-function word(x, y, width, height, slant = 0) {
-	return `<g transform="translate(${x - width / 2} ${y}) scale(${width / 417} ${height / 100}) skewX(${slant})" fill="white" fill-rule="evenodd" stroke="#00383c" stroke-width="6" paint-order="stroke fill" stroke-linejoin="round">
+function word(x, y, width, height, ink = 'white') {
+	return `<g transform="translate(${x - width / 2} ${y}) scale(${width / 428} ${height / 100})" fill="${ink}" fill-rule="evenodd" stroke="#12212a" stroke-width="${ink === 'white' ? 8 : 0}" paint-order="stroke fill" stroke-linejoin="round">
  <path d="M0 7H25L45 75L65 7H89L57 100H31Z"/>
  <path transform="translate(86)" d="${a}"/>
  <path d="M157 34H178V100H157ZM157 7H178V25H157ZM188 4H209V100H188ZM219 4H240V100H219Z"/>
@@ -27,10 +30,10 @@ function word(x, y, width, height, slant = 0) {
  <path transform="translate(-2)" d="M394 16L415 10V34H430V50H415V78Q415 87 430 84V99Q394 109 394 81V50H385V34H394Z"/>
  </g>`;
 }
-const five = `<rect width="108" height="180" rx="3" fill="white"/>
-<path fill="#101214" d="M17 7H99V35H43L40 69C56 55 96 53 99 97L99 130C99 191 6 191 8 130V120H39V134C39 155 68 155 68 134V103C68 80 43 81 39 101H10Z"/>`;
-function number(x, y, w, h) {
-	return `<g transform="translate(${x - w / 2} ${y}) scale(${w / 108} ${h / 180})">${five}</g>`;
+function number(x, y, w, h, angle = 0) {
+	return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${w / 108} ${h / 180}) translate(-54 -90)">
+ <rect width="108" height="180" rx="2" fill="white"/>
+ <path fill="#14121a" fill-rule="evenodd" d="M92 133C92 186 17 186 16 141H31C33 165 76 164 76 134V98C52 119 15 105 15 72V45C15 -6 92 -6 92 45ZM33 45V72C33 99 74 99 74 72V45C74 17 33 17 33 45Z"/></g>`;
 }
 // Period service mascot with raised thumb, overalls, boots and yellow ears.
 const bunny = `<g stroke="#191d21" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="#ffb534">
@@ -47,57 +50,103 @@ const bunny = `<g stroke="#191d21" stroke-width="3.6" stroke-linejoin="round" st
 <path d="M52 80L55 87L65 84L63 79Z" fill="white"/>
 <path d="M84 67L89 71M38 74L22 72M40 77L23 79M72 74L96 68M73 77L94 78" stroke-width="2"/>
 </g>`;
-const logo = `<g fill="white"><ellipse cx="100" cy="90" rx="86" ry="88"/><path d="M77 72C20 -14 86 -5 94 67Q101 66 107 67C120 -7 177 -8 125 75C154 91 141 140 107 142V130C122 130 127 119 124 110L109 113L101 120L94 113L77 110Q75 128 95 130V142C54 142 47 93 77 72Z" fill="#10262a"/><path d="M81 91L93 96M120 91L109 96M92 150Q100 163 109 150" fill="none" stroke="white" stroke-width="6"/></g>`;
-const bands = ['#f7ad21', '#f34329', '#c21d6f'];
-export async function racingGraphics() {
-	for (const s of [-1, 1]) {
-		const X = (z) => 1280 - s * z * 500;
-		const stripes = bands
-			.map(
-				(
-					color,
-					i
-				) => `<path d="M-530 ${678 - i * 17}H186Q260 ${678 - i * 17} ${299 - i * 17} 520 C382 ${291 - i * 17} 656 ${274 - i * 17} ${733 + i * 17} 532" fill="none" stroke="${color}" stroke-width="18"/>
- <path d="M-529 ${303 - i * 6}H418Q460 ${303 - i * 6} 457 ${288 - i * 6}L427 250" fill="none" stroke="${color}" stroke-width="8"/>`
-			)
-			.join('');
-		await art(
-			s > 0 ? 'port' : 'starboard',
-			2560,
-			820,
-			paint +
-				`<g transform="translate(1280 0) scale(${s} 1)">${stripes}</g>` +
-				number(X(0.66), 317, 123, 159) +
-				word(X(0.31), 489, 695, 116) +
-				`<g transform="translate(${X(0.04) - 69} 307) scale(.94)">${bunny}</g>` +
-				word(X(1.48) - 6, 309, 287, 59, -9) +
-				text(X(2.07), 456, 'GOODYEAR', 27, 'white', 'font-style="italic"') +
-				text(X(2.23), 649, 'BOSCH', 31, '#0e232b'),
-			2048,
-			896
-		);
+const bands = ['#ffb431', '#ff512e', '#cf317b'];
+// Each side has its own reading direction. The coordinates here are 500 units
+// per metre of the source mesh, with the origin under the middle of the cabin.
+// The crown rolls inwards while the foot is almost vertical. Give the
+// curved part more space in the projection so each stripe keeps its width.
+function arch(edge, reverse = false) {
+	const foot = 204 - edge * 10;
+	const crown = 410 + edge * 22;
+	const points = [
+		[foot, 187],
+		[foot + 48, 350 + edge * 4],
+		[335 - edge * 10, crown],
+		[491, crown],
+		[637 + edge * 7, crown],
+		[688 + edge * 12, 367 + edge * 14],
+		[765 + edge * 10, 290 + edge * 10],
+		[805 + edge * 6, 264 + edge * 14],
+		[881, 271 + edge * 14]
+	];
+	const curve = (start, end) => points.slice(start, end).join(' ');
+	if (reverse) {
+		points.reverse();
+		return `L${points[0]} Q${curve(1, 3)} C${curve(3, 9)}`;
 	}
-	// Keep the bonnet square so it works from either side.
-	await art(
-		'bonnet',
-		800,
-		800,
+	return `M${points[0]} C${curve(1, 7)} Q${curve(7, 9)}`;
+}
+
+function flank(s) {
+	const X = (z) => 1280 - s * z * 500;
+	const stripes = bands
+		.map((color, i) => {
+			const d = i * 12;
+			const h = 536 + d;
+			// Overlap adjacent colours slightly to avoid hairlines after rasterization.
+			return `<path fill="none" stroke="${color}" stroke-width="13" d="M-570 ${656 + i * 15} L-544 ${656 + i * 15} C${-517 + d} ${560 + i * 14} -466 ${h} -411 ${h} Q180 ${h - 1} 420 ${h + 9} C${498 + d} ${h + 12} ${505 + d} 588 ${461 + d} 621"/>
+  <path fill="${color}" d="${arch(i)} ${arch(i + 1.04, true)}Z"/>`;
+		})
+		.join('');
+	return (
 		paint +
-			'<g>' +
-			bands
-				.map(
-					(color, i) =>
-						`<path fill="none" stroke="${color}" stroke-width="23" d="M${48 + i * 19} 0L${100 + i * 19} ${738 - i * 23}H${700 - i * 19}L${752 - i * 19} 0"/>`
-				)
-				.join('') +
-			number(400, 30, 166, 189) +
-			`<rect x="202" y="238" width="396" height="293" rx="5" fill="#0b171b"/>
- <g transform="translate(285 242) scale(1.15)">${logo}</g>` +
-			word(396, 445, 337, 72) +
-			'<rect x="158" y="525" width="484" height="130" fill="#b92319"/>' +
-			'<path d="M379 712H421Q421 750 400 758Q379 750 379 712" fill="#f9b034" stroke="black" stroke-width="4"/><path d="M383 722H417M385 735H415" stroke="#b10b18" stroke-width="7"/></g>',
-		2048,
-		608
+		`<g transform="translate(1280 820) scale(${s} -1)">${stripes}</g>` +
+		number(X(0.553), 419, 110, 184) +
+		word(X(0.429), 512, 557, 87) +
+		`<g transform="translate(${X(0.265) - 63} 330) scale(.85 .89) rotate(8 65 100)">${bunny}</g>` +
+		word(X(1.6), 330, 309, 69) +
+		text(X(2.07), 456, 'GOODYEAR', 27, 'white', 'font-style="italic"') +
+		text(X(-1.66), 473, 'GOODYEAR', 16, 'white', 'font-style="italic"')
+	);
+}
+
+async function bonnet() {
+	const logo = await readFile(new URL('./vaillant.png', import.meta.url));
+	const trim = bands
+		.map((color, i) => {
+			const d = i * 17;
+			return `<path fill="none" stroke="${color}" stroke-width="19" d="M${51 + d} 0L${167 + d} ${745 - d}Q400 ${762 - d} ${633 - d} ${745 - d}L${749 - d} 0"/>`;
+		})
+		.join('');
+	return (
+		paint +
+		trim +
+		`<g transform="translate(139 57) scale(.84 .86) rotate(12 65 100)">${bunny}</g>
+ <path d="M618 64h32l-16 32Z" fill="#213573"/><path d="M630 70l10 10M640 70l-10 10" stroke="white" stroke-width="5"/>
+ <circle cx="595" cy="48" r="13" fill="#e8393b" stroke="white" stroke-width="4"/>` +
+		text(595, 56, 'E', 21) +
+		number(404, 177, 106, 210, 55) +
+		`<rect x="275" y="286" width="250" height="282" fill="#101214"/>
+ <clipPath id="rabbit"><rect x="276" y="288" width="248" height="198"/></clipPath>
+ <g clip-path="url(#rabbit)">
+ <rect x="278" y="289" width="244" height="232" fill="white"/>
+ <image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:image/png;base64,${logo.toString('base64')}" x="274" y="285" width="252" height="244" preserveAspectRatio="none"/></g>
+ <path fill="white" d="M275 480H525V527H484Q400 594 316 527H275Z"/>` +
+		word(400, 484, 216, 36, '#111318') +
+		text(400, 543, 'GEYSER', 22, '#111318', 'letter-spacing="3"') +
+		`<rect x="218" y="604" width="364" height="55" rx="4" fill="white"/>
+ <path d="M218 632H582" stroke="#dd4354" stroke-width="6"/>
+ <rect x="291" y="604" width="218" height="55" fill="#c81c38"/>` +
+		'<g transform="translate(400 0) scale(.62 1)">' +
+		text(0, 646, 'Zukunftsberufe', 44) +
+		'</g>' +
+		'<path d="M379 701H421Q421 747 400 753Q379 747 379 701" fill="#f9b034" stroke="black" stroke-width="4"/><path d="M383 710H417M385 722H415" stroke="#b10b18" stroke-width="7"/>'
+	);
+}
+
+export async function racingGraphics() {
+	for (const side of [-1, 1])
+		await art(side > 0 ? 'port' : 'starboard', 2560, 820, flank(side), 2048, 896);
+	await art('bonnet', 800, 800, await bonnet(), 512, 384);
+	await art(
+		'roof',
+		1400,
+		1400,
+		paint +
+			`<g transform="translate(178 700) rotate(90)">${word(0, -54, 760, 107)}</g>
+ <g transform="translate(1222 700) rotate(-90)">${word(0, -54, 760, 107)}</g>`,
+		1024,
+		1024
 	);
 	await art('banner', 8, 8, '<rect width="8" height="8" fill="#10151b"/>');
 	await art(
@@ -127,7 +176,7 @@ export async function racingGraphics() {
 		paint +
 			'<rect x="28" y="12" width="364" height="70" rx="6" stroke="#122328" stroke-width="5" fill="none"/>' +
 			text(210, 69, 'BILSTEIN', 62, '#0e2429') +
-			text(210, 158, 'BOSCH', 80, '#122225')
+			text(210, 158, 'Shell', 80, '#122225')
 	);
 	await art(
 		'headlamp',

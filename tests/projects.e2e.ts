@@ -20,7 +20,8 @@ for (const locale of ['en', 'de'] as const) {
 		}
 		const grid = page.locator('#model-topics');
 		await expect(grid.locator('.ps-card')).toHaveCount(4);
-		await expect(grid.locator('img[src^="/images/model-making/"]')).toHaveCount(4);
+		await expect(grid.locator('img[src="/assets/playground/hero/desktop.webp"]')).toHaveCount(1);
+		await expect(grid.locator('img[src^="/images/model-making/"]')).toHaveCount(3);
 		await grid.locator(`a[href="${world}"]`).click();
 		await expect(page).toHaveURL(world);
 		for (const name of ['bridges', 'rescue-station', 'beach']) {
@@ -63,7 +64,8 @@ for (const locale of ['en', 'de'] as const) {
 				await expect(
 					page.locator('video[preload="none"][src*="/assets/features/reel-"]')
 				).toHaveCount(3);
-				await expect(page.locator('ol a[href*=".mp4#t="]')).toHaveCount(15);
+				await expect(page.locator('.ps-video-chapters button')).toHaveCount(15);
+				await expect(page.locator('.ps-video-chapters button[aria-current="step"]')).toHaveCount(3);
 				for (const guide of ['foundations', 'content-pages', 'detail-pages']) {
 					await expect(
 						page.locator(`a[href="https://spatial-elements.bergjohann.com/features/${guide}/"]`)
@@ -90,6 +92,10 @@ for (const locale of ['en', 'de'] as const) {
 		await page.goto(
 			'/' + locale + '/' + (locale === 'en' ? 'about/career' : 'ueber-mich/werdegang')
 		);
+		// Wait for the stage to finish restoring the initial scroll position.
+		await expect(
+			page.locator('.spatial-hero canvas.loaded, [data-stage-state="fallback"]').first()
+		).toBeVisible({ timeout: 45000 });
 		const timeline = page.locator('#journey');
 		await expect(timeline.locator('[data-enhanced="true"]')).toBeVisible();
 		await expect(timeline.locator('.ps-timeline')).toHaveAttribute('data-stage-width', 'full');
@@ -112,6 +118,12 @@ for (const locale of ['en', 'de'] as const) {
 		const category = timeline
 			.getByRole('group', { name: locale === 'en' ? 'Categories' : 'Kategorien', exact: true })
 			.getByRole('button', { name: locale === 'en' ? 'Work' : 'Beruf', exact: true });
+		// The stage translates its virtual viewport. Scroll the document before
+		// clicking a chip outside the visible part of the timeline.
+		await timeline.evaluate((section) =>
+			window.scrollBy(0, section.getBoundingClientRect().top - 100)
+		);
+		await expect(category).toBeInViewport();
 		await category.click();
 		await expect(category).toHaveAttribute('aria-pressed', 'false');
 		await expect(timeline.locator('[data-category="career"]')).toHaveCount(0);
@@ -130,3 +142,17 @@ for (const locale of ['en', 'de'] as const) {
 		await expect(popup).toHaveCount(0);
 	});
 }
+
+test('chapter links target the video timestamp without scripts', async ({ browser, baseURL }) => {
+	const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+	try {
+		await page.goto('/de/software/spatial-elements');
+		await expect(page.locator('.ps-video-chapters a[href*=".mp4#t="]')).toHaveCount(15);
+		await expect(page.locator('#building-blocks .ps-video-chapters a').nth(1)).toHaveAttribute(
+			'href',
+			/reel-foundations\.mp4#t=26$/
+		);
+	} finally {
+		await page.close();
+	}
+});

@@ -1,0 +1,291 @@
+{
+	"id": "blog-spatial-elements-100",
+	"status": "published",
+	"publishedAt": "2026-12-24T07:50:20+01:00",
+	"slugs": {
+		"de": "blog/spatial-elements-1-0-0",
+		"en": "blog/spatial-elements-1-0-0"
+	},
+	"title": {
+		"de": "Spatial Elements 1.0.0 ist da",
+		"en": "Spatial Elements 1.0.0 is here"
+	},
+	"description": {
+		"de": "Nach sechs Jahren Arbeit ist die erste stabile Version von Spatial Elements da. Die Geschichte dahinter beginnt in den 90ern mit meinem Star Wars Lexicon.",
+		"en": "After six years of work, the first stable version of Spatial Elements is here. The story behind it goes back to my Star Wars Lexicon in the 1990s."
+	},
+	"tags": ["software", "ui", "ux", "3d"],
+	"projectIds": ["spatial-elements"],
+	"teaserFrom": "spatial-elements",
+	"image": {
+		"src": "/images/blog/spatial-elements.webp",
+		"width": 1280,
+		"height": 720,
+		"alt": {
+			"de": "Logo und Schriftzug von Spatial Elements vor dem dunkelgrünen Hintergrund des Trailers.",
+			"en": "The Spatial Elements logo and wordmark on the dark green background of the trailer."
+		},
+		"objectFit": "cover"
+	},
+	"sections": [
+		{
+			"id": "spatial-intro",
+			"type": "richText",
+			"title": {
+				"de": "Einleitung",
+				"en": "Introduction"
+			},
+			"layout": "wide",
+			"spacing": "tight",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Dieses Jahr habe ich mir an Heiligabend selbst ein Geschenk gemacht. Nach sechs Jahren Arbeit habe ich heute die erste stabile Version von Spatial Elements auf npm veröffentlicht. Ich freue mich riesig, dass es endlich so weit ist!",
+						"en": "I gave myself a Christmas present this year. Today, on Christmas Eve, I published the first stable version of Spatial Elements on npm after six years of work. I’m thrilled it’s finally here!"
+					},
+					"variant": "lead"
+				}
+			]
+		},
+		{
+			"id": "spatial-lexicon",
+			"type": "richText",
+			"title": {
+				"de": "Welche Seite des Raumschiffs zeige ich?",
+				"en": "Which side of the spaceship should I show?"
+			},
+			"headline": {
+				"de": "Welche Seite des Raumschiffs zeige ich?",
+				"en": "Which side of the spaceship should I show?"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Als ich in den 90er-Jahren meine ersten 3D-Modelle ins Netz stellte, musste ich mich vor dem Rendern für eine Perspektive entscheiden. Für mein Star Wars Lexicon habe ich damals viele der Renderings selbst erstellt. Wollte ich euch ein Raumschiff auch von hinten zeigen, brauchte ich ein zweites Bild.",
+						"en": "When I first put my 3D models online in the 1990s, I had to pick a camera angle before I could render them. I made many of the renderings for my Star Wars Lexicon myself. If I wanted to show you the back of a spaceship as well, I needed a second picture."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Später kamen animierte GIFs und Videos dazu. Damit konnte ich das Raumschiff vor euren Augen drehen. In welche Richtung, wie schnell und wo es anhielt, bestimmte allerdings immer noch ich.",
+						"en": "Later I started using animated GIFs and videos. Now I could turn the spaceship around in front of you. But I was still the one who decided which way it turned, how fast it moved and where it stopped."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Mit Adobe Flash habe ich dann meine ersten interaktiven Webanwendungen entwickelt. Als sich mit WebGL die Möglichkeit abzeichnete, 3D-Grafik direkt im Browser zu rendern, war ich früh dabei. Schon 2010 habe ich damit experimentiert.",
+						"en": "I went on to build my first interactive web applications with Adobe Flash. When WebGL opened up the possibility of rendering 3D graphics directly in the browser, I was an early adopter. I started experimenting with it back in 2010."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Die Faszination für 3D hat meinen Werdegang maßgeblich geprägt. In meiner Bachelorarbeit habe ich mich mit Augmented Reality für die Fernwartung und Diagnose von Industrieanlagen beschäftigt. In meiner Masterarbeit habe ich WebGL und WebSockets kombiniert, um Industrieanlagen im Browser in 3D zu überwachen und zu steuern.",
+						"en": "My fascination with 3D has shaped much of my career. For my bachelor’s thesis, I explored augmented reality for remote maintenance and diagnostics of industrial equipment. In my master’s thesis, I combined WebGL and WebSockets to monitor and control industrial plants in 3D from a browser."
+					}
+				}
+			]
+		},
+		{
+			"id": "spatial-motivation",
+			"type": "richText",
+			"title": {
+				"de": "Warum muss ich dafür erst einen 3D-Viewer öffnen?",
+				"en": "Why do I have to open a 3D viewer first?"
+			},
+			"headline": {
+				"de": "Warum muss ich dafür erst einen 3D-Viewer öffnen?",
+				"en": "Why do I have to open a 3D viewer first?"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Die Websites, die mich mit WebGL und später auch mit WebGPU am meisten beeindruckt haben, waren oft Landingpages für kurzlebige Marketingkampagnen. Ich fand es immer schade, dass ich auf den Seiten, die ich im Alltag nutze, so wenig davon wiedergefunden habe.",
+						"en": "I’ve always wished I came across great 3D experiences more often on the sites I use every day. Most of the really impressive examples of WebGL and, more recently, WebGPU I’ve seen were landing pages or short-lived marketing campaigns."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Auf Produktseiten begegnen mir inzwischen zwar immer häufiger 3D-Modelle. Meist muss ich aber erst auf „3D-Ansicht“ klicken. Dann öffnet sich ein eigener Viewer mit eigener Bedienung. Dabei wollte ich doch nur kurz nachsehen, wo auf der Rückseite der Anschluss sitzt, von dem ich gerade lese.",
+						"en": "I’m seeing 3D models on more and more product pages, too. Usually I have to click “View in 3D” first. A separate viewer opens with its own controls. All I wanted was a quick look at the back to see where the connector I was reading about was located."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Wie wäre es, wenn ich im Text auf den Namen des Anschlusses klicke und sich das Modell direkt daneben so dreht, dass ich ihn sehen kann?",
+						"en": "Why can’t I just click the name of the connector in the text and have the model next to it turn to show me where it is?"
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Genau deshalb habe ich vor sechs Jahren angefangen, ein eigenes Framework zu entwickeln. Mit Spatial Elements wollte ich 3D-Modelle so in eine Website einbinden, dass sie ganz selbstverständlich mit den Texten, Bildern und Bedienelementen der Seite zusammenspielen.",
+						"en": "That’s why I started building my own framework six years ago. With Spatial Elements I wanted 3D models to work naturally with the text, images and controls on a page."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Ein schönes Beispiel dafür sind die Bauanleitungen für meine Klemmbausteinmodelle. Wenn ich in der Teileliste einen Stein auswähle, sehe ich direkt am Modell, wo er verbaut ist.",
+						"en": "The building instructions for my brick models are a good example. When I select a brick in the parts list, I can see exactly where it fits on the model."
+					}
+				}
+			]
+		},
+		{
+			"id": "spatial-interaction",
+			"type": "mediaText",
+			"title": {
+				"de": "Wer reagiert auf das Mausrad?",
+				"en": "What happens when I scroll?"
+			},
+			"headline": {
+				"de": "Wer reagiert auf das Mausrad?",
+				"en": "What happens when I scroll?"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/projects/reel-detail-pages.webp",
+					"width": 1600,
+					"height": 900,
+					"alt": {
+						"de": "Ein Werkzeug auf einer virtuellen Werkbank neben den zugehörigen Produktinformationen.",
+						"en": "A tool on a virtual workbench next to its product information."
+					}
+				}
+			},
+			"mediaSide": "right",
+			"mediaWidth": 50,
+			"align": "center",
+			"introduction": {
+				"de": "Wenn ich auf einer Produktseite einen Text lese und der Mauszeiger gerade über dem 3D-Modell steht, möchte ich mit dem Mausrad immer noch die Seite scrollen. Wie oft habe ich in so einer Situation schon versehentlich ein Produkt herangezoomt! An solchen Kleinigkeiten entscheidet sich für mich, ob sich ein 3D-Modell wie ein natürlicher Teil der Seite anfühlt.",
+				"en": "When I’m reading a product page and my pointer happens to be over the 3D model, I still want the mouse wheel to scroll the page. I’ve lost count of the times I’ve accidentally zoomed in on a product instead. Little details like this determine whether a 3D model feels like a natural part of the page to me."
+			},
+			"actions": [
+				{
+					"label": {
+						"de": "Im Showcase ausprobieren",
+						"en": "Try the showcase"
+					},
+					"href": "https://spatial-elements.bergjohann.com/showcase/",
+					"variant": "text"
+				}
+			]
+		},
+		{
+			"id": "spatial-technology",
+			"type": "richText",
+			"title": {
+				"de": "Von WebGL zu WebGPU",
+				"en": "From WebGL to WebGPU"
+			},
+			"headline": {
+				"de": "Von WebGL zu WebGPU",
+				"en": "From WebGL to WebGPU"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Angefangen habe ich mit WebGL und CSS-3D-Transformationen. Später bin ich auf WebGL 2 umgestiegen. Seit 2025 setze ich für die 3D-Darstellung ausschließlich auf WebGPU, weil ich darin die Zukunft der 3D-Grafik im Web sehe.",
+						"en": "I started with WebGL and CSS 3D transforms, then moved to WebGL 2. Since 2025 I’ve used WebGPU exclusively for 3D rendering because I believe that’s where the future of 3D graphics on the web lies."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Nach der letzten Beta, 1.0.0-beta.28, sind heute beide Pakete in der Version 1.0.0 erschienen. Den Kern des Frameworks findet ihr auf npm unter @spatial-elements/core, die Integration für SvelteKit unter @spatial-elements/sveltekit.",
+						"en": "After the final beta, 1.0.0-beta.28, both packages reached version 1.0.0 today. You’ll find the core of the framework on npm as @spatial-elements/core and the SvelteKit integration as @spatial-elements/sveltekit."
+					}
+				}
+			]
+		},
+		{
+			"id": "spatial-access",
+			"type": "richText",
+			"title": {
+				"de": "Das Web ist für alle da",
+				"en": "The web is for everyone"
+			},
+			"headline": {
+				"de": "Das Web ist für alle da",
+				"en": "The web is for everyone"
+			},
+			"headingLevel": 2,
+			"headingSize": "m",
+			"layout": "wide",
+			"spacing": "normal",
+			"background": {
+				"color": "standard",
+				"size": "standard"
+			},
+			"blocks": [
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Ein großer Teil der Arbeit an Spatial Elements dreht sich ausgerechnet um die Frage, was passiert, wenn sich gar kein 3D-Modell darstellen lässt. Was sieht jemand, dessen Browser WebGPU nicht unterstützt? Und welche Informationen sind noch zugänglich, wenn nicht einmal JavaScript zur Verfügung steht?",
+						"en": "A lot of my work on Spatial Elements goes into what happens when there’s no 3D model to display at all. What does someone see if their browser doesn’t support WebGPU? And what information can they still access if even JavaScript is unavailable?"
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Die Architektur von Spatial Elements richte ich von Anfang an darauf aus, dass alle wichtigen Informationen auch ohne die interaktive 3D-Ansicht zugänglich bleiben. Um den Anschluss zu finden, reichen vielleicht schon ein Bild der Rückseite und ein Satz im Text.",
+						"en": "I’ve designed Spatial Elements from the ground up to keep essential information accessible even without an interactive 3D view. A picture of the back and a sentence in the text might be all you need to find that connector."
+					}
+				},
+				{
+					"type": "paragraph",
+					"text": {
+						"de": "Und so sitze ich heute, rund drei Jahrzehnte nach meinen ersten Renderings, wieder vor einem 3D-Modell und überlege, aus welcher Perspektive ich es euch am besten zeige.",
+						"en": "So here I am, some three decades after those first renderings, looking at a 3D model again and wondering which angle would show it best."
+					}
+				}
+			]
+		}
+	]
+}
