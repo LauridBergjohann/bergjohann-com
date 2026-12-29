@@ -74,6 +74,28 @@ validateBlog(
 	root
 );
 console.log('Validated ' + posts.length + ' bilingual blog posts.');
+// JSON import inference widens tuple and enum literals. Type-check the actual
+// authored values against the renderer before accepting the adapter's narrowing.
+const brickDir = resolve(directory, '../bricks');
+for (const [name, type] of [
+	['environment', "SpatialScene['environment']"],
+	[
+		'models',
+		"Array<{base:Pick<SpatialElementData,'id'|'geometry'|'modelSequence'|'hdr'|'camera'|'carouselView'|'environmentOptions'|'fallbackImage'|'fallbackImageSize'>}>"
+	]
+]) {
+	const raw = JSON.parse(readFileSync(resolve(brickDir, name + '.json'), 'utf8'));
+	const value = name === 'models' ? raw.map(({ base }) => ({ base })) : raw;
+	virtual.set(
+		resolve(brickDir, name + '.json.ts'),
+		"import type {SpatialScene,SpatialElementData} from '@spatial-elements/sveltekit';\nfunction check<T extends " +
+			type +
+			'>(input:T) {return input;}\nexport const data = check(' +
+			JSON.stringify(value, null, '\t') +
+			');\n'
+	);
+}
+
 const options = { ...parsed.options, noEmit: true, incremental: false };
 const host = ts.createCompilerHost(options);
 const originalGetSourceFile = host.getSourceFile.bind(host);

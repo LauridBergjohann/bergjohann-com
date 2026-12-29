@@ -42,6 +42,15 @@ test('small screens retain the poster, PDF and parts list without JavaScript', a
 	try {
 		await page.goto('/de/modellbau/brick-design/brick-volcano-atv');
 		await expect(page.getByRole('img', { name: 'Bergjohann Geländewagen' })).toBeVisible();
+		const pdf = page.locator('.ps-document-preview[download][href$=".pdf"]');
+		await expect(pdf).toHaveCount(1);
+		await expect(pdf).toHaveAccessibleName(/Bauanleitung als PDF herunterladen/);
+		await pdf.focus();
+		const downloading = page.waitForEvent('download');
+		await page.keyboard.press('Enter');
+		const download = await downloading;
+		expect(download.suggestedFilename()).toMatch(/\.pdf$/);
+		expect(await download.failure()).toBeNull();
 		for (const ext of ['pdf', 'csv', 'xml']) {
 			const url = await page
 				.locator('a[download][href$=".' + ext + '"]')

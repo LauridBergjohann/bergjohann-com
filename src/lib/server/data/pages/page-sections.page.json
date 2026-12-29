@@ -14,7 +14,9 @@
 	"breadcrumbs": [
 		{
 			"label": "Software",
-			"href": "/software"
+			"href": {
+				"pageId": "projects"
+			}
 		},
 		{
 			"label": "Page Sections"
@@ -77,7 +79,7 @@
 				}
 			],
 			"textBackground": false,
-			"lead": {
+			"introductionContent": {
 				"blocks": [
 					{
 						"type": "paragraph",
@@ -112,7 +114,9 @@
 									"de": "Werdegang",
 									"en": "career timeline"
 								},
-								"href": "/about/career"
+								"href": {
+									"pageId": "career"
+								}
 							},
 							{
 								"type": "text",
@@ -127,7 +131,9 @@
 									"de": "Veröffentlichungen",
 									"en": "publications page"
 								},
-								"href": "/about/publications"
+								"href": {
+									"pageId": "publications"
+								}
 							},
 							{
 								"type": "text",

@@ -62,7 +62,18 @@ for (const locale of ['de', 'en'] as const) {
 
 			await expectSelection(career);
 			// The authored link includes a trailing slash before its fragment.
-			await page.locator('main a[href$="/#publications-introduction"]').first().click();
+			const destination = page.locator('main a[href$="/#publications-introduction"]').first();
+			// Scroll the live scene through its input handler before activating the link.
+			await expect(page.locator('.stage')).toHaveAttribute(
+				'data-stage-state',
+				/^(enhanced|fallback)$/,
+				{ timeout: 30000 }
+			);
+			const box = (await destination.boundingBox())!;
+			await page.mouse.move(width / 2, 700);
+			await page.mouse.wheel(0, box.y - 420);
+			await expect(destination).toBeInViewport();
+			await destination.click();
 			await expect(page).toHaveURL(new RegExp(`${publications}/?#publications-introduction$`));
 			await expectSelection(publications);
 			await page.goBack();

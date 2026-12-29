@@ -12,6 +12,7 @@
 
 <div
 	class="panorama"
+	data-spatial-return-layer
 	aria-hidden="true"
 	style:--day={background('light')}
 	style:--night={background('dark')}

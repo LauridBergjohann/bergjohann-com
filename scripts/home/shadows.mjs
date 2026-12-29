@@ -1,4 +1,4 @@
-// Run from the spatial-elements checkout after generating the desk models.
+// Run after generating the desk models.
 import { io, out, sharp } from './assets.mjs';
 import { writeFileSync } from 'node:fs';
 import { bake } from './project.mjs';

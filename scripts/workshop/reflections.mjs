@@ -1,10 +1,9 @@
 // Reflection probe at belt height in the centre of the service bay.
 // This is incident radiance, not a backdrop. Spatial Elements filters it with
 // PMREM, so each surface sees the same fixtures through its own roughness.
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { tools } from '../spatial-tools.mjs';
 import { fileURLToPath } from 'node:url';
-const sharp = createRequire(resolve('package.json'))('sharp');
+const sharp = tools('sharp');
 
 const fade = (x, half, soft) => Math.exp(-((Math.max(0, Math.abs(x) - half) / soft) ** 2));
 const repeat = (x, step, count) =>

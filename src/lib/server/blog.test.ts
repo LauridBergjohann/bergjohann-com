@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { posts, publishedPosts, blogPage } from './blog.js';
-import { getPage } from './content.js';
+import { publishedPosts, blogPage, getPage } from './content.js';
 import { searchPages } from './search.js';
 import { rss, sitemap } from './discovery.js';
 import { filteredPosts, blogDate } from '../blog.js';
 import { validateBlog } from '../../../scripts/check-blog.mjs';
 import labels from './data/blog/tags.json';
-import { pageDocuments } from './page-store.js';
+import { localContent } from './page-store.js';
+const { pages: pageDocuments, posts } = localContent;
 
 describe('Blog', () => {
 	const live = publishedPosts(posts, Date.parse('2026-12-28'));

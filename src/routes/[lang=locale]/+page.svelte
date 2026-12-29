@@ -8,9 +8,9 @@
 	import Monitor from '#lib/components/content/Monitor.svelte';
 	import { pathFor } from '#lib/i18n/locale.js';
 	import type { PageProps } from './$types';
-	import { spatialPage } from '#lib/spatialPage.svelte.js';
+	import { retainSpatialPage } from '@spatial-elements/sveltekit';
 	let { data: routeData }: PageProps = $props();
-	const readPage = spatialPage(() => routeData, 'content');
+	const readPage = retainSpatialPage(() => routeData, 'content');
 	const data = $derived(readPage());
 
 	const origin = 'https://bergjohann.com';
@@ -41,7 +41,11 @@
 	<Monitor locale={data.locale} posts={latest} />
 {/snippet}
 
-<ContentPage page={{ title: data.title, breadcrumbs: [] }} hdr={scene.environment.hdr!}>
+<ContentPage
+	lang={data.locale}
+	page={{ title: data.title, breadcrumbs: [] }}
+	hdr={scene.environment.hdr!}
+>
 	<SpatialHeroSection
 		section={{ id: heading.id, title: welcome.headline ?? scene.title, headingLevel: 1 }}
 		{...spatialHeroFrom(scene)}
@@ -61,7 +65,9 @@
 	>
 		{#snippet actions()}
 			<div id="welcome" class="desk-intro">
-				{#if welcome.lead}<RichTextContent content={welcome.lead} />{/if}
+				{#if welcome.introductionContent}<RichTextContent
+						content={welcome.introductionContent}
+					/>{/if}
 			</div>
 		{/snippet}
 	</SpatialHeroSection>

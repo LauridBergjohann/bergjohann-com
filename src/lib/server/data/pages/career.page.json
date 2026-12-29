@@ -257,8 +257,8 @@
 									"en": "Explore my master’s thesis"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-master-thesis-2014-webgl-automation",
-									"en": "/en/about/publications/#publication-master-thesis-2014-webgl-automation"
+									"pageId": "publications",
+									"sectionId": "publication-master-thesis-2014-webgl-automation"
 								},
 								"variant": "secondary"
 							}
@@ -308,8 +308,8 @@
 									"en": "More about my enjoyment of cycling"
 								},
 								"href": {
-									"en": "/en/about/hobbies/#hobbies-cycling",
-									"de": "/de/ueber-mich/hobbies/#hobbies-cycling"
+									"pageId": "hobbies",
+									"sectionId": "hobbies-cycling"
 								},
 								"variant": "secondary"
 							},
@@ -524,8 +524,8 @@
 									"en": "A look at my research"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-rev-2014-automation-cloud",
-									"en": "/en/about/publications/#publication-rev-2014-automation-cloud"
+									"pageId": "publications",
+									"sectionId": "publication-rev-2014-automation-cloud"
 								},
 								"variant": "secondary"
 							}
@@ -564,8 +564,8 @@
 														"en": "Sphero: programming a robotic ball"
 													},
 													"href": {
-														"de": "/de/ueber-mich/veroeffentlichungen/#publication-ct-hacks-2012-03-sphero",
-														"en": "/en/about/publications/#publication-ct-hacks-2012-03-sphero"
+														"pageId": "publications",
+														"sectionId": "publication-ct-hacks-2012-03-sphero"
 													}
 												}
 											],
@@ -577,8 +577,8 @@
 														"en": "Leap Motion: exploring gesture interaction"
 													},
 													"href": {
-														"de": "/de/ueber-mich/veroeffentlichungen/#publication-ix-2013-08-leap-motion",
-														"en": "/en/about/publications/#publication-ix-2013-08-leap-motion"
+														"pageId": "publications",
+														"sectionId": "publication-ix-2013-08-leap-motion"
 													}
 												}
 											]
@@ -600,8 +600,8 @@
 									"en": "Read about my iX article on Leap Motion"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-ix-2013-08-leap-motion",
-									"en": "/en/about/publications/#publication-ix-2013-08-leap-motion"
+									"pageId": "publications",
+									"sectionId": "publication-ix-2013-08-leap-motion"
 								},
 								"variant": "secondary"
 							}
@@ -923,8 +923,8 @@
 									"en": "Explore my master’s thesis"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-master-thesis-2014-webgl-automation",
-									"en": "/en/about/publications/#publication-master-thesis-2014-webgl-automation"
+									"pageId": "publications",
+									"sectionId": "publication-master-thesis-2014-webgl-automation"
 								},
 								"variant": "secondary"
 							}
@@ -1086,8 +1086,8 @@
 									"en": "More about my model making"
 								},
 								"href": {
-									"en": "/en/about/hobbies/#hobbies-model-making",
-									"de": "/de/ueber-mich/hobbies/#hobbies-model-making"
+									"pageId": "hobbies",
+									"sectionId": "hobbies-model-making"
 								},
 								"variant": "secondary"
 							}
@@ -1185,8 +1185,8 @@
 									"en": "More about the research project"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-ace-2013-goin-goblins",
-									"en": "/en/about/publications/#publication-ace-2013-goin-goblins"
+									"pageId": "publications",
+									"sectionId": "publication-ace-2013-goin-goblins"
 								},
 								"variant": "secondary"
 							}
@@ -1222,8 +1222,8 @@
 									"en": "More about the research project"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-cvmp-2013-four-states",
-									"en": "/en/about/publications/#publication-cvmp-2013-four-states"
+									"pageId": "publications",
+									"sectionId": "publication-cvmp-2013-four-states"
 								},
 								"variant": "secondary"
 							}
@@ -1262,8 +1262,8 @@
 									"en": "Explore my master’s thesis"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-master-thesis-2014-webgl-automation",
-									"en": "/en/about/publications/#publication-master-thesis-2014-webgl-automation"
+									"pageId": "publications",
+									"sectionId": "publication-master-thesis-2014-webgl-automation"
 								},
 								"variant": "secondary"
 							}
@@ -1434,8 +1434,8 @@
 									"en": "More about my own software projects"
 								},
 								"href": {
-									"de": "/de/ueber-mich/hobbies/#hobbies-software",
-									"en": "/en/about/hobbies/#hobbies-software"
+									"pageId": "hobbies",
+									"sectionId": "hobbies-software"
 								},
 								"variant": "secondary"
 							}
@@ -1458,8 +1458,8 @@
 									"en": "Explore Spatial Elements"
 								},
 								"href": {
-									"de": "/de/software/spatial-elements/#idea",
-									"en": "/en/software/spatial-elements/#idea"
+									"pageId": "spatial-elements",
+									"sectionId": "idea"
 								},
 								"variant": "primary"
 							},
@@ -1500,8 +1500,8 @@
 									"en": "Explore Page Sections"
 								},
 								"href": {
-									"de": "/de/software/page-sections/#idea",
-									"en": "/en/software/page-sections/#idea"
+									"pageId": "page-sections",
+									"sectionId": "idea"
 								},
 								"variant": "primary"
 							},
@@ -1551,8 +1551,8 @@
 									"en": "Explore the Page Sections components"
 								},
 								"href": {
-									"de": "/de/software/page-sections/#building-blocks",
-									"en": "/en/software/page-sections/#building-blocks"
+									"pageId": "page-sections",
+									"sectionId": "building-blocks"
 								},
 								"variant": "secondary"
 							},
@@ -1607,8 +1607,8 @@
 									"en": "Read about this publication"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-rev-2012-woas-project",
-									"en": "/en/about/publications/#publication-rev-2012-woas-project"
+									"pageId": "publications",
+									"sectionId": "publication-rev-2012-woas-project"
 								},
 								"variant": "secondary"
 							}
@@ -1640,8 +1640,8 @@
 									"en": "Read about this publication"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-3dui-2013-virtual-archery",
-									"en": "/en/about/publications/#publication-3dui-2013-virtual-archery"
+									"pageId": "publications",
+									"sectionId": "publication-3dui-2013-virtual-archery"
 								},
 								"variant": "secondary"
 							}
@@ -1677,8 +1677,8 @@
 									"en": "Read about this publication"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-etfa-2013-web-oriented-automation",
-									"en": "/en/about/publications/#publication-etfa-2013-web-oriented-automation"
+									"pageId": "publications",
+									"sectionId": "publication-etfa-2013-web-oriented-automation"
 								},
 								"variant": "secondary"
 							}
@@ -1710,8 +1710,8 @@
 									"en": "Read about this publication"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-siggraph-asia-2013-mobile-archery",
-									"en": "/en/about/publications/#publication-siggraph-asia-2013-mobile-archery"
+									"pageId": "publications",
+									"sectionId": "publication-siggraph-asia-2013-mobile-archery"
 								},
 								"variant": "secondary"
 							}
@@ -1743,8 +1743,8 @@
 									"en": "Read about this publication"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-siggraph-asia-2013-mobile-archery",
-									"en": "/en/about/publications/#publication-siggraph-asia-2013-mobile-archery"
+									"pageId": "publications",
+									"sectionId": "publication-siggraph-asia-2013-mobile-archery"
 								},
 								"variant": "secondary"
 							}
@@ -1777,8 +1777,8 @@
 									"en": "Read about this publication"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-cvmp-2013-four-states",
-									"en": "/en/about/publications/#publication-cvmp-2013-four-states"
+									"pageId": "publications",
+									"sectionId": "publication-cvmp-2013-four-states"
 								},
 								"variant": "secondary"
 							}
@@ -1814,8 +1814,8 @@
 									"en": "Read about this publication"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-ace-2013-goin-goblins",
-									"en": "/en/about/publications/#publication-ace-2013-goin-goblins"
+									"pageId": "publications",
+									"sectionId": "publication-ace-2013-goin-goblins"
 								},
 								"variant": "secondary"
 							}
@@ -1848,8 +1848,8 @@
 									"en": "Read about this publication"
 								},
 								"href": {
-									"de": "/de/ueber-mich/veroeffentlichungen/#publication-rev-2014-automation-cloud",
-									"en": "/en/about/publications/#publication-rev-2014-automation-cloud"
+									"pageId": "publications",
+									"sectionId": "publication-rev-2014-automation-cloud"
 								},
 								"variant": "secondary"
 							}
@@ -1993,8 +1993,8 @@
 						"en": "Explore my publications"
 					},
 					"href": {
-						"de": "/de/ueber-mich/veroeffentlichungen/#publications-introduction",
-						"en": "/en/about/publications/#publications-introduction"
+						"pageId": "publications",
+						"sectionId": "publications-introduction"
 					},
 					"variant": "secondary"
 				},
@@ -2004,8 +2004,8 @@
 						"en": "Explore my master’s thesis"
 					},
 					"href": {
-						"de": "/de/ueber-mich/veroeffentlichungen/#publication-master-thesis-2014-webgl-automation",
-						"en": "/en/about/publications/#publication-master-thesis-2014-webgl-automation"
+						"pageId": "publications",
+						"sectionId": "publication-master-thesis-2014-webgl-automation"
 					},
 					"variant": "text"
 				}
@@ -2189,8 +2189,8 @@
 						"en": "Explore Spatial Elements"
 					},
 					"href": {
-						"de": "/de/software/spatial-elements/#idea",
-						"en": "/en/software/spatial-elements/#idea"
+						"pageId": "spatial-elements",
+						"sectionId": "idea"
 					},
 					"variant": "secondary"
 				},
@@ -2200,8 +2200,8 @@
 						"en": "Explore Page Sections"
 					},
 					"href": {
-						"de": "/de/software/page-sections/#idea",
-						"en": "/en/software/page-sections/#idea"
+						"pageId": "page-sections",
+						"sectionId": "idea"
 					},
 					"variant": "text"
 				}

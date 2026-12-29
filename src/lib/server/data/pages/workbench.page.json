@@ -60,7 +60,9 @@
 								"de": "Meinen VW-Bus in 3D entdecken",
 								"en": "Explore my VW camper in 3D"
 							},
-							"href": "/workshop/vw-t3-california"
+							"href": {
+								"pageId": "vw-t3-california"
+							}
 						}
 					]
 				}

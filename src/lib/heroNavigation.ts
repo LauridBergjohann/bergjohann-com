@@ -1,5 +1,4 @@
-import { preloadData } from '$app/navigation';
-import type { HeroResolver, HeroTransitionEvent } from '@spatial-elements/sveltekit';
+import { createHeroResolver, type SpatialScene } from '@spatial-elements/sveltekit';
 import { pathFor, type Locale } from './i18n/locale.js';
 
 type Source = Pick<URL, 'origin' | 'pathname'>;
@@ -20,27 +19,8 @@ export function heroNavigation(locale: Locale, current: () => Source) {
 			: pair.includes(bench) && pair.includes(bricks);
 	}
 
-	const resolveHero: HeroResolver = async (url, signal) => {
-		if (!connected(current(), url) || signal.aborted) return;
-		// Kit reuses the loaded page on navigation. Its request is shared with the
-		// router, so abandoning a hover only discards the result for this stage.
-		const result = await preloadData(url.pathname + url.search);
-		if (
-			!signal.aborted &&
-			result.type === 'loaded' &&
-			result.status === 200 &&
-			result.data.locale === locale
-		)
-			return result.data.scene;
-	};
-
-	let reserved: string | undefined;
-	function onHeroTransition(event: HeroTransitionEvent) {
-		reserved =
-			(event.phase === 'resolving' || event.phase === 'start') && connected(event.from, event.to)
-				? event.to.href
-				: undefined;
-	}
-
-	return { resolveHero, onHeroTransition, owns: (url: URL) => reserved === url.href };
+	return createHeroResolver({
+		accepts: (url) => connected(current(), url),
+		scene: (data) => (data.locale === locale ? (data.scene as SpatialScene | undefined) : undefined)
+	});
 }

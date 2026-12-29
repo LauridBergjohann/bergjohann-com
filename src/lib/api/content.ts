@@ -1,14 +1,6 @@
 import type { Locale } from '#lib/i18n/locale.js';
-import type {
-	RichTextContentData,
-	ImageData,
-	PageData,
-	SectionData,
-	VideoData
-} from '@page-sections/core';
-// Page Sections headings only accept plain strings. Keep linked lead
-// paragraphs as its structured inline runs so the API can localise each href.
-export type ContentSection = SectionData & { lead?: RichTextContentData };
+import type { ImageData, PageData, SectionData, VideoData } from '@page-sections/core';
+export type ContentSection = SectionData;
 export type BlogTag = { id: string; label: string };
 export interface BlogPreview {
 	id: string;

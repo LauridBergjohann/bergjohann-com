@@ -221,6 +221,9 @@ test.describe('HTML transition from the desk', () => {
 				d.portalStep = '0.5';
 			});
 			const photo = page.locator(`[data-spatial-surface="${id}"] [data-spatial-photo]`);
+			await expect(
+				page.locator(`[data-hero-placement="${id}"][data-spatial-image-target="hobbies-${id}"]`)
+			).toHaveAttribute('data-spatial-media-id', id + '-photo');
 			const rect = await photo.boundingBox();
 			await page.mouse.click(rect!.x + rect!.width / 2, rect!.y + rect!.height / 2);
 			const url = '/images/hobbies/' + file + '.webp';
@@ -240,7 +243,9 @@ test.describe('HTML transition from the desk', () => {
 			};
 			await finish();
 			await expect(page).toHaveURL('/de/ueber-mich/hobbies#hobbies-' + id);
-			await expect(page.locator(`#hobbies-${id} img[src="${url}"]`)).toBeInViewport();
+			await expect(
+				page.locator(`[data-spatial-media-id="${id}-photo"] #hobbies-${id} img[src="${url}"]`)
+			).toBeInViewport();
 			await page.evaluate(() => {
 				const d = document.documentElement.dataset;
 				delete d.portalSwap;

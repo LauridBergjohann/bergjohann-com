@@ -32,7 +32,7 @@
 				"alt": "",
 				"objectFit": "contain"
 			},
-			"lead": {
+			"introductionContent": {
 				"blocks": [
 					{
 						"type": "paragraph",
@@ -47,7 +47,9 @@
 							{
 								"type": "link",
 								"text": "Page Sections",
-								"href": "/software/page-sections"
+								"href": {
+									"pageId": "page-sections"
+								}
 							},
 							{
 								"type": "text",
@@ -59,7 +61,9 @@
 							{
 								"type": "link",
 								"text": "Spatial Elements",
-								"href": "/software/spatial-elements"
+								"href": {
+									"pageId": "spatial-elements"
+								}
 							},
 							{
 								"type": "text",
@@ -71,7 +75,9 @@
 							{
 								"type": "link",
 								"text": "b-different.games",
-								"href": "/software/b-different-games"
+								"href": {
+									"pageId": "b-different-games"
+								}
 							},
 							{
 								"type": "text",
@@ -130,7 +136,9 @@
 						"height": 1024,
 						"objectFit": "contain"
 					},
-					"href": "/software/page-sections"
+					"href": {
+						"pageId": "page-sections"
+					}
 				},
 				{
 					"id": "spatial-elements",
@@ -153,7 +161,9 @@
 						"height": 1024,
 						"objectFit": "contain"
 					},
-					"href": "/software/spatial-elements"
+					"href": {
+						"pageId": "spatial-elements"
+					}
 				},
 				{
 					"id": "b-different-games",
@@ -176,7 +186,9 @@
 						"height": 1024,
 						"objectFit": "contain"
 					},
-					"href": "/software/b-different-games"
+					"href": {
+						"pageId": "b-different-games"
+					}
 				}
 			]
 		}

@@ -1,4 +1,5 @@
 // Refresh after exporting scene GLBs. Never read or hash model files in a browser request.
+import { validateSpatialResource } from '@spatial-elements/core/spatial-element/validation';
 import { defineSpatialAsset } from '@spatial-elements/core/assets';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { format, resolveConfig } from 'prettier';
@@ -12,6 +13,8 @@ async function resource(path) {
 		'/assets/' + path
 	);
 	const resource = { url, format: 'glb', revision, requirements };
+	const problems = validateSpatialResource(resource);
+	if (problems.length) throw new Error(path + ' ' + JSON.stringify(problems));
 	// The detail stage needs the contact plane when its environment first attaches.
 	if (path === 'workshop/california.glb') {
 		if (!metadata.bounds) throw new Error('Missing model bounds for ' + path);

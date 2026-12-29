@@ -1,5 +1,31 @@
 import type { SpatialMessagesInput } from '@spatial-elements/core/spatial-element/messages';
 export const germanControls: SpatialMessagesInput = {
+	navigation: {
+		current: 'Aktuelles Modell',
+		overview: 'Übersicht',
+		sections: 'Abschnitte',
+		media: 'Produktmedien',
+		highlights: 'Besonderheiten',
+		previousMedia: 'Vorheriges Medium',
+		nextMedia: 'Nächstes Medium',
+		previousSections: 'Vorherige Abschnitte',
+		nextSections: 'Nächste Abschnitte'
+	},
+	carousel: {
+		navigation: 'Karussellnavigation',
+		previous: 'Vorheriges Modell',
+		next: 'Nächstes Modell',
+		selection: '{title} · Modellauswahl',
+		select: '{title} auswählen',
+		more: 'Mehr über {title}'
+	},
+	hero: {
+		models: 'Modelle in der Szene',
+		interactive: 'Interaktive Elemente hervorheben',
+		highlight: 'Interaktive Modelle hervorheben',
+		top: 'Nach oben',
+		scroll: 'Beispiele entdecken'
+	},
 	controls: {
 		help: '3D-Steuerung',
 		overview: 'Zur Übersicht',

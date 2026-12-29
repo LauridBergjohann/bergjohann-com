@@ -2,8 +2,7 @@
 	import {
 		BrandStageShell,
 		SpatialElementSummaryContent,
-		type HeroResolver,
-		type HeroTransitionEvent
+		type HeroResolver
 	} from '@spatial-elements/sveltekit';
 	import { createSpatialTheme } from '@spatial-elements/core';
 	import Header from '#lib/components/header/Header.svelte';
@@ -13,20 +12,17 @@
 	import { themePreference, type ThemePreference } from '#lib/theme.js';
 	import { germanControls } from '#lib/bricks/messages.js';
 	import { page } from '$app/state';
-	import { afterNavigate } from '$app/navigation';
 	import type { SiteDto } from '#lib/api/site.js';
 	import type { Snippet } from 'svelte';
 
 	let {
 		children,
 		resolveHero,
-		onHeroTransition,
 		data,
 		brand
 	}: {
 		children: Snippet;
 		resolveHero: HeroResolver;
-		onHeroTransition: (event: HeroTransitionEvent) => void;
 		data: SiteDto;
 		brand: 'bricks' | 'workshop' | 'home';
 	} = $props();
@@ -40,12 +36,7 @@
 			mode = value;
 		})
 	);
-	afterNavigate(() => {
-		const main = document.querySelector<HTMLElement>('main[data-brand-id="' + brand + '"]');
-		if (main) main.lang = data.locale;
-		const home = main?.querySelector<HTMLAnchorElement>('.breadcrumbs .home a');
-		if (home) home.href = data.messages.links.home;
-	});
+	const steps = $derived(data.messages.components.assembly);
 	const dark = $derived(mode === 'dark');
 	const background = $derived(dark ? '#1c1e22' : '#e7ebe9');
 	const standard = $derived(dark ? '#2f3137' : '#ffffff');
@@ -86,13 +77,23 @@
 
 <BrandStageShell
 	{resolveHero}
-	{onHeroTransition}
 	{diagnostics}
 	{theme}
 	colorScheme={mode}
-	messages={data.locale === 'de'
-		? germanControls
-		: { controls: { stepFocus: 'Focus on new parts' } }}
+	messages={{
+		...(data.locale === 'de' ? germanControls : {}),
+		assembly: {
+			group: '{title} · ' + steps.steps,
+			previous: steps.previous,
+			next: steps.next,
+			previousLabel: steps.backLabel,
+			nextLabel: steps.nextLabel,
+			step: steps.step,
+			stepValue: steps.value,
+			overview: steps.overview,
+			unavailable: steps.hint
+		}
+	}}
 	deviceOrientation
 	dracoDecoderPath="/assets/draco/gltf/"
 >
@@ -114,33 +115,20 @@
 	/* Match the title and introduction of the career hero independently
 	   of the amount of space each scene reserves for its artwork. */
 	:global(.spatial-hero) {
-		--site-hero-title: clamp(32px, min(4.5vw, max(27rem, 33.333vw) * 0.093), 64px);
-		--site-hero-text: clamp(1rem, 1.04vw, 1.17rem);
-		--site-hero-leading: 1.5;
+		--spatial-hero-title-size: clamp(32px, min(4.5vw, max(27rem, 33.333vw) * 0.093), 64px);
+		--spatial-hero-text-size: clamp(1rem, 1.04vw, 1.17rem);
+		--spatial-hero-text-leading: 1.5;
 	}
 	@media (min-width: 48.01rem) and (max-width: 96rem) {
 		:global(.spatial-hero) {
-			--site-hero-text: clamp(0.895rem, 1.44vw, 1.05rem);
-			--site-hero-leading: 1.39;
+			--spatial-hero-text-size: clamp(0.895rem, 1.44vw, 1.05rem);
+			--spatial-hero-text-leading: 1.39;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
 		:global(.spatial-hero) {
-			--site-hero-title: 28px;
+			--spatial-hero-title-size: 28px;
 		}
-	}
-	:global(.spatial-hero.aligned .copy .title) {
-		font-size: var(--site-hero-title);
-	}
-	:global(.spatial-hero:not(.aligned) .copy h1) {
-		font-size: calc(
-			var(--site-hero-title) * (1 - var(--hero-progress)) + 24px * var(--hero-progress)
-		);
-	}
-	:global(.spatial-hero .copy .support > p),
-	:global(.spatial-hero .copy .support :is(.career-intro, .desk-intro, .software-intro) p) {
-		font-size: var(--site-hero-text);
-		line-height: var(--site-hero-leading);
 	}
 	/* Before the stage mounts, use the same system/session colors as the page shell.
 	   After mounting, Spatial Elements supplies the matching values for WebGPU. */

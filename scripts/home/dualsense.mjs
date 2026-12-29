@@ -1,5 +1,4 @@
-// From the sibling spatial-elements checkout:
-// node ../bergjohann-com/scripts/home/dualsense.mjs <folder extracted from Obj.rar>
+// node scripts/home/dualsense.mjs <folder extracted from Obj.rar>
 // Never copy the purchased OBJ or source maps into the website.
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';

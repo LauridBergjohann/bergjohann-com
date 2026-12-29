@@ -1,12 +1,10 @@
 // Run offline, in metres. Keep UV seams, borders, sharp edges and glass intact.
 // Restrict collapses to sub-millimetre deviations and penalise normal changes
 // so even the small highlights on the wheel rims and the roof stay in place.
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { tools } from '../spatial-tools.mjs';
 
-const tool = createRequire(resolve('package.json'));
-const { MeshoptSimplifier } = tool('meshoptimizer');
-const { compactPrimitive } = tool('@gltf-transform/functions');
+const { MeshoptSimplifier } = tools('meshoptimizer');
+const { compactPrimitive } = tools('@gltf-transform/functions');
 
 export async function optimiseSolids(doc, room = false) {
 	await MeshoptSimplifier.ready;

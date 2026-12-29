@@ -1,5 +1,9 @@
 <script lang="ts">
-	import { SpatialBackdrop, type SpatialScene } from '@spatial-elements/sveltekit';
+	import {
+		SpatialBackdrop,
+		decodeBackdropImages,
+		type SpatialScene
+	} from '@spatial-elements/sveltekit';
 	import { onMount } from 'svelte';
 	import { themePreference } from '#lib/theme.js';
 	import AlpinePoster from './AlpinePoster.svelte';
@@ -11,44 +15,16 @@
 	const names = ['sky', 'sun', 'distant', 'mist', 'forest'] as const;
 	// The mountains recede beyond the windows and Birka. Amplitudes are measured in the original 2400 px artwork.
 	const depth = [-41, -38, -33, -24, -14];
-	let urls = $state<string[]>([]);
-	let group: SVGGElement;
-	let foreground = $state<SVGGElement>();
-	let decoded = $state(false);
-	let settled = $state(false);
-	onMount(() => {
-		let sequence = 0;
-		const stop = themePreference.subscribe((mode) => {
-			const generation = ++sequence;
-			decoded = false;
-			settled = false;
-			urls = layerUrls(mode);
-			queueMicrotask(async () => {
-				try {
-					if (generation !== sequence) return;
-					const images = [
-						...group.querySelectorAll('image'),
-						...(foreground?.querySelectorAll('image') ?? [])
-					];
-					// WebKit and older DOM typings may omit SVGImageElement.decode.
-					const decode = (image: SVGImageElement) => {
-						if ('decode' in image && typeof image.decode === 'function') return image.decode();
-						const bitmap = new Image();
-						bitmap.src = image.href.baseVal;
-						return bitmap.decode();
-					};
-					await Promise.all(images.map(decode));
-					if (generation === sequence) decoded = images.length === (display ? 5 : 7);
-				} catch {
-					// Keep the poster when a bitmap could not be decoded.
-				} finally {
-					if (generation === sequence) settled = true;
-				}
-			});
-		});
-		return () => {
-			sequence++;
-			stop();
+	let urls = $state.raw<string[]>([]);
+	let shown = $state.raw<string[]>();
+	const decoded = $derived(shown === urls);
+	onMount(() => themePreference.subscribe((mode) => (urls = layerUrls(mode))));
+	const prepare = $derived.by(() => {
+		const selected = urls;
+		return async (host: HTMLElement, signal: AbortSignal) => {
+			if (!selected.length) return;
+			await decodeBackdropImages(host, signal);
+			if (!signal.aborted) shown = selected;
 		};
 	});
 </script>
@@ -57,7 +33,7 @@
 	<AlpinePoster {display} />
 {/if}
 {#snippet front()}
-	<g bind:this={foreground} style:visibility={decoded ? undefined : 'hidden'}>
+	<g style:visibility={decoded ? undefined : 'hidden'}>
 		<g data-backdrop-plane="ground">
 			<g class="layer" style:--depth="0px">
 				<!-- Extend the edge on wide screens without rasterizing a mask per display strip. -->
@@ -69,6 +45,7 @@
 	</g>
 {/snippet}
 <SpatialBackdrop
+	{prepare}
 	foreground={display ? undefined : front}
 	id="alpine"
 	{returnScene}
@@ -88,7 +65,7 @@
 		aria-hidden="true"
 		style:visibility={!display && !decoded ? 'hidden' : undefined}
 	>
-		<g bind:this={group} data-portal-decoded={decoded} data-portal-ready={settled}>
+		<g data-portal-decoded={decoded}>
 			{#each names as name, index (name)}
 				<g data-backdrop-plane={name}>
 					<g class="layer" style:--depth={depth[index] + 'px'}>

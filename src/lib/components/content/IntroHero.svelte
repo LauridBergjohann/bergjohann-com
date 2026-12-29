@@ -1,33 +1,15 @@
 <script lang="ts">
-	import { Actions, HeroSection, RichTextContent } from '@page-sections/svelte';
+	import { HeroSection } from '@page-sections/svelte';
 	import type { ContentSection } from '#lib/api/content.js';
-
+	import { deskPrints } from '#lib/deskPrints.js';
 	let { section }: { section: Extract<ContentSection, { type: 'hero' }> } = $props();
+	const print = $derived(Object.values(deskPrints).find(({ target }) => target === section.id));
 </script>
 
-{#if section.lead}
-	<HeroSection section={{ ...section, actions: undefined }}>
-		<div class="introduction">
-			<RichTextContent content={section.lead} />
-		</div>
-		<Actions actions={section.actions} />
-	</HeroSection>
+{#if print}
+	<div style="display: contents" data-spatial-media-id={print.mediaId}>
+		<HeroSection {section} />
+	</div>
 {:else}
 	<HeroSection {section} />
 {/if}
-
-<style>
-	.introduction {
-		margin: 0.75rem 0 0;
-		max-width: 64ch;
-		color: var(--ps-body);
-		line-height: 1.65;
-	}
-	.introduction :global(p) {
-		margin: 0.75rem 0 0;
-	}
-	.introduction :global(a) {
-		text-decoration: underline;
-		text-underline-offset: 0.16em;
-	}
-</style>

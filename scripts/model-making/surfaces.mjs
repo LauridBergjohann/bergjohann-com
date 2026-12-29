@@ -1,10 +1,9 @@
 import { PlaneGeometry } from 'three';
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { tools } from '../spatial-tools.mjs';
 import { fileURLToPath } from 'node:url';
 import { add, box, texture } from './geometry.mjs';
 
-const sharp = createRequire(resolve('package.json'))('sharp');
+const sharp = tools('sharp');
 
 export async function surfaces() {
 	const assets = new URL('../../static/assets/', import.meta.url);

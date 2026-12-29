@@ -14,7 +14,9 @@
 	"breadcrumbs": [
 		{
 			"label": "Software",
-			"href": "/software"
+			"href": {
+				"pageId": "projects"
+			}
 		},
 		{
 			"label": "Spatial Elements"
@@ -97,7 +99,7 @@
 					}
 				}
 			},
-			"lead": {
+			"introductionContent": {
 				"blocks": [
 					{
 						"type": "paragraph",
@@ -172,7 +174,9 @@
 									"de": "Szene in der Werkstatt",
 									"en": "workshop scene"
 								},
-								"href": "/workshop"
+								"href": {
+									"pageId": "workbench"
+								}
 							},
 							{
 								"type": "text",
@@ -187,7 +191,9 @@
 									"de": "Detailseiten der Brick-Designs",
 									"en": "detail pages for my brick designs"
 								},
-								"href": "/model-making/brick-design"
+								"href": {
+									"pageId": "brick-design"
+								}
 							},
 							{
 								"type": "text",

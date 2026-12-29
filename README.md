@@ -62,7 +62,7 @@ npm run spatial:published
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Both Spatial Elements packages are pinned to 1.2.0. Local links are optional.
+Both Spatial Elements packages are pinned to 1.3.0. Local links are optional.
 The desk and the blog index use `src/lib/server/blog.ts`. The monitor and
 the section below the hero share one list of the three most recent published
 posts. Both keep a link to the blog when no posts are available.
@@ -74,7 +74,8 @@ fresh directory with an empty npm cache. For example, run the following
 from a temporary directory, using the versions you intend to pin.
 
 ```sh
-npm pack --cache ./fresh-cache --ignore-scripts @spatial-elements/core@1.2.0 @spatial-elements/sveltekit@1.2.0
+npm pack --cache ./fresh-cache --ignore-scripts @page-sections/core@0.14.0 @page-sections/svelte@0.14.0
+npm pack --cache ./fresh-cache --ignore-scripts @spatial-elements/core@1.3.0 @spatial-elements/sveltekit@1.3.0
 ```
 
 npm can list a version before the archive is available. If a download
@@ -86,14 +87,38 @@ packages. Run `npm run verify` and test the desk against that installation.
 ### Transition guidelines
 
 Follow the [Spatial Elements transition guidelines](https://github.com/LauridBergjohann/spatial-elements/blob/main/docs/spatial-surfaces.md#transition-guidelines)
-when changing the desk. Keep route choice, picture URLs and composition here.
-Use the package clock for travel, reveal and return. Register the whole Blog
-window as the preview and keep the overview panel opaque. Only its title bar
-starts this flight. Article links, filters and the link below the cards are
-native page links. The shared layout offers the outgoing page to
-`returnToSpatial` once, before the generic page fade. Test both a home link
-and browser Back in `tests/html.e2e.ts`, plus `tests/portal.e2e.ts` for the
-editor. Check the poster links at phone and desktop widths with WebGPU off.
+and the [hero documentation](https://spatial-elements.bergjohann.com/docs/sections/hero/).
+Use the package clock for travel, reveal and return. The following values describe
+the pinned release. Change them in the framework and its regression tests together.
+
+| Interaction             | Owner            | Current behavior                                                                            |
+| ----------------------- | ---------------- | ------------------------------------------------------------------------------------------- |
+| Hover and selection     | Page Sections    | `--ps-motion-fast` (180 ms), `--ps-ease-fast`                                               |
+| Content and controls    | Page Sections    | `--ps-motion-content` (280 ms), `--ps-motion-control` (300 ms)                              |
+| Wall prints             | Spatial Elements | 620 ms with `heroMotion`                                                                    |
+| Hero, software and blog | Spatial Elements | 900 ms with `heroMotion`, equivalent to `cubic-bezier(.5,0,.5,1)`                           |
+| Blog handoff            | Spatial Elements | Mix the entire panel at 57–86% of forward travel. Reverse uses the same interval backwards. |
+
+1. Keep route eligibility in `heroNavigation.ts`. Use `createHeroResolver`,
+   `retainSpatialPage` and `preloadSpatialRoute`. Kit owns cached responses.
+   Warm local artwork and the Cub worker only when appropriate.
+2. In the shared layout, check `spatialNavigationKind` first. Offer the marked
+   return layers to `returnToSpatial` once before the ordinary header fade.
+   Keep the content, panorama and footer markers intact. Avoid a second clock
+   or a separate history handler. Route preparation can extend wall time.
+3. Register the whole Blog window and keep the overview panel opaque. Only
+   its title bar starts the flight. Preserve native article and filter links.
+4. Add a print to `src/lib/deskPrints.ts` with a placement ID, a unique
+   `mediaId` and its target hero section ID. The destination wrapper exposes
+   the same media ID. Keep it stable when replacing the image or changing
+   the localized URL. The most visible print wins on return.
+5. Use `SpatialBackdrop.prepare` with `decodeBackdropImages` for theme changes.
+   Subscribe to typed `onSpatialPortal` events and dispose listeners on
+   cancellation. The Cub's local pose follows the progress it receives.
+6. Verify intermediate frames, cancellation, keyboard focus, scroll restoration,
+   Back, Forward and direct entry in `tests/html.e2e.ts`, `tests/portal.e2e.ts`
+   and `tests/home.e2e.ts`. Include phone and desktop, both themes, reduced
+   motion and the native poster fallback with WebGPU off.
 
 ### Publishing a blog post locally
 
@@ -102,7 +127,10 @@ Copy a `blog-*.json` file in `src/lib/server/data/blog/`. Give it a new
 and `status: "draft"`. Fill in both translations, image metadata and the
 Page Sections array. Use unique section IDs and `layout: "wide"` for both
 text and media. Standalone prose uses the Page Sections reading width and
-aligns with the left edge of the images.
+aligns with the text beside the media. Use `mediaSide: "right"` for this layout.
+The resolver sets `reading` for article sections. The article header and links
+use the same measure. Adjust the `--ps-reading-*` tokens on the article as a
+whole. Keep recommendations in `pageEnd` outside the content menu.
 Choose tag IDs from `tags.json` and optional `projectIds` from the software
 pages. The index, project links, search, RSS and sitemap follow automatically.
 
@@ -181,6 +209,12 @@ You can preview the production build with `npm run preview`.
 
 ## Spatial scenes
 
+Only offline asset generation requires a Spatial Elements tools checkout.
+`scripts/spatial-tools.mjs` locates it beside this repository, independent
+of the current directory. Set `SPATIAL_ELEMENTS_ROOT` to an absolute path
+for another checkout with its npm dependencies installed. The website build
+uses checked-in assets and the pinned npm packages.
+
 The home, workshop, model-making and brick-design routes return a `scene`
 from their page load. The shared stage resolves these destinations on demand
 with SvelteKit's `preloadData`. Keep shared object IDs and resources identical
@@ -206,7 +240,7 @@ scheduling and display synchronisation. They are not GPU timestamps.
 ### Page Sections integration
 
 Content pages use the published `@page-sections/core` and `@page-sections/svelte`
-packages, pinned to 0.13.0. No sibling checkout or workspace alias is needed.
+packages, pinned to 0.14.0. No sibling checkout or workspace alias is needed.
 
 The homepage project cards select `cardTone: "standard"` against a muted section
 background. References use centered features with standard icon circles. Panels use `tone` with the
@@ -298,8 +332,21 @@ uses `{ "en": "English text", "de": "Deutscher Text" }`; shared text stays a str
 Structural values such as `type`, `layout` and `cardSize` are not translated.
 The page's `icon` is also shared between languages and used in the main menu and
 its submenus. Supported icons are mapped in `NavigationIcon.svelte`.
-Internal content links use the English source slug (for example `/software`);
-the content service resolves them to the requested language.
+Use stable page references for internal links. For example, a linked
+`introductionContent` paragraph can include this run.
+
+```json
+{
+	"type": "link",
+	"text": "User Experience",
+	"href": { "pageId": "blog", "query": "tag=ux&tag=ui" }
+}
+```
+
+The resolver uses the requested locale, preserves repeated query keys and
+checks optional `sectionId` values, including sections inside grids. Existing
+English source paths, explicit translations, same-page fragments and external
+URLs also work.
 
 To add a page, create `<id>.page.json` and add its ID to `pages/index.json`. This
 manifest controls the order of the page collection; it does not control the main
@@ -313,16 +360,34 @@ identify the corresponding `<id>.page.json.ts` document. No generated TypeScript
 content files or extra validation dependencies are needed. The check also runs
 as part of `npm run check`, `npm run build` and `npm run build:preview`.
 
-`page-store.ts` is the server-only JSON storage boundary. Vite bundles the files
-into the deployment, so production requires no writable filesystem. JSON changes
-take effect during local development and require a rebuild/deployment in production.
-`content.ts` handles localization and returns independent response objects; routing,
-search and rendering continue to use its existing API.
+### One resolver for live content and preview
 
-The documents contain plain JSON with no functions, imports or template references,
-so they can later become MongoDB documents. That later migration will add database
-access, runtime validation and asynchronous reads at the storage/service boundary;
-MongoDB is not connected by this change.
+`page-store.ts` bundles the ordered JSON pages, posts and tag dictionary into
+a server-only `ContentSource`. Provide a complete snapshot to `createContent`
+for a different revision. Never replace a shared resolver for one visitor.
+`src/lib/server/contracts.test.ts` exercises both inputs.
+
+```ts
+import { createContent } from '#lib/server/content.js';
+import { localContent } from '#lib/server/page-store.js';
+
+const reader = createContent(localContent);
+const article = reader.resolvePage('de', 'blog/spatial-elements-1-0-0');
+const preview = reader.resolvePage('de', 'blog/spatial-elements-1-0-0', true);
+```
+
+The final argument allows draft lookup only during development. The page API
+marks previews private and disables caching. Both responses use the same
+localized sections, project references, media, article template and chapter
+components. Search, feeds, sitemap, latest posts and recommendations select
+published content only. Page Sections extracts searchable text with action
+labels, metadata and code. Reading time uses visible editorial text and code
+at 200 words per minute.
+
+The build validates the resolved pages and articles in both languages with
+`validatePage`. It also checks model definitions, resource revisions, required
+decoders, assembled scenes and print targets. Validation is server-side.
+Inspect the reported document ID, field path and issue code when a check fails.
 
 Development, CI and Vercel use Node.js 24.x. The `engines.node` range is deliberately
 limited to this major version so Vercel does not automatically select a newer
@@ -372,10 +437,9 @@ Each publication stores its ordered page images in a `mediaText` section with
 page list. Keep the cover first. A preview on the publication page can link to
 the publisher, independently of the visible text links.
 
-To show the same pages in a career timeline popup, point the event's localized
-`action.href` at the publication section (for example
-`/en/about/publications/#publication-ix-2013-08-leap-motion`). The content
-adapter uses this link to look up the publication title and pages. It creates a
+To reuse a publication in a timeline popup, set the event's `action.href` to
+`{ "pageId": "publications", "sectionId": "publication-ix-2013-08-leap-motion" }`.
+The content adapter uses this link to look up the publication title and pages. It creates a
 compact preview that opens on entry and links back to the section. Explicit
 event images and media take precedence.
 
@@ -418,6 +482,10 @@ site behavior: API search, persisted preferences, locale URLs and branding.
 Lucide replaces Feather for interface icons. The package owns hover effects,
 motion, reduced-motion behavior and popup dismissal on scroll.
 
-`components/content/package-messages.ts` bridges remaining English close labels, breadcrumbs, tags and mobile navigation labels
-using `messages.components` from the site API (including SSR close labels).
-Remove the bridge when the package exposes those labels as properties.
+`PageSectionsTheme.svelte` supplies request-local labels through
+`PageSectionsProvider`. `SpatialLayout.svelte` supplies the controls and
+assembly vocabulary to `BrandStageShell`. Pass the current language and
+localized home link to both page types. Test the raw German and English HTML
+concurrently in `tests/framework.e2e.ts`. Avoid post-render label changes.
+The page key isolates registrations during client navigation between articles
+that reuse the same section IDs.

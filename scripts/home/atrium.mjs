@@ -1,4 +1,4 @@
-// Build from the tools checkout. Embed both supplied photographs unchanged.
+// Embed both supplied photographs unchanged.
 import * as T from 'three';
 import { readFile } from 'node:fs/promises';
 import { add, at, box, save, texture } from '../model-making/geometry.mjs';

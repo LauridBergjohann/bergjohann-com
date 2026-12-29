@@ -47,7 +47,7 @@
 				"color": "standard",
 				"size": "full"
 			},
-			"lead": {
+			"introductionContent": {
 				"blocks": [
 					{
 						"type": "paragraph",
@@ -65,7 +65,9 @@
 									"de": "Softwarearchitektur",
 									"en": "software architecture"
 								},
-								"href": "/software"
+								"href": {
+									"pageId": "projects"
+								}
 							},
 							{
 								"type": "text",
@@ -77,7 +79,10 @@
 									"de": "User Experience",
 									"en": "user experience"
 								},
-								"href": "/blog?tag=ux&tag=ui"
+								"href": {
+									"pageId": "blog",
+									"query": "tag=ux&tag=ui"
+								}
 							},
 							{
 								"type": "text",
@@ -92,7 +97,9 @@
 									"de": "Modellbau",
 									"en": "model making"
 								},
-								"href": "/model-making"
+								"href": {
+									"pageId": "model-making"
+								}
 							},
 							{
 								"type": "text",
@@ -107,7 +114,9 @@
 									"de": "Werkstatt",
 									"en": "workshop"
 								},
-								"href": "/workshop"
+								"href": {
+									"pageId": "workbench"
+								}
 							},
 							{
 								"type": "text",
@@ -122,7 +131,9 @@
 									"de": "Blog",
 									"en": "blog"
 								},
-								"href": "/blog"
+								"href": {
+									"pageId": "blog"
+								}
 							},
 							{
 								"type": "text",
@@ -183,7 +194,9 @@
 						"height": 1024,
 						"objectFit": "contain"
 					},
-					"href": "/software/page-sections"
+					"href": {
+						"pageId": "page-sections"
+					}
 				},
 				{
 					"id": "spatial-elements",
@@ -206,7 +219,9 @@
 						"height": 1024,
 						"objectFit": "contain"
 					},
-					"href": "/software/spatial-elements"
+					"href": {
+						"pageId": "spatial-elements"
+					}
 				},
 				{
 					"id": "b-different-games",
@@ -229,7 +244,9 @@
 						"height": 1024,
 						"objectFit": "contain"
 					},
-					"href": "/software/b-different-games"
+					"href": {
+						"pageId": "b-different-games"
+					}
 				}
 			]
 		},

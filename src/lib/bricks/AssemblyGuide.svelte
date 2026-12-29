@@ -4,11 +4,10 @@
 	import { fromAction } from 'svelte/attachments';
 	import { page } from '$app/state';
 	const de = $derived(page.data.locale === 'de');
-	import type { PackageMessages } from '#lib/components/content/package-messages.js';
 	import { DocumentPreview } from '@page-sections/svelte';
 	import documents from './documents.json';
 	import { partHighlight } from './partHighlight';
-	import { getContext, onMount, tick } from 'svelte';
+	import { getContext, onMount } from 'svelte';
 	import Download from '@lucide/svelte/icons/download';
 	import Play from '@lucide/svelte/icons/play';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
@@ -24,13 +23,11 @@
 
 	let {
 		state: build,
-		labels,
 		inventory,
 		introduction,
 		instructions
 	}: {
 		state: SpatialAssemblyContentState;
-		labels: PackageMessages['assembly'];
 		inventory: ShowcaseInspection;
 		introduction?: string;
 		instructions?: readonly string[];
@@ -58,43 +55,6 @@
 			const count = row.targetIds.filter((id) => targets.has(id)).length;
 			return count ? [{ row, count }] : [];
 		});
-	});
-	// Spatial Elements 1.0 exposes the focus label but still supplies fixed
-	// navigation strings. Refresh these only when the step or controls change.
-	$effect(() => {
-		const copy = labels;
-		const current = build.started ? build.selectedStep : undefined;
-		const total = build.steps;
-		const ready = build.ready;
-		if (!build.active && ready) return;
-		let disposed = false;
-		void tick().then(() => {
-			if (disposed) return;
-			const slider = document.getElementById('assembly-instructions-step');
-			const panel = slider?.closest('[data-spatial-assembly-controls]');
-			if (!panel || !slider) return;
-			panel.setAttribute('aria-label', copy.steps);
-			slider.setAttribute('aria-label', copy.step);
-			slider.setAttribute(
-				'aria-valuetext',
-				current === undefined
-					? copy.overview
-					: copy.value.replace('{step}', String(current)).replace('{total}', String(total))
-			);
-			const [prev, next] = panel.querySelectorAll('button:not(.focus-mode)');
-			if (!prev || !next) return;
-			prev.setAttribute('aria-label', copy.backLabel);
-			next.setAttribute('aria-label', copy.nextLabel);
-			const before = prev.querySelector('span'),
-				after = next.querySelector('span');
-			if (before && before.textContent !== copy.previous) before.textContent = copy.previous;
-			if (after && after.textContent !== copy.next) after.textContent = copy.next;
-			const hint = panel.querySelector('p');
-			if (!ready && hint && hint.textContent !== copy.hint) hint.textContent = copy.hint;
-		});
-		return () => {
-			disposed = true;
-		};
 	});
 	let pending = $state<number>();
 	let pendingItem = $state<string>();
@@ -148,32 +108,29 @@
 					: (introduction ??
 						`Build the model in ${build.steps} interactive steps. In 3D, each part goes straight into its final position. The PDF also numbers some steps for joining subassemblies.`)}
 			</p>
-			<a
-				href={asset(pdf as AssetPath)}
-				download
-				class={{ document: !!guide }}
-				aria-label={guide
-					? de
-						? 'Bauanleitung als PDF herunterladen · ' + guide.count + ' Seiten'
-						: `Download PDF · ${guide.title} assembly instructions, ${guide.count} pages`
-					: undefined}
-			>
-				{#if guide}
-					<div class="sheets">
-						<DocumentPreview
-							pages={guide.pages}
-							label={de ? 'Bauanleitung (PDF)' : guide.title + ' assembly instructions (PDF)'}
-							variant="auto"
-							mode="enter"
-						/>
-					</div>
-				{/if}
-				<span>
+			{#snippet caption()}<span>
 					<Download size={16} aria-hidden="true" />
 					{de ? 'PDF herunterladen' : 'Download PDF'}
 					{#if guide}<small>{guide.count} {de ? 'Seiten' : 'pages'}</small>{/if}
-				</span>
-			</a>
+				</span>{/snippet}
+			{#if guide}
+				<div class="document">
+					<DocumentPreview
+						href={asset(pdf as AssetPath)}
+						download
+						pages={guide.pages}
+						label={de
+							? 'Bauanleitung als PDF herunterladen · ' + guide.count + ' Seiten'
+							: `Download PDF · ${guide.title} assembly instructions, ${guide.count} pages`}
+						variant="auto"
+						mode="enter"
+					>
+						{@render caption()}
+					</DocumentPreview>
+				</div>
+			{:else}
+				<a href={asset(pdf as AssetPath)} download>{@render caption()}</a>
+			{/if}
 			<button type="button" disabled={!build.ready} onclick={() => goTo(1)}>
 				<Play size={17} />{de ? 'Interaktiv bauen' : 'Start interactive build'}
 			</button>
@@ -259,6 +216,7 @@
 		gap: 10px;
 	}
 	button,
+	.document :global(a),
 	a {
 		display: inline-flex;
 		gap: 8px;
@@ -294,40 +252,22 @@
 		opacity: 0.55;
 		cursor: default;
 	}
-	.actions a.document {
+	.document {
 		flex: 1 1 100%;
 		min-width: 0;
-		flex-direction: column;
-		gap: 0;
+	}
+	.document :global(a) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		padding: 0 0 12px;
-	}
-	.sheets {
-		width: 100%;
-	}
-	/* Keep one native download link for both preview and caption, also without JS.
-	   Drive the same lift as DocumentPreview's href (which has no download prop). */
-	@media (prefers-reduced-motion: no-preference) {
-		.document :global(.ps-document-preview .sheets) {
-			transition: --doc-lift 240ms ease-out;
-		}
-		.document:focus-visible :global(.ps-document-preview .sheets) {
-			--doc-lift: 1;
-		}
-		@media (hover: hover) and (pointer: fine) {
-			.document:hover :global(.ps-document-preview .sheets) {
-				--doc-lift: 1;
-			}
-		}
+		gap: 0;
+		text-align: center;
 	}
 	@media (width < 600px) {
-		.actions a.document {
-			flex-direction: row;
+		.document :global(a) {
+			grid-template-columns: min(41%, 136px) minmax(0, 1fr);
 			gap: clamp(8px, 5cqi, 24px);
 			padding: 6px;
-		}
-		.sheets {
-			width: min(41%, 136px);
-			flex-shrink: 0;
 		}
 	}
 	.actions h2,
@@ -349,7 +289,7 @@
 			.actions h2 {
 				align-self: end;
 			}
-			.actions a.document {
+			.actions .document {
 				grid-column: 2;
 				grid-row: 1 / -1;
 			}
