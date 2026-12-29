@@ -67,6 +67,22 @@ The desk and the blog index use `src/lib/server/blog.ts`. The monitor and
 the section below the hero share one list of the three most recent published
 posts. Both keep a link to the blog when no posts are available.
 
+### Checking a new framework release
+
+Before updating either framework here, test its published archives in a
+fresh directory with an empty npm cache. For example, run the following
+from a temporary directory, using the versions you intend to pin.
+
+```sh
+npm pack --cache ./fresh-cache --ignore-scripts @spatial-elements/core@1.2.0 @spatial-elements/sveltekit@1.2.0
+```
+
+npm can list a version before the archive is available. If a download
+returns 404, retry it before starting the deployment. Then update the
+lockfile, run `npm ci` in a clean checkout and use `npm ls` to confirm that
+the site and the adapter resolve the same Page Sections and Spatial Elements
+packages. Run `npm run verify` and test the desk against that installation.
+
 ### Transition guidelines
 
 Follow the [Spatial Elements transition guidelines](https://github.com/LauridBergjohann/spatial-elements/blob/main/docs/spatial-surfaces.md#transition-guidelines)
