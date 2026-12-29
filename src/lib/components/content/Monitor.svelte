@@ -16,6 +16,7 @@
 	const de = $derived(locale === 'de');
 	const openBlog = fromAction(htmlTransition, () => ({
 		target: 'blog-overview',
+		matchLinks: 'pathname' as const,
 		backdrop: 'alpine',
 		preview: (link: HTMLAnchorElement) => link.parentElement!
 	}));

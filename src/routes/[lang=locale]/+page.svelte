@@ -55,6 +55,7 @@
 		contentAlignment="left"
 		contentVerticalAlignment="center"
 		highlight={{
+			buttonPosition: 'bottom-right',
 			label: de ? 'Interaktive Elemente hervorheben' : 'Highlight interactive elements'
 		}}
 		overlayTone="auto"
@@ -185,40 +186,40 @@
 		}
 		:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-software']) {
 			transform: matrix3d(
-				0.2325282974,
-				0.0013624277,
+				0.2345222948,
+				0.0027085475,
 				0,
-				0.000002,
-				0.0252031646,
-				0.2665506143,
+				0.0000042,
+				0.0311274853,
+				0.2750981685,
 				0,
-				0.0000494,
+				0.000061,
 				0,
 				0,
 				1,
 				0,
-				364.5486105915,
-				947.3579485003,
+				396.9633162923,
+				902.9777564964,
 				0,
 				1
 			);
 		}
 		:global(.spatial-hero[data-ready='false'] [data-spatial-surface='desktop-blog']) {
 			transform: matrix3d(
-				0.1946868813,
-				-0.0417064036,
+				0.1969794148,
+				-0.0380151933,
 				0,
-				-0.0000617,
-				0.0255527585,
-				0.2701742104,
+				-0.0000592,
+				0.0315264417,
+				0.2785495065,
 				0,
-				0.0000501,
+				0.0000618,
 				0,
 				0,
 				1,
 				0,
-				497.0655732813,
-				943.0435367386,
+				529.9912208953,
+				898.331751924,
 				0,
 				1
 			);
@@ -326,13 +327,19 @@
 		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
 			padding: calc(var(--ps-nav-height, 64px) + 22px) 5vw 0;
 			justify-content: flex-start;
-			min-height: max(79svh, 101vw, 604px);
+			/* Reserve space above the prints and below the wrench, even on tall phones. */
+			min-height: max(640px, min(77svh, 700px), min(139vw + 96px, 860px), 101vw);
 		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
 			width: min(87vw, max(80vw, 400px));
 		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .support p) {
 			margin-top: 12px;
+		}
+	}
+	@media (max-width: 380px) {
+		:global(.spatial-hero.aligned .copy .support .desk-intro p) {
+			line-height: 1.42;
 		}
 	}
 </style>
