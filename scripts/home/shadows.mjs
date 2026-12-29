@@ -1,6 +1,6 @@
-// Run from the spatial-elements checkout after generating the desk models.
+// Run after generating the desk models.
 import { io, out, sharp } from './assets.mjs';
-import { writeFileSync } from 'node:fs';
+import { writeSpatialData } from '../spatial-data.mjs';
 import { bake } from './project.mjs';
 // Keep the two rows of shadow tiles within a 4096 px texture.
 const width = 448;
@@ -69,7 +69,4 @@ await sharp({
 	.composite(layers)
 	.webp({ lossless: true })
 	.toFile(out + 'shadows.webp');
-writeFileSync(
-	new URL('../../src/lib/desk-shadows.json', import.meta.url),
-	JSON.stringify(metadata, null, '\t') + '\n'
-);
+await writeSpatialData(new URL('../../src/lib/desk-shadows.json', import.meta.url), metadata);

@@ -40,6 +40,11 @@ test.describe('HTML transition from the desk', () => {
 		page
 	}) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
+		const softwareRequests: string[] = [];
+		page.on('request', (request) => {
+			if (new URL(request.url()).pathname === '/api/pages/software')
+				softwareRequests.push(request.url());
+		});
 		let requests = 0;
 		await page.route('**/api/pages/blog?*', async (route) => {
 			requests++;
@@ -48,13 +53,14 @@ test.describe('HTML transition from the desk', () => {
 		});
 		await home(page);
 		const history = await page.evaluate(() => window.history.length);
-		await page.mouse.move(1180, 255);
+		await page.locator(bar).hover();
 		await page.waitForTimeout(540);
 		await page.locator(bar).focus();
 		await page.keyboard.press('Enter');
 		await expect(page.locator('html')).toHaveAttribute('data-transferred', 'yes');
 		await expect(page.locator(flight)).toHaveCount(0);
 		expect(requests).toBe(1);
+		expect(softwareRequests).toEqual([]);
 		await expect(page).toHaveURL('/de/blog');
 		expect(await page.evaluate(() => window.history.length)).toBe(history + 1);
 		await expect(page.locator(target)).toHaveCSS('transform', 'none');
@@ -74,6 +80,59 @@ test.describe('HTML transition from the desk', () => {
 		await page.locator('.site-header a[href="/de/blog"]:visible').first().click();
 		await expect(page.locator(target)).toBeVisible();
 		await expect(page.locator('html')).toHaveAttribute('data-flights', '2');
+	});
+
+	test('the entire blog panel returns to the desk in the reverse fade interval', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.emulateMedia({ colorScheme: 'dark' });
+		await home(page);
+		await page.evaluate(() => {
+			const d = document.documentElement.dataset;
+			d.portalTest = '';
+			d.portalStep = '1';
+			d.portalSwap = '';
+		});
+		await page.locator(bar).click();
+		await expect(page).toHaveURL('/de/blog');
+		await expect(page.locator(flight)).toHaveCount(0);
+		await page.evaluate(() => {
+			const d = document.documentElement.dataset;
+			delete d.portalSwap;
+			d.portalStep = '0';
+		});
+		await page.goBack();
+		const overlay = page.locator(flight + '[data-html-return]');
+		const preview = overlay.locator('.window.blog');
+		for (const [ms, min, max] of [
+			[100, 0, 0],
+			[260, 0.35, 0.65],
+			[400, 1, 1]
+		] as const) {
+			await page.evaluate(
+				(ms) => (document.documentElement.dataset.portalStep = String(ms / 900)),
+				ms
+			);
+			await expect(overlay).toHaveAttribute('data-elapsed', String(ms), { timeout: 45000 });
+			await expect(preview).toHaveCSS('opacity', '1');
+			const opacity = await preview
+				.locator('..')
+				.evaluate((el) => Number(getComputedStyle(el).opacity));
+			expect(opacity).toBeGreaterThanOrEqual(min);
+			expect(opacity).toBeLessThanOrEqual(max);
+			await expect(overlay.locator('[data-spatial-shared-image]')).toHaveCount(0);
+		}
+		await page.evaluate(() => (document.documentElement.dataset.portalStep = '0.8'));
+		await expect(overlay).toHaveAttribute('data-html-handoff', '');
+		await page.evaluate(() => {
+			const d = document.documentElement.dataset;
+			d.portalStep = '1';
+			d.portalSwap = '';
+		});
+		await expect(overlay).toHaveCount(0);
+		await expect(page.locator('canvas.loaded')).toHaveCount(1);
+		await expect(page.locator(bar)).toBeVisible();
 	});
 
 	test('portrait touch keeps a single opaque panel through the handoff', async ({
@@ -221,6 +280,9 @@ test.describe('HTML transition from the desk', () => {
 				d.portalStep = '0.5';
 			});
 			const photo = page.locator(`[data-spatial-surface="${id}"] [data-spatial-photo]`);
+			await expect(
+				page.locator(`[data-hero-placement="${id}"][data-spatial-image-target="hobbies-${id}"]`)
+			).toHaveAttribute('data-spatial-media-id', id + '-photo');
 			const rect = await photo.boundingBox();
 			await page.mouse.click(rect!.x + rect!.width / 2, rect!.y + rect!.height / 2);
 			const url = '/images/hobbies/' + file + '.webp';
@@ -240,7 +302,9 @@ test.describe('HTML transition from the desk', () => {
 			};
 			await finish();
 			await expect(page).toHaveURL('/de/ueber-mich/hobbies#hobbies-' + id);
-			await expect(page.locator(`#hobbies-${id} img[src="${url}"]`)).toBeInViewport();
+			await expect(
+				page.locator(`[data-spatial-media-id="${id}-photo"] #hobbies-${id} img[src="${url}"]`)
+			).toBeInViewport();
 			await page.evaluate(() => {
 				const d = document.documentElement.dataset;
 				delete d.portalSwap;

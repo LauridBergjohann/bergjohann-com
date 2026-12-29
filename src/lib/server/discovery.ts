@@ -1,7 +1,7 @@
 import { blogOrigin } from '#lib/api/content.js';
 import { pathFor, locales, type Locale } from '#lib/i18n/locale.js';
-import { blogPreview, publishedPosts } from './blog.js';
-import { pageDocuments } from './page-store';
+import { blogPreview, publishedPosts } from './content.js';
+import { localContent } from './page-store';
 import { modelSummaries } from './data/models.js';
 
 const escape = (s: string) =>
@@ -14,7 +14,7 @@ const escape = (s: string) =>
 const xml = '<?xml version="1.0" encoding="UTF-8"?>';
 const url = (path: string) => escape(new URL(path, blogOrigin).href);
 export function rss(locale: Locale) {
-	const blog = pageDocuments.find((page) => page.id === 'blog')!;
+	const blog = localContent.pages.find((page) => page.id === 'blog')!;
 	const link = url(pathFor(locale, blog.slugs[locale]));
 	const description =
 		typeof blog.description === 'string' ? blog.description : blog.description[locale];
@@ -40,7 +40,7 @@ export function sitemap() {
 	const entries = new Map<string, string | undefined>();
 	const live = publishedPosts();
 	for (const locale of locales) {
-		for (const p of pageDocuments)
+		for (const p of localContent.pages)
 			if (p.id !== 'sections') entries.set(pathFor(locale, p.slugs[locale]), undefined);
 		for (const model of modelSummaries(locale)) entries.set(model.href, undefined);
 		for (const post of live)

@@ -1,4 +1,4 @@
-// Run from the Spatial Elements checkout after building office.glb.
+// Run after building office.glb.
 // Coordinates in mm. Keep the desk equipment a single pickable asset.
 import * as T from 'three';
 import { add, at, box, rod, ring, wire, save, texture } from '../model-making/geometry.mjs';

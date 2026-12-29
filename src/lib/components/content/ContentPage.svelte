@@ -36,13 +36,11 @@
 		resolveNavigation(navigation, { pathname: pathFor(page.locale, page.slug) })
 	);
 	const breadcrumbs = $derived(
-		page.article
-			? [{ label: 'Blog', href: pathFor(page.locale, 'blog') }, { label: page.title }]
-			: page.slug === ''
-				? []
-				: trail.activeId === page.id
-					? trail.breadcrumbs
-					: [...trail.breadcrumbs, { label: page.title }]
+		page.slug === ''
+			? []
+			: trail.activeId === page.id
+				? trail.breadcrumbs
+				: [...trail.breadcrumbs, { label: page.title }]
 	);
 </script>
 
@@ -63,6 +61,7 @@
 {/snippet}
 {#if (career && scene) || software}
 	<SpatialPage
+		lang={page.locale}
 		page={{ title: page.title, breadcrumbs }}
 		hdr={scene?.environment.hdr ?? '/assets/home/poly_haven_studio.loghdr.webp'}
 		breadcrumbHomeHref={pathFor(page.locale, '')}
@@ -84,6 +83,7 @@
 	     mounted while the incoming route registers identical section IDs. -->
 	{#key page.id}
 		<Page
+			data-spatial-return-layer={page.magazine || page.id === 'hobbies' ? '' : undefined}
 			page={{ ...page, breadcrumbs }}
 			id={page.id}
 			lang={page.locale}

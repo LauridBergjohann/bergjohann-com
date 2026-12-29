@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onSpatialPortal } from '@spatial-elements/sveltekit';
 	import { flyCub } from '#lib/cubFlight.js';
 	import { onMount } from 'svelte';
 	import { preview, bufferSpan, cubProjection, type CubView } from '#lib/cubPose.js';
@@ -36,57 +37,56 @@
 		);
 		let view: CubView = preview;
 		const panel = carrier.closest<HTMLElement>('[data-spatial-eye]')!;
-		function place(event: Event) {
-			view = (event as CustomEvent<CubView>).detail;
+		const stopView = onSpatialPortal(panel, 'spatialplaneview', (next) => {
+			view = next;
 			update(cubProjection(view));
 			renderer.draw(progress, false, view);
-		}
-		panel.addEventListener('spatialplaneview', place);
-		function fly(event: Event) {
-			const t = (event as CustomEvent<number>).detail;
+		});
+		const stopFlight = onSpatialPortal(scene, 'spatialportalframe', (t) => {
 			const u = Math.max(0, Math.min(1, (t - 0.04) / 0.74));
 			const next = u * (1 + u - u * u);
 			if (next === progress) return;
 			progress = next;
 			renderer.draw(progress, false, view);
-		}
-		function transfer(event: Event) {
+		});
+		const stopTransfer = onSpatialPortal(canvas, 'spatialportaltransfer', ({ target, signal }) => {
 			if (!live) return;
-			const { target, signal } = (
-				event as CustomEvent<{ target: HTMLCanvasElement; signal: AbortSignal }>
-			).detail;
 			current = target.parentElement!;
 			transferred = true;
 			target.replaceWith(canvas);
-			signal.addEventListener('abort', renderer.dispose, { once: true });
-			const scene = current.closest('.scene')!;
-			current.closest('[data-spatial-eye]')?.addEventListener(
+			const stopReturnView = onSpatialPortal(
+				current.closest('[data-spatial-eye]')!,
 				'spatialplaneview',
-				(event) => {
-					view = (event as CustomEvent<CubView>).detail;
-				},
-				{ signal }
+				(next) => {
+					view = next;
+				}
 			);
 			let previous = -1;
-			scene.addEventListener(
+			const stopReturn = onSpatialPortal(
+				current.closest('.scene')!,
 				'spatialportalreturn',
-				(event) => {
-					const time = (event as CustomEvent<number>).detail;
+				(time) => {
 					const u = Math.min(1, time / 0.62);
 					if (u === previous) return;
 					previous = u;
 					current.style.visibility = u === 1 ? 'hidden' : '';
 					if (u < 1) renderer.draw(u * u * (2 - u), true, view);
-				},
-				{ signal }
+				}
 			);
-		}
-		scene.addEventListener('spatialportalframe', fly);
-		canvas.addEventListener('spatialportaltransfer', transfer);
+			signal.addEventListener(
+				'abort',
+				() => {
+					stopReturnView();
+					stopReturn();
+					renderer.dispose();
+				},
+				{ once: true }
+			);
+		});
 		return () => {
-			panel.removeEventListener('spatialplaneview', place);
-			scene.removeEventListener('spatialportalframe', fly);
-			canvas.removeEventListener('spatialportaltransfer', transfer);
+			stopView();
+			stopFlight();
+			stopTransfer();
 			if (!transferred) renderer.dispose();
 		};
 	});

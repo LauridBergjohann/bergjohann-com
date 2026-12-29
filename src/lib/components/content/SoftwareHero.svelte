@@ -50,7 +50,9 @@
 >
 	{#snippet actions()}
 		<div class="software-intro">
-			{#if section.lead}<RichTextContent content={section.lead} />{/if}
+			{#if section.introductionContent}<RichTextContent
+					content={section.introductionContent}
+				/>{/if}
 		</div>
 	{/snippet}
 </SpatialHeroSection>

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { SpatialSurface, htmlTransition } from '@spatial-elements/sveltekit';
+	import { SpatialSurface, htmlTransition, preloadSpatialRoute } from '@spatial-elements/sveltekit';
 	import { prepareCub } from '#lib/cubFlight.js';
-	import { preloadData } from '$app/navigation';
+	import { deskPrints } from '#lib/deskPrints.js';
 	import { resolve } from '$app/paths';
 	import type { PathnameWithSearchOrHash } from '$app/types';
 	import { fromAction } from 'svelte/attachments';
@@ -48,10 +48,13 @@
 	}
 	const software = $derived(resolve(pathFor(locale, 'software') as PathnameWithSearchOrHash));
 	let trigger = $state<HTMLAnchorElement>();
-	// Only warm data, modules and images. Project windows belong to the software route.
+	// Kit retains one route preload. Idle work must not evict an active Blog request.
+	function focusSoftware() {
+		prepareSoftware();
+		if (previews && !document.hidden) void preloadSpatialRoute(software).catch(() => {});
+	}
 	$effect(() => {
 		const link = trigger;
-		const url = software;
 		if (
 			!link ||
 			!window.requestIdleCallback ||
@@ -62,7 +65,6 @@
 		const prepare = () => {
 			if (!link.isConnected || document.hidden || !navigator.gpu) return;
 			prepareSoftware();
-			if (previews) void preloadData(url).catch(() => {});
 		};
 		const visible = new IntersectionObserver(([entry]) => {
 			if (!entry.isIntersecting) return;
@@ -87,7 +89,7 @@
 
 <Mountains display />
 <!-- Hidden measurement planes follow the print inside each model, excluding the oak frame. -->
-{#each [['sailing', 'sailing'], ['cycling', 'cycling-courier'], ['aviation', 'aviation-helicopter']] as [id, file] (id)}
+{#each Object.keys(deskPrints) as id (id)}
 	<SpatialSurface
 		{id}
 		placementId={id}
@@ -96,7 +98,7 @@
 		rotation={[-Math.PI / 2, 0, 0]}
 		resolution={[960, 540]}
 	>
-		<div class="print" data-spatial-photo={'/images/hobbies/' + file + '.webp'}></div>
+		<div class="print" data-spatial-photo></div>
 	</SpatialSurface>
 {/each}
 <SpatialSurface {...screen} id="desktop-software" region={[0.026, 0.139, 0.46, 0.752]}>
@@ -105,7 +107,7 @@
 		data-sveltekit-preload-data="hover"
 		data-portal-trigger="alpine"
 		onpointerenter={prepareSoftware}
-		onfocus={prepareSoftware}
+		onfocus={focusSoftware}
 		bind:this={trigger}
 		href={software}
 		aria-label="Software"

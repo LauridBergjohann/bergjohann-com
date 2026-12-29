@@ -1,4 +1,4 @@
-export type Point = [number, number, number];
+export type Point = readonly [number, number, number];
 export type CubView = { eye: Point; neutral: Point };
 export const preview: CubView = { eye: [0, 0, 3.8], neutral: [0, 0, 3.8] };
 // The spinner and rudder set the longitudinal datum. Keep the ratios from

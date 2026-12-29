@@ -1,4 +1,4 @@
-// Run from the spatial-elements checkout with the supplied Sketchfab GLB.
+// Run with the supplied Sketchfab GLB.
 import { letteringOn } from './lettering.mjs';
 import * as T from 'three';
 import { add, box, rod, ring, at, pi, texture, save } from '../model-making/geometry.mjs';

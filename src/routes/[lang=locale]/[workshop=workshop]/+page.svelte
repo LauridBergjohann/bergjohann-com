@@ -4,9 +4,9 @@
 	import type { PageProps } from './$types';
 	import { getContext } from 'svelte';
 	import { CATALOG_ITEMS, type CatalogItems } from '@spatial-elements/core/catalog/catalogItems';
-	import { spatialPage } from '#lib/spatialPage.svelte.js';
+	import { retainSpatialPage } from '@spatial-elements/sveltekit';
 	let { data: routeData }: PageProps = $props();
-	const readPage = spatialPage(() => routeData, 'element');
+	const readPage = retainSpatialPage(() => routeData, 'element');
 	const data = $derived(readPage());
 
 	// This hero has no card grid to register its destination for the shared camera flight.
@@ -34,6 +34,7 @@
 	<meta property="og:locale:alternate" content={data.locale === 'de' ? 'en_GB' : 'de_DE'} />
 </svelte:head>
 <ContentPage
+	lang={data.locale}
 	breadcrumbHomeHref={data.messages.links.home}
 	breadcrumbHomeLabel={data.messages.navigation.home}
 	hdr={data.scene.environment.hdr!}

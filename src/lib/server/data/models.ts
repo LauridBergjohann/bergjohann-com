@@ -1,4 +1,5 @@
-import { getSpatialListItems, type SpatialElementAssetResource } from '@spatial-elements/core';
+import { getSpatialListItems } from '@spatial-elements/core';
+import { isSpatialResource } from '@spatial-elements/core/spatial-element/validation';
 import type { SpatialElementData, SpatialScene } from '@spatial-elements/sveltekit';
 import { pathFor, type Locale } from '#lib/i18n/locale.js';
 import builds from './bricks/models.json';
@@ -10,6 +11,20 @@ import collection from './pages/brick-design.page.json';
 import making from './pages/model-making.page.json';
 
 type Build = (typeof builds)[number];
+// Validate imported geometry once on the server. Scene-level checks also cover
+// the numeric tuples and placement options widened by the JSON imports.
+function resource(value: unknown, id: string) {
+	if (!isSpatialResource(value)) throw new Error('Invalid model resource ' + id);
+	return value;
+}
+const previewById = new Map(
+	Object.entries(previews).map(([id, value]) => [id, resource(value, id)])
+);
+for (const { id, base } of builds) {
+	resource(base.geometry.low, id + '.low');
+	resource(base.geometry.high, id + '.high');
+	if (!previewById.has(id)) throw new Error('Missing model preview ' + id);
+}
 const environment = room as unknown as SpatialScene['environment'];
 const home = (locale: Locale) => pathFor(locale, collection.slugs[locale]);
 const breadcrumbs = (locale: Locale) => [
@@ -139,7 +154,7 @@ export function modelCollection(locale: Locale) {
 					// The station and truck span about 600 px at desktop size. Their
 					// low meshes already have over a million triangles each.
 					heroLodPixels: 820,
-					preview: previews[e.id as keyof typeof previews] as SpatialElementAssetResource
+					preview: previewById.get(e.id)
 				}
 			}
 		}))

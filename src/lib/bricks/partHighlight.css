@@ -11,16 +11,14 @@
 }
 [data-part-panel] :is([data-build-part], [data-inspection-item]) {
 	transition:
-		background-color 100ms,
-		box-shadow 150ms;
+		background-color var(--ps-motion-fast) var(--ps-ease-fast),
+		box-shadow var(--ps-motion-fast) var(--ps-ease-fast);
 }
 [data-part-panel] :is([data-build-part], [data-inspection-item]).preview {
 	background-color: color-mix(in srgb, var(--part-accent) var(--part-preview), transparent);
-	transition-duration: 120ms;
 }
 [data-part-panel] :is([data-build-part], [data-inspection-item]).selected {
 	background-color: color-mix(in srgb, var(--part-accent) var(--part-selection), transparent);
-	transition-duration: 180ms;
 }
 [data-part-panel] [data-inspection-item].selected {
 	box-shadow: inset 4px 0 var(--part-marker);

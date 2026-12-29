@@ -2,9 +2,9 @@
 	import { workshop } from '#lib/workshop.js';
 	import { SpatialElementPage, Section } from '@spatial-elements/sveltekit';
 	import type { PageProps } from './$types';
-	import { spatialPage } from '#lib/spatialPage.svelte.js';
+	import { retainSpatialPage } from '@spatial-elements/sveltekit';
 	let { data: routeData }: PageProps = $props();
-	const readPage = spatialPage(() => routeData, 'bus');
+	const readPage = retainSpatialPage(() => routeData, 'bus');
 	const content = $derived(readPage());
 	const data = $derived({ ...content, ...workshop(content.locale, content.room, content.bus) });
 
@@ -25,7 +25,12 @@
 	<meta property="og:locale" content={data.locale === 'de' ? 'de_DE' : 'en_GB'} />
 	<meta property="og:locale:alternate" content={data.locale === 'de' ? 'en_GB' : 'de_DE'} />
 </svelte:head>
-<SpatialElementPage spatialElement={data.element}>
+<SpatialElementPage
+	lang={data.locale}
+	breadcrumbHomeHref={data.messages.links.home}
+	breadcrumbHomeLabel={data.messages.navigation.home}
+	spatialElement={data.element}
+>
 	{#if intro}
 		<Section
 			section={{

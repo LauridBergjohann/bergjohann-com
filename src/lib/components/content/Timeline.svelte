@@ -43,10 +43,7 @@
 </script>
 
 <TimelineSection {section}>
-	{#snippet eventIcon(event)}
-		{const category = $derived(
-			section.categories.find((category) => category.events.includes(event))
-		)}
+	{#snippet eventIcon(event, category)}
 		{const Glyph = $derived(icons[event.icon ?? ''] ?? icons[category?.icon ?? ''] ?? Layers)}
 		<Glyph size={16} aria-hidden="true" />
 	{/snippet}

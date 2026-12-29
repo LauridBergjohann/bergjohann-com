@@ -1,4 +1,4 @@
-// node ../bergjohann-com/scripts/home/room.mjs <path to blender> [size] [samples]
+// node scripts/home/room.mjs <path to blender> [size] [samples]
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

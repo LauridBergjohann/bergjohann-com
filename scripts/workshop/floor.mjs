@@ -1,7 +1,6 @@
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { tools } from '../spatial-tools.mjs';
 import { fileURLToPath } from 'node:url';
-const sharp = createRequire(resolve('package.json'))('sharp');
+const sharp = tools('sharp');
 
 // Repeatable value noise in room coordinates. Separate scales for worn patches,
 // aggregate and fine grit so the surface still reads at grazing angles.

@@ -1,13 +1,11 @@
 // Project the finished meshes into their own horizontal frame. The stage moves
 // each tile with its model, including during the desk and detail flights.
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { tools } from '../spatial-tools.mjs';
 import { fileURLToPath } from 'node:url';
 
-const tool = createRequire(resolve('package.json'));
-const sharp = tool('sharp');
-const { NodeIO } = tool('@gltf-transform/core');
-const { ALL_EXTENSIONS } = tool('@gltf-transform/extensions');
+const sharp = tools('sharp');
+const { NodeIO } = tools('@gltf-transform/core');
+const { ALL_EXTENSIONS } = tools('@gltf-transform/extensions');
 const size = 768;
 
 // Fill the union, not the sum, of the projected triangles. An axle behind
@@ -70,7 +68,7 @@ async function silhouette(io, out, file, span, yaw, lift = 0) {
 
 export async function shadows(out) {
 	const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
-		'draco3d.decoder': await tool('draco3dgltf').createDecoderModule()
+		'draco3d.decoder': await tools('draco3dgltf').createDecoderModule()
 	});
 	const atlas = Buffer.alloc(size * size * 2 * 4);
 	async function tile(index, span, mask, softness, contact) {

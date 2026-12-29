@@ -1,9 +1,8 @@
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { tools } from '../spatial-tools.mjs';
 import { texture } from '../model-making/geometry.mjs';
 import { byte, clamp, weather } from './floor.mjs';
 
-const sharp = createRequire(resolve('package.json'))('sharp');
+const sharp = tools('sharp');
 
 // One continuous elevation in metres. Wear is concentrated around the plinth,
 // trolley handles and fixings. Keep the centre of each painted bay quiet.

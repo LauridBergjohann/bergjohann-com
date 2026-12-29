@@ -145,7 +145,7 @@
 		border-radius: var(--ps-radius);
 		cursor: pointer;
 		list-style: none;
-		transition: background-color 300ms;
+		transition: background-color var(--ps-motion-control);
 	}
 	.mobile-search summary::-webkit-details-marker {
 		display: none;

@@ -66,11 +66,11 @@
 
 /* Preserve the publication artwork layout and reading width. */
 #publications .ps-media-text {
+	--ps-media-text-width: 44rem;
 	align-items: center;
 	padding: var(--ps-grid-gap);
 }
 #publications .ps-media-text .copy > .text {
-	max-width: 44rem;
 	padding: var(--ps-grid-gap);
 	gap: 2rem;
 }

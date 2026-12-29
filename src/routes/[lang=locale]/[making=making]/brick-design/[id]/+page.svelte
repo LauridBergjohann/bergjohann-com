@@ -22,9 +22,9 @@
 	import AssemblyGuide from '#lib/bricks/AssemblyGuide.svelte';
 	import ShowcaseInspection from '#lib/bricks/ShowcaseInspection.svelte';
 
-	import { spatialPage } from '#lib/spatialPage.svelte.js';
+	import { retainSpatialPage } from '@spatial-elements/sveltekit';
 	let { data: routeData }: { data: PageData } = $props();
-	const readPage = spatialPage(() => routeData, 'editorial');
+	const readPage = retainSpatialPage(() => routeData, 'editorial');
 	const data = $derived(readPage());
 
 	const de = $derived(data.locale === 'de');
@@ -46,7 +46,12 @@
 	<meta property="og:locale" content={data.locale === 'de' ? 'de_DE' : 'en_GB'} />
 	<meta property="og:locale:alternate" content={data.locale === 'de' ? 'en_GB' : 'de_DE'} />
 </svelte:head>
-<SpatialElementPage spatialElement={data.element}>
+<SpatialElementPage
+	lang={data.locale}
+	breadcrumbHomeHref={data.messages.links.home}
+	breadcrumbHomeLabel={data.messages.navigation.home}
+	spatialElement={data.element}
+>
 	<div class="brick-editorial" data-stage-dom-content>
 		<PageSection
 			section={{
@@ -111,11 +116,7 @@
 		view={data.assemblyView}
 	>
 		{#snippet children(state)}
-			<AssemblyGuide
-				{state}
-				inventory={data.inspection}
-				labels={data.messages.components.assembly}
-			/>
+			<AssemblyGuide {state} inventory={data.inspection} />
 		{/snippet}
 	</SpatialAssemblySection>
 	<ShowcaseInspection data={data.inspection} />

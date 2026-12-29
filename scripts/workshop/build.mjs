@@ -1,6 +1,6 @@
-// Run from the spatial-elements checkout with the unzipped, privately held OBJ folder:
+// Run from the website with the unzipped, privately held OBJ folder:
 // Include indicator.png, rear.png and westfalia.png beside the OBJ.
-// node ../bergjohann-com/scripts/workshop/build.mjs /path/to/obj-folder
+// node scripts/workshop/build.mjs /path/to/obj-folder
 import { optimiseSolids } from './optimise.mjs';
 import { bakePendants } from './pendants.mjs';
 import { reflections } from './reflections.mjs';

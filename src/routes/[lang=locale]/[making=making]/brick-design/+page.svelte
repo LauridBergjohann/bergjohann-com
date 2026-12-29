@@ -8,9 +8,9 @@
 		spatialHeroFrom
 	} from '@spatial-elements/sveltekit';
 	import type { PageProps } from './$types';
-	import { spatialPage } from '#lib/spatialPage.svelte.js';
+	import { retainSpatialPage } from '@spatial-elements/sveltekit';
 	let { data: routeData }: PageProps = $props();
-	const readPage = spatialPage(() => routeData, 'gridHeading');
+	const readPage = retainSpatialPage(() => routeData, 'gridHeading');
 	const data = $derived(readPage());
 
 	const de = $derived(data.locale === 'de');
@@ -33,6 +33,7 @@
 	<meta property="og:locale:alternate" content={data.locale === 'de' ? 'en_GB' : 'de_DE'} />
 </svelte:head>
 <ContentPage
+	lang={data.locale}
 	breadcrumbHomeHref={data.messages.links.home}
 	breadcrumbHomeLabel={data.messages.navigation.home}
 	hdr={data.scene.environment?.hdr ?? '/assets/playground/brick-studio.hdr'}

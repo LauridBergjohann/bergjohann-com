@@ -12,6 +12,7 @@
 {#snippet linkedinIcon()}<Icon id="linkedin" size={18} />{/snippet}
 
 <PageFooter
+	data-spatial-return-layer
 	class="site-footer"
 	footnote={'© ' + year + ' ' + messages.brand.name}
 	socialLabel={messages.footer.social}

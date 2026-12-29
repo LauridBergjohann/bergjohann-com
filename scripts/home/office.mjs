@@ -1,4 +1,4 @@
-// Run from the spatial-elements checkout to reuse the consumer desk and Joker.
+// Reuse the consumer desk and Joker.
 import { copyFileSync } from 'node:fs';
 import { Shape, ExtrudeGeometry } from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';

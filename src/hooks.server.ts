@@ -1,9 +1,6 @@
-import { publishedPosts } from '#lib/server/blog.js';
 import type { Handle } from '@sveltejs/kit/hooks';
-import { getMessages } from '#lib/server/data/ui.js';
-import { translatePackageHtml } from '#lib/components/content/package-messages.js';
 import { isLocale, languageFromHeader, pathFor } from '#lib/i18n/locale.js';
-import { findPageBySlug } from '#lib/server/content.js';
+import { findPageBySlug, publishedPosts } from '#lib/server/content.js';
 
 const previousSlugs = new Map([
 	['projects', 'software'],
@@ -62,18 +59,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		? first
 		: languageFromHeader(event.request.headers.get('accept-language'));
 	const response = await resolve(event, {
-		transformPageChunk: ({ html }) => {
-			// Spatial Elements uses the base path for the detail breadcrumb.
-			if (
-				event.route.id?.includes('/[making=making]') ||
-				event.route.id?.includes('/[workshop=workshop]')
-			) {
-				html = html
-					.replace('<main ', '<main lang="' + locale + '" ')
-					.replace(/(<li class="home[^"]*"><a href=")(?:\.\.\/)+(")/g, '$1/' + locale + '$2');
-			}
-			return translatePackageHtml(html.replace('%lang%', locale), getMessages(locale).components);
-		}
+		transformPageChunk: ({ html }) => html.replace('%lang%', locale)
 	});
 	if (localized) {
 		response.headers.set('content-language', locale);

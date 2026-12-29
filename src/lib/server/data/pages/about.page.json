@@ -202,7 +202,9 @@
 								"de": "Entwickeln einer Anwendung",
 								"en": "developing an application"
 							},
-							"href": "/software"
+							"href": {
+								"pageId": "projects"
+							}
 						},
 						{
 							"type": "text",
@@ -217,7 +219,9 @@
 								"de": "Konstruieren eines Modells",
 								"en": "designing a model"
 							},
-							"href": "/model-making"
+							"href": {
+								"pageId": "model-making"
+							}
 						},
 						{
 							"type": "text",
@@ -232,7 +236,9 @@
 								"de": "Schrauben an meinem alten VW-Bus",
 								"en": "tinkering with my old VW camper"
 							},
-							"href": "/workshop"
+							"href": {
+								"pageId": "workbench"
+							}
 						},
 						{
 							"type": "text",

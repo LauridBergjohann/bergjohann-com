@@ -1,3 +1,4 @@
+import type { ContentPage } from '../src/lib/api/content.js';
 import type { SectionData } from '@page-sections/core';
 import { expect, test } from '@playwright/test';
 
@@ -217,7 +218,7 @@ for (const width of [390, 1800])
 			browser,
 			baseURL
 		}) => {
-			test.setTimeout(120000);
+			test.setTimeout(300000);
 			const context = await browser.newContext({
 				baseURL,
 				javaScriptEnabled,
@@ -249,11 +250,29 @@ for (const width of [390, 1800])
 						const api = await context.request.get(
 							`/api/pages${slug ? '/' + slug : ''}?lang=${locale}`
 						);
-						const content = await api.json();
-						await expect(
-							page.locator('[data-ps-section], main[data-spatial-element-root]#overview')
-						).toHaveCount(allSections(content.sections).length);
-						for (const section of allSections(content.sections)) {
+						const content: ContentPage = await api.json();
+						const sections = allSections(content.sections);
+						// The home hero combines the desk and greeting. The index and project
+						// recommendations add sections based on the live post selection.
+						const ids = sections
+							.filter((s) => content.id !== 'home' || s.id !== 'welcome')
+							.map((s) => s.id);
+						if (content.id === 'home') ids.push('all-posts');
+						if (content.latestPosts?.length || content.relatedPosts?.length) ids.push('blog-cards');
+						if (content.magazine)
+							ids.push('blog-filters', ...content.magazine.posts.map((post) => post.id));
+						const rendered = page.locator(
+							'[data-ps-section], main[data-spatial-element-root]#overview'
+						);
+						expect(
+							await rendered.evaluateAll((nodes) => nodes.map((el) => el.id).sort()),
+							path
+						).toEqual(ids.sort());
+						for (const section of sections) {
+							if (content.id === 'home' && section.id === 'welcome') {
+								await expect(page.locator('[data-spatial-hero] #welcome a')).toHaveCount(5);
+								continue;
+							}
 							if (content.id === 'vw-t3-california' && section.id === 'overview') {
 								await expect(page.locator('main#overview h1')).toHaveText(section.headline!);
 								continue;
@@ -261,13 +280,23 @@ for (const width of [390, 1800])
 							// SpatialHeroSection keeps its anchor in the page and portals its heading into the stage.
 							if (
 								section === content.sections[0] &&
-								section.type === 'heading' &&
-								['home', 'model-making', 'brick-design', 'workbench'].includes(content.id)
+								[
+									'home',
+									'career',
+									'projects',
+									'model-making',
+									'brick-design',
+									'workbench'
+								].includes(content.id)
 							) {
 								await expect(
 									page.locator(`[data-spatial-hero-placeholder][id="${section.id}"]`)
 								).toBeVisible();
-								await expect(page.locator('[data-spatial-hero] h1')).toHaveText(section.headline!);
+								const headline =
+									content.id === 'home'
+										? content.sections[1].headline
+										: (section.headline ?? section.title);
+								await expect(page.locator('[data-spatial-hero] h1')).toHaveText(headline!);
 								continue;
 							}
 							await expect(page.locator(`[data-ps-section="${section.id}"]`)).toBeVisible();

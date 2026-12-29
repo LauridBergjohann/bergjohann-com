@@ -1,7 +1,8 @@
 // Refresh after exporting scene GLBs. Never read or hash model files in a browser request.
+import { validateSpatialResource } from '@spatial-elements/core/spatial-element/validation';
 import { defineSpatialAsset } from '@spatial-elements/core/assets';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
-import { format, resolveConfig } from 'prettier';
+import { readFile, readdir } from 'node:fs/promises';
+import { writeSpatialData } from './spatial-data.mjs';
 
 const root = new URL('../', import.meta.url);
 const file = (path) => new URL(path, root);
@@ -12,6 +13,8 @@ async function resource(path) {
 		'/assets/' + path
 	);
 	const resource = { url, format: 'glb', revision, requirements };
+	const problems = validateSpatialResource(resource);
+	if (problems.length) throw new Error(path + ' ' + JSON.stringify(problems));
 	// The detail stage needs the contact plane when its environment first attaches.
 	if (path === 'workshop/california.glb') {
 		if (!metadata.bounds) throw new Error('Missing model bounds for ' + path);
@@ -21,11 +24,7 @@ async function resource(path) {
 }
 async function generate(path, object) {
 	const target = file(path);
-	const text = await format(JSON.stringify(object), {
-		...(await resolveConfig(target)),
-		parser: 'json'
-	});
-	if (!check) return writeFile(target, text);
+	if (!check) return writeSpatialData(target, object);
 	if (JSON.stringify(JSON.parse(await readFile(target, 'utf8'))) !== JSON.stringify(object))
 		throw new Error(path + ' is stale. Run npm run generate:spatial.');
 }

@@ -1,13 +1,10 @@
-// Dimensions are millimetres. Run from the Spatial Elements checkout (offline glTF tools):
-// node ../bergjohann-com/scripts/model-making/build.mjs
+// Dimensions are millimetres. Run node scripts/model-making/build.mjs from the website.
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { tools } from '../spatial-tools.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
-const tool = createRequire(resolve('package.json'));
-const { Document, NodeIO } = tool('@gltf-transform/core');
+const { Document, NodeIO } = tools('@gltf-transform/core');
 const {
 	KHRMaterialsUnlit,
 	EXTTextureWebP,
@@ -15,8 +12,8 @@ const {
 	KHRLightsPunctual,
 	KHRMaterialsSpecular,
 	Light
-} = tool('@gltf-transform/extensions');
-const { draco } = tool('@gltf-transform/functions');
+} = tools('@gltf-transform/extensions');
+const { draco } = tools('@gltf-transform/functions');
 const io = new NodeIO()
 	.registerExtensions([
 		KHRMaterialsUnlit,
@@ -25,7 +22,7 @@ const io = new NodeIO()
 		KHRLightsPunctual,
 		KHRMaterialsSpecular
 	])
-	.registerDependencies({ 'draco3d.encoder': await tool('draco3dgltf').createEncoderModule() });
+	.registerDependencies({ 'draco3d.encoder': await tools('draco3dgltf').createEncoderModule() });
 const out = new URL('../../static/assets/model-making/', import.meta.url);
 mkdirSync(out, { recursive: true });
 export const pi = Math.PI,

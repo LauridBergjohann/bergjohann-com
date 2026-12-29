@@ -1,14 +1,11 @@
 // The warm pendants never illuminate the vehicle bay. Evaluate their diffuse
 // contribution once, in room coordinates, with the original cone and falloff.
 import { Color, PlaneGeometry, Vector3 } from 'three';
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { tools } from '../spatial-tools.mjs';
 import { add } from '../model-making/geometry.mjs';
 
-const sharp = createRequire(resolve('package.json'))('sharp');
-const { joinPrimitives, prune } = createRequire(resolve('package.json'))(
-	'@gltf-transform/functions'
-);
+const sharp = tools('sharp');
+const { joinPrimitives, prune } = tools('@gltf-transform/functions');
 const tint = new Color('#ffca85').toArray();
 const clamp = (x) => Math.min(1, Math.max(0, x));
 

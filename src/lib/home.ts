@@ -1,3 +1,4 @@
+import { deskPrints } from './deskPrints.js';
 import type { SpatialScene } from '@spatial-elements/sveltekit';
 import { deskResource, deskShadowAtlas, deskShadowTile } from './spatialResources.js';
 import { pathFor, type Locale } from '#lib/i18n/locale.js';
@@ -94,8 +95,9 @@ export function deskScene(locale: Locale, title: string): SpatialScene {
 			...pose
 		};
 	}
-	function photo(id: 'sailing' | 'cycling' | 'aviation', label: string, x: number) {
-		return item(id, label, about + 'hobbies#hobbies-' + id, {
+	function photo(id: keyof typeof deskPrints, label: string, x: number) {
+		return item(id, label, about + 'hobbies#' + deskPrints[id].target, {
+			transition: { type: 'shared-image', ...deskPrints[id] },
 			position: [x - 0.035, 0.576, -0.428],
 			rotation: [Math.PI / 2, 0, 0],
 			scale: 0.58,

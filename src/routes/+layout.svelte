@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import { returnToSpatial } from '@spatial-elements/sveltekit';
+	import { returnToSpatial, spatialNavigationKind } from '@spatial-elements/sveltekit';
 	import { heroNavigation } from '#lib/heroNavigation.js';
 	import SpatialLayout from '#lib/components/SpatialLayout.svelte';
 	import PageSectionsTheme from '#lib/components/content/PageSectionsTheme.svelte';
@@ -8,10 +8,10 @@
 	import Header from '#lib/components/header/Header.svelte';
 	import Footer from '#lib/components/footer/Footer.svelte';
 	import { page } from '$app/state';
-	import { afterNavigate, onNavigate } from '$app/navigation';
+	import { onNavigate } from '$app/navigation';
 	import type { LayoutProps } from './$types';
 	let { children, data }: LayoutProps = $props();
-	const heroes = $derived(heroNavigation(data.locale, () => page.url));
+	const resolveHero = $derived(heroNavigation(data.locale, () => page.url));
 	const slugs = $derived(page.data.slugs ?? { en: '', de: '' });
 
 	// Keep the renderer alive while travelling between spatial scenes.
@@ -32,39 +32,24 @@
 		'/[lang=locale]/[workshop=workshop]'
 	]);
 	onNavigate((navigation) => {
+		if (spatialNavigationKind(navigation)) return;
 		const content = page.data.content;
 		if (
 			navigation.to?.route.id === '/[lang=locale]' &&
-			(content?.magazine || content?.id === 'hobbies')
-		) {
-			const layers = Array.from(
-				document.querySelectorAll<HTMLElement>('.panorama, main.site-content-page, footer')
-			);
-			const panel = document.querySelector<HTMLElement>(
-				'[data-spatial-html-target="blog-overview"]'
-			);
-			const images = Array.from(
-				document.querySelectorAll<HTMLImageElement>(
-					'#hobbies-sailing img, #hobbies-cycling img, #hobbies-aviation img'
-				)
-			);
-			if (returnToSpatial(navigation, { layers, panel, images })) return;
-		}
+			(content?.magazine || content?.id === 'hobbies') &&
+			returnToSpatial(navigation)
+		)
+			return;
 		if (
 			navigation.type !== 'link' ||
 			!navigation.to ||
-			(page.route.id === '/[lang=locale]' &&
-				document.querySelector<HTMLAnchorElement>('[data-portal-trigger]')?.pathname ===
-					navigation.to.url.pathname) ||
-			(page.data.content?.id === 'projects' && navigation.to.route.id === '/[lang=locale]') ||
 			(directSwitch.has(navigation.from?.route.id ?? '') &&
 				directSwitch.has(navigation.to.route.id ?? '')) ||
 			!(navigation.event.target instanceof Element) ||
 			!navigation.event.target.closest('.site-header a') ||
 			navigation.from?.url.pathname === navigation.to.url.pathname ||
 			!document.startViewTransition ||
-			matchMedia('(prefers-reduced-motion: reduce)').matches ||
-			heroes.owns(navigation.to.url)
+			matchMedia('(prefers-reduced-motion: reduce)').matches
 		)
 			return;
 
@@ -78,25 +63,11 @@
 			void fade.finished.catch(resolve);
 		});
 	});
-	// The spatial stage takes over scrolling but unmounts before restoring a
-	// fragment on a regular page. Finish that handoff for the three desk photos.
-	afterNavigate(({ from, to, type }) => {
-		if (type !== 'link' || from?.route.id !== '/[lang=locale]') return;
-		const hash = to?.url.hash;
-		if (!hash?.startsWith('#hobbies-')) return;
-		document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-	});
 </script>
 
-<PageSectionsTheme messages={data.messages.components}>
+<PageSectionsTheme messages={data.messages} locale={data.locale}>
 	{#if brand}
-		<SpatialLayout
-			{data}
-			{brand}
-			{children}
-			resolveHero={heroes.resolveHero}
-			onHeroTransition={heroes.onHeroTransition}
-		/>
+		<SpatialLayout {data} {brand} {children} {resolveHero} />
 	{:else}
 		{#if page.data.content?.magazine}<BlogPanorama />{/if}
 		<Header
