@@ -1,8 +1,8 @@
 // Refresh after exporting scene GLBs. Never read or hash model files in a browser request.
 import { validateSpatialResource } from '@spatial-elements/core/spatial-element/validation';
 import { defineSpatialAsset } from '@spatial-elements/core/assets';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
-import { format, resolveConfig } from 'prettier';
+import { readFile, readdir } from 'node:fs/promises';
+import { writeSpatialData } from './spatial-data.mjs';
 
 const root = new URL('../', import.meta.url);
 const file = (path) => new URL(path, root);
@@ -24,11 +24,7 @@ async function resource(path) {
 }
 async function generate(path, object) {
 	const target = file(path);
-	const text = await format(JSON.stringify(object), {
-		...(await resolveConfig(target)),
-		parser: 'json'
-	});
-	if (!check) return writeFile(target, text);
+	if (!check) return writeSpatialData(target, object);
 	if (JSON.stringify(JSON.parse(await readFile(target, 'utf8'))) !== JSON.stringify(object))
 		throw new Error(path + ' is stale. Run npm run generate:spatial.');
 }

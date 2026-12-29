@@ -12,6 +12,13 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
+	// The glTF decoder is distributed as a prebuilt third-party asset.
+	{
+		ignores: [
+			'static/assets/draco/gltf/draco_decoder.js',
+			'static/assets/draco/gltf/draco_wasm_wrapper.js'
+		]
+	},
 	js.configs.recommended,
 	ts.configs.recommended,
 	svelte.configs.recommended,

@@ -48,10 +48,13 @@
 	}
 	const software = $derived(resolve(pathFor(locale, 'software') as PathnameWithSearchOrHash));
 	let trigger = $state<HTMLAnchorElement>();
-	// Only warm data, modules and images. Project windows belong to the software route.
+	// Kit retains one route preload. Idle work must not evict an active Blog request.
+	function focusSoftware() {
+		prepareSoftware();
+		if (previews && !document.hidden) void preloadSpatialRoute(software).catch(() => {});
+	}
 	$effect(() => {
 		const link = trigger;
-		const url = software;
 		if (
 			!link ||
 			!window.requestIdleCallback ||
@@ -62,7 +65,6 @@
 		const prepare = () => {
 			if (!link.isConnected || document.hidden || !navigator.gpu) return;
 			prepareSoftware();
-			if (previews) void preloadSpatialRoute(url).catch(() => {});
 		};
 		const visible = new IntersectionObserver(([entry]) => {
 			if (!entry.isIntersecting) return;
@@ -105,7 +107,7 @@
 		data-sveltekit-preload-data="hover"
 		data-portal-trigger="alpine"
 		onpointerenter={prepareSoftware}
-		onfocus={prepareSoftware}
+		onfocus={focusSoftware}
 		bind:this={trigger}
 		href={software}
 		aria-label="Software"

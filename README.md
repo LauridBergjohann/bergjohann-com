@@ -168,8 +168,9 @@ field of view and minimum aspect in `home.ts` determine this crop.
 `AlpinePoster.svelte` matches the landscape crop
 with CSS using the same seven image URLs. `ProjectWindows.svelte`
 uses the same localized links as the project library. Its three backdrop
-surfaces also work without WebGPU. The monitor preloads route data and
-images on idle. Only the Software page mounts the three project windows.
+surfaces also work without WebGPU. Idle time prepares artwork and the model worker.
+Route data loads on hover or keyboard focus so a background request for
+Software cannot evict an active Blog preload. Only the Software page mounts the three project windows.
 The Carbon Cub in `src/lib/carbonCub.ts` uses lofted cross sections,
 braced floats and a separate propeller. `cubView.ts` aligns the model with
 the tangents of the inbound curve and the climb on return. `cubPose.ts`

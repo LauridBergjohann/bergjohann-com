@@ -27,8 +27,15 @@ test('concurrent server responses keep package labels and breadcrumb URLs local 
 			for (const label of [crumb, step, popup])
 				expect(html).toContain('aria-label="' + label + '"');
 			const trail = html.split('aria-label="' + crumb + '"')[1].split('</nav>')[0];
-			expect(trail).toContain('href="' + home + '"');
-			expect(trail).toContain('href="/' + slug + '/brick-design"');
+			const links = Array.from(
+				trail.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g),
+				([, href]) => new URL(href, response.url()).href
+			);
+			expect(links).toEqual(
+				[home, '/' + slug, '/' + slug + '/brick-design'].map(
+					(path) => new URL(path, response.url()).href
+				)
+			);
 			const other = checks[1 - i];
 			for (const label of [other.crumb, other.step, other.popup])
 				expect(html).not.toContain('aria-label="' + label + '"');
