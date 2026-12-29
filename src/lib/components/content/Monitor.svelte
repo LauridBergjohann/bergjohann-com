@@ -105,6 +105,19 @@
 
 {#if Surface}
 	<Mountains display />
+	<!-- Hidden measurement planes follow the print inside each model, excluding the oak frame. -->
+	{#each [['sailing', 'sailing'], ['cycling', 'cycling-courier'], ['aviation', 'aviation-helicopter']] as [id, file] (id)}
+		<Surface
+			{id}
+			placementId={id}
+			size={[0.484, 0.27225]}
+			position={[0, 0.0055, 0]}
+			rotation={[-Math.PI / 2, 0, 0]}
+			resolution={[960, 540]}
+		>
+			<div class="print" data-spatial-photo={'/images/hobbies/' + file + '.webp'}></div>
+		</Surface>
+	{/each}
 	<Surface {...screen} id="desktop-software" region={[0.026, 0.139, 0.46, 0.752]}>
 		<a
 			class="window software"
@@ -135,13 +148,13 @@
 				<WindowBar icon={NotebookText} title="Blog" />
 			</a>
 			<div class="articles">
-				{#each posts as post (post.href)}
+				{#each posts as post, i (post.href)}
 					<a
 						class="row"
 						aria-label={post.title}
 						href={resolve(post.href as PathnameWithSearchOrHash)}
 					>
-						<span class="thumb">
+						<span class="thumb" data-spatial-html-image={i === 0 ? '' : undefined}>
 							{#if post.image}
 								<img
 									src={post.image}
@@ -168,6 +181,13 @@
 {/if}
 
 <style>
+	.print {
+		width: 100%;
+		height: 100%;
+	}
+	.print:global([data-spatial-lifted]) {
+		background: light-dark(#ddd2c2, #9b8b7b);
+	}
 	.window {
 		--accent: light-dark(#006751, #82e1c4);
 		--hover: light-dark(#d3efe5, #234541);

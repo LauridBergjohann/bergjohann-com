@@ -41,7 +41,7 @@ test.describe('HTML transition from the desk', () => {
 	);
 	test.setTimeout(110000);
 
-	test('a slow first keyboard visit transfers the window, back and header links stay native', async ({
+	test('keyboard and Back transfer the first image even after scrolling, header links stay native', async ({
 		page
 	}) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
@@ -71,11 +71,14 @@ test.describe('HTML transition from the desk', () => {
 		);
 		await page.mouse.wheel(0, 480);
 		await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(50);
+		await page.evaluate(() => delete document.documentElement.dataset.transferred);
 		await page.goBack();
+		await expect(page.locator('html')).toHaveAttribute('data-transferred', 'yes');
+		await expect(page.locator(flight)).toHaveCount(0);
 		await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
 		await page.locator('.site-header a[href="/de/blog"]:visible').first().click();
 		await expect(page.locator(target)).toBeVisible();
-		await expect(page.locator('html')).toHaveAttribute('data-flights', '1');
+		await expect(page.locator('html')).toHaveAttribute('data-flights', '2');
 	});
 
 	test('portrait touch keeps a single opaque panel through the handoff', async ({
@@ -115,6 +118,8 @@ test.describe('HTML transition from the desk', () => {
 								.width
 					);
 				widths.push(rect);
+				if (ms >= 300)
+					await expect(overlay.locator('[data-spatial-shared-image] img')).toBeVisible();
 			}
 			expect(widths).toEqual([...widths].sort((a, b) => a - b));
 			await expect(overlay).toHaveAttribute('data-html-handoff', '');
@@ -177,6 +182,14 @@ test.describe('HTML transition from the desk', () => {
 			await expect(page.locator(flight)).toHaveAttribute('data-html-handoff', '');
 			await page.goBack();
 			await expect(page).toHaveURL('/de');
+			await expect(page.locator(flight)).toHaveAttribute('data-html-return', '');
+			await expect(page.locator(flight)).toHaveAttribute('data-elapsed', '495');
+			await expect(page.locator(flight + ' [data-spatial-shared-image]')).toBeVisible();
+			await page.evaluate(() => {
+				const d = document.documentElement.dataset;
+				d.portalStep = '1';
+				d.portalSwap = '';
+			});
 			await expect(page.locator(flight)).toHaveCount(0);
 			await expect(page.locator('canvas.loaded')).toBeVisible({ timeout: 45000 });
 			const link = page.locator('.window.blog a.row').first();
@@ -184,10 +197,87 @@ test.describe('HTML transition from the desk', () => {
 			await link.tap();
 			await expect(page).toHaveURL(href!);
 			await expect(page.locator('#blog-heading')).toBeVisible();
-			await expect(page.locator('html')).toHaveAttribute('data-flights', '1');
+			await expect(page.locator('html')).toHaveAttribute('data-flights', '2');
 		} finally {
 			await page.close();
 		}
+	});
+
+	for (const [id, file, via] of [
+		['sailing', 'sailing', 'back'],
+		['cycling', 'cycling-courier', 'link'],
+		['aviation', 'aviation-helicopter', 'back']
+	] as const) {
+		test(`carries the ${id} print to its section and returns by ${via}`, async ({ page }) => {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await home(page);
+			await page.evaluate(() => {
+				const d = document.documentElement.dataset;
+				d.portalTest = '';
+				d.portalStep = '0.5';
+			});
+			const photo = page.locator(`[data-spatial-surface="${id}"] [data-spatial-photo]`);
+			const rect = await photo.boundingBox();
+			await page.mouse.click(rect!.x + rect!.width / 2, rect!.y + rect!.height / 2);
+			const url = '/images/hobbies/' + file + '.webp';
+			const overlay = page.locator('[data-spatial-html-flight]');
+			const img = overlay.locator('[data-spatial-shared-image] img');
+			await expect(overlay).toHaveAttribute('data-elapsed', '450');
+			await expect(img).toHaveAttribute('src', new RegExp(file + '\\.webp$'));
+			const midway = await img.boundingBox();
+			expect(midway!.width).toBeGreaterThan(rect!.width);
+			const finish = async () => {
+				await page.evaluate(() => {
+					const d = document.documentElement.dataset;
+					d.portalStep = '1';
+					d.portalSwap = '';
+				});
+				await expect(overlay).toHaveCount(0);
+			};
+			await finish();
+			await expect(page).toHaveURL('/de/ueber-mich/hobbies#hobbies-' + id);
+			await expect(page.locator(`#hobbies-${id} img[src="${url}"]`)).toBeInViewport();
+			await page.evaluate(() => {
+				const d = document.documentElement.dataset;
+				delete d.portalSwap;
+				d.portalStep = '0.5';
+			});
+			if (via === 'back') await page.goBack();
+			else await page.locator('.site-header a[href="/de"]:visible').first().click();
+			await expect(overlay).toHaveAttribute('data-html-return', '');
+			await expect(overlay).toHaveAttribute('data-elapsed', '450');
+			await expect(img).toHaveAttribute('src', new RegExp(file + '\\.webp$'));
+			await finish();
+			await expect(photo).not.toHaveAttribute('data-spatial-lifted', '');
+			await expect(page).toHaveURL('/de');
+		});
+	}
+	test('the visible print takes priority over an old fragment', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 800 });
+		await page.goto('/de/ueber-mich/hobbies#hobbies-sailing');
+		const sailing = page.locator('#hobbies-sailing img');
+		await expect(sailing).toBeInViewport();
+		await page.evaluate(() => {
+			document.getElementById('hobbies-aviation')!.scrollIntoView({ behavior: 'instant' });
+			const d = document.documentElement.dataset;
+			d.portalTest = '';
+			d.portalStep = '0.5';
+		});
+		await expect(sailing).not.toBeInViewport();
+		await expect(page.locator('#hobbies-aviation img')).toBeInViewport({ ratio: 0.98 });
+		await page
+			.locator('#hobbies-aviation img')
+			.evaluate((image) => (image as HTMLImageElement).decode());
+		await page.locator('.site-header a[href="/de"]:visible').first().click();
+		const moving = page.locator('[data-html-return] [data-spatial-shared-image] img');
+		await expect(moving).toHaveAttribute('src', /aviation-helicopter\.webp$/, { timeout: 45000 });
+		await page.evaluate(() => {
+			const d = document.documentElement.dataset;
+			d.portalStep = '1';
+			d.portalSwap = '';
+		});
+		await expect(moving).toHaveCount(0);
+		await expect(page.locator('canvas.loaded')).toBeVisible();
 	});
 
 	test('reduced motion follows the native link without any flight', async ({ page }) => {
