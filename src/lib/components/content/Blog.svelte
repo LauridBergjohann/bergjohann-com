@@ -15,14 +15,14 @@
 		Heading,
 		Chip,
 		MediaTextSection,
-		CardGridSection,
 		RichTextContent,
-		Video,
-		Image
+		Video
 	} from '@page-sections/svelte';
 	import type { ContentPage, BlogPreview } from '#lib/api/content.js';
 	import { blogDate, readTime, filteredPosts, tagged } from '#lib/blog.js';
 	import { pathFor } from '#lib/i18n/locale.js';
+	import BlogArt from './BlogArt.svelte';
+	import BlogCards from './BlogCards.svelte';
 	import Link from '../helper/Link.svelte';
 
 	let {
@@ -123,53 +123,14 @@
 		{/each}
 	</div>
 {/snippet}
-{#snippet picture(post: BlogPreview, card = false, eager = false)}
-	<div
-		class={[
-			'art',
-			{
-				card,
-				illustration: post.image.objectFit === 'contain'
-			}
-		]}
-	>
-		<Image image={post.image} {eager} />
-	</div>
-{/snippet}
-{#snippet cards(posts: BlogPreview[])}
-	{#if posts.length}
-		{#if article}
-			<!-- This page-end heading is independent of the article's section registry. -->
-			<div class="related-title"><Heading text={related} level={2} size="l" /></div>
-		{/if}
-		<CardGridSection
-			section={{
-				id: 'blog-cards',
-				title: related,
-				headline: article ? undefined : related,
-				layout: 'wide',
-				divider: article ? undefined : 'top',
-				spacing: article ? 'none' : undefined
-			}}
-			list={posts.map((post) => ({
-				...post,
-				eyebrow: blogDate(post.publishedAt, locale) + '  ·  ' + readTime(post.minutes, locale)
-			}))}
-			itemSpan={{ m: 4, l: posts.length === 2 ? 6 : 4 }}
-			cardTone="muted"
-			cardSize="m"
-			mediaFit="cover"
-			mediaAspect="3/2"
-			mediaHoverZoom={false}
-		>
-			{#snippet media(post)}{@render picture(post, true)}{/snippet}
-			{#snippet itemContent(post)}{@render topics(post)}{/snippet}
-		</CardGridSection>
-	{/if}
-{/snippet}
-
 {#if relatedOnly}
-	{@render cards(content.relatedPosts ?? [])}
+	<BlogCards
+		posts={content.relatedPosts ?? []}
+		{locale}
+		title={related}
+		pageEnd={!!article}
+		{topics}
+	/>
 {:else if magazine}
 	<Section
 		section={{
@@ -239,7 +200,7 @@
 			>
 				{#snippet media()}
 					<Link href={post.href} class="preview-image" aria-label={post.title}>
-						{@render picture(post, false, i === 0)}
+						<BlogArt {post} eager={i === 0} />
 					</Link>
 				{/snippet}
 				<div class="summary">
@@ -275,7 +236,7 @@
 				{#if article.teaser}
 					<Video video={article.teaser} />
 				{:else}
-					{@render picture(article, false, true)}
+					<BlogArt post={article} eager />
 				{/if}
 			</div>
 		</Section>
@@ -306,14 +267,16 @@
 			</div>
 		</Section>
 	{/if}
-	{#if !article}{@render cards(content.relatedPosts ?? [])}{/if}
+	{#if !article}<BlogCards
+			posts={content.relatedPosts ?? []}
+			{locale}
+			title={related}
+			pageEnd={!!article}
+			{topics}
+		/>{/if}
 {/if}
 
 <style>
-	.related-title {
-		margin: clamp(2rem, 4vw, 4rem) 0 1.5rem;
-		padding-inline: var(--ps-grid-gap);
-	}
 	.meta button {
 		background: transparent;
 		border: 0;
@@ -381,10 +344,6 @@
 		border-radius: var(--ps-radius);
 		width: 100%;
 	}
-	.cover .art {
-		aspect-ratio: 16 / 9;
-		width: 100%;
-	}
 	:global(#blog-heading ~ .ps-section .ps-section-content > [data-ps-section-group] > .ps-prose),
 	:global(#blog-heading ~ .ps-section .section-heading) {
 		max-width: var(--reading-column);
@@ -448,24 +407,6 @@
 		}
 	}
 
-	:global(#blog-cards .ps-card) {
-		--ps-card-text-inset-block: clamp(1rem, 1.75vw, 1.8rem);
-		--ps-card-text-inset-inline: var(--ps-card-text-inset-block);
-		--ps-card-title-size: clamp(1.15rem, 1.5vw, 1.35rem);
-		--ps-card-title-weight: 650;
-		--ps-card-line-height: 1.28em;
-		--ps-card-text-rows: unset;
-	}
-	:global(#blog-cards .ps-card .media-frame) {
-		--ps-card-media-aspect: 16 / 9;
-	}
-	:global(#blog-cards .ps-card .eyebrow) {
-		color: var(--color-muted);
-		margin-bottom: 0.55rem;
-	}
-	.art :global(picture) {
-		height: 100%;
-	}
 	:global(main.blog-index) {
 		background: transparent;
 	}
@@ -627,30 +568,6 @@
 	}
 	.summary {
 		overflow-wrap: anywhere;
-	}
-	.art {
-		position: relative;
-		overflow: hidden;
-		border-radius: var(--ps-radius, 1rem);
-		aspect-ratio: 16/9;
-	}
-	.art.card {
-		width: 100%;
-		height: 100%;
-		aspect-ratio: auto;
-		border-radius: 0;
-	}
-	.art.illustration {
-		background: color-mix(in srgb, var(--ps-accent) 13%, var(--ps-section-standard));
-	}
-	.art :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.art.illustration :global(img) {
-		object-fit: contain !important;
-		padding: 4%;
 	}
 	@media (max-width: 46rem) {
 		:global(#blog-heading .meta) {

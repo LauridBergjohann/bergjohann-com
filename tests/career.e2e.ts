@@ -62,7 +62,8 @@ test('spatial posters never expose substitute navigation', async ({ browser, bas
 			if (route === '/de') {
 				// The introduction and monitor are part of the desk in both modes.
 				await expect(hero.locator('a:not(#welcome a, [data-spatial-surface] a)')).toHaveCount(0);
-				const destinations = (items: HTMLAnchorElement[]) => items.map((a) => a.pathname);
+				const destinations = (items: HTMLAnchorElement[]) =>
+					items.map((a) => a.pathname + a.search);
 				const monitor = hero.locator('[data-spatial-surface]');
 				if (await monitor.count()) {
 					const targets = await monitor.locator('a').evaluateAll(destinations);
@@ -73,9 +74,8 @@ test('spatial posters never expose substitute navigation', async ({ browser, bas
 				}
 				expect(await hero.locator('#welcome a').evaluateAll(destinations)).toEqual([
 					'/de/software',
-					'/de/software',
+					'/de/blog?tag=ux&tag=ui',
 					'/de/modellbau',
-					'/de/software',
 					'/de/werkstatt',
 					'/de/blog'
 				]);

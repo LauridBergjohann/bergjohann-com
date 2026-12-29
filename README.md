@@ -62,11 +62,22 @@ npm run spatial:published
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-The installed 1.1.0 hero keeps its original wallpaper. The linked hero
-renders the two monitor windows. The page API supplies both the desktop
-and blog index from `src/lib/server/blog.ts`. The three newest public entries
-supply monitor links and descriptions. With no posts the Blog title still
-opens the overview.
+Both Spatial Elements packages are pinned to 1.2.0. Local links are optional.
+The desk and the blog index use `src/lib/server/blog.ts`. The monitor and
+the section below the hero share one list of the three most recent published
+posts. Both keep a link to the blog when no posts are available.
+
+### Transition guidelines
+
+Follow the [Spatial Elements transition guidelines](https://github.com/LauridBergjohann/spatial-elements/blob/main/docs/spatial-surfaces.md#transition-guidelines)
+when changing the desk. Keep route choice, picture URLs and composition here.
+Use the package clock for travel, reveal and return. Register the whole Blog
+window as the preview and keep the overview panel opaque. Only its title bar
+starts this flight. Article links, filters and the link below the cards are
+native page links. The shared layout offers the outgoing page to
+`returnToSpatial` once, before the generic page fade. Test both a home link
+and browser Back in `tests/html.e2e.ts`, plus `tests/portal.e2e.ts` for the
+editor. Check the poster links at phone and desktop widths with WebGPU off.
 
 ### Publishing a blog post locally
 
@@ -179,7 +190,7 @@ scheduling and display synchronisation. They are not GPU timestamps.
 ### Page Sections integration
 
 Content pages use the published `@page-sections/core` and `@page-sections/svelte`
-packages, pinned to 0.11.0. No sibling checkout or workspace alias is needed.
+packages, pinned to 0.13.0. No sibling checkout or workspace alias is needed.
 
 The homepage project cards select `cardTone: "standard"` against a muted section
 background. References use centered features with standard icon circles. Panels use `tone` with the

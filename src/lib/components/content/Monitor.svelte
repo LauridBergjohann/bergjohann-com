@@ -1,37 +1,19 @@
 <script lang="ts">
-	import * as spatial from '@spatial-elements/sveltekit';
+	import { SpatialSurface, htmlTransition } from '@spatial-elements/sveltekit';
 	import { prepareCub } from '#lib/cubFlight.js';
 	import { preloadData } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { PathnameWithSearchOrHash } from '$app/types';
-	import type { Component } from 'svelte';
 	import { fromAction } from 'svelte/attachments';
 	import WindowBar from './WindowBar.svelte';
 	import Editor from './Editor.svelte';
 	import Mountains from './Mountains.svelte';
 	import NotebookText from '@lucide/svelte/icons/notebook-text';
-	import type { BlogLink } from '#lib/api/content.js';
+	import type { BlogPreview } from '#lib/api/content.js';
 	import { pathFor, type Locale } from '#lib/i18n/locale.js';
 
-	let { locale, posts }: { locale: Locale; posts: BlogLink[] } = $props();
+	let { locale, posts }: { locale: Locale; posts: BlogPreview[] } = $props();
 	const de = $derived(locale === 'de');
-	// Installed 1.1.0 does not render the hero's surfaces snippet.
-	type Display = typeof spatial extends { SpatialSurface: infer T }
-		? T
-		: Component<Record<string, unknown>>;
-	const Surface: Display | undefined = Reflect.get(spatial, 'SpatialSurface');
-	// Published versions without HTML transitions keep the ordinary link.
-	type Registration = typeof spatial extends { htmlTransition: infer T }
-		? T
-		: (
-				link: HTMLAnchorElement,
-				options: {
-					target: string;
-					backdrop: string;
-					preview: (link: HTMLAnchorElement) => HTMLElement;
-				}
-			) => void;
-	const htmlTransition: Registration = Reflect.get(spatial, 'htmlTransition') ?? (() => {});
 	const openBlog = fromAction(htmlTransition, () => ({
 		target: 'blog-overview',
 		backdrop: 'alpine',
@@ -103,82 +85,79 @@
 	} as const;
 </script>
 
-{#if Surface}
-	<Mountains display />
-	<!-- Hidden measurement planes follow the print inside each model, excluding the oak frame. -->
-	{#each [['sailing', 'sailing'], ['cycling', 'cycling-courier'], ['aviation', 'aviation-helicopter']] as [id, file] (id)}
-		<Surface
-			{id}
-			placementId={id}
-			size={[0.484, 0.27225]}
-			position={[0, 0.0055, 0]}
-			rotation={[-Math.PI / 2, 0, 0]}
-			resolution={[960, 540]}
-		>
-			<div class="print" data-spatial-photo={'/images/hobbies/' + file + '.webp'}></div>
-		</Surface>
-	{/each}
-	<Surface {...screen} id="desktop-software" region={[0.026, 0.139, 0.46, 0.752]}>
-		<a
-			class="window software"
-			data-sveltekit-preload-data="hover"
-			data-portal-trigger="alpine"
-			onpointerenter={prepareSoftware}
-			onfocus={prepareSoftware}
-			bind:this={trigger}
-			href={software}
-			aria-label="Software"
-		>
-			<Editor {locale} />
-		</a>
-	</Surface>
-	<Surface
-		{...screen}
-		id="desktop-blog"
-		region={[0.514, 0.099, 0.46, 0.799]}
-		resolution={[540, 384]}
+<Mountains display />
+<!-- Hidden measurement planes follow the print inside each model, excluding the oak frame. -->
+{#each [['sailing', 'sailing'], ['cycling', 'cycling-courier'], ['aviation', 'aviation-helicopter']] as [id, file] (id)}
+	<SpatialSurface
+		{id}
+		placementId={id}
+		size={[0.484, 0.27225]}
+		position={[0, 0.0055, 0]}
+		rotation={[-Math.PI / 2, 0, 0]}
+		resolution={[960, 540]}
 	>
-		<div class="window blog" data-portal-exit="right">
-			<a
-				class="bar"
-				data-sveltekit-preload-data="hover"
-				{@attach openBlog}
-				href={resolve(pathFor(locale, 'blog') as PathnameWithSearchOrHash)}
-			>
-				<WindowBar icon={NotebookText} title="Blog" />
-			</a>
-			<div class="articles">
-				{#each posts as post (post.href)}
-					<a
-						class="row"
-						aria-label={post.title}
-						href={resolve(post.href as PathnameWithSearchOrHash)}
-					>
-						<span class="thumb">
-							{#if post.image}
-								<img
-									src={post.image}
-									alt=""
-									onerror={(event) => event.currentTarget.setAttribute('hidden', '')}
-								/>
-							{/if}
-							<NotebookText size={45} aria-hidden="true" />
-						</span>
-						<span class="summary">
-							<span class="name">{post.title}</span>
-							<span class="excerpt">{post.introduction}</span>
-						</span>
-					</a>
-				{:else}
-					<div class="empty">
-						<img src="/images/heroes/blog-light.png" alt="" />
-						{de ? 'Noch keine Beiträge.' : 'No posts yet.'}
-					</div>
-				{/each}
-			</div>
+		<div class="print" data-spatial-photo={'/images/hobbies/' + file + '.webp'}></div>
+	</SpatialSurface>
+{/each}
+<SpatialSurface {...screen} id="desktop-software" region={[0.026, 0.139, 0.46, 0.752]}>
+	<a
+		class="window software"
+		data-sveltekit-preload-data="hover"
+		data-portal-trigger="alpine"
+		onpointerenter={prepareSoftware}
+		onfocus={prepareSoftware}
+		bind:this={trigger}
+		href={software}
+		aria-label="Software"
+	>
+		<Editor {locale} />
+	</a>
+</SpatialSurface>
+<SpatialSurface
+	{...screen}
+	id="desktop-blog"
+	region={[0.514, 0.099, 0.46, 0.799]}
+	resolution={[540, 384]}
+>
+	<div class="window blog" data-portal-exit="right">
+		<a
+			class="bar"
+			data-sveltekit-preload-data="hover"
+			{@attach openBlog}
+			href={resolve(pathFor(locale, 'blog') as PathnameWithSearchOrHash)}
+		>
+			<WindowBar icon={NotebookText} title="Blog" />
+		</a>
+		<div class="articles">
+			{#each posts as post (post.href)}
+				<a
+					class="row"
+					aria-label={post.title}
+					href={resolve(post.href as PathnameWithSearchOrHash)}
+				>
+					<span class="thumb">
+						<img
+							src={post.image.src}
+							alt=""
+							onerror={(event) => event.currentTarget.setAttribute('hidden', '')}
+						/>
+
+						<NotebookText size={45} aria-hidden="true" />
+					</span>
+					<span class="summary">
+						<span class="name">{post.title}</span>
+						<span class="excerpt">{post.description}</span>
+					</span>
+				</a>
+			{:else}
+				<div class="empty">
+					<img src="/images/heroes/blog-light.png" alt="" />
+					{de ? 'Noch keine Beiträge.' : 'No posts yet.'}
+				</div>
+			{/each}
 		</div>
-	</Surface>
-{/if}
+	</div>
+</SpatialSurface>
 
 <style>
 	.print {

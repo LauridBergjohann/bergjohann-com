@@ -14,9 +14,16 @@ export function localized(value: unknown, locale: Locale, key?: string): unknown
 			Object.entries(record).map(([name, item]) => [name, localized(item, locale, name)])
 		);
 	}
-	if (key === 'href' && typeof value === 'string' && value.startsWith('/')) {
-		const target = sources.find((source) => `/${source.slugs.en}` === value);
-		if (target) return pathFor(locale, target.slugs[locale]);
+	if (
+		key === 'href' &&
+		typeof value === 'string' &&
+		value.startsWith('/') &&
+		!value.startsWith('//')
+	) {
+		// Localize the page only. Keep repeated filter keys, escaping and fragments intact.
+		const [path] = value.split(/[?#]/, 1);
+		const target = sources.find((source) => `/${source.slugs.en}` === path);
+		if (target) return pathFor(locale, target.slugs[locale]) + value.slice(path.length);
 	}
 	return value;
 }

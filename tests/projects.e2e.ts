@@ -20,7 +20,8 @@ for (const locale of ['en', 'de'] as const) {
 		}
 		const grid = page.locator('#model-topics');
 		await expect(grid.locator('.ps-card')).toHaveCount(4);
-		await expect(grid.locator('img[src^="/images/model-making/"]')).toHaveCount(4);
+		await expect(grid.locator('img[src="/assets/playground/hero/desktop.webp"]')).toHaveCount(1);
+		await expect(grid.locator('img[src^="/images/model-making/"]')).toHaveCount(3);
 		await grid.locator(`a[href="${world}"]`).click();
 		await expect(page).toHaveURL(world);
 		for (const name of ['bridges', 'rescue-station', 'beach']) {

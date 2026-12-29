@@ -1,17 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { existsSync } from 'node:fs';
 
 test('the installed hero keeps its monitor links across orientation changes', async ({ page }) => {
 	test.setTimeout(90000);
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto('/en');
 	await expect(page.locator('.spatial-hero canvas.loaded')).toBeVisible({ timeout: 45000 });
-	const displays = page.locator('[data-spatial-surface]');
-	const supported = existsSync(
-		'node_modules/@spatial-elements/sveltekit/dist/spatial-element/SpatialSurface.svelte'
-	);
-	await expect(displays).toHaveCount(supported ? 2 : 0);
-	if (!supported) return;
+	const displays = page.locator('[data-spatial-surface]:has(a)');
+	await expect(displays).toHaveCount(2);
 	const editor = displays.getByRole('link', { name: 'Software' });
 	await expect(editor).toHaveAttribute('href', '/en/software');
 	const canvas = page.locator('.spatial-hero canvas.loaded');
@@ -136,9 +131,15 @@ test('native links and themed landscape work with JavaScript disabled', async ({
 	});
 	try {
 		await page.goto('/en');
-		const windows = page.locator('[data-spatial-surface]');
+		const windows = page.locator('[data-spatial-surface]:has(a)');
 		await expect(windows).toHaveCount(2);
 		await expect(windows.locator('.controls circle')).toHaveCount(6);
+		await expect(page.locator('#blog-cards article')).toHaveCount(3);
+		await expect(page.locator('#blog-cards')).toHaveAttribute('data-background-color', 'standard');
+		await expect(page.getByRole('link', { name: 'View all blog posts' })).toHaveJSProperty(
+			'pathname',
+			'/en/blog'
+		);
 		await expect(page.locator('.landscape.display')).toBeVisible();
 		await windows.getByRole('link', { name: 'Software' }).click();
 		await expect(page).toHaveURL('/en/software');
@@ -171,7 +172,7 @@ for (const viewport of [
 			test.setTimeout(90000);
 			const bounds = (view: Page) =>
 				view
-					.locator('[data-spatial-hero] :is(h1 span, .support p, [data-spatial-surface])')
+					.locator('[data-spatial-hero] :is(h1 span, .support p, [data-spatial-surface]:has(a))')
 					.evaluateAll((nodes) =>
 						nodes.flatMap((node) => {
 							const { x, y, width, height } = node.getBoundingClientRect();
@@ -268,7 +269,7 @@ test('a moving gradient scans each project outline', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await page.goto('/de/software');
 	await page.locator('.spatial-hero .scan').click();
-	const project = page.locator('[data-spatial-surface]').first();
+	const project = page.locator('[data-spatial-surface]:has(a)').first();
 	await expect
 		.poll(() => project.evaluate((element) => getComputedStyle(element, '::after').backgroundImage))
 		.toContain('linear-gradient');

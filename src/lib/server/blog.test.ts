@@ -42,16 +42,15 @@ describe('Blog', () => {
 	for (const locale of ['de', 'en'] as const) {
 		const index = (source = live) =>
 			blogPage(locale, 'blog', getPage(locale, 'blog'), source)!.magazine!;
-		it('keeps ' + locale + ' previews flat and the monitor limited to three', () => {
+		it('keeps ' + locale + ' previews flat and both home previews limited to three', () => {
 			const fourth = { ...spatial, id: 'blog-more', slugs: { de: 'blog/mehr', en: 'blog/more' } };
 			for (const sample of [[], [spatial], live, [fourth, ...live]]) {
 				const { posts, tags } = index(sample);
 				expect(posts).toHaveLength(sample.length);
 				expect(tags.length).toBe(new Set(sample.flatMap((p) => p.tags)).size);
 				expect(posts.some((p) => 'sections' in p)).toBe(false);
-				const monitor = blogPage(locale, '', getPage(locale, ''), sample)?.latestPosts ?? [];
-				expect(monitor.map((p) => p.image)).toEqual(posts.slice(0, 3).map((p) => p.image.src));
-				expect(monitor.map((p) => p.href)).toEqual(posts.slice(0, 3).map((p) => p.href));
+				const latest = blogPage(locale, '', getPage(locale, ''), sample)?.latestPosts ?? [];
+				expect(latest).toEqual(posts.slice(0, 3));
 			}
 			for (const p of live) {
 				const page = blogPage(locale, p.slugs[locale], undefined)!;

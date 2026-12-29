@@ -1,7 +1,10 @@
 <script lang="ts">
-	import { RichTextContent, Sections } from '@page-sections/svelte';
+	import { RichTextContent, Section, Sections } from '@page-sections/svelte';
 	import { ContentPage, SpatialHeroSection, spatialHeroFrom } from '@spatial-elements/sveltekit';
 	import Features from '#lib/components/content/Features.svelte';
+	import BlogCards from '#lib/components/content/BlogCards.svelte';
+	import Link from '#lib/components/helper/Link.svelte';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Monitor from '#lib/components/content/Monitor.svelte';
 	import { pathFor } from '#lib/i18n/locale.js';
 	import type { PageProps } from './$types';
@@ -14,6 +17,9 @@
 	const de = $derived(data.locale === 'de');
 	const [heading, welcome] = $derived(data.content.sections);
 	const scene = $derived(data.scene);
+	const latest = $derived(data.content.latestPosts ?? []);
+	const allPosts = $derived(de ? 'Alle Blogeinträge ansehen' : 'View all blog posts');
+	const latestTitle = $derived(de ? 'Neueste Blogeinträge' : 'Latest blog posts');
 	const sections = $derived(data.content.sections.slice(2));
 </script>
 
@@ -32,14 +38,14 @@
 </svelte:head>
 
 {#snippet surfaces()}
-	<Monitor locale={data.locale} posts={data.content.latestPosts ?? []} />
+	<Monitor locale={data.locale} posts={latest} />
 {/snippet}
 
 <ContentPage page={{ title: data.title, breadcrumbs: [] }} hdr={scene.environment.hdr!}>
 	<SpatialHeroSection
 		section={{ id: heading.id, title: welcome.headline ?? scene.title, headingLevel: 1 }}
 		{...spatialHeroFrom(scene)}
-		{...{ surfaces }}
+		{surfaces}
 		height={{ viewportFraction: 0.88, maxPx: 1020 }}
 		scrollHeader={{ sticky: false }}
 		contentAlignment="left"
@@ -51,7 +57,7 @@
 		overlay="none"
 		darkFallbackImage={scene.darkFallbackImage}
 		darkPortraitFallbackImage="/assets/home/night-tall.webp"
-		scrollIndicatorLabel={de ? 'Weitere Projekte' : 'More projects'}
+		scrollIndicatorLabel={latest.length ? latestTitle : 'Blog'}
 	>
 		{#snippet actions()}
 			<div id="welcome" class="desk-intro">
@@ -59,10 +65,41 @@
 			</div>
 		{/snippet}
 	</SpatialHeroSection>
+	<BlogCards posts={latest} locale={data.locale} title={latestTitle} latest />
+	<Section
+		section={{
+			id: 'all-posts',
+			title: allPosts,
+			layout: 'wide',
+			spacing: 'none',
+			background: { color: 'standard', size: 'full' }
+		}}
+	>
+		<div class="all-posts">
+			<Link href={pathFor(data.locale, 'blog')}>
+				{allPosts}
+				<ArrowRight size={18} aria-hidden="true" />
+			</Link>
+		</div>
+	</Section>
 	<Sections {sections} renderers={{ features: Features }} />
 </ContentPage>
 
 <style>
+	.all-posts {
+		display: flex;
+		justify-content: center;
+		padding: 0 var(--ps-grid-gap) clamp(1.25rem, 3vw, 2.5rem);
+	}
+	.all-posts :global(a) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		min-height: 2.75rem;
+		font-weight: 600;
+		color: var(--color-link);
+		text-underline-offset: 0.22em;
+	}
 	/* The transition copy keeps classes but drops IDs to avoid duplicate anchors. */
 	/* Before the stage takes over, the hero is still inside the centred page frame. */
 	:global(.ps-page-frame .spatial-hero.aligned:has(.desk-intro)) {

@@ -1,5 +1,4 @@
 import { test, expect, type Page } from '@playwright/test';
-import { existsSync } from 'node:fs';
 
 const flight = '[data-spatial-html-flight="blog-overview"]';
 const target = '[data-spatial-html-target="blog-overview"]';
@@ -35,10 +34,6 @@ async function home(page: Page, locale = 'de') {
 }
 
 test.describe('HTML transition from the desk', () => {
-	test.skip(
-		!existsSync('node_modules/@spatial-elements/sveltekit/dist/stage/htmlTransition.js'),
-		'Needs linked packages with htmlTransition'
-	);
 	test.setTimeout(110000);
 
 	test('keyboard and Back crossfade the full blog window even after scrolling, header links stay native', async ({

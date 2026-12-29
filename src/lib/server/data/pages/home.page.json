@@ -77,7 +77,7 @@
 									"de": "User Experience",
 									"en": "user experience"
 								},
-								"href": "/software"
+								"href": "/blog?tag=ux&tag=ui"
 							},
 							{
 								"type": "text",
@@ -97,51 +97,39 @@
 							{
 								"type": "text",
 								"text": {
-									"de": ". Hier stelle ich ",
-									"en": ". Here I share "
+									"de": ". Hier stelle ich meine Projekte vor, gebe Einblicke in meine ",
+									"en": ". Here I share my projects, give you a look inside my "
 								}
 							},
 							{
 								"type": "link",
 								"text": {
-									"de": "meine Projekte",
-									"en": "my projects"
-								},
-								"href": "/software"
-							},
-							{
-								"type": "text",
-								"text": {
-									"de": " vor, gebe ",
-									"en": ", give you "
-								}
-							},
-							{
-								"type": "link",
-								"text": {
-									"de": "Einblicke in meine Werkstatt",
-									"en": "a look inside my workshop"
+									"de": "Werkstatt",
+									"en": "workshop"
 								},
 								"href": "/workshop"
 							},
 							{
 								"type": "text",
 								"text": {
-									"de": " und teile in ",
-									"en": " and write about "
+									"de": " und teile in meinem ",
+									"en": " and write about my experiences, ideas and insights on my "
 								}
 							},
 							{
 								"type": "link",
 								"text": {
-									"de": "meinem Blog Erfahrungen, Ideen und Erkenntnisse",
-									"en": "my experiences, ideas and insights on my blog"
+									"de": "Blog",
+									"en": "blog"
 								},
 								"href": "/blog"
 							},
 							{
 								"type": "text",
-								"text": "."
+								"text": {
+									"de": " Erfahrungen, Ideen und Erkenntnisse.",
+									"en": "."
+								}
 							}
 						]
 					}

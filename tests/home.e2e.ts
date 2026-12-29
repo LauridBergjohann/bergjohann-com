@@ -96,7 +96,13 @@ test('the desk links windows, photographs and tabletop models but leaves the wor
 	await expect(page.locator('#welcome')).toContainText(
 		'Ich begeistere mich für Softwarearchitektur'
 	);
-	await expect(page.locator('#welcome a')).toHaveCount(6);
+	await expect(page.locator('#welcome a')).toHaveText([
+		'Softwarearchitektur',
+		'User Experience',
+		'Modellbau',
+		'Werkstatt',
+		'Blog'
+	]);
 	await page.mouse.click(910, 190);
 	await expect(page).toHaveURL(targets[1]);
 	await expect(page.locator('#hobbies-cycling')).toBeInViewport();
@@ -199,7 +205,7 @@ test('English desk has an accessible portrait poster without WebGPU', async ({ p
 	await expect(page.getByText('Desk links', { exact: true })).toHaveCount(0);
 	await expect(page.getByRole('heading', { name: 'Hi, I’m Laurid.' })).toBeAttached();
 	const workshop = page.locator('#welcome a[href="/en/workshop"]');
-	await expect(workshop).toHaveText('a look inside my workshop');
+	await expect(workshop).toHaveText('workshop');
 	await workshop.focus();
 	await page.keyboard.press('Enter');
 	await expect(page).toHaveURL('/en/workshop');
@@ -363,5 +369,60 @@ for (const [source, link, id] of [
 			expect(await ready.evaluate((canvas, prev) => canvas === prev, scene)).toBe(true);
 		}
 		expect(errors).toEqual([]);
+	});
+}
+
+for (const [locale, width] of [
+	['de', 1440],
+	['en', 390]
+] as const) {
+	test('home links and latest posts match the monitor in ' + locale, async ({ page }) => {
+		const de = locale === 'de';
+		await page.setViewportSize({ width, height: 900 });
+		await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
+		await page.goto('/' + locale);
+		const links = page.locator('#welcome a');
+		await expect(links).toHaveText(
+			de
+				? ['Softwarearchitektur', 'User Experience', 'Modellbau', 'Werkstatt', 'Blog']
+				: ['software architecture', 'user experience', 'model making', 'workshop', 'blog']
+		);
+		const paths = (items: HTMLAnchorElement[]) => items.map((a) => a.pathname + a.search);
+		expect(await links.evaluateAll(paths)).toEqual(
+			[
+				'software',
+				'blog?tag=ux&tag=ui',
+				de ? 'modellbau' : 'model-making',
+				de ? 'werkstatt' : 'workshop',
+				'blog'
+			].map((slug) => '/' + locale + '/' + slug)
+		);
+		const cards = page.locator('#blog-cards');
+		await expect(cards.locator('h2')).toHaveText(de ? 'Neueste Blogeinträge' : 'Latest blog posts');
+		const previews = cards.locator('article a');
+		await expect(previews).toHaveCount(3);
+		const monitor = page.locator('[data-spatial-surface=desktop-blog] a.row');
+		expect(await previews.evaluateAll(paths)).toEqual(await monitor.evaluateAll(paths));
+		expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+			true
+		);
+		const all = page.getByRole('link', {
+			name: de ? 'Alle Blogeinträge ansehen' : 'View all blog posts'
+		});
+		await expect(all).toHaveAttribute('href', '/' + locale + '/blog');
+		await links.nth(1).press('Enter');
+		await expect(page).toHaveURL('/' + locale + '/blog?tag=ux&tag=ui');
+		for (const name of ['User Experience', 'User Interface']) {
+			await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
+				'aria-pressed',
+				'true'
+			);
+		}
+		await page.goBack();
+		await all.click();
+		await expect(page).toHaveURL('/' + locale + '/blog');
+		await expect(page.locator('#blog-filters button[aria-pressed=true]')).toHaveText(
+			de ? 'Alle' : 'All'
+		);
 	});
 }

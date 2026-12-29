@@ -93,12 +93,7 @@ export function blogPage(
 	const live = publishedPosts(source);
 	const teaser = (p: Post) => blogPreview(p, locale);
 	if (page?.id === 'home') {
-		const latestPosts = live.slice(0, 3).map((p) => ({
-			title: p.title[locale],
-			introduction: p.description[locale],
-			href: pathFor(locale, p.slugs[locale]),
-			image: localized(p.image.src, locale) as string
-		}));
+		const latestPosts = live.slice(0, 3).map(teaser);
 		return { ...page, latestPosts };
 	}
 	if (page?.id === 'blog') {

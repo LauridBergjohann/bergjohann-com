@@ -1,12 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { existsSync } from 'node:fs';
-
-const linked = existsSync(
-	'node_modules/@spatial-elements/sveltekit/dist/spatial-element/SpatialBackdrop.svelte'
-);
 
 test.describe('Software portal', () => {
-	test.skip(!linked, 'The installed 1.1.0 hero has no backdrop API.');
 	test.setTimeout(100000);
 
 	test('the editor survives direct access, reload and a portrait layout without WebGPU', async ({

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import * as spatial from '@spatial-elements/sveltekit';
+	import { returnToSpatial } from '@spatial-elements/sveltekit';
 	import { heroNavigation } from '#lib/heroNavigation.js';
 	import SpatialLayout from '#lib/components/SpatialLayout.svelte';
 	import PageSectionsTheme from '#lib/components/content/PageSectionsTheme.svelte';
@@ -31,11 +31,6 @@
 		'/[lang=locale]/[making=making]',
 		'/[lang=locale]/[workshop=workshop]'
 	]);
-	// The linked package can hand the outgoing document to the newly mounted Stage.
-	const returnToSpatial: typeof spatial extends { returnToSpatial: infer T }
-		? T
-		: (navigation: unknown, options: unknown) => boolean =
-		Reflect.get(spatial, 'returnToSpatial') ?? (() => false);
 	onNavigate((navigation) => {
 		const content = page.data.content;
 		if (
