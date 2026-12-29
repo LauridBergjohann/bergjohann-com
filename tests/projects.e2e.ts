@@ -63,7 +63,8 @@ for (const locale of ['en', 'de'] as const) {
 				await expect(
 					page.locator('video[preload="none"][src*="/assets/features/reel-"]')
 				).toHaveCount(3);
-				await expect(page.locator('ol a[href*=".mp4#t="]')).toHaveCount(15);
+				await expect(page.locator('.ps-video-chapters button')).toHaveCount(15);
+				await expect(page.locator('.ps-video-chapters button[aria-current="step"]')).toHaveCount(3);
 				for (const guide of ['foundations', 'content-pages', 'detail-pages']) {
 					await expect(
 						page.locator(`a[href="https://spatial-elements.bergjohann.com/features/${guide}/"]`)
@@ -130,3 +131,17 @@ for (const locale of ['en', 'de'] as const) {
 		await expect(popup).toHaveCount(0);
 	});
 }
+
+test('chapter links target the video timestamp without scripts', async ({ browser, baseURL }) => {
+	const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+	try {
+		await page.goto('/de/software/spatial-elements');
+		await expect(page.locator('.ps-video-chapters a[href*=".mp4#t="]')).toHaveCount(15);
+		await expect(page.locator('#building-blocks .ps-video-chapters a').nth(1)).toHaveAttribute(
+			'href',
+			/reel-foundations\.mp4#t=26$/
+		);
+	} finally {
+		await page.close();
+	}
+});

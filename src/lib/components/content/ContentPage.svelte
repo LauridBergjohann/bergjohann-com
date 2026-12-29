@@ -11,7 +11,6 @@
 	import Blog from './Blog.svelte';
 	import Features from './Features.svelte';
 	import Timeline from './Timeline.svelte';
-	import VideoChapters from './VideoChapters.svelte';
 	let {
 		page,
 		scene,
@@ -58,8 +57,7 @@
 		renderers={{
 			hero: IntroHero,
 			features: Features,
-			timeline: Timeline,
-			videoChapters: VideoChapters
+			timeline: Timeline
 		}}
 	/>
 {/snippet}

@@ -4,9 +4,8 @@ import type {
 	ImageData,
 	PageData,
 	SectionData,
-	VideoChaptersSectionData
+	VideoData
 } from '@page-sections/core';
-export type VideoChaptersData = VideoChaptersSectionData;
 // Page Sections headings only accept plain strings. Keep linked lead
 // paragraphs as its structured inline runs so the API can localise each href.
 export type ContentSection = SectionData & { lead?: RichTextContentData };
@@ -24,6 +23,7 @@ export interface BlogPreview {
 	minutes: number;
 }
 export interface BlogArticle extends BlogPreview {
+	teaser?: VideoData;
 	projects: { href: string; title: string }[];
 	preview?: boolean;
 }
