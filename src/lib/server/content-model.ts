@@ -34,8 +34,9 @@ export interface Post {
 	description: Translation;
 	tags: string[];
 	projectIds?: string[];
+	teaserFrom?: string;
 	image: {
-		src: string;
+		src: string | Translation;
 		srcDark?: string;
 		width: number;
 		height: number;

@@ -1,3 +1,4 @@
+import type { VideoData } from '@page-sections/core';
 import type { BlogPreview, BlogTag, ContentPage, ContentSection } from '#lib/api/content.js';
 import { pathFor, type Locale } from '#lib/i18n/locale.js';
 import { localized } from './content';
@@ -59,7 +60,7 @@ export function blogPreview(post: Post, locale: Locale): BlogPreview {
 		title: title[locale],
 		href: pathFor(locale, slugs[locale]),
 		description: description[locale],
-		image: { ...image, alt: image.alt[locale] },
+		image: localized(image, locale) as BlogPreview['image'],
 		publishedAt,
 		updatedAt,
 		tags: post.tags.map((tag) => choices.find(({ id }) => id === tag)!),
@@ -96,7 +97,7 @@ export function blogPage(
 			title: p.title[locale],
 			introduction: p.description[locale],
 			href: pathFor(locale, p.slugs[locale]),
-			image: p.image.src
+			image: localized(p.image.src, locale) as string
 		}));
 		return { ...page, latestPosts };
 	}
@@ -114,6 +115,15 @@ export function blogPage(
 	);
 	if (!post) return;
 	const info = teaser(post);
+	const hero = post.teaserFrom
+		? pageDocuments
+				.find((page) => page.id === post.teaserFrom)
+				?.sections.find((section) => section.type === 'hero')
+		: undefined;
+	const video =
+		hero && 'video' in hero && hero.video
+			? (localized(hero.video, locale) as VideoData)
+			: undefined;
 	const projects = (post.projectIds ?? []).map((id) => {
 		const project = pageDocuments.find((p) => p.id === id)!;
 		return {
@@ -129,7 +139,19 @@ export function blogPage(
 		slugs: { ...post.slugs },
 		title: info.title,
 		description: info.description,
-		article: { ...info, projects, preview: !live.includes(post) },
+		article: {
+			...info,
+			projects,
+			preview: !live.includes(post),
+			teaser: video && {
+				src: video.src,
+				provider: video.provider,
+				label: video.label,
+				width: video.width,
+				height: video.height,
+				poster: info.image.src
+			}
+		},
 		sections: localized(post.sections, locale) as ContentSection[],
 		relatedPosts: related(post, live).map(teaser)
 	};

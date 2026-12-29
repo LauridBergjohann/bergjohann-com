@@ -148,13 +148,13 @@
 				<WindowBar icon={NotebookText} title="Blog" />
 			</a>
 			<div class="articles">
-				{#each posts as post, i (post.href)}
+				{#each posts as post (post.href)}
 					<a
 						class="row"
 						aria-label={post.title}
 						href={resolve(post.href as PathnameWithSearchOrHash)}
 					>
-						<span class="thumb" data-spatial-html-image={i === 0 ? '' : undefined}>
+						<span class="thumb">
 							{#if post.image}
 								<img
 									src={post.image}

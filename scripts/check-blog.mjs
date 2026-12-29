@@ -82,6 +82,17 @@ export function validateBlog(posts, tags, pages, root) {
 			[p.title, p.description, p.slugs, p.image?.alt].every(translated),
 			name + ' missing translation'
 		);
+		if (p.teaserFrom) {
+			const project = pages.find((page) => page.id === p.teaserFrom);
+			check(
+				project?.sections.some((s) => s.type === 'hero' && s.video?.src),
+				name + ' missing project teaser'
+			);
+		}
+		if (typeof p.image.src !== 'string') {
+			check(translated(p.image.src), name + ' missing preview translation');
+			for (const src of Object.values(p.image.src)) inspect({ ...p.image, src }, root, name);
+		}
 		check(p.image.src && p.image.width > 0 && p.image.height > 0, name + ' invalid preview');
 		for (const path of new Set(Object.values(p.slugs))) {
 			check(

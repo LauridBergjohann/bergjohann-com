@@ -6,6 +6,7 @@
 	import Rss from '@lucide/svelte/icons/rss';
 	import Clock3 from '@lucide/svelte/icons/clock-3';
 	import CalendarDays from '@lucide/svelte/icons/calendar-days';
+	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Link2 from '@lucide/svelte/icons/link-2';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
@@ -16,9 +17,10 @@
 		MediaTextSection,
 		CardGridSection,
 		RichTextContent,
+		Video,
 		Image
 	} from '@page-sections/svelte';
-	import { blogAuthor, type ContentPage, type BlogPreview } from '#lib/api/content.js';
+	import type { ContentPage, BlogPreview } from '#lib/api/content.js';
 	import { blogDate, readTime, filteredPosts, tagged } from '#lib/blog.js';
 	import { pathFor } from '#lib/i18n/locale.js';
 	import Link from '../helper/Link.svelte';
@@ -61,7 +63,9 @@
 		article ? (de ? 'Weitere Beiträge' : 'Related posts') : de ? 'Aus dem Blog' : 'From the blog'
 	);
 	const all = $derived(de ? 'Alle' : 'All');
-	const url = $derived(page.url.origin + (article?.href ?? ''));
+	// The unprefixed route resolves either slug using the reader's language.
+	const url = $derived(page.url.origin + '/' + content.slugs.de);
+	const references = $derived(de ? 'Weiterführende Links' : 'Further reading');
 	const filters = $derived(
 		[{ id: '', label: all }, ...tags].map((t) => ({
 			...t,
@@ -70,12 +74,17 @@
 	);
 	const copy = $derived(de ? 'Link kopieren' : 'Copy link');
 	let copied = $state('');
+	$effect(() => {
+		if (copied !== url) return;
+		const timer = setTimeout(() => (copied = ''), 2400);
+		return () => clearTimeout(timer);
+	});
 	async function share(url: string) {
 		try {
 			await navigator.clipboard.writeText(url);
 			copied = url;
 		} catch {
-			copied = 'fallback';
+			copied = 'fallback:' + url;
 		}
 	}
 </script>
@@ -88,7 +97,16 @@
 		</time>
 		<span><Clock3 size={16} />{readTime(post.minutes, locale)}</span>
 		{#if full}
-			<span class="author">{blogAuthor}</span>
+			<button type="button" onclick={() => share(url)}>
+				{#if copied === url}<Check size={17} />{:else}<Link2 size={17} />{/if}
+				<span aria-live="polite">
+					{copied === url ? (de ? 'Link kopiert' : 'Link copied') : copy}
+				</span>
+			</button>
+			<noscript><input aria-label={copy} readonly value={url} /></noscript>
+			{#if copied === 'fallback:' + url}
+				<input aria-label={copy} readonly value={url} onfocus={(e) => e.currentTarget.select()} />
+			{/if}
 			{#if post.updatedAt && Date.parse(post.updatedAt) > Date.parse(post.publishedAt)}
 				<time datetime={post.updatedAt}>
 					{de ? 'Aktualisiert am' : 'Updated'}
@@ -107,13 +125,11 @@
 {/snippet}
 {#snippet picture(post: BlogPreview, card = false, eager = false)}
 	<div
-		data-spatial-html-image={magazine && eager ? '' : undefined}
 		class={[
 			'art',
 			{
 				card,
-				illustration: post.image.objectFit === 'contain',
-				game: post.tags.some((t) => t.id === 'games')
+				illustration: post.image.objectFit === 'contain'
 			}
 		]}
 	>
@@ -122,14 +138,18 @@
 {/snippet}
 {#snippet cards(posts: BlogPreview[])}
 	{#if posts.length}
+		{#if article}
+			<!-- This page-end heading is independent of the article's section registry. -->
+			<div class="related-title"><Heading text={related} level={2} size="l" /></div>
+		{/if}
 		<CardGridSection
 			section={{
 				id: 'blog-cards',
 				title: related,
-				headline: related,
+				headline: article ? undefined : related,
 				layout: 'wide',
-
-				divider: 'top'
+				divider: article ? undefined : 'top',
+				spacing: article ? 'none' : undefined
 			}}
 			list={posts.map((post) => ({
 				...post,
@@ -251,7 +271,13 @@
 			<Heading text={article.title} level={1} size="xl" />
 			{#if intro}<RichTextContent content={intro} />{/if}
 			{@render topics(article)}
-			<div class="cover">{@render picture(article, false, true)}</div>
+			<div class="cover">
+				{#if article.teaser}
+					<Video video={article.teaser} />
+				{:else}
+					{@render picture(article, false, true)}
+				{/if}
+			</div>
 		</Section>
 	{/if}
 	{@render children?.()}
@@ -259,7 +285,7 @@
 		<Section
 			section={{
 				id: 'blog-links',
-				title: copy,
+				title: article.projects.length ? references : 'Blog',
 				background,
 				layout: 'wide',
 				divider: 'top',
@@ -268,19 +294,15 @@
 			inset
 		>
 			<div class="actions">
-				{#each article.projects as project (project.href)}
-					<Link href={project.href}>{project.title}<ArrowRight size={16} /></Link>
-				{/each}
-				<Link href={index}>{de ? 'Zurück zum Blog' : 'Back to blog'}</Link>
-				<noscript><input aria-label={copy} readonly value={url} /></noscript>
-				<button type="button" onclick={() => share(url)}><Link2 size={18} />{copy}</button>
-				<span role="status">{copied === url ? (de ? 'Link kopiert' : 'Link copied') : ''}</span>
-				{#if copied === 'fallback'}<input
-						aria-label={copy}
-						readonly
-						value={url}
-						onfocus={(e) => e.currentTarget.select()}
-					/>{/if}
+				{#if article.projects.length}
+					<Heading text={references} level={2} size="m" />
+					<ul>
+						{#each article.projects as project (project.href)}
+							<li><Link href={project.href}>{project.title}<ArrowRight size={17} /></Link></li>
+						{/each}
+					</ul>
+				{/if}
+				<Link href={index}><ArrowLeft size={17} />{de ? 'Zurück zum Blog' : 'Back to blog'}</Link>
 			</div>
 		</Section>
 	{/if}
@@ -288,14 +310,16 @@
 {/if}
 
 <style>
-	@media (scripting: none) {
-		.actions button {
-			display: none;
-		}
+	.related-title {
+		margin: clamp(2rem, 4vw, 4rem) 0 1.5rem;
+		padding-inline: var(--ps-grid-gap);
 	}
-	.author {
-		font-weight: 600;
-		color: var(--color-link);
+	.meta button {
+		background: transparent;
+		border: 0;
+		padding: 0;
+		font: inherit;
+		min-height: 1.625rem;
 	}
 	.blog-panel {
 		width: min(100%, 73rem);
@@ -352,11 +376,13 @@
 	.cover {
 		grid-column: 2;
 		grid-row: 1/5;
+		min-width: 0;
+		overflow: hidden;
+		border-radius: var(--ps-radius);
 		width: 100%;
 	}
 	.cover .art {
-		aspect-ratio: 1.88;
-		max-height: 21rem;
+		aspect-ratio: 16 / 9;
 		width: 100%;
 	}
 	:global(#blog-heading ~ .ps-section .ps-section-content > [data-ps-section-group] > .ps-prose),
@@ -412,10 +438,6 @@
 			grid-column: 1;
 			grid-row: auto;
 			margin-top: 1.6rem;
-		}
-		.cover .art {
-			max-height: 16rem;
-			aspect-ratio: 2.1;
 		}
 		:global(.site-content-page #blog-heading ~ .ps-section .ps-media-text .medium) {
 			grid-column: 1;
@@ -526,7 +548,7 @@
 	}
 	.count :global(a),
 	.actions :global(a),
-	.actions button,
+	.meta button,
 	.summary > :global(a) {
 		color: var(--color-link);
 		font-weight: 600;
@@ -552,9 +574,26 @@
 		flex-wrap: wrap;
 	}
 	.actions {
-		gap: 1.2rem;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem;
+		max-width: var(--reading-column);
 	}
-	.actions input {
+	.actions ul {
+		list-style: none;
+		padding: 0 0 1rem;
+		margin: 0;
+		width: 100%;
+		border-bottom: 1px solid var(--ps-border);
+	}
+	.actions :global(a) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 2.75rem;
+		text-decoration: none;
+	}
+	.meta input {
 		min-width: 0;
 		width: 100%;
 		border: 1px solid var(--ps-border);
@@ -604,9 +643,6 @@
 	.art.illustration {
 		background: color-mix(in srgb, var(--ps-accent) 13%, var(--ps-section-standard));
 	}
-	.art.game {
-		background: color-mix(in srgb, #ffcb4e 21%, var(--ps-section-standard));
-	}
 	.art :global(img) {
 		width: 100%;
 		height: 100%;
@@ -632,6 +668,11 @@
 		}
 		:global(.blog-index .ps-section:has(.ps-media-text) > .ps-section-content) {
 			padding-block: 0.75rem;
+		}
+	}
+	@media (scripting: none) {
+		.meta button {
+			display: none;
 		}
 	}
 </style>

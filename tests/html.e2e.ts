@@ -41,7 +41,7 @@ test.describe('HTML transition from the desk', () => {
 	);
 	test.setTimeout(110000);
 
-	test('keyboard and Back transfer the first image even after scrolling, header links stay native', async ({
+	test('keyboard and Back crossfade the full blog window even after scrolling, header links stay native', async ({
 		page
 	}) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
@@ -104,7 +104,7 @@ test.describe('HTML transition from the desk', () => {
 			await expect(overlay).toHaveAttribute('data-elapsed', '0');
 			await expect(overlay).toHaveAttribute('inert', '');
 			const widths = [];
-			for (const ms of [280, 300, 340, 520, 720, 900]) {
+			for (const ms of [280, 300, 340, 520, 640, 720, 900]) {
 				await page.evaluate(
 					(ms) => (document.documentElement.dataset.portalStep = String(ms / 900)),
 					ms
@@ -118,8 +118,17 @@ test.describe('HTML transition from the desk', () => {
 								.width
 					);
 				widths.push(rect);
-				if (ms >= 300)
-					await expect(overlay.locator('[data-spatial-shared-image] img')).toBeVisible();
+				await expect(overlay.locator('[data-spatial-shared-image]')).toHaveCount(0);
+				if (ms === 640) {
+					const preview = overlay.locator('.window.blog');
+					await expect(preview).toHaveCSS('opacity', '1');
+					await expect(page.locator(target)).toHaveCSS('opacity', '1');
+					const opacity = await preview
+						.locator('..')
+						.evaluate((el) => Number(getComputedStyle(el).opacity));
+					expect(opacity).toBeGreaterThan(0.35);
+					expect(opacity).toBeLessThan(0.65);
+				}
 			}
 			expect(widths).toEqual([...widths].sort((a, b) => a - b));
 			await expect(overlay).toHaveAttribute('data-html-handoff', '');
@@ -184,7 +193,7 @@ test.describe('HTML transition from the desk', () => {
 			await expect(page).toHaveURL('/de');
 			await expect(page.locator(flight)).toHaveAttribute('data-html-return', '');
 			await expect(page.locator(flight)).toHaveAttribute('data-elapsed', '495');
-			await expect(page.locator(flight + ' [data-spatial-shared-image]')).toBeVisible();
+			await expect(page.locator(flight + ' [data-spatial-shared-image]')).toHaveCount(0);
 			await page.evaluate(() => {
 				const d = document.documentElement.dataset;
 				d.portalStep = '1';
@@ -222,7 +231,7 @@ test.describe('HTML transition from the desk', () => {
 			const url = '/images/hobbies/' + file + '.webp';
 			const overlay = page.locator('[data-spatial-html-flight]');
 			const img = overlay.locator('[data-spatial-shared-image] img');
-			await expect(overlay).toHaveAttribute('data-elapsed', '450');
+			await expect(overlay).toHaveAttribute('data-elapsed', '310');
 			await expect(img).toHaveAttribute('src', new RegExp(file + '\\.webp$'));
 			const midway = await img.boundingBox();
 			expect(midway!.width).toBeGreaterThan(rect!.width);
@@ -245,7 +254,7 @@ test.describe('HTML transition from the desk', () => {
 			if (via === 'back') await page.goBack();
 			else await page.locator('.site-header a[href="/de"]:visible').first().click();
 			await expect(overlay).toHaveAttribute('data-html-return', '');
-			await expect(overlay).toHaveAttribute('data-elapsed', '450');
+			await expect(overlay).toHaveAttribute('data-elapsed', '310');
 			await expect(img).toHaveAttribute('src', new RegExp(file + '\\.webp$'));
 			await finish();
 			await expect(photo).not.toHaveAttribute('data-spatial-lifted', '');

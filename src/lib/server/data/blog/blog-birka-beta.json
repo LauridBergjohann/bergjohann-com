@@ -17,14 +17,17 @@
 	"tags": ["personal", "games"],
 	"projectIds": ["b-different-games"],
 	"image": {
-		"src": "/images/projects/b-different-games.webp",
-		"width": 1536,
-		"height": 1024,
-		"alt": {
-			"de": "Birka Bieber winkt neben einem weiß-grünen Controller mit gelbem „b“ zwischen den Analogsticks.",
-			"en": "Birka Beaver waves beside a green and white controller with a yellow “b” between the thumbsticks."
+		"src": {
+			"de": "/images/blog/birka-de.webp",
+			"en": "/images/blog/birka-en.webp"
 		},
-		"objectFit": "contain"
+		"width": 1776,
+		"height": 999,
+		"alt": {
+			"de": "Die violette Startseite von b-different.games mit Birka Bieber auf dem Weg durch den Wald.",
+			"en": "The purple b-different.games homepage with Birka Beaver running through the forest."
+		},
+		"objectFit": "cover"
 	},
 	"sections": [
 		{

@@ -16,15 +16,16 @@
 	},
 	"tags": ["software", "ui", "ux", "3d"],
 	"projectIds": ["spatial-elements"],
+	"teaserFrom": "spatial-elements",
 	"image": {
-		"src": "/images/projects/spatial-elements.webp",
-		"width": 1536,
-		"height": 1024,
+		"src": "/images/blog/spatial-elements.webp",
+		"width": 1280,
+		"height": 720,
 		"alt": {
-			"de": "Ein Modellflugzeug ragt aus einer 3D-Ansicht neben dem Logo von Spatial Elements.",
-			"en": "A model plane projects out of a 3D view next to the Spatial Elements logo."
+			"de": "Logo und Schriftzug von Spatial Elements vor dem dunkelgrünen Hintergrund des Trailers.",
+			"en": "The Spatial Elements logo and wordmark on the dark green background of the trailer."
 		},
-		"objectFit": "contain"
+		"objectFit": "cover"
 	},
 	"sections": [
 		{

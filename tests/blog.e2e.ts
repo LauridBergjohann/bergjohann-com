@@ -120,7 +120,7 @@ test('overview, article and related cards can reuse section ids on client naviga
 		const link = page.locator(selector).first();
 		await link.focus();
 		await link.press('Enter');
-		await expect(page.locator('#blog-heading .cover img')).toBeVisible();
+		await expect(page.locator('#blog-heading .cover :is(img, video)')).toBeVisible();
 		await expect(page.locator('main.blog-index, .panorama')).toHaveCount(0);
 		await expect(page.locator('#blog-cards')).toHaveCount(1);
 		await page.locator('#blog-links a[href="/de/blog"]').click();
@@ -139,6 +139,17 @@ test('article sections share the page grid and prose starts at its left inset', 
 	await expect(page.locator('#blog-cards')).toHaveCount(1);
 	const menu = page.locator('.ps-content-menu-slot .desktop:visible');
 	await expect(menu).toBeVisible();
+	await expect(menu.locator('a[href="#blog-cards"]')).toHaveCount(0);
+	await expect(page.getByRole('heading', { name: 'Weitere Beiträge' })).toBeVisible();
+	await expect(page.locator('#blog-links li a')).toHaveCount(1);
+	await expect(page.locator('#blog-heading video')).toHaveAttribute(
+		'poster',
+		'/images/blog/spatial-elements.webp'
+	);
+	await expect(page.locator('#blog-heading video source')).toHaveAttribute(
+		'src',
+		/spatial-elements-teaser\.mp4$/
+	);
 	const sheet = await page.locator('.ps-page-content').boundingBox();
 	expect((await menu.boundingBox())!.x).toBeCloseTo(sheet!.x + sheet!.width, 0);
 	const cover = await page.locator('#blog-heading .cover').boundingBox();
@@ -199,5 +210,37 @@ test('the blog panorama frames the server-rendered heading without moving the fi
 		await expect(page.locator('.ps-media-text')).toHaveCount(3);
 	} finally {
 		await page.close();
+	}
+});
+
+test('article copy uses one share URL even for different translated slugs', async ({
+	context,
+	page,
+	request,
+	baseURL
+}) => {
+	await context.grantPermissions(['clipboard-write', 'clipboard-read']);
+	const shared = '/blog/b-different-games-birka-bieber';
+	for (const [locale, slug, copy, copied] of [
+		['de', shared, 'Link kopieren', 'Link kopiert'],
+		['en', '/blog/b-different-games-birka-beaver', 'Copy link', 'Link copied']
+	]) {
+		const path = '/' + locale + slug;
+		await page.goto(path + '?source=example#blog-heading');
+		await expect(page.locator('#blog-heading .cover img')).toHaveAttribute(
+			'src',
+			'/images/blog/birka-' + locale + '.webp'
+		);
+		const button = page.locator('#blog-heading').getByRole('button', { name: copy });
+		await button.click();
+		await expect(page.locator('#blog-heading button')).toHaveText(copied);
+		const url = await page.evaluate(() => navigator.clipboard.readText());
+		expect(url).toBe(baseURL + shared);
+		const redirect = await request.get(url, {
+			headers: { accept: 'text/html', 'Accept-Language': locale },
+			maxRedirects: 0
+		});
+		expect(redirect.status()).toBe(307);
+		expect(redirect.headers().location).toBe(path + '?__language=auto');
 	}
 });

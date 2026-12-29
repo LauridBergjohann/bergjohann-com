@@ -50,6 +50,7 @@ describe('Blog', () => {
 				expect(tags.length).toBe(new Set(sample.flatMap((p) => p.tags)).size);
 				expect(posts.some((p) => 'sections' in p)).toBe(false);
 				const monitor = blogPage(locale, '', getPage(locale, ''), sample)?.latestPosts ?? [];
+				expect(monitor.map((p) => p.image)).toEqual(posts.slice(0, 3).map((p) => p.image.src));
 				expect(monitor.map((p) => p.href)).toEqual(posts.slice(0, 3).map((p) => p.href));
 			}
 			for (const p of live) {
