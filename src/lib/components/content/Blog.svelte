@@ -26,8 +26,14 @@
 	let {
 		content,
 		children,
-		intro
-	}: { content: ContentPage; intro?: RichTextContentData; children: Snippet } = $props();
+		intro,
+		relatedOnly = false
+	}: {
+		content: ContentPage;
+		intro?: RichTextContentData;
+		children?: Snippet;
+		relatedOnly?: boolean;
+	} = $props();
 	const background = { color: 'standard', size: 'standard' } as const;
 	const panel = { background, layout: 'wide', style: { width: '100%' } } as const;
 	const locale = $derived(content.locale);
@@ -101,6 +107,7 @@
 {/snippet}
 {#snippet picture(post: BlogPreview, card = false, eager = false)}
 	<div
+		data-spatial-html-image={magazine && eager ? '' : undefined}
 		class={[
 			'art',
 			{
@@ -141,7 +148,9 @@
 	{/if}
 {/snippet}
 
-{#if magazine}
+{#if relatedOnly}
+	{@render cards(content.relatedPosts ?? [])}
+{:else if magazine}
 	<Section
 		section={{
 			...content.sections[0],
@@ -245,7 +254,7 @@
 			<div class="cover">{@render picture(article, false, true)}</div>
 		</Section>
 	{/if}
-	{@render children()}
+	{@render children?.()}
 	{#if article}
 		<Section
 			section={{
@@ -275,7 +284,7 @@
 			</div>
 		</Section>
 	{/if}
-	{@render cards(content.relatedPosts ?? [])}
+	{#if !article}{@render cards(content.relatedPosts ?? [])}{/if}
 {/if}
 
 <style>

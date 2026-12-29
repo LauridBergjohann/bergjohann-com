@@ -47,6 +47,11 @@
 	);
 </script>
 
+{#snippet recommendations()}
+	<div class="ps-grid-scope related">
+		<Blog content={page} relatedOnly />
+	</div>
+{/snippet}
 {#snippet sections()}
 	<Sections
 		sections={career || software || intro ? page.sections.slice(1) : page.sections}
@@ -85,6 +90,7 @@
 			id={page.id}
 			lang={page.locale}
 			showContentMenu={!!page.article}
+			pageEnd={page.article && page.relatedPosts?.length ? recommendations : undefined}
 			contentMenuLabel={page.locale === 'de' ? 'Inhalt' : 'Contents'}
 			class={page.magazine ? 'site-content-page blog-index' : 'site-content-page'}
 			manageDocumentTitle={false}
@@ -97,3 +103,9 @@
 		</Page>
 	{/key}
 {/if}
+
+<style>
+	.related {
+		margin-top: var(--ps-grid-gap, 24px);
+	}
+</style>

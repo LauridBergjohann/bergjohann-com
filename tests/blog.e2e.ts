@@ -135,6 +135,12 @@ test('article sections share the page grid and prose starts at its left inset', 
 }) => {
 	await page.setViewportSize({ width: 1920, height: 1080 });
 	await page.goto('/de/blog/spatial-elements-1-0-0');
+	await expect(page.locator('.ps-page-content #blog-cards')).toHaveCount(0);
+	await expect(page.locator('#blog-cards')).toHaveCount(1);
+	const menu = page.locator('.ps-content-menu-slot .desktop:visible');
+	await expect(menu).toBeVisible();
+	const sheet = await page.locator('.ps-page-content').boundingBox();
+	expect((await menu.boundingBox())!.x).toBeCloseTo(sheet!.x + sheet!.width, 0);
 	const cover = await page.locator('#blog-heading .cover').boundingBox();
 	await expect(page.locator('#blog-heading .ps-prose p').first()).toHaveCSS('font-size', '16px');
 	const intro = await page.locator('#blog-heading .ps-prose').boundingBox();
