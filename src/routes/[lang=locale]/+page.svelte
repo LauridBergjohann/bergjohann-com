@@ -51,6 +51,14 @@
 		{...spatialHeroFrom(scene)}
 		{surfaces}
 		height={{ viewportFraction: 0.88, maxPx: 1020 }}
+		layout={{
+			mode: 'auto',
+			stackPortrait: true,
+			stackBelow: 720,
+			subject: { top: 0.45, bottom: 0.95, minHeight: 860 },
+			gap: 16,
+			reserveControls: false
+		}}
 		scrollHeader={{ sticky: false }}
 		contentAlignment="left"
 		contentVerticalAlignment="center"
@@ -175,10 +183,11 @@
 	}
 	@media (orientation: portrait), (max-width: 719px) {
 		:global(.spatial-hero:has(.desk-intro) .scene > *) {
-			--desk-poster-width: min(208.35cqw, 139.594cqh);
+			--desk-poster-width: min(208.35cqw, calc(1.39594 * var(--spatial-frame-height, 100cqh)));
 		}
 		/* Match the narrower field of view in the 1020 × 1632 portrait still. */
 		:global(.spatial-hero[data-ready='false']:has(.desk-intro) .surfaces) {
+			top: calc(50% + var(--spatial-frame-offset, 0px));
 			width: 1020px;
 			height: 1632px;
 			transform: translate(-50%, -50%) scale(tan(atan2(var(--desk-poster-width), 1020px)));
@@ -233,6 +242,7 @@
 	/* The stage portals the hero out of the page grid when it docks. */
 	:global(.spatial-hero.aligned:has(.desk-intro)) {
 		--desk-ink: #191a1c;
+		--spatial-hero-preferred-height: min(48vw, var(--hero-open-height));
 	}
 	/* The shell resolves the theme after hydration. The page bootstrap
 	   already knows the saved preference when the browser requests a poster. */
@@ -249,7 +259,7 @@
 		margin-inline: 0;
 		width: 100%;
 		padding-inline: 3.5vw;
-		min-height: min(48vw, var(--hero-open-height));
+		min-height: var(--spatial-hero-preferred-height);
 		padding-bottom: clamp(74px, 10vw, 190px);
 		color: var(--desk-ink);
 		pointer-events: none;
@@ -291,11 +301,14 @@
 		text-decoration-thickness: 2px;
 	}
 	@media (orientation: landscape) and (max-width: 1100px) {
+		:global(.spatial-hero.aligned:has(.desk-intro)) {
+			--spatial-hero-preferred-height: min(100svh, 60.8vw, max(53vw, 530px));
+		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
 			justify-content: flex-start;
-			padding: max(74px, 8vw) calc(5vw - 20px) 48px;
+			padding: max(74px, 8vw) calc(5vw - 20px) min(48px, 8.5svh);
 			/* Keep the 23:10 poster within the camera's 140vw crop. */
-			min-height: min(60.8vw, max(53vw, 530px));
+			min-height: var(--spatial-hero-preferred-height);
 		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
 			width: 25vw;
@@ -324,11 +337,19 @@
 		}
 	}
 	@media (orientation: portrait), (max-width: 719px) {
+		:global(.spatial-hero.aligned:has(.desk-intro)) {
+			--spatial-hero-preferred-height: max(
+				640px,
+				min(77svh, 700px),
+				min(139vw + 96px, 860px),
+				101vw
+			);
+		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .copy) {
 			padding: calc(var(--ps-nav-height, 64px) + 22px) 5vw 0;
 			justify-content: flex-start;
 			/* Reserve space above the prints and below the wrench, even on tall phones. */
-			min-height: max(640px, min(77svh, 700px), min(139vw + 96px, 860px), 101vw);
+			min-height: var(--spatial-hero-preferred-height);
 		}
 		:global(.spatial-hero.aligned:has(.desk-intro) .block) {
 			width: min(87vw, max(80vw, 400px));

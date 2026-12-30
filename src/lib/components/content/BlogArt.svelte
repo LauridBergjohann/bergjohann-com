@@ -9,6 +9,7 @@
 </script>
 
 <div
+	data-spatial-transition-key={card ? undefined : post.id + '-image'}
 	class={[
 		'art',
 		{

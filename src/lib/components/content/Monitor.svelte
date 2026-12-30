@@ -20,6 +20,13 @@
 		backdrop: 'alpine',
 		preview: (link: HTMLAnchorElement) => link.parentElement!
 	}));
+	const openPost = (id: string) =>
+		fromAction(htmlTransition, () => ({
+			target: id,
+			backdrop: 'alpine',
+			matchLinks: 'exact' as const,
+			preview: (link: HTMLAnchorElement) => link.closest<HTMLElement>('.window')!
+		}));
 	// Decode the project previews on idle or explicit intent. These are the same
 	// URLs used by the windows and the first row of the project library.
 	let previews: HTMLImageElement[] | undefined;
@@ -135,10 +142,11 @@
 			{#each posts as post (post.href)}
 				<a
 					class="row"
+					{@attach openPost(post.id)}
 					aria-label={post.title}
 					href={resolve(post.href as PathnameWithSearchOrHash)}
 				>
-					<span class="thumb">
+					<span class="thumb" data-spatial-transition-key={post.id + '-image'}>
 						<img
 							src={post.image.src}
 							alt=""
@@ -148,8 +156,10 @@
 						<NotebookText size={45} aria-hidden="true" />
 					</span>
 					<span class="summary">
-						<span class="name">{post.title}</span>
-						<span class="excerpt">{post.description}</span>
+						<span class="name" data-spatial-transition-key={post.id + '-title'}>{post.title}</span>
+						<span class="excerpt" data-spatial-transition-key={post.id + '-description'}>
+							{post.description}
+						</span>
 					</span>
 				</a>
 			{:else}

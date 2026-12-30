@@ -83,7 +83,9 @@
 	     mounted while the incoming route registers identical section IDs. -->
 	{#key page.id}
 		<Page
-			data-spatial-return-layer={page.magazine || page.id === 'hobbies' ? '' : undefined}
+			data-spatial-return-layer={page.magazine || page.article || page.id === 'hobbies'
+				? ''
+				: undefined}
 			page={{ ...page, breadcrumbs }}
 			id={page.id}
 			lang={page.locale}

@@ -39,6 +39,16 @@
 	contentAlignment="left"
 	contentVerticalAlignment="center"
 	height="clamp(34rem,45vw,78svh)"
+	layout={{
+		mode: 'auto',
+		stackPortrait: true,
+		stackBelow: 720,
+		sceneAspectRatio: 1 / 1.05,
+		maxSceneHeight: 544,
+		minSceneHeight: 248,
+		gap: 0,
+		reserveControls: false
+	}}
 	showBreadcrumbs
 	highlight={{
 		autoStart: false,
@@ -125,8 +135,11 @@
 		opacity: 1;
 	}
 	@media (orientation: portrait), (max-width: 719px) {
+		:global(.spatial-hero:has(.software-intro) > .scene) {
+			--unit: min(1vw, var(--spatial-scene-height, 105vw) / 105);
+		}
 		:global(.spatial-hero.aligned:has(.software-intro) > .copy) {
-			padding: 8.5rem 6vw min(105vw, 34rem);
+			padding: max(calc(var(--ps-nav-height, 66px) + 42px), min(8.5rem, 26vw)) 6vw min(105vw, 34rem);
 			justify-content: flex-start;
 		}
 		:global(.spatial-hero.aligned:has(.software-intro) > .copy .block) {
@@ -140,10 +153,15 @@
 			);
 		}
 		.window-position {
-			top: calc(100% - min(63vw, 20.5rem) - var(--window-width) * 183 / 540);
+			top: calc(100% - min(63 * var(--unit), 20.5rem) - var(--window-width) * 183 / 540);
 			left: 31%;
-			--window-width: min(52vw, 265px);
+			--window-width: min(52 * var(--unit), 265px);
 			transform: translate(-50%, -50%) rotate(2deg);
+		}
+	}
+	@media (orientation: portrait) and (min-width: 760px) {
+		.window-position {
+			left: 24%;
 		}
 	}
 </style>

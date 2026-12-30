@@ -323,26 +323,44 @@
 	}
 	@media (orientation: portrait), (max-width: 719px) {
 		.project {
-			--size: min(38vw, 216px);
+			--size: min(38 * var(--unit), 216px);
 			width: var(--size);
 			left: 74%;
 		}
 		.page-sections {
-			--size: min(32vw, 165px);
-			top: calc(100% - min(61vw, 20rem) - 0.6 * var(--size));
+			--size: min(32 * var(--unit), 165px);
+			top: calc(100% - min(61 * var(--unit), 20rem) - 0.6 * var(--size));
 			left: 76%;
 			transform: translate(-50%, -50%) rotate(-3deg);
 		}
 		.spatial-elements {
-			top: calc(100% - min(32vw, 10.5rem) - 0.3125 * var(--size));
+			top: calc(100% - min(32 * var(--unit), 10.5rem) - 0.3125 * var(--size));
 			transform: translate(-50%, -50%) rotate(-2deg);
 		}
 		.b-different-games {
-			top: calc(100% - min(5vw, 1.5rem) - 0.3125 * var(--size));
+			top: calc(100% - min(5 * var(--unit), 1.5rem) - 0.3125 * var(--size));
 			transform: translate(-50%, -50%) rotate(2deg);
 		}
 		.face {
 			--caption: clamp(9px, 2.25vw, 13px);
+		}
+	}
+	@media (orientation: portrait) and (min-width: 760px) {
+		.page-sections {
+			--size: min(23vw, 38 * var(--unit));
+			left: 49%;
+			top: calc(100% - 65 * var(--unit));
+		}
+		.spatial-elements,
+		.b-different-games {
+			--size: min(26vw, 48 * var(--unit));
+			left: 79%;
+		}
+		.spatial-elements {
+			top: calc(100% - 83 * var(--unit));
+		}
+		.b-different-games {
+			top: calc(100% - 43 * var(--unit));
 		}
 	}
 </style>
