@@ -42,6 +42,17 @@
 	const de = $derived(locale === 'de');
 	const index = $derived(pathFor(locale, 'blog'));
 	const article = $derived(content.article);
+
+	// Page Sections owns the heading and lead markup. Mark the actual text
+	// boxes, so their margins and the reading column stay out of the flight.
+	function articleParts(cover: HTMLElement) {
+		const panel = cover.closest<HTMLElement>('#blog-heading');
+		if (!panel || !article) return;
+		const title = panel.querySelector<HTMLElement>('h1');
+		const lead = panel.querySelector<HTMLElement>('.ps-prose p');
+		if (title) title.dataset.spatialTransitionKey = article.id + '-title';
+		if (lead) lead.dataset.spatialTransitionKey = article.id + '-description';
+	}
 	const magazine = $derived(content.magazine);
 	const tags = $derived(magazine?.tags ?? []);
 	const { active, results } = $derived(
@@ -205,8 +216,10 @@
 				{/snippet}
 				<div class="summary">
 					{@render metadata(post)}
-					<h2><Link href={post.href}>{post.title}</Link></h2>
-					<p>{post.description}</p>
+					<h2 data-spatial-transition-key={post.id + '-title'}>
+						<Link href={post.href}>{post.title}</Link>
+					</h2>
+					<p data-spatial-transition-key={post.id + '-description'}>{post.description}</p>
 					{@render topics(post)}
 					<Link href={post.href}>
 						{de ? 'Beitrag lesen' : 'Read post'}
@@ -219,6 +232,7 @@
 {:else}
 	{#if article}
 		<Section
+			data-spatial-html-target={article.id}
 			section={{
 				id: 'blog-heading',
 				reading: true,
@@ -233,7 +247,11 @@
 			<Heading text={article.title} level={1} size="xl" />
 			{#if intro}<RichTextContent content={intro} />{/if}
 			{@render topics(article)}
-			<div class="cover">
+			<div
+				class="cover"
+				{@attach articleParts}
+				data-spatial-transition-key={article.teaser ? article.id + '-image' : undefined}
+			>
 				{#if article.teaser}
 					<Video video={article.teaser} />
 				{:else}
@@ -330,7 +348,9 @@
 	:global(#blog-heading .topics) {
 		align-self: start;
 	}
-	:global(#blog-heading .ps-prose) {
+	:global(.site-content-page #blog-heading .ps-prose) {
+		/* The grid already uses the reading measure for this column. */
+		max-width: 100%;
 		margin-top: 1.3rem;
 	}
 	:global(.site-content-page #blog-heading h1) {

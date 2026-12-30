@@ -36,7 +36,7 @@
 		const content = page.data.content;
 		if (
 			navigation.to?.route.id === '/[lang=locale]' &&
-			(content?.magazine || content?.id === 'hobbies') &&
+			(content?.magazine || content?.article || content?.id === 'hobbies') &&
 			returnToSpatial(navigation)
 		)
 			return;

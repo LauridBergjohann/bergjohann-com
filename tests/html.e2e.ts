@@ -100,6 +100,16 @@ test.describe('HTML transition from the desk', () => {
 				await expect(panel).toHaveAttribute('data-elapsed', '630');
 				await expect(page).toHaveURL(path);
 				await expect(panel.locator('.window.blog')).toBeVisible();
+				const keys = await page
+					.locator(target + ' [data-spatial-transition-key]')
+					.evaluateAll((nodes) =>
+						nodes.map((el) => el.getAttribute('data-spatial-transition-key'))
+					);
+				const active = await panel
+					.locator('[data-spatial-part]')
+					.evaluateAll((nodes) => nodes.map((el) => el.getAttribute('data-spatial-part')));
+				expect(active.sort()).toEqual(keys.sort());
+				if (!query) expect(active).toHaveLength(9);
 				await page.evaluate(() =>
 					Object.assign(document.documentElement.dataset, { portalStep: '1', portalSwap: '' })
 				);
@@ -305,11 +315,63 @@ test.describe('HTML transition from the desk', () => {
 			await link.tap();
 			await expect(page).toHaveURL(href!);
 			await expect(page.locator('#blog-heading')).toBeVisible();
-			await expect(page.locator('html')).toHaveAttribute('data-flights', '2');
+			await expect(page.locator('html')).toHaveAttribute('data-flights', '3');
+			await expect(page.locator('[data-spatial-html-flight]')).toHaveCount(0);
 		} finally {
 			await page.close();
 		}
 	});
+
+	for (const [index, via] of [
+		[0, 'back'],
+		[1, 'link'],
+		[2, 'back']
+	] as const) {
+		test('carries article ' + index + ' and returns via ' + via, async ({ page }) => {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await home(page);
+			const row = page.locator('.window.blog .row').nth(index);
+			const href = await row.getAttribute('href');
+			const step = (value: number, swap = false) =>
+				page.evaluate(
+					([v, s]) => {
+						const root = document.documentElement;
+						root.dataset.portalTest = '';
+						root.dataset.portalStep = String(v);
+						root.toggleAttribute('data-portal-swap', s);
+					},
+					[value, swap] as const
+				);
+			await step(0.64);
+			await row.press('Enter');
+			const flight = page.locator('[data-spatial-html-flight]');
+			await expect(flight).toHaveAttribute('data-elapsed', '576');
+			await expect(flight.locator('[data-spatial-part]')).toHaveCount(3);
+			await expect(page).toHaveURL(href!);
+			await step(1);
+			await expect(flight).toHaveAttribute('data-elapsed', '900');
+			for (const part of await flight.locator('[data-spatial-part]').all()) {
+				const key = await part.getAttribute('data-spatial-part');
+				const actual = (await part.boundingBox())!;
+				const goal = (await page
+					.locator('#blog-heading [data-spatial-transition-key="' + key + '"]')
+					.boundingBox())!;
+				for (const axis of ['x', 'y', 'width', 'height'] as const)
+					expect(Math.abs(actual[axis] - goal[axis])).toBeLessThan(1);
+			}
+			await step(1, true);
+			await expect(flight).toHaveCount(0);
+			await expect(page.locator('#blog-heading h1')).toHaveCSS('opacity', '1');
+			await step(0.4);
+			if (via === 'back') await page.goBack();
+			else await page.locator('.site-header a[href="/de"]:visible').first().click();
+			await expect(flight).toHaveAttribute('data-html-return', '');
+			await expect(flight.locator('[data-spatial-part]')).toHaveCount(3, { timeout: 45000 });
+			await step(1, true);
+			await expect(flight).toHaveCount(0);
+			await expect(row).toBeVisible();
+		});
+	}
 
 	for (const [id, file, via] of [
 		['sailing', 'sailing', 'back'],

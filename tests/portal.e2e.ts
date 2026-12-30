@@ -38,6 +38,45 @@ test.describe('Software portal', () => {
 		await expect(page).toHaveURL('/en/software/b-different-games');
 	});
 
+	test('stacked windows and controls fit a short phone, tablet uses a centre column', async ({
+		page
+	}) => {
+		await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
+		await page.setViewportSize({ width: 412, height: 747 });
+		await page.goto('/de/software');
+		const hero = page.locator('[data-spatial-hero]');
+		await expect(hero).toHaveAttribute('data-composition', 'stacked');
+		await page.evaluate(() => document.fonts.ready);
+		for (const selector of [
+			'.scan',
+			'.window-position',
+			'.page-sections',
+			'.spatial-elements',
+			'.b-different-games'
+		]) {
+			await expect(hero.locator(selector)).toBeInViewport({ ratio: 0.99 });
+		}
+		await expect.poll(async () => (await hero.boundingBox())!.height).toBeLessThanOrEqual(747.5);
+		await page.setViewportSize({ width: 1056, height: 1517 });
+		await expect
+			.poll(async () => (await hero.locator('.page-sections').boundingBox())!.x)
+			.toBeGreaterThan(380);
+		const centre = (await hero.locator('.page-sections').boundingBox())!;
+		expect(centre.x + centre.width / 2).toBeLessThan(560);
+		expect((await hero.locator('.spatial-elements').boundingBox())!.y).toBeLessThan(centre.y);
+		expect((await hero.locator('.b-different-games').boundingBox())!.y).toBeLessThan(550);
+		await page.goto('/de');
+		await expect(hero).toHaveAttribute('data-composition', 'stacked');
+		await expect.poll(async () => (await hero.boundingBox())!.height).toBeCloseTo(860, 0);
+		const poster = (await hero.locator('.poster').boundingBox())!;
+		expect(poster.y).toBeCloseTo(-207, 0);
+		const bar = (await hero.locator('.window.blog').boundingBox())!;
+		expect(bar.y).toBeGreaterThan(430);
+		expect(bar.y).toBeLessThan(475);
+		await page.setViewportSize({ width: 412, height: 747 });
+		await expect.poll(async () => (await hero.boundingBox())!.height).toBeCloseTo(669, 0);
+	});
+
 	test('only motion inside the hero moves the entire linked model window', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 1000 });
 		await page.goto('/de/software');
@@ -395,6 +434,18 @@ test.describe('Software portal', () => {
 					expect(alpha).toBeLessThan(1);
 				}
 			}
+			const sheet = page.locator('[data-portal-destination] [data-backdrop-frame]');
+			if (elapsed === 600) {
+				const alpha = await sheet.evaluate((el) => Number(getComputedStyle(el).opacity));
+				expect(alpha).toBeGreaterThan(0);
+				expect(alpha).toBeLessThan(1);
+				await expect(room.locator('[data-display]')).toHaveCSS('opacity', '1');
+			}
+			if (elapsed >= 750) {
+				await expect(sheet).toHaveCSS('opacity', '1');
+				await expect(room.locator('[data-display]')).toHaveCSS('opacity', '0');
+				expect((await sheet.boundingBox())!.width).toBeGreaterThan(target!.width * 0.9);
+			}
 			const first = await room.locator('[data-backdrop-strip]').first().boundingBox();
 			const last = await room.locator('[data-backdrop-strip]').last().boundingBox();
 			const width = last!.x + last!.width - first!.x;
@@ -475,6 +526,10 @@ test.describe('Software portal', () => {
 		await step(150 / 900);
 		await expect(overlay).toHaveAttribute('data-elapsed', '150');
 		expect(await windowOpacities()).toEqual(stagger);
+		await expect(page.locator('[data-portal-destination] [data-backdrop-frame]')).toHaveCSS(
+			'opacity',
+			'1'
+		);
 		await step(0.7);
 		await expect(overlay).toHaveAttribute('data-elapsed', '630');
 		await page.keyboard.press('PageDown');
