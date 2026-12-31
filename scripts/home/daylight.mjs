@@ -1,6 +1,6 @@
 // Bake static lighting and scenery in surface space, never in camera space.
-import { artwork, colours, ridges, stars } from '../../src/lib/landscape.ts';
-import { sharp } from './assets.mjs';
+import { composeAlpine, layerUrls, panel } from '../../src/lib/alpine.ts';
+import { sharp, site } from './assets.mjs';
 let seed = 541;
 export const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const fill = (id, colors, radial = false) => {
@@ -44,19 +44,19 @@ async function render(w, h, body, quality = 94) {
  ${fill('ao', ['#0a0400.67', '#100800.24', '#180f080'], true)}</defs>${body}</svg>`;
 	return sharp(Buffer.from(svg)).webp({ quality }).toBuffer();
 }
+// A matching base coat remains visible even if the browser evicts a projected SVG tile.
 export async function landscape(night) {
-	const { sky, radius, ridges: palette } = colours[night ? 'dark' : 'light'];
-	const [cx, cy] = artwork.focus;
-	return render(
-		...artwork.resolution,
-		fill('sky', sky) +
-			rect(0, 0, ...artwork.resolution, 'url(#sky)') +
-			(night
-				? stars.map(([x, y]) => glow(x, y, 1.65, 1.65, 'sun')).join('')
-				: glow(cx, cy + 10, 146, 153, 'sun')) +
-			`<circle fill="#fff9dc" cx="${cx}" cy="${cy}" r="${radius}"/>` +
-			ridges.map(({ path }, i) => `<path fill="${palette[i]}" d="${path}"/>`).join('')
-	);
+	const [width, height] = panel;
+	const { x, y, scale } = composeAlpine(width, height, 0).sky;
+	const layers = layerUrls(night ? 'dark' : 'light')
+		.slice(0, 5)
+		.map((path) => ({ input: site + path }));
+	const scene = await sharp(layers[0].input).composite(layers.slice(1)).png().toBuffer();
+	return sharp(scene)
+		.resize(Math.round(2400 * scale), Math.round(1200 * scale))
+		.extract({ left: Math.round(-x), top: Math.round(-y), width, height })
+		.webp({ quality: 86 })
+		.toBuffer();
 }
 
 export async function wall(night) {

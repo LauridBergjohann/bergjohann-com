@@ -47,14 +47,11 @@
 		},
 		{
 			"id": "hobbies-sailing",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "Segeln",
 				"en": "Sailing"
 			},
-			"composition": "artwork",
-			"size": "s",
-			"imageSide": "left",
 			"headingLevel": 2,
 			"headingSize": "m",
 			"layout": "wide",
@@ -63,7 +60,6 @@
 				"color": "transparent",
 				"size": "full"
 			},
-			"textBackground": false,
 			"eyebrow": {
 				"de": "Segeln",
 				"en": "Sailing"
@@ -76,28 +72,29 @@
 				"de": "2010 habe ich meinen Motorboot- und Segelschein gemacht und gehe seitdem regelmäßig segeln. Besonders gerne bin ich in Friesland in den Niederlanden unterwegs. Am meisten Spaß macht es mir, wenn ich mit Freunden segeln gehe und wir die Zeit auf dem Wasser gemeinsam verbringen.",
 				"en": "I earned my motorboat and sailing qualifications in 2010 and have sailed regularly ever since. I particularly enjoy sailing in Friesland in the Netherlands. What I enjoy most is going sailing with friends and spending time on the water together."
 			},
-			"image": {
-				"src": "/images/hobbies/sailing.webp",
-				"alt": {
-					"en": "Laurid Bergjohann sailing with another person aboard the boat.",
-					"de": "Laurid Bergjohann beim Segeln mit einer weiteren Person an Bord."
-				},
-				"width": 1360,
-				"height": 765,
-				"aspect": "16/9",
-				"objectFit": "contain"
+			"mediaSide": "left",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/hobbies/sailing.webp",
+					"alt": {
+						"en": "Laurid Bergjohann sailing with another person aboard the boat.",
+						"de": "Laurid Bergjohann beim Segeln mit einer weiteren Person an Bord."
+					},
+					"width": 1360,
+					"height": 765,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
 			}
 		},
 		{
 			"id": "hobbies-cycling",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "Radfahren",
 				"en": "Cycling"
 			},
-			"composition": "artwork",
-			"size": "s",
-			"imageSide": "right",
 			"headingLevel": 2,
 			"headingSize": "m",
 			"layout": "wide",
@@ -106,7 +103,6 @@
 				"color": "transparent",
 				"size": "full"
 			},
-			"textBackground": false,
 			"eyebrow": {
 				"de": "Radfahren",
 				"en": "Cycling"
@@ -119,28 +115,29 @@
 				"de": "Mit 15 habe ich angefangen, für eine örtliche Apotheke Medikamente mit dem Fahrrad auszuliefern. Von 2001 bis 2006 war das mein Nebenjob. Für mich fühlte es sich an, als würde ich für etwas bezahlt, das ich ohnehin gerne machte. Auch die Begegnungen mit den Menschen, denen ich die Medikamente brachte, haben mich geprägt. Die Freude am Radfahren begleitet mich bis heute.",
 				"en": "At 15, I started delivering medicines by bicycle for a local pharmacy. It was my part-time job from 2001 to 2006. To me, it felt like being paid to do something I already enjoyed. Meeting the people I delivered to also left a lasting impression on me. The enjoyment of cycling has stayed with me ever since."
 			},
-			"image": {
-				"src": "/images/hobbies/cycling-courier.webp",
-				"alt": {
-					"en": "Laurid Bergjohann with his bicycle during his time as a bicycle courier.",
-					"de": "Laurid Bergjohann mit seinem Fahrrad während seiner Zeit als Fahrradkurier."
-				},
-				"width": 1600,
-				"height": 900,
-				"aspect": "16/9",
-				"objectFit": "contain"
+			"mediaSide": "right",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/hobbies/cycling-courier.webp",
+					"alt": {
+						"en": "Laurid Bergjohann with his bicycle during his time as a bicycle courier.",
+						"de": "Laurid Bergjohann mit seinem Fahrrad während seiner Zeit als Fahrradkurier."
+					},
+					"width": 1600,
+					"height": 900,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
 			}
 		},
 		{
 			"id": "hobbies-aviation",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "Luftfahrt und RC-Flugmodelle",
 				"en": "Aviation and RC model aircraft"
 			},
-			"composition": "artwork",
-			"size": "s",
-			"imageSide": "left",
 			"headingLevel": 2,
 			"headingSize": "m",
 			"layout": "wide",
@@ -149,7 +146,6 @@
 				"color": "transparent",
 				"size": "full"
 			},
-			"textBackground": false,
 			"eyebrow": {
 				"de": "Luftfahrt und RC-Flugmodelle",
 				"en": "Aviation and RC model aircraft"
@@ -161,17 +157,6 @@
 			"introduction": {
 				"de": "Luftfahrt begeistert mich, besonders Hubschrauber, aber auch Segelflugzeuge und Wasserflugzeuge. Da die großen Vorbilder mein Budget etwas überschreiten, lebe ich diese Begeisterung lieber im Kleinen aus: Ich baue und fliege ferngesteuerte Flugzeuge und Helikopter. Mehr zu meinen Modellen und der Technik dahinter gibt es im Bereich Modellbau.",
 				"en": "Aviation fascinates me, especially helicopters, but also gliders and seaplanes. Full-size aircraft are a little beyond my budget, so I pursue this interest on a smaller scale: I build and fly radio-controlled planes and helicopters. You can find more about my models and the technology behind them in the model making section."
-			},
-			"image": {
-				"src": "/images/hobbies/aviation-helicopter.webp",
-				"alt": {
-					"de": "Laurid Bergjohann im Cockpit eines Hubschraubers.",
-					"en": "Laurid Bergjohann in a helicopter cockpit."
-				},
-				"width": 1600,
-				"height": 900,
-				"aspect": "16/9",
-				"objectFit": "contain"
 			},
 			"actions": [
 				{
@@ -185,7 +170,22 @@
 					},
 					"variant": "secondary"
 				}
-			]
+			],
+			"mediaSide": "left",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/hobbies/aviation-helicopter.webp",
+					"alt": {
+						"de": "Laurid Bergjohann im Cockpit eines Hubschraubers.",
+						"en": "Laurid Bergjohann in a helicopter cockpit."
+					},
+					"width": 1600,
+					"height": 900,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
+			}
 		},
 		{
 			"id": "hobbies-model-making",

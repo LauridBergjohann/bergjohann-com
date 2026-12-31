@@ -128,7 +128,7 @@
 		"study": {
 			"url": "/assets/home/study.glb",
 			"format": "glb",
-			"revision": "39ea262cfb821f906a9fd7c16e3ce825d34d94b4973426c71a15c2e5c26ce5cb",
+			"revision": "96813d42f247c047862a1cf05a76edea55eb96c3f662330de36d36f14156b7c5",
 			"requirements": {
 				"extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
 				"decoders": ["draco"]

@@ -5,6 +5,7 @@
 		type HeroResolver
 	} from '@spatial-elements/sveltekit';
 	import { createSpatialTheme } from '@spatial-elements/core';
+	import { retainsStage } from '#lib/heroNavigation.js';
 	import Header from '#lib/components/header/Header.svelte';
 	import Footer from '#lib/components/footer/Footer.svelte';
 	import BrickSummary from '#lib/bricks/BrickSummary.svelte';
@@ -76,6 +77,7 @@
 </script>
 
 <BrandStageShell
+	{retainsStage}
 	{resolveHero}
 	{diagnostics}
 	{theme}

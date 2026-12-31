@@ -980,7 +980,11 @@
 								"en": "My first website was a place to learn HTML and CSS, try out layouts and share things with classmates. Later, I added small PHP scripts for polls and comments. Publishing a page by FTP and seeing it on another computer made the possibilities of the web tangible to me.",
 								"de": "Meine erste Website war ein Ort, um HTML und CSS zu lernen, Gestaltung auszuprobieren und Inhalte mit Mitschülern zu teilen. Später kamen kleine PHP-Skripte für Abstimmungen und Kommentare hinzu. Eine Seite per FTP zu veröffentlichen und auf einem anderen Computer wiederzufinden, machte die Möglichkeiten des Webs für mich greifbar."
 							},
-							"tags": ["HTML", "CSS", "PHP"],
+							"tags": [
+								"HTML",
+								"CSS",
+								"PHP"
+							],
 							"action": {
 								"label": {
 									"de": "Mehr zu meinen Anfängen",
@@ -1451,7 +1455,11 @@
 								"en": "Spatial Elements brings interactive 3D objects and website content together. Starting with a rendering core and a SvelteKit adapter, I am developing a foundation for presenting models alongside useful interfaces and contextual information. The project continues an interest that began with my early experiments in digital catalogues and 3D previews.",
 								"de": "Spatial Elements bringt interaktive 3D-Objekte und Website-Inhalte zusammen. Ausgehend von einem Rendering-Kern und einem SvelteKit-Adapter entwickle ich eine Grundlage, um Modelle mit passenden Oberflächen und Informationen zu verbinden. Das Projekt führt ein Interesse weiter, das mit meinen frühen Experimenten zu digitalen Katalogen und 3D-Vorschauen begann."
 							},
-							"tags": ["3D", "Svelte", "Open Source"],
+							"tags": [
+								"3D",
+								"Svelte",
+								"Open Source"
+							],
 							"action": {
 								"label": {
 									"de": "Spatial Elements entdecken",
@@ -1860,7 +1868,7 @@
 		},
 		{
 			"id": "journey-first-websites",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "Erste Websites und Nebenjobs",
 				"en": "First websites and part-time jobs"
@@ -1881,29 +1889,29 @@
 				"color": "muted",
 				"size": "full"
 			},
-			"composition": "artwork",
-			"size": "s",
-			"imageSide": "left",
-			"textBackground": false,
 			"introduction": {
 				"de": "Während der Schulzeit baute ich eigene Websites, schrieb an einem Star-Wars-Lexikon und erstellte 3D-Modelle. Neben meinem Job als Fahrradkurier sammelte ich bei Digital Constructions erste Erfahrungen mit Kundenprojekten. Mit einem Schulfreund gründete ich später Ahorn Design. Aus dem Ausprobieren wurde die Idee, mit Gestaltung und Entwicklung auch beruflich etwas anzufangen.",
 				"en": "While still at school, I built websites, wrote a Star Wars encyclopedia and created 3D models. Alongside my job as a bicycle courier, I gained experience with client projects at Digital Constructions. Later, a school friend and I founded Ahorn Design. Experimenting with design and development had become something I wanted to pursue professionally."
 			},
-			"image": {
-				"src": "/images/career/journey-first-websites-placeholder.webp",
-				"alt": {
-					"de": "Illustration eines Retrocomputers mit Website-Layout und 3D-Modell.",
-					"en": "Illustration of a retro computer with a website layout and a 3D model."
-				},
-				"width": 1600,
-				"height": 900,
-				"aspect": "16/9",
-				"objectFit": "contain"
+			"mediaSide": "left",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/career/journey-first-websites-placeholder.webp",
+					"alt": {
+						"de": "Illustration eines Retrocomputers mit Website-Layout und 3D-Modell.",
+						"en": "Illustration of a retro computer with a website layout and a 3D model."
+					},
+					"width": 1600,
+					"height": 900,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
 			}
 		},
 		{
 			"id": "journey-engineering-studies",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "Elektrotechnik und Automatisierung",
 				"en": "Electrical engineering and automation"
@@ -1928,25 +1936,25 @@
 				"de": "Nach dem Abitur begann ich mein Elektrotechnikstudium in Wuppertal und wechselte anschließend nach Düsseldorf zur Automatisierungstechnik. Industrielle Anlagen, Netzwerke und Prozessdaten trafen hier auf mein Interesse an Visualisierung. In meiner Bachelorarbeit verband ich reale Maschinen über Augmented Reality mit Informationen zur Fernwartung und Diagnose.",
 				"en": "After finishing school, I began studying electrical engineering in Wuppertal before moving to Düsseldorf to specialise in automation. Industrial systems, networks and process data met my interest in visualisation. For my bachelor’s thesis, I used augmented reality to connect physical machines with information for remote maintenance and diagnostics."
 			},
-			"composition": "artwork",
-			"size": "s",
-			"textBackground": false,
-			"imageSide": "right",
-			"image": {
-				"src": "/images/career/journey-engineering-studies-placeholder.webp",
-				"alt": {
-					"de": "Illustration einer technischen Versuchsanlage mit Elektronik, Sensoren und digitaler Visualisierung.",
-					"en": "Illustration of an engineering test setup with electronics, sensors and digital visualisation."
-				},
-				"width": 1600,
-				"height": 900,
-				"aspect": "16/9",
-				"objectFit": "contain"
+			"mediaSide": "right",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/career/journey-engineering-studies-placeholder.webp",
+					"alt": {
+						"de": "Illustration einer technischen Versuchsanlage mit Elektronik, Sensoren und digitaler Visualisierung.",
+						"en": "Illustration of an engineering test setup with electronics, sensors and digital visualisation."
+					},
+					"width": 1600,
+					"height": 900,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
 			}
 		},
 		{
 			"id": "journey-research",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "Forschung und Medieninformatik",
 				"en": "Research and media informatics"
@@ -1967,24 +1975,9 @@
 				"color": "muted",
 				"size": "full"
 			},
-			"composition": "artwork",
-			"size": "s",
-			"imageSide": "left",
-			"textBackground": false,
 			"introduction": {
 				"de": "Im Masterstudium und als wissenschaftlicher Mitarbeiter beschäftigte ich mich mit interaktiven 3D-Anwendungen: vom echten Bogen als Eingabegerät bis zur Anlagensteuerung mit WebGL. Dazu kamen die Betreuung von Studierenden und die Zusammenarbeit mit Menschen aus Technik, Medien und Gestaltung. Unsere Ergebnisse stellte ich auf Konferenzen vor; daneben schrieb ich Fachartikel für den Heise Verlag.",
 				"en": "During my master’s studies and my work as a research associate, I explored interactive 3D applications, from using a real bow as an input device to controlling industrial systems with WebGL. I also supervised students and worked with people from engineering, media and design. I presented our findings at conferences and wrote technical articles for Heise."
-			},
-			"image": {
-				"src": "/images/career/journey-research-placeholder.webp",
-				"alt": {
-					"de": "Illustration eines Bogens als Eingabegerät neben einer interaktiven 3D-Oberfläche.",
-					"en": "Illustration of a bow used as an input device alongside an interactive 3D interface."
-				},
-				"width": 1600,
-				"height": 900,
-				"aspect": "16/9",
-				"objectFit": "contain"
 			},
 			"actions": [
 				{
@@ -2009,11 +2002,26 @@
 					},
 					"variant": "text"
 				}
-			]
+			],
+			"mediaSide": "left",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/career/journey-research-placeholder.webp",
+					"alt": {
+						"de": "Illustration eines Bogens als Eingabegerät neben einer interaktiven 3D-Oberfläche.",
+						"en": "Illustration of a bow used as an input device alongside an interactive 3D interface."
+					},
+					"width": 1600,
+					"height": 900,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
+			}
 		},
 		{
 			"id": "journey-engineering-tools",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "3D-Konfiguratoren und Engineering",
 				"en": "3D configurators and engineering"
@@ -2038,25 +2046,25 @@
 				"de": "Bei item entwickelte ich mit meinem Team 3D-Konfiguratoren und das Engineeringtool. Kunden konnten damit direkt im Browser konstruieren und ihre Entwürfe in Bestellung und Fertigung überführen. Neben der Bedienung wurden Softwarearchitektur und Cloud-Infrastruktur immer wichtiger. Mein Aufgabenbereich wuchs von der Entwicklung über die Teamleitung bis zur Leitung einer Abteilung mit rund 40 Mitarbeitenden.",
 				"en": "At item, my team and I developed 3D configurators and the Engineeringtool. Customers could design directly in the browser and pass their designs on to ordering and manufacturing. Alongside usability, software architecture and cloud infrastructure became increasingly important. My responsibilities grew from development to team leadership and eventually heading a department of around 40 people."
 			},
-			"composition": "artwork",
-			"size": "s",
-			"textBackground": false,
-			"imageSide": "right",
-			"image": {
-				"src": "/images/career/journey-engineering-tools-placeholder.webp",
-				"alt": {
-					"de": "Illustration eines 3D-Konstruktionswerkzeugs mit einem Rahmen aus Aluminiumprofilen.",
-					"en": "Illustration of a 3D engineering tool with an aluminium profile frame."
-				},
-				"width": 1600,
-				"height": 900,
-				"aspect": "16/9",
-				"objectFit": "contain"
+			"mediaSide": "right",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/career/journey-engineering-tools-placeholder.webp",
+					"alt": {
+						"de": "Illustration eines 3D-Konstruktionswerkzeugs mit einem Rahmen aus Aluminiumprofilen.",
+						"en": "Illustration of a 3D engineering tool with an aluminium profile frame."
+					},
+					"width": 1600,
+					"height": 900,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
 			}
 		},
 		{
 			"id": "journey-products-platforms",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "Produkte und Plattformen",
 				"en": "Products and platforms"
@@ -2081,25 +2089,25 @@
 				"de": "Bei Gira arbeitete ich als Softwarearchitekt und Product Owner am Smart-Home-System Gira One. Nach meiner Rückkehr zu item ging es darum, Konfiguration, Engineering und E-Commerce zu einer globalen Plattform zusammenzuführen. Mein Blick richtete sich stärker auf fachliche Zuständigkeiten, gemeinsame Abläufe und das Zusammenspiel der Teams – mit dem Ziel einer zusammenhängenden Nutzererfahrung.",
 				"en": "At Gira, I worked as a software architect and product owner on the Gira One smart home system. After returning to item, I helped bring configuration, engineering and e-commerce together in a global platform. My focus shifted towards domain responsibilities, shared workflows and collaboration between teams, with a coherent user experience as the goal."
 			},
-			"composition": "artwork",
-			"size": "s",
-			"textBackground": false,
-			"imageSide": "left",
-			"image": {
-				"src": "/images/career/journey-products-platforms-placeholder.webp",
-				"alt": {
-					"de": "Illustration mehrerer miteinander verbundener Anwendungen auf einer gemeinsamen Produktplattform.",
-					"en": "Illustration of connected applications sharing a product platform."
-				},
-				"width": 1600,
-				"height": 900,
-				"aspect": "16/9",
-				"objectFit": "contain"
+			"mediaSide": "left",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/career/journey-products-platforms-placeholder.webp",
+					"alt": {
+						"de": "Illustration mehrerer miteinander verbundener Anwendungen auf einer gemeinsamen Produktplattform.",
+						"en": "Illustration of connected applications sharing a product platform."
+					},
+					"width": 1600,
+					"height": 900,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
 			}
 		},
 		{
 			"id": "journey-connected-products",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "Vernetzte Produkte",
 				"en": "Connected products"
@@ -2124,25 +2132,25 @@
 				"de": "Bei Wurm brachte ich meine Erfahrungen aus dem Plattformaufbau in die vernetzte Kälte- und Regelungstechnik ein. Als Softwarearchitekt und Agile Coach beschäftigte ich mich mit technischen Entscheidungen und der Zusammenarbeit zwischen Teams. Seit Oktober 2026 arbeite ich bei Vaillant an der Schnittstelle von Softwarearchitektur, digitalen Plattformen und IoT.",
 				"en": "At Wurm, I applied my experience of building platforms to connected refrigeration and control systems. As a software architect and agile coach, I worked on technical decisions and collaboration between teams. Since October 2026, I have been working at Vaillant, where software architecture, digital platforms and IoT meet."
 			},
-			"composition": "artwork",
-			"size": "s",
-			"textBackground": false,
-			"imageSide": "right",
-			"image": {
-				"src": "/images/career/journey-connected-products-placeholder.webp",
-				"alt": {
-					"de": "Illustration vernetzter Kälte- und Heiztechnik im Zusammenspiel mit digitalen Diensten.",
-					"en": "Illustration of connected refrigeration and heating equipment working with digital services."
-				},
-				"width": 1600,
-				"height": 900,
-				"aspect": "16/9",
-				"objectFit": "contain"
+			"mediaSide": "right",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/career/journey-connected-products-placeholder.webp",
+					"alt": {
+						"de": "Illustration vernetzter Kälte- und Heiztechnik im Zusammenspiel mit digitalen Diensten.",
+						"en": "Illustration of connected refrigeration and heating equipment working with digital services."
+					},
+					"width": 1600,
+					"height": 900,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
 			}
 		},
 		{
 			"id": "journey-own-projects",
-			"type": "hero",
+			"type": "mediaText",
 			"title": {
 				"de": "Eigene Softwareprojekte",
 				"en": "My own software projects"
@@ -2163,24 +2171,9 @@
 				"color": "mutedToTransparent",
 				"size": "full"
 			},
-			"composition": "artwork",
-			"size": "s",
-			"imageSide": "left",
-			"textBackground": false,
 			"introduction": {
 				"de": "Parallel zu meinem Beruf entwickle ich eigene Software. Spatial Elements verbindet interaktive 3D-Objekte mit passenden Oberflächen und Informationen. Page Sections liefert wiederverwendbare Bausteine für Websites, darunter auch diese Timeline. Auf bergjohann.com setze ich beide Projekte praktisch ein, dokumentiere Experimente und teile, was ich dabei lerne.",
 				"en": "Alongside my job, I develop my own software. Spatial Elements connects interactive 3D objects with interfaces and information. Page Sections provides reusable building blocks for websites, including this timeline. On bergjohann.com, I put both projects to use, document experiments and share what I learn along the way."
-			},
-			"image": {
-				"src": "/images/career/journey-own-projects-placeholder.webp",
-				"alt": {
-					"de": "Illustration modularer Website-Bausteine mit einem interaktiven 3D-Würfel.",
-					"en": "Illustration of modular website components with an interactive 3D cube."
-				},
-				"width": 1600,
-				"height": 900,
-				"aspect": "16/9",
-				"objectFit": "contain"
 			},
 			"actions": [
 				{
@@ -2205,7 +2198,22 @@
 					},
 					"variant": "text"
 				}
-			]
+			],
+			"mediaSide": "left",
+			"media": {
+				"kind": "image",
+				"image": {
+					"src": "/images/career/journey-own-projects-placeholder.webp",
+					"alt": {
+						"de": "Illustration modularer Website-Bausteine mit einem interaktiven 3D-Würfel.",
+						"en": "Illustration of modular website components with an interactive 3D cube."
+					},
+					"width": 1600,
+					"height": 900,
+					"aspect": "16/9",
+					"objectFit": "contain"
+				}
+			}
 		}
 	]
 }

@@ -228,6 +228,19 @@ test.describe('HTML transition from the desk', () => {
 					);
 				widths.push(rect);
 				await expect(overlay.locator('[data-spatial-shared-image]')).toHaveCount(0);
+				if (ms === 520) {
+					const frame = overlay.locator('[data-display] [data-backdrop-frame]');
+					await expect(frame).toHaveCSS('visibility', 'visible');
+					await expect(frame).toHaveCSS('opacity', '1');
+					await expect(overlay.locator('[data-spatial-part] img')).toHaveCount(3);
+					expect(
+						await overlay
+							.locator('[data-spatial-part] img')
+							.evaluateAll((nodes) =>
+								nodes.every((img) => (img as HTMLImageElement).naturalWidth > 0)
+							)
+					).toBe(true);
+				}
 				if (ms === 640) {
 					const preview = overlay.locator('.window.blog');
 					await expect(preview).toHaveCSS('opacity', '1');

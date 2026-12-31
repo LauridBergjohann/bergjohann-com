@@ -65,6 +65,8 @@ export function searchPages(locale: Locale, query: string): SearchResponse {
 								? page.image
 								: (page.sections
 										.map((section) => {
+											if (section.type === 'mediaText' && section.media.kind === 'image')
+												return section.media.image.src;
 											if (section.type === 'mediaText' && section.media.kind === 'document')
 												return section.media.document.pages[0]?.src;
 											return 'image' in section ? section.image?.src : undefined;
