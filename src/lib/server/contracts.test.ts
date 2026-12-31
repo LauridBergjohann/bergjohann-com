@@ -49,7 +49,9 @@ describe('Publishing contracts', () => {
 				expect(placement?.transition).toEqual({ type: 'shared-image', ...ref });
 				expect(placement?.href).toBe(pathFor(locale, hobby.slug) + '#' + ref.target);
 				const target = hobby.sections.find((s) => s.id === ref.target);
-				expect(target?.type === 'hero' && target.image?.src).toBeTruthy();
+				expect(
+					target?.type === 'mediaText' && target.media.kind === 'image' && target.media.image.src
+				).toBeTruthy();
 			}
 		});
 	}

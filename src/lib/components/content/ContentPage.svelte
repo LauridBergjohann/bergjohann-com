@@ -7,7 +7,7 @@
 	import { ContentPage as SpatialPage, type SpatialScene } from '@spatial-elements/sveltekit';
 	import CareerHero from './CareerHero.svelte';
 	import SoftwareHero from './SoftwareHero.svelte';
-	import IntroHero from './IntroHero.svelte';
+	import MediaRow from './MediaRow.svelte';
 	import Blog from './Blog.svelte';
 	import Features from './Features.svelte';
 	import Timeline from './Timeline.svelte';
@@ -53,7 +53,7 @@
 	<Sections
 		sections={career || software || intro ? page.sections.slice(1) : page.sections}
 		renderers={{
-			hero: IntroHero,
+			mediaText: MediaRow,
 			features: Features,
 			timeline: Timeline
 		}}
