@@ -243,10 +243,6 @@
 			}}
 			inset
 		>
-			{@render metadata(article, true)}
-			<Heading text={article.title} level={1} size="xl" />
-			{#if intro}<RichTextContent content={intro} />{/if}
-			{@render topics(article)}
 			<div
 				class="cover"
 				{@attach articleParts}
@@ -258,6 +254,10 @@
 					<BlogArt post={article} eager />
 				{/if}
 			</div>
+			{@render metadata(article, true)}
+			<Heading text={article.title} level={1} size="xl" />
+			{#if intro}<RichTextContent content={intro} />{/if}
+			{@render topics(article)}
 		</Section>
 	{/if}
 	{@render children?.()}
@@ -333,14 +333,14 @@
 	}
 	:global(.site-content-page #blog-heading > .ps-section-content) {
 		display: grid;
-		grid-template-columns: var(--reading-measure) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) var(--reading-measure);
 		column-gap: var(--ps-reading-gap);
 		align-items: center;
 		padding-block: clamp(1.75rem, 3vw, 3.3rem);
 		border-bottom: 1px solid var(--ps-border);
 	}
 	:global(#blog-heading :is(.meta, .ps-heading, .ps-prose, .topics)) {
-		grid-column: 1;
+		grid-column: 2;
 	}
 	:global(#blog-heading .meta) {
 		align-self: end;
@@ -361,7 +361,7 @@
 		overflow-wrap: anywhere;
 	}
 	.cover {
-		grid-column: 2;
+		grid-column: 1;
 		grid-row: 1/5;
 		min-width: 0;
 		overflow: hidden;
@@ -392,10 +392,12 @@
 			--article-inset: clamp(1rem, 4vw, 2.25rem);
 			--ps-reading-width: 100%;
 		}
-		.cover {
+		:global(#blog-heading :is(.meta, .ps-heading, .ps-prose, .topics)) {
 			grid-column: 1;
+		}
+		.cover {
 			grid-row: auto;
-			margin-top: 1.6rem;
+			margin-bottom: 1.6rem;
 		}
 		:global(.site-content-page #blog-heading > .ps-section-content) {
 			grid-template-columns: minmax(0, 1fr);

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onSpatialPortal } from '@spatial-elements/sveltekit';
+	import { compositionProgress } from '@spatial-elements/core/spatial-element/composition';
+	import { aircraftArrival, aircraftDeparture } from '#lib/softwareComposition.js';
 	import { flyCub } from '#lib/cubFlight.js';
 	import { onMount } from 'svelte';
 	import { preview, bufferSpan, cubProjection, type CubView } from '#lib/cubPose.js';
@@ -43,8 +45,7 @@
 			renderer.draw(progress, false, view);
 		});
 		const stopFlight = onSpatialPortal(scene, 'spatialportalframe', (t) => {
-			const u = Math.max(0, Math.min(1, (t - 0.04) / 0.74));
-			const next = u * (1 + u - u * u);
+			const next = compositionProgress(t, aircraftArrival);
 			if (next === progress) return;
 			progress = next;
 			renderer.draw(progress, false, view);
@@ -66,11 +67,11 @@
 				current.closest('.scene')!,
 				'spatialportalreturn',
 				(time) => {
-					const u = Math.min(1, time / 0.62);
+					const u = compositionProgress(time, aircraftDeparture);
 					if (u === previous) return;
 					previous = u;
 					current.style.visibility = u === 1 ? 'hidden' : '';
-					if (u < 1) renderer.draw(u * u * (2 - u), true, view);
+					if (u < 1) renderer.draw(u, true, view);
 				}
 			);
 			signal.addEventListener(
@@ -126,8 +127,5 @@
 	.live img,
 	.aircraft:not(.live) canvas {
 		visibility: hidden;
-	}
-	.aircraft:not(.live) {
-		opacity: clamp(0, calc((var(--portal-time, 1) - 0.56) / 0.23), 1);
 	}
 </style>

@@ -173,21 +173,23 @@ test.describe('Software portal', () => {
 			await expect(flight).toHaveAttribute('data-elapsed', '0');
 			const cub = page.locator('.aircraft canvas');
 			await expect(cub).toBeVisible();
+			const panel = page.locator('[data-composition-layer="spatial-elements"]');
 			const start = (await cub.boundingBox())!.x;
 			await jump(0.5);
 			await expect(flight).toHaveAttribute('data-elapsed', '450');
-			await expect.poll(async () => (await cub.boundingBox())!.x).toBeLessThan(start);
-			const midway = (await cub.boundingBox())!.x;
-			await expect(page.locator('.project.spatial-elements .panel')).toHaveCSS('opacity', '0');
+			await expect(panel).toHaveCSS('opacity', '0');
+			expect((await cub.boundingBox())!.x).toBeCloseTo(start, 0);
 			await jump(0.78);
 			await expect(flight).toHaveAttribute('data-elapsed', '702');
-			await expect(page.locator('.project.spatial-elements .panel')).toHaveCSS('opacity', '0');
-			await expect.poll(async () => (await cub.boundingBox())!.x).toBeLessThan(midway);
-			const end = (await cub.boundingBox())!.x;
+			await expect
+				.poll(() => panel.evaluate((el) => Number(getComputedStyle(el).opacity)))
+				.toBeGreaterThan(0);
+			await expect.poll(async () => (await cub.boundingBox())!.x).toBeLessThan(start - 1);
+			const midway = (await cub.boundingBox())!.x;
 			await jump(1, true);
 			await expect(flight).toHaveCount(0);
-			await expect(page.locator('.project.spatial-elements .panel')).toHaveCSS('opacity', '1');
-			expect((await cub.boundingBox())!.x).toBeCloseTo(end);
+			await expect(panel).toHaveCSS('opacity', '1');
+			await expect.poll(async () => (await cub.boundingBox())!.x).toBeLessThan(midway);
 			const card = page.locator('.project.spatial-elements a');
 			const relative = async () => {
 				const plane = (await cub.boundingBox())!,
@@ -238,9 +240,12 @@ test.describe('Software portal', () => {
 			await expect(flight).toHaveAttribute('data-portal-flight', 'return');
 			await expect(flight).toHaveAttribute('data-elapsed', '0');
 			const from = (await cub.boundingBox())!.y;
-			await jump(0.35);
-			await expect(flight).toHaveAttribute('data-elapsed', '315');
-			await expect.poll(async () => (await cub.boundingBox())!.y).toBeLessThan(from - 35);
+			await jump(0.22);
+			await expect(flight).toHaveAttribute('data-elapsed', '198');
+			await expect.poll(async () => (await cub.boundingBox())!.y).toBeLessThan(from - 5);
+			await expect
+				.poll(() => panel.evaluate((el) => Number(getComputedStyle(el).opacity)))
+				.toBeLessThan(0.4);
 			await jump(0.5);
 			await expect(flight).toHaveAttribute('data-elapsed', '450');
 			await jump(1, true);
@@ -451,8 +456,10 @@ test.describe('Software portal', () => {
 			const width = last!.x + last!.width - first!.x;
 			expect(width).toBeGreaterThan(previousWidth);
 			expect(width).toBeLessThanOrEqual(target!.width + 1);
+			await expect(room.locator('.window.software')).toHaveCSS('box-shadow', 'none');
 			const blog = room.locator('[data-portal-exit]');
 			if (elapsed === 150) {
+				await expect(blog).toHaveCSS('translate', '0%');
 				const fade = Number(await blog.evaluate((el) => getComputedStyle(el).opacity));
 				expect(fade).toBeGreaterThan(0);
 				expect(fade).toBeLessThan(1);

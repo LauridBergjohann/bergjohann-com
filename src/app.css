@@ -168,3 +168,20 @@
 		color: var(--on-primary);
 	}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-group(blog-image),
+	::view-transition-group(blog-title) {
+		animation-duration: 380ms;
+		animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+	}
+	::view-transition-image-pair(blog-image) {
+		overflow: clip;
+		border-radius: var(--ps-radius, 1rem);
+	}
+	::view-transition-old(blog-image),
+	::view-transition-new(blog-image) {
+		height: 100%;
+		object-fit: cover;
+	}
+}

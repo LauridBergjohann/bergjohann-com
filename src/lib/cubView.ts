@@ -1,30 +1,26 @@
 import {
-	CubicBezierCurve3,
 	DirectionalLight,
 	Group,
 	HemisphereLight,
 	PCFShadowMap,
 	PerspectiveCamera,
 	Scene,
-	Vector3,
 	WebGLRenderer
 } from 'three';
+import {
+	compositionPath,
+	type CompositionPath
+} from '@spatial-elements/core/spatial-element/composition';
 import { carbonCub } from './carbonCub.js';
 import { approachHandle, bufferSpan, cubRig, intersect, preview, type CubView } from './cubPose.js';
 
-const approach = new CubicBezierCurve3(
-	new Vector3(18, 1.65, -38),
-	new Vector3(11, -1.3, -22),
-	new Vector3(...approachHandle),
-	new Vector3()
-);
-const climb = new CubicBezierCurve3(
-	new Vector3(),
-	new Vector3(...approachHandle).multiplyScalar(-0.85),
-	// Clear the upper edge even when a phone is tilted towards the wing.
-	new Vector3(-10, 4.7, 7),
-	new Vector3(-18, 10.6, 10)
-);
+// Both curves meet the same heading used by the hit area and shadow.
+const handle = (length: number) => {
+	const [x, y, z] = approachHandle;
+	return [x * length, y * length, z * length] as const;
+};
+const approach: CompositionPath = [[8, 0.5, -5.7], [5.3, 0.1, -4.1], handle(0.48), [0, 0, 0]];
+const climb: CompositionPath = [[0, 0, 0], handle(-0.16), [-2.3, 1.3, -1], [-4.8, 3.8, -3.6]];
 
 export function cubView(canvas: HTMLCanvasElement | OffscreenCanvas) {
 	const renderer = new WebGLRenderer({
@@ -73,12 +69,15 @@ export function cubView(canvas: HTMLCanvasElement | OffscreenCanvas) {
 			rig.position.set(...pose.origin);
 			rig.scale.setScalar(pose.scale);
 			const curve = departing ? climb : approach;
-			const heading = curve.getTangent(progress);
-			aircraft.position.copy(curve.getPoint(progress));
+			const {
+				position,
+				tangent: [dx, dy, dz]
+			} = compositionPath(curve, progress);
+			aircraft.position.set(...position);
 			aircraft.rotation.set(
-				-Math.asin(heading.y),
-				Math.atan2(heading.x, heading.z),
-				departing ? 0.16 * Math.sin(Math.PI * progress) : -0.105 * Math.sin(Math.PI * progress),
+				Math.atan2(-dy, Math.hypot(dx, dz)),
+				Math.atan2(dx, dz),
+				(departing ? 0.04 : -0.035) * Math.sin(Math.PI * progress),
 				'YXZ'
 			);
 			propeller.rotation.z = Math.PI * (progress * 5 + 0.13);
