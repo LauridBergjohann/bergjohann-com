@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { returnToSpatial, spatialNavigationKind } from '@spatial-elements/sveltekit';
+	import { blogTransition } from '#lib/blogTransition.js';
 	import { heroNavigation } from '#lib/heroNavigation.js';
 	import SpatialLayout from '#lib/components/SpatialLayout.svelte';
 	import PageSectionsTheme from '#lib/components/content/PageSectionsTheme.svelte';
@@ -34,6 +35,8 @@
 	onNavigate((navigation) => {
 		if (spatialNavigationKind(navigation)) return;
 		const content = page.data.content;
+		const blog = blogTransition(navigation, content);
+		if (blog) return blog;
 		if (
 			navigation.to?.route.id === '/[lang=locale]' &&
 			(content?.magazine || content?.article || content?.id === 'hobbies') &&

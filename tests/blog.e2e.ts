@@ -130,9 +130,7 @@ test('overview, article and related cards can reuse section ids on client naviga
 	}
 });
 
-test('article sections share the page grid and prose starts at its left inset', async ({
-	page
-}) => {
+test('article cover leads the grid and shares the left inset with body prose', async ({ page }) => {
 	await page.setViewportSize({ width: 1920, height: 1080 });
 	await page.goto('/de/blog/spatial-elements-1-0-0');
 	await expect(page.locator('.ps-page-content #blog-cards')).toHaveCount(0);
@@ -159,9 +157,9 @@ test('article sections share the page grid and prose starts at its left inset', 
 	await expect(copy).toHaveCSS('font-size', '16px');
 	const media = await copy.boundingBox();
 	expect(cover!.width).toBeLessThan(800);
-	expect(cover!.x).toBeGreaterThan(intro!.x + intro!.width);
+	expect(cover!.x + cover!.width).toBeLessThan(intro!.x);
 	expect(intro!.y).toBeLessThan(550);
-	expect(intro!.x).toBeCloseTo(media!.x, 0);
+	expect(cover!.x).toBeCloseTo(media!.x, 0);
 	await page.locator('.ps-content-menu-slot a[href="#spatial-technology"]:visible').first().click();
 	await expect(page).toHaveURL(/#spatial-technology$/);
 	await expect(page.locator('#spatial-technology')).toBeInViewport();
@@ -243,4 +241,56 @@ test('article copy uses one share URL even for different translated slugs', asyn
 		expect(redirect.status()).toBe(307);
 		expect(redirect.headers().location).toBe(path + '?__language=auto');
 	}
+});
+
+test('the filtered blog carries the cover and title to the video and back with its scroll position', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/de/blog?tag=ux');
+	const post = page.locator('.summary h2 a[href*="1-0-0"]').first();
+	await expect(post).toBeVisible();
+	await post.focus();
+	await page.evaluate(() => {
+		window.scrollTo({ top: 150, behavior: 'instant' });
+		const seen: string[][] = [];
+		const native = document.startViewTransition.bind(document);
+		// Record both captures without changing the browser animation.
+		const names = () =>
+			Array.from(document.querySelectorAll<HTMLElement>('[data-spatial-transition-key]'))
+				.map((el) => el.style.viewTransitionName)
+				.filter(Boolean)
+				.sort();
+		Object.assign(window, { seen });
+		Object.assign(document, {
+			startViewTransition: (update: () => Promise<void>) => {
+				seen.push(names());
+				return native(async () => {
+					await update();
+					seen.push(names());
+				});
+			}
+		});
+	});
+	const read = () =>
+		page.evaluate(() => (window as Window & typeof globalThis & { seen: string[][] }).seen);
+	const y = await page.evaluate(() => scrollY);
+	const keys = ['blog-image', 'blog-title'];
+	await post.press('Enter');
+	await expect(page.locator('#blog-heading video')).toBeVisible();
+	await expect.poll(read).toEqual([keys, keys]);
+	await expect(page.locator('[style*="view-transition-name"]')).toHaveCount(0);
+	await page.goBack();
+	await expect(page).toHaveURL(/\/de\/blog\?tag=ux$/);
+	await expect.poll(read).toEqual([keys, keys, keys, keys]);
+	await expect(page.locator('[style*="view-transition-name"]')).toHaveCount(0);
+	expect(await page.evaluate(() => scrollY)).toBeCloseTo(y, 0);
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 390, height: 844 });
+	await post.click();
+	await expect(page.locator('#blog-heading video')).toBeVisible();
+	const cover = (await page.locator('#blog-heading .cover').boundingBox())!;
+	const title = (await page.locator('#blog-heading h1').boundingBox())!;
+	expect(cover.y + cover.height).toBeLessThan(title.y);
+	expect(await read()).toHaveLength(4);
 });

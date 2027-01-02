@@ -178,6 +178,18 @@ test.describe('HTML transition from the desk', () => {
 			expect(opacity).toBeLessThanOrEqual(max);
 			await expect(overlay.locator('[data-spatial-shared-image]')).toHaveCount(0);
 		}
+		await page.evaluate(() => (document.documentElement.dataset.portalStep = '0.72'));
+		await expect(overlay).toHaveAttribute('data-elapsed', '648');
+		await expect(page.locator('[data-portal-room] .window.blog')).toHaveCSS('opacity', '1');
+		await expect(overlay.locator('[data-spatial-parts]')).toBeVisible();
+		await expect(page.locator('[data-portal-room] [data-backdrop-frame]')).toHaveCSS(
+			'opacity',
+			'1'
+		);
+		await expect(page.locator('[data-portal-room] [data-backdrop-strip]').first()).toHaveCSS(
+			'opacity',
+			'0'
+		);
 		await page.evaluate(() => (document.documentElement.dataset.portalStep = '0.8'));
 		await expect(overlay).toHaveAttribute('data-html-handoff', '');
 		await page.evaluate(() => {
@@ -213,7 +225,7 @@ test.describe('HTML transition from the desk', () => {
 			await expect(overlay).toHaveAttribute('data-elapsed', '0');
 			await expect(overlay).toHaveAttribute('inert', '');
 			const widths = [];
-			for (const ms of [280, 300, 340, 520, 640, 720, 900]) {
+			for (const ms of [280, 300, 340, 380, 420, 520, 640, 720, 900]) {
 				await page.evaluate(
 					(ms) => (document.documentElement.dataset.portalStep = String(ms / 900)),
 					ms
@@ -227,6 +239,24 @@ test.describe('HTML transition from the desk', () => {
 								.width
 					);
 				widths.push(rect);
+				if (ms >= 340 && ms <= 640) {
+					const clear = await overlay.locator('[data-spatial-parts]').evaluate((layer) => {
+						const parts = Array.from(layer.querySelectorAll<HTMLElement>('[data-spatial-part]'));
+						return parts
+							.filter((el) => el.dataset.spatialPart!.endsWith('-title'))
+							.every((el) => {
+								const id = el.dataset.spatialPart!.replace(/-title$/, '-image');
+								const image = parts.find((p) => p.dataset.spatialPart === id)!;
+								// Compare local rectangles before the shared perspective transform.
+								const a = new DOMMatrix(el.style.transform),
+									b = new DOMMatrix(image.style.transform);
+								return (
+									a.m41 >= b.m41 + image.offsetWidth - 1 || a.m42 >= b.m42 + image.offsetHeight - 1
+								);
+							});
+					});
+					expect(clear).toBe(true);
+				}
 				await expect(overlay.locator('[data-spatial-shared-image]')).toHaveCount(0);
 				if (ms === 520) {
 					const frame = overlay.locator('[data-display] [data-backdrop-frame]');

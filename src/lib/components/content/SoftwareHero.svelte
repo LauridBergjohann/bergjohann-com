@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { SpatialHeroSection } from '@spatial-elements/sveltekit';
+	import { SpatialCompositionHero } from '@spatial-elements/sveltekit';
+	import type { SpatialCompositionLayer } from '@spatial-elements/core';
+	import { softwareLayers } from '#lib/softwareComposition.js';
 	import { RichTextContent } from '@page-sections/svelte';
 	import type { ContentSection } from '#lib/api/content.js';
 	import type { Locale } from '#lib/i18n/locale.js';
@@ -17,20 +19,28 @@
 	let width = $state(0);
 </script>
 
-{#snippet backdrop()}
+{#snippet background()}
 	<Mountains {returnScene} />
 	<div class="light" data-portal-tint></div>
-	<div class="window-position" data-spatial-plane="-0.105 12 -3 -2" bind:clientWidth={width}>
+{/snippet}
+
+{#snippet editor()}
+	<div class="window-position" bind:clientWidth={width}>
 		<div class="float" style:transform={width ? 'scale(' + width / 540 + ')' : undefined}>
 			<Editor {locale} />
 		</div>
 	</div>
-	<ProjectWindows {projects} {locale} />
 {/snippet}
 
-<SpatialHeroSection
+{#snippet project(layer: SpatialCompositionLayer)}
+	<ProjectWindows id={layer.id} {projects} {locale} />
+{/snippet}
+
+<SpatialCompositionHero
 	section={{ id: section.id, title: section.title, headingLevel: 1 }}
-	{...{ backdrop }}
+	{background}
+	layers={softwareLayers}
+	renderers={{ editor, project }}
 	sceneId="software"
 	camera={{ position: [0, 0, 1], target: [0, 0, 0] }}
 	environment={{ hdr: '/assets/home/poly_haven_studio.loghdr.webp' }}
@@ -65,13 +75,9 @@
 				/>{/if}
 		</div>
 	{/snippet}
-</SpatialHeroSection>
+</SpatialCompositionHero>
 
 <style>
-	:global(.spatial-hero:has(.software-intro) > .scene) {
-		container-type: size;
-		--cluster: min(100cqw, 230cqh);
-	}
 	.light {
 		position: absolute;
 		inset: 0;
@@ -83,13 +89,10 @@
 		);
 	}
 	.window-position {
-		position: absolute;
-		left: calc(62% - 0.205 * var(--cluster));
-		top: 34.8%;
-		--window-width: min(24vw, 53cqh, 560px);
-		width: var(--window-width);
+		position: relative;
+		container-type: inline-size;
+		width: 100%;
 		aspect-ratio: 540/366;
-		transform: translate(-50%, -50%) rotateY(12deg) rotateX(-3deg) rotateZ(2deg);
 	}
 	.float {
 		position: absolute;
@@ -100,7 +103,7 @@
 	/* Match the responsive size even before the first client measurement. */
 	@supports (transform: scale(calc(1px / 1px))) {
 		.float {
-			transform: scale(calc(round(nearest, var(--window-width), 1px) / 540px));
+			transform: scale(calc(round(nearest, 100cqw, 1px) / 540px));
 		}
 	}
 	:global(#projects-hero > .spatial-hero.aligned) {
@@ -135,9 +138,6 @@
 		opacity: 1;
 	}
 	@media (orientation: portrait), (max-width: 719px) {
-		:global(.spatial-hero:has(.software-intro) > .scene) {
-			--unit: min(1vw, var(--spatial-scene-height, 105vw) / 105);
-		}
 		:global(.spatial-hero.aligned:has(.software-intro) > .copy) {
 			padding: max(calc(var(--ps-nav-height, 66px) + 42px), min(8.5rem, 26vw)) 6vw min(105vw, 34rem);
 			justify-content: flex-start;
@@ -151,17 +151,6 @@
 				light-dark(#fffced96, #06122465) 36%,
 				transparent 60%
 			);
-		}
-		.window-position {
-			top: calc(100% - min(63 * var(--unit), 20.5rem) - var(--window-width) * 183 / 540);
-			left: 31%;
-			--window-width: min(52 * var(--unit), 265px);
-			transform: translate(-50%, -50%) rotate(2deg);
-		}
-	}
-	@media (orientation: portrait) and (min-width: 760px) {
-		.window-position {
-			left: 24%;
 		}
 	}
 </style>

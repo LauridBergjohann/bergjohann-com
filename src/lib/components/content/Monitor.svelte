@@ -129,7 +129,7 @@
 	region={[0.514, 0.099, 0.46, 0.799]}
 	resolution={[540, 384]}
 >
-	<div class="window blog" data-portal-exit="right">
+	<div class="window blog" data-portal-exit="">
 		<a
 			class="bar"
 			data-sveltekit-preload-data="hover"
@@ -192,6 +192,9 @@
 		border-radius: 20px;
 		background: light-dark(#fffaf5f7, #191f2bf7);
 		color: light-dark(#14171b, #d8e1ef);
+	}
+	.blog {
+		will-change: transform, opacity;
 		box-shadow:
 			0 10px 24px #25173560,
 			0 2px 6px #241e3844;
@@ -313,6 +316,5 @@
 	/* A press registers before the route has finished mounting. */
 	.software:active {
 		filter: brightness(1.2);
-		box-shadow: 0 0 30px var(--spatial-surface-ink, var(--accent));
 	}
 </style>
